@@ -180,11 +180,23 @@ try {
   expect((await num.count()) > 0, "the memo shows its ledger number as a link to the ledger");
 
   // A number previews its value, basis and source on focus, and Escape puts the preview away.
-  // The link sits below the fold, so focusing it scrolls; the preview must survive that scroll.
+  // The link sits below the fold, so focusing it scrolls (smoothly, which a loaded machine can
+  // stretch past three seconds); the preview must be there once the link is on screen. Before the
+  // preview survived a scroll it never returned, so waiting for the scroll does not hide that.
   await num.first().focus();
   const tip = page.locator("#tip");
-  await tip.waitFor({ state: "visible", timeout: 3000 }).catch(() => {});
-  await page.waitForTimeout(300);
+  await page
+    .waitForFunction(
+      () => {
+        const a = document.activeElement;
+        const r = a?.getBoundingClientRect();
+        const t = document.getElementById("tip");
+        return !!r && r.top >= 0 && r.bottom <= window.innerHeight && !!t && !t.hidden;
+      },
+      undefined,
+      { timeout: 15000 },
+    )
+    .catch(() => {});
   const said = (await tip.textContent().catch(() => "")) ?? "";
   expect(
     (await tip.isVisible()) && /Open in the ledger/.test(said),
