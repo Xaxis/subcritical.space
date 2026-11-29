@@ -87,9 +87,14 @@ rendered at build time from `research/` and `data/`, deployed by `tools/site/dep
   `/sources`: `research/sources.toml`, each entry with where it is cited (the paper's sections and
   the research files), searchable by author, title, year or key and filterable by type
   (`SourceFilter.tsx`).
-- Search (`Search.tsx`, in the header; "/" or Ctrl+K): `pnpm build` runs Pagefind after
-  `next build` over `.next/server/app/*.html` into `site/public/pagefind/` (ignored by git; Vercel
-  runs the same script). Only `<main data-pagefind-body>` is indexed, without crumbs, contents or
+- Search (`Search.tsx`, in the header; "/" or Ctrl+K): `pnpm build` runs
+  `site/scripts/search-index.mjs` after `next build`, which indexes every prerendered page with
+  Pagefind's Node API under the site's own address, from either layout Next leaves them in
+  (`.next/server/app/`, or `.next/server/route-cache/APP_PAGE/` under a build adapter such as
+  Vercel's), into `site/public/pagefind/` (ignored by git) and, under an adapter, into its output
+  `.next/output/static/pagefind/` too, since the adapter has copied `public/` already. It fails on
+  no home page. To check the adapter's path locally: `NEXT_ADAPTER_PATH=<@vercel/next>/dist/adapter/index.js`
+  for `next build`, then the script. Only `<main data-pagefind-body>` is indexed, without crumbs, contents or
   pager; each page carries its nav section as `section` meta. Results link to the site's addresses
   (`.html` stripped) and to headings within a page. A query naming a code or a defined term lists
   where it is defined first (`matchTerms` in `site/lib/terms.ts` over `/glossary.json`, the

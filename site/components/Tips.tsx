@@ -138,7 +138,15 @@ export function Tips() {
     const key = (e: KeyboardEvent) => {
       if (e.key === "Escape") hide(0);
     };
-    const away = () => hide(0);
+    // Focusing a link below the fold scrolls it into view, so a scroll must not take a focused
+    // link's preview away: it is placed again while the link is on screen, and hidden otherwise.
+    const away = () => {
+      const f = document.activeElement;
+      const a = f instanceof Element ? (f.closest(SELECTOR) as HTMLAnchorElement | null) : null;
+      const r = a?.getBoundingClientRect();
+      if (a && r && r.bottom > 0 && r.top < window.innerHeight) show(a, 0);
+      else hide(0);
+    };
     document.addEventListener("pointerover", over);
     document.addEventListener("pointerout", out);
     document.addEventListener("focusin", focus);

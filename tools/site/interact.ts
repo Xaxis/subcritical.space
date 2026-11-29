@@ -180,14 +180,11 @@ try {
   expect((await num.count()) > 0, "the memo shows its ledger number as a link to the ledger");
 
   // A number previews its value, basis and source on focus, and Escape puts the preview away.
-  // The previews attach once the page hydrates, which a loaded machine can reach after "networkidle",
-  // so focus again until they answer (up to about nine seconds).
+  // The link sits below the fold, so focusing it scrolls; the preview must survive that scroll.
+  await num.first().focus();
   const tip = page.locator("#tip");
-  for (let i = 0; i < 3 && !(await tip.isVisible()); i++) {
-    await num.first().evaluate((a) => (a as HTMLElement).blur());
-    await num.first().focus();
-    await tip.waitFor({ state: "visible", timeout: 3000 }).catch(() => {});
-  }
+  await tip.waitFor({ state: "visible", timeout: 3000 }).catch(() => {});
+  await page.waitForTimeout(300);
   const said = (await tip.textContent().catch(() => "")) ?? "";
   expect(
     (await tip.isVisible()) && /Open in the ledger/.test(said),
