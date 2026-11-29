@@ -1762,6 +1762,8 @@ em {
   }
   .prose .table-wrap > table {
     background: transparent;
+    /* A card does not scroll, so a long address in it must break, as in the prose around it. */
+    overflow-wrap: anywhere;
   }
   .prose table,
   .prose tbody,
@@ -2182,6 +2184,9 @@ tbody th {
 }
 
 .lbases {
+  /* A fieldset is as wide as its content unless told otherwise, which on a phone made the chip
+     row widen the page instead of scrolling. */
+  min-width: 0;
   border: 0;
   margin: 0;
   padding: 0;
