@@ -890,7 +890,13 @@ what remains is a statement about our search and level 1's.
   transferred from nuclear and biological programmes, the pool's detection time is a median of
   [32 years](numbers.md#e5-td-pool-years), and E5's Weibull fit gives [24 years](numbers.md#e5-td-weibull-years) for a path only the
   historical channels see, as the pool's is. That is decades either way, a central estimate under
-  the transfer, not a bound: the protocol must shrink the pool, not hope to find what it hides.
+  the transfer, not a bound. It also assumes that detection does not depend on how intensely the
+  pool is used: the rate is per calendar year, from programmes that ran for years at low intensity,
+  while a run on the pool can take days, and a faster run has a larger footprint (power,
+  procurement, staff, traffic), so its hazard plausibly rises by an amount nothing here measures
+  ([the formal file's (A1.1)](05-formal.md#c1-the-line-per-path)). The case for shrinking the pool
+  rather than hoping to find what it hides does not rest on T_d alone: chip accounting, the one
+  aggregate channel, cannot resolve a run inside it.
 - **Thresholds** must fall with algorithmic progress (the floor for a fixed capability falls
   about threefold a year on MIRI's assumption, a rate E1 cannot identify on public data) and with
   hardware efficiency, and be set for the run lengths a pause makes rational, or in chip-time,
@@ -935,7 +941,8 @@ what remains is a statement about our search and level 1's.
   missed with certainty. The fitted discovery rate of covert programmes,
   [0.094/yr](numbers.md#e5-hazard), comes from nuclear and biological programmes all found or
   disclosed in the end, so within that record it overstates a careful evader's rate; it is counted
-  from a programme's start, and nothing measures how it transfers to an AI breakout. E5's Weibull
+  from a programme's start, and nothing measures how it transfers to an AI breakout, nor how it
+  depends on a breakout's intensity, which E5 takes as fixed (A1.1). E5's Weibull
   fit gives a shorter time than the constant rate, [24 years](numbers.md#e5-td-weibull-years) against
   [32 years](numbers.md#e5-td-hist-years), so the detection times built on it are central estimates
   under that transfer, not lower bounds. The tamper test on power traces has moved to E13, which shares its harness, and has

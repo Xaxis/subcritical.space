@@ -37,6 +37,12 @@ export function fitFor(aspect: number, design = 1.6): number {
 export type Built = {
   scene: THREE.Scene;
   camera: THREE.PerspectiveCamera;
+  /**
+   * Points in the scene that HTML labels follow: the stage's element with `data-anchor="i"` is
+   * moved to where point i is drawn, each frame. A label is text the page renders, so it stays
+   * sharp, translatable and readable by a screen reader.
+   */
+  anchors?: THREE.Vector3[];
   update(frame: Frame): void;
   resize?(width: number, height: number): void;
   dispose?(): void;
@@ -263,17 +269,32 @@ export function mount(
   let playing = !opts.still;
   let disposed = false;
 
+  const labels = [...(host.parentElement?.querySelectorAll<HTMLElement>("[data-anchor]") ?? [])];
+  const projected = new THREE.Vector3();
+  const place = () => {
+    if (!built.anchors) return;
+    for (const label of labels) {
+      const at = built.anchors[Number(label.dataset.anchor)];
+      if (!at) continue;
+      projected.copy(at).project(built.camera);
+      const x = ((projected.x + 1) / 2) * width;
+      const y = ((1 - projected.y) / 2) * height;
+      label.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+    }
+  };
   const draw = (dt: number) => {
     pointer.x = approach(pointer.x, target.x, dt, 3);
     pointer.y = approach(pointer.y, target.y, dt, 3);
     built.update({ t, dt, state, pointer, fit: fitFor(width / height) });
     composer.render();
+    place();
   };
   // Still frames: settle eased values by stepping the scene a few times at a fixed time.
   const still = () => {
     for (let i = 0; i < 4; i++)
       built.update({ t, dt: 2, state, pointer, fit: fitFor(width / height) });
     composer.render();
+    place();
   };
   const loop = (now: number) => {
     raf = 0;

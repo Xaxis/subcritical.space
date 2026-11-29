@@ -346,7 +346,9 @@ The models agree that racing erodes safety, and disagree on what helps.
   decisiveness; no information is always safer than private information; and public information is
   less risky than private "except under high decisiveness", because states learn either that they are
   far apart and compete less, or that they are close and "drastically reduce safety to win"
-  [@emeryxu2024uncertainty].
+  [@emeryxu2024uncertainty]. The comparison of public with private information rests on their
+  Proposition 2, which our independent check finds is not an equilibrium
+  ([the check](verification/check-reproductions.md)), so it cannot be relied on as stated.
 - **Hidden capabilities make pacing harder.** Fudenberg and Koh model two firms choosing speed while a
   safety threshold advances: at low thresholds only racing is an equilibrium, at intermediate ones
   racing and pacing coexist, at high ones only pacing survives; and "if internal capabilities are
@@ -418,8 +420,11 @@ prize, not only the information. If no party can reach a decisive advantage with
 detection and response time (D4), decisiveness falls, and low decisiveness is exactly the condition
 under which Emery-Xu et al. find public information safer than private. That comparison rests on
 their Proposition 2, which our reimplementation in E6 does not find to be an equilibrium (a
-deviation gains up to [0.017](numbers.md#e6-ex-prop2-br-gain-max)); that is our reimplementation's
-finding, pending an independent check, and nothing here rests on it either way. Fudenberg and Koh's
+deviation gains up to [0.017](numbers.md#e6-ex-prop2-br-gain-max)). An independent solver written
+from the paper alone confirms this at Figure 2's values and at the other parameter sets it tried, and
+its equilibrium risks match E6's ([the check](verification/check-reproductions.md)). Corollary 2.1,
+Figure 2's private curve and the crossing near m = 6 therefore cannot be relied on, and nothing here
+rests on them. Fudenberg and Koh's
 result and Barrett and Dannenberg's experiment both favour a known, verified line. The compliance
 half of the reply failed its test: in E6, revealing only that each party is below the line raised
 risk (below). None of this is proved here.

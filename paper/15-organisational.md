@@ -40,7 +40,7 @@ growing [5.3](../research/numbers.md#org-frontier-compute-growth) times a year
 
 **Evidence for and against.** Information raises risk in one model [@armstrong2016racing]; in
 another public information is safer except under high decisiveness [@emeryxu2024uncertainty],
-disputed by E6's unchecked reimplementation; restricting resources "may backfire"
+though its Proposition 2 fails at finite decisiveness (Part III); restricting resources "may backfire"
 [@buenodemesquita2026agirace]. In E6, on illustrative payoffs, declaring only that each party is
 inside the line raised risk above no information in
 [100%](../research/numbers.md#e6-o2-compliance-over-none) of

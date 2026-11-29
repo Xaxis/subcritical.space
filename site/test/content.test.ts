@@ -263,11 +263,22 @@ test("the verification record parses, and a status outside the vocabulary fails"
   assert.deepEqual(
     r.rows[0]?.levels.map((c) => [c.status, c.tone, c.detail]),
     [
-      ["prior work", "fail", "EASI"],
+      ["prior work", "prior", "EASI"],
       ["proved under assumptions", "partial", ""],
     ],
   );
-  assert.equal(r.rows[0]?.standing.tone, "partial");
+  // Credited prior work is its own mark, never a failure's.
+  assert.equal(r.rows[0]?.standing.tone, "prior");
+  // Standing may stand anywhere after the claim; the levels keep their order around it.
+  const second = parseRecord(
+    "## The record\n\n| Claim | Standing | L1 prior art | L2 proof |\n|---|---|---|---|\n| C3 | **downgraded** | **extends** | **fails** |\n",
+  );
+  assert.deepEqual(second.levels, ["L1 prior art", "L2 proof"]);
+  assert.equal(second.rows[0]?.standing.status, "downgraded");
+  assert.deepEqual(
+    second.rows[0]?.levels.map((c) => c.status),
+    ["extends", "fails"],
+  );
   assert.throws(
     () => parseRecord(table("| C2 | **fine** | **proved** | **application** |")),
     /not a status/,
@@ -276,4 +287,26 @@ test("the verification record parses, and a status outside the vocabulary fails"
     () => parseRecord(table("| C2 | proved | **proved** | **application** |")),
     /bold status/,
   );
+});
+
+test("every experiment with results has a finding in reader words, and every finding an experiment", async () => {
+  const { parseExperiments, parseFindings } = await import("../lib/experiments.ts");
+  const claims = read("research/04-claims.md");
+  const items = parseExperiments(claims).flatMap((p) => p.items);
+  const found = parseFindings(claims);
+  assert.ok(found, 'the claims file has "## What the tests found"');
+  assert.ok(found.inShort.length >= 3, "the work's findings in short, for the home page");
+  for (const t of found.inShort) assert.ok(!t.startsWith("- "), "one bullet each, not nested");
+  const codes = new Set(items.map((e) => e.code));
+  for (const code of found.byExperiment.keys())
+    assert.ok(codes.has(code), `${code} has a finding but is not in the plan`);
+  // The experiments page leads a card that has results with its finding; none may be missing.
+  for (const e of items)
+    if (e.script && existsSync(new URL(`data/results/${e.script}.json`, root)))
+      assert.ok(found.byExperiment.has(e.code), `${e.code} has results but no finding`);
+  const sample = parseFindings(
+    "## What the tests found\n\nIn short:\n\n- One\n  continued.\n- Two.\n\nBy experiment:\n\n- **E4.** It failed\n  at noise.\n\n## Next\n",
+  );
+  assert.deepEqual(sample?.inShort, ["One continued.", "Two."]);
+  assert.deepEqual([...(sample?.byExperiment ?? [])], [["E4", "It failed at noise."]]);
 });

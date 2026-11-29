@@ -55,6 +55,14 @@
       "tests": []
     },
     {
+      "id": "api:GET /glossary.json",
+      "kind": "api",
+      "entry": "site/app/glossary.json/route.ts",
+      "reach": "GET http://localhost:$PORT/glossary.json",
+      "area": "glossary",
+      "tests": []
+    },
+    {
       "id": "api:GET /manifest.webmanifest",
       "kind": "api",
       "entry": "site/app/manifest.ts",
@@ -272,6 +280,14 @@
       "entry": "site/app/experiments/page.tsx",
       "reach": "http://localhost:$PORT/experiments",
       "area": "experiments",
+      "tests": []
+    },
+    {
+      "id": "page:/findings",
+      "kind": "page",
+      "entry": "site/app/findings/page.tsx",
+      "reach": "http://localhost:$PORT/findings",
+      "area": "findings",
       "tests": []
     },
     {

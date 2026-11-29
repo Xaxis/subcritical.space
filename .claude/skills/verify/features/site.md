@@ -3,7 +3,7 @@
 subcritical.space: the Next.js site in `site/`,
 rendered at build time from `research/` and `data/`, deployed by `tools/site/deploy.sh`.
 
-<!-- covers: page:/, page:/paper, page:/research, page:/research/[slug], page:/notes/[slug], page:/verification/[slug], page:/experiments, page:/numbers, page:/sources, api:GET /apple-icon, api:GET /manifest.webmanifest, api:GET /opengraph-image, api:GET /robots.txt, api:GET /sitemap.xml -->
+<!-- covers: page:/, page:/findings, page:/paper, page:/research, page:/research/[slug], page:/notes/[slug], page:/verification/[slug], page:/experiments, page:/numbers, page:/sources, api:GET /apple-icon, api:GET /glossary.json, api:GET /manifest.webmanifest, api:GET /opengraph-image, api:GET /robots.txt, api:GET /sitemap.xml -->
 
 ## Sub-features
 
@@ -24,6 +24,25 @@ rendered at build time from `research/` and `data/`, deployed by `tools/site/dep
   plan's progress as cards, read from which files exist (`site/lib/progress.ts`: written is not
   verified). The memo's pre-survey candidates are no longer on the home page; `/research/memo`
   keeps them.
+- `/` also opens, under the hero, with "What the work has found so far": the "In short:" bullets of
+  `research/04-claims.md` "## What the tests found" (`parseFindings` in `site/lib/experiments.ts`),
+  and the hero's main button goes there. `/findings`: the same bullets, then every claim's standing
+  (`ClaimCards`, `StatusLegend`, the grid behind a disclosure) and each experiment's "By
+  experiment:" bullet in number order, each linked to its card; first in the nav. A test fails if
+  an experiment has results but no finding bullet.
+- Reading aids, on every prose page (`Markdown.tsx` with `site/lib/remark-set.ts`): subscripts,
+  Greek names and the operators `<= >= != * ->` set as math (`site/lib/math.ts`, never inside
+  code, links or identifiers); "Table: ... {#tab:id}" becomes the table's caption; each body cell
+  carries its column's name, so below 40rem a table reads as cards; a wide table shows a fade
+  while more lies to the right (`TableCues.tsx`); ledger values in e-notation are set as powers of
+  ten. Numbers and citations preview on hover or focus (`Tips.tsx`, one `#tip` element: value,
+  basis, source or formula; title, authors, year), Escape hides it, and on touch the first tap
+  previews and the second follows. Long pages: a reading bar, the contents marking the section in
+  view, and on a phone a folded contents list plus a button that opens it as a sheet
+  (`ReadingAid.tsx`); the phone header steps aside while reading down (`HeaderScroll.tsx`).
+  Chapters carry crumbs and a previous/next pager in reading order (`site/lib/outline.ts`, which
+  also gives each file its reader's lede; the file's own opening follows under it). Print hides
+  the chrome and prints a citation's address.
 - `/paper`: every `paper/*.md` in order on one page (`paperSections` in `site/lib/docs.ts`; the part
   comes from the file's number: 1x Part I, 2x Part II, 3x Part III), each file's title an h2
   anchored by its file name, its own headings shifted down a level with ids prefixed by it
@@ -50,38 +69,65 @@ rendered at build time from `research/` and `data/`, deployed by `tools/site/dep
   `tools/check.py`. A report is a record: `make docs` leaves its numbers as written, and the page
   shows them dotted (`Markdown asWritten`), each titled with what the ledger shows now.
 - `/experiments`: the plan in `research/04-claims.md` "## Experiments", parsed by
-  `site/lib/experiments.ts` (code, title, what it does, CPU or GPU, its script, what it serves). A
-  map of every experiment by phase (filled: has results) links to its card. Each card shows, first,
+  `site/lib/experiments.ts` (code, title, what it does, CPU or GPU, its script, what it serves),
+  in number order within each phase. A map of every experiment by phase (filled: has results;
+  parts named, `E4(a, c)`; a pilot named) links to its card. A card with results leads with its
+  finding from "## What the tests found". Each card shows,
   the L3 cell of each claim it serves (from the record, labelled as the claim's level 3 on all its
   experiments), then folds what it does and, once `data/results/<script>.json` exists, all its
   numbers through the ledger, its data with sha256 and its seed. Only in the sitemap once the
   claims file exists.
-- `/numbers`: `data/numbers.json` as one folding group per file it comes from (inputs by part,
-  derived by model part, results by experiment), a row per number (`details#id`: id, label, value;
+- `/numbers`: first the numbers the paper's introduction and conclusion link, as cards; then
+  `data/numbers.json` as one folding group per topic (a part's inputs and what the model derives
+  from them together, or one experiment), a row per number (`details#id`: id, label, value;
   opened, its basis, formula, inputs, source, note and where it is defined). `LedgerFilter.tsx`
   (client) searches ids and labels, which unfolds the groups with a match, and filters by basis,
   which only thins rows; a link to `/numbers#id` opens that row and its group and scrolls to it.
-  Without script every group still opens by hand. `/sources`: `research/sources.toml`.
+  Without script every group still opens by hand. Values in e-notation are set as powers of ten.
+  `/sources`: `research/sources.toml`, each entry with where it is cited (the paper's sections and
+  the research files), searchable by author, title, year or key and filterable by type
+  (`SourceFilter.tsx`).
+- Search (`Search.tsx`, in the header; "/" or Ctrl+K): `pnpm build` runs Pagefind after
+  `next build` over `.next/server/app/*.html` into `site/public/pagefind/` (ignored by git; Vercel
+  runs the same script). Only `<main data-pagefind-body>` is indexed, without crumbs, contents or
+  pager; each page carries its nav section as `section` meta. Results link to the site's addresses
+  (`.html` stripped) and to headings within a page. A query naming a code or a defined term lists
+  where it is defined first (`matchTerms` in `site/lib/terms.ts` over `/glossary.json`, the
+  glossary as data); the survey notes and verification reports carry a search weight below 1 and
+  their own section label (`Page search`), so the chapters rank above them. The index loads only when the search opens. Pagefind compiles WebAssembly, so the CSP's
+  `script-src` carries `'wasm-unsafe-eval'` (`site/next.config.ts`); without it the sheet says the
+  index could not be loaded.
+- Glossary: the codes D1 to D6, C1 to C12, E1 to E27 and L1 to L6 in prose link to where each is
+  defined (`site/lib/glossary.ts`, read from the anatomy chapter's headings, the record and the
+  plan; `site/lib/terms.ts` finds them, leaving attack ids like C3.8, assumptions like A1.8 and C*
+  alone), and preview their names. Off in the survey notes, which predate the codes.
+- Figures draw at their real width (`figures/useWidth.ts`), so their text is the stylesheet's size
+  on a phone. The coupled loops sit beside their controls and combined gain, each ring named by an
+  HTML label the scene places at the ring each frame (`anchors` in `kit.ts`).
 - Share card, home-screen icon, manifest, robots and sitemap; the sitemap lists every page and is
   what `tools/site/shots.ts` checks.
 
 ## How to check it
 
 ```sh
-pnpm lint && pnpm typecheck && pnpm test          # test/content.test.ts: memo parse, links, port, loops, ranking, plan, experiments, labels
-cd site && ~/.claude/claude-core/bin/heavy npx next build && (npx next start -p 4527 &) && cd ..
-~/.claude/claude-core/bin/heavy node tools/site/shots.ts --url http://localhost:4527
-~/.claude/claude-core/bin/heavy node tools/site/interact.ts --url http://localhost:4527
+pnpm lint && pnpm typecheck && pnpm test          # content.test.ts (memo, links, port, loops, ranking, plan, experiments, labels, record, findings) and math.test.ts
+cd site && ~/.claude/claude-core/bin/heavy pnpm build && cd ..   # next build, then the Pagefind index
+# serve as its own background task: (cd site && npx next start -p 4537); 4527 may be another project's
+~/.claude/claude-core/bin/heavy node tools/site/shots.ts --url http://localhost:4537
+~/.claude/claude-core/bin/heavy node tools/site/interact.ts --url http://localhost:4537
 ```
 
-Expect: tests pass (11, the last parsing the verification record); the build lists every page as static; shots.ts prints `"ok":true` with
+Expect: tests pass (17: content and math); the build lists every page as static and Pagefind
+indexes every page but the 404; shots.ts prints `"ok":true` with
 each sitemap page at 200 and `/no-such-page` at 404, no scroller that overflows with an opaque
 background of its own (it stalls the full-page capture under SwiftShader for a minute or more a
 segment; `tools/lib/scrollers.ts` names it, and the fix is to colour the content, as `.table-wrap`
 and `.prose pre` do), and writes shots to `out/site-shots/` (look at
 the ones you changed, both themes, both widths); interact.ts prints its `ok` lines and exits 0 (among them the 3D stage
-drawing, turning supercritical together at c = 0.1, the reduced-motion still frame and the words
-shown without WebGL). For `/numbers`, in a browser: `/numbers#miss-prob-one-channel` opens that
+drawing with its five labels inside it and apart, turning supercritical together at c = 0.1, the
+reduced-motion still frame, the words shown without WebGL, a number's preview on focus and Escape,
+the findings page, the site search with its definition first, the source search, and on a phone the header stepping aside and the contents
+sheet). For `/numbers`, in a browser: `/numbers#miss-prob-one-channel` opens that
 row inside its open group, in view; typing `breakout` leaves only matching rows with their groups
 open; switching a basis off thins the rows and leaves groups as they were; clearing folds them.
 Stop the server you started afterwards.

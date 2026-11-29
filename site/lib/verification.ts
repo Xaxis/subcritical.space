@@ -3,7 +3,8 @@
 // from a fixed vocabulary, so the page can show at a glance where every claim stands. A status
 // outside the vocabulary fails the build rather than showing as something it is not.
 
-export type Tone = "pass" | "partial" | "fail" | "open";
+/** pass, partial, fail and open as the marks show them; prior is credited prior work, not a failure. */
+export type Tone = "pass" | "partial" | "fail" | "open" | "prior";
 
 /** Every status a cell may open with, and how it reads at a glance. */
 export const STATUS: Record<string, Tone> = {
@@ -21,8 +22,8 @@ export const STATUS: Record<string, Tone> = {
   mixed: "partial",
   "survives with corrections": "partial",
   downgraded: "partial",
-  application: "partial",
-  "prior work": "fail",
+  application: "prior",
+  "prior work": "prior",
   false: "fail",
   against: "fail",
   fails: "fail",
@@ -84,9 +85,11 @@ export function parseRecord(text: string): VerificationRecord {
     table.push(l);
   }
   const head = cells(table[0] ?? "");
-  if (head[0] !== "Claim" || head.at(-1) !== "Standing")
-    throw new Error('the record table runs from "Claim" to "Standing"');
-  const levels = head.slice(1, -1);
+  const standingAt = head.indexOf("Standing");
+  if (head[0] !== "Claim" || standingAt < 1)
+    throw new Error('the record table starts with "Claim" and has a "Standing" column');
+  const levelAt = head.map((_, j) => j).filter((j) => j > 0 && j !== standingAt);
+  const levels = levelAt.map((j) => head[j] as string);
   const rows = table.slice(2).map((l, i) => {
     const c = cells(l);
     if (c.length !== head.length) throw new Error(`record row ${i + 1} has ${c.length} cells`);
@@ -96,8 +99,8 @@ export function parseRecord(text: string): VerificationRecord {
     return {
       claim,
       code,
-      levels: c.slice(1, -1).map((t, j) => cell(t, `${code}, ${levels[j]}`)),
-      standing: cell(c.at(-1) as string, `${code}, standing`),
+      levels: levelAt.map((j, k) => cell(c[j] as string, `${code}, ${levels[k]}`)),
+      standing: cell(c[standingAt] as string, `${code}, standing`),
     };
   });
   return { levels, rows };

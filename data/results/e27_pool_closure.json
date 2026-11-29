@@ -1,0 +1,3390 @@
+{
+  "data": [],
+  "details": {
+    "analogy_fails": [
+      "Chips are small. A container holds a cluster at the floor's scale (P4), and no firearm, missile or drum of material in the table is as easy to hide for its value. The two recovery cases closest to chips, small and valuable missiles (ly-manpads-2011, af-stinger-1990), left a large part of their stocks out on every reading.",
+      "Chips are valuable, so the price paid must beat the black market. The one buyback that paid far above the original price raised the black-market price instead of the recovery (af-stinger-1990).",
+      "Chips are dual-use. Most holders have a lawful use, as firearm owners did. Registration without compensation drew small shares in three US states (us-ca-1989, us-ny-2013, us-ct-2013), and paying for any gun handed in drew smaller ones where the stock was the whole civilian stock (br-2004, ar-2007). The high share without compensation (ca-1995) was a registry its holders kept their guns under, not a surrender, and its official stock estimate moved down and up by more than a million guns in two years (oag2002firearms).",
+      "Chips are still being made. Every recovery case closed a stock no longer growing in the measure's class; the chip pool is refilled by new production unless registration at birth works. The one case of undeclared new production (cfc11-2018) was found by an independent physical channel, years after it began.",
+      "The holders include states. State declarations (za-1991 to ly-2004) covered the bulk of a stock but left out the dispersed or ready-to-use part (ly-2004, sy-2013, iq-1991-biological). The gaps were found by coercive inspection or only after the government that declared had fallen (sy-2013, ly-2004), and one declaration was never verified (kp-2008). A state holding chips is that case, not a firearm owner's.",
+      "The cases measure what a window brought in against a stock known only roughly. Closure to the floor needs the residual known to a fraction of a percent, finer than any stock estimate in the recovery cases; only records kept from the start (the records class) say anything at that resolution, and they say the residual is larger than the floor allows.",
+      "The cases come from regimes with courts, police or inspectors and, mostly, holders inside one jurisdiction. The chip pool spans jurisdictions, including parties outside any agreement."
+    ],
+    "cases": {
+      "af-gao-2009": {
+        "amnesty": "",
+        "class": "records",
+        "close_to_chips": "n",
+        "compensation": "",
+        "contraband_after": "",
+        "domain": "small arms",
+        "figures": [
+          {
+            "kind": "total",
+            "made": "after",
+            "note": "[dash replaced]",
+            "quote": "estimated 87,000 weapons - or about 36 percent - of the 242,000 weapons that the United States procured and shipped to Afghanistan from December 2004 through June 2008.",
+            "source": "gao2009afghanistan",
+            "unit": "weapons procured and shipped",
+            "value": "242000",
+            "where": "pp. 3-4",
+            "who": "GAO"
+          },
+          {
+            "kind": "unaccounted",
+            "made": "after",
+            "note": "[dash replaced]",
+            "quote": "estimated 87,000 weapons - or about 36 percent - of the 242,000 weapons that the United States procured and shipped to Afghanistan from December 2004 through June 2008.",
+            "source": "gao2009afghanistan",
+            "unit": "weapons without complete records",
+            "value": "87000",
+            "where": "pp. 3-4",
+            "who": "GAO"
+          }
+        ],
+        "gap_found_by": "",
+        "independent_check": "y",
+        "items": "discrete",
+        "jurisdiction": "Afghanistan",
+        "measure": "GAO audit of US-procured weapons shipped to the Afghan forces against serial-number records",
+        "note": "No serial numbers for about 46,000; for 41,000 with serial numbers, no record of location or disposition. A record gap, not proven diversion.",
+        "records": {
+          "cp_hi": 0.36111189809118865,
+          "cp_lo": 0.3578988517573075,
+          "items": "discrete",
+          "register_before": "partial",
+          "residual": 0.359504132231405,
+          "total": 242000.0,
+          "unaccounted": 87000.0,
+          "units": [
+            "weapons procured and shipped",
+            "weapons without complete records"
+          ]
+        },
+        "register_before": "partial",
+        "source": "gao2009afghanistan",
+        "weak": "",
+        "where": "pp. 3-4",
+        "window_end": "2008-06",
+        "window_start": "2004-12"
+      },
+      "af-nvd-2008": {
+        "amnesty": "",
+        "class": "records",
+        "close_to_chips": "y",
+        "compensation": "",
+        "contraband_after": "",
+        "domain": "night vision devices",
+        "figures": [
+          {
+            "kind": "total",
+            "made": "after",
+            "quote": "Of the 2,410 devices issued, 10 are currently unaccounted for, according to CSTC-A.",
+            "source": "gao2009afghanistan",
+            "unit": "devices issued",
+            "value": "2410",
+            "where": "p. 5",
+            "who": "CSTC-A, via GAO"
+          },
+          {
+            "kind": "unaccounted",
+            "made": "after",
+            "quote": "Of the 2,410 devices issued, 10 are currently unaccounted for, according to CSTC-A.",
+            "source": "gao2009afghanistan",
+            "unit": "devices",
+            "value": "10",
+            "where": "p. 5",
+            "who": "CSTC-A, via GAO"
+          }
+        ],
+        "gap_found_by": "",
+        "independent_check": "y",
+        "items": "discrete",
+        "jurisdiction": "Afghanistan",
+        "measure": "End-use monitoring of serial-numbered night vision devices issued to the Afghan National Army",
+        "note": "Sensitive, serial-numbered, under close monitoring, which began 15 months after the first issue. The closest records analogue to chips.",
+        "records": {
+          "cp_hi": 0.007028099108427326,
+          "cp_lo": 0.002252877896587696,
+          "items": "discrete",
+          "register_before": "y",
+          "residual": 0.004149377593360996,
+          "total": 2410.0,
+          "unaccounted": 10.0,
+          "units": [
+            "devices",
+            "devices issued"
+          ]
+        },
+        "register_before": "y",
+        "source": "gao2009afghanistan",
+        "weak": "",
+        "where": "p. 5",
+        "window_end": "2009-01",
+        "window_start": "2008-10"
+      },
+      "af-stinger-1990": {
+        "amnesty": "",
+        "class": "recovery",
+        "close_to_chips": "y",
+        "compensation": "y",
+        "contraband_after": "n",
+        "domain": "munitions",
+        "figures": [
+          {
+            "date": "1994",
+            "kind": "recovered",
+            "made": "after",
+            "quote": "never delivered to the Mujahedin - and that the CIA had bought back another sixty.",
+            "source": "kuperman1999stinger",
+            "unit": "Stinger missiles",
+            "value": "60",
+            "where": "fn 207 (the hyphen is in the source)",
+            "who": "press reports, via Kuperman"
+          },
+          {
+            "date": "1994",
+            "hi": "600",
+            "kind": "remaining",
+            "lo": "300",
+            "made": "after",
+            "quote": "If these reports are accurate, some 300 to 600 of the missiles remain unaccounted for.",
+            "source": "kuperman1999stinger",
+            "unit": "Stinger missiles unaccounted for",
+            "where": "fn 208",
+            "who": "Kuperman"
+          },
+          {
+            "hi": "1200",
+            "kind": "context",
+            "lo": "900",
+            "made": "after",
+            "note": "About 340 were fired and about 200 were never delivered (fns 206-207).",
+            "quote": "A variety of sources suggest that 300 Stingers were exported for delivery to the rebels in 1986, growing to a total of between 900 and 1200",
+            "source": "kuperman1999stinger",
+            "unit": "Stinger missiles delivered",
+            "where": "fn 205",
+            "who": "Kuperman, from press reports"
+          },
+          {
+            "kind": "context",
+            "made": "after",
+            "quote": "the main effect of the buy-back program has been to bid up the black-market price of the missile from its original value of $30,000 to as high as $200,000.",
+            "source": "kuperman1999stinger",
+            "where": "fn 204",
+            "who": "Kuperman"
+          }
+        ],
+        "gap_found_by": "",
+        "independent_check": "n",
+        "items": "",
+        "jurisdiction": "Afghanistan",
+        "measure": "CIA buyback of US-supplied Stinger missiles after the Soviet withdrawal",
+        "note": "The stock at large is Kuperman's remainder plus the sixty bought back: missiles delivered, less those fired and those never delivered.",
+        "register_before": "partial",
+        "share": {
+          "central": 0.12309149097933274,
+          "count": 60.0,
+          "hi": 0.16666666666666666,
+          "lo": 0.09090909090909091,
+          "readings": 1,
+          "unresolved": false
+        },
+        "share_of_draws_reaching_the_need": {
+          "1e24 bound": 0.0,
+          "1e26 bound": 0.0,
+          "1e26 median estimate": 0.0
+        },
+        "source": "kuperman1999stinger",
+        "weak": "every number is press reporting synthesised by Kuperman; the programme is classified",
+        "where": "section 'The Stinger's Impact', fns 204-208",
+        "window_end": "1994",
+        "window_start": ""
+      },
+      "al-2003": {
+        "amnesty": "n",
+        "class": "state",
+        "close_to_chips": "n",
+        "compensation": "n",
+        "contraband_after": "y",
+        "domain": "chemical",
+        "figures": [
+          {
+            "date": "2007-07-11",
+            "kind": "context",
+            "made": "after",
+            "quote": "by eliminating in total 16,678 kilograms of chemical warfare agent",
+            "source": "opcw2007albania",
+            "unit": "kg chemical warfare agent destroyed",
+            "value": "16678",
+            "where": "text",
+            "who": "OPCW"
+          },
+          {
+            "date": "2003-03",
+            "kind": "context",
+            "made": "after",
+            "note": "'although it had ratified the Chemical Weapons Convention (CWC) in 1994'.",
+            "quote": "Albania did not declare its small stockpile to the Organization for the Prohibition of Chemical Weapons (OPCW) until March 2003",
+            "source": "nguyen2004albania",
+            "where": "text",
+            "who": "Arms Control Association"
+          }
+        ],
+        "gap_found_by": "own search",
+        "independent_check": "n",
+        "items": "",
+        "jurisdiction": "Albania",
+        "measure": "Late declaration of a chemical weapons stockpile found in caches of the former government",
+        "note": "Descriptive only: no share or time is computed.",
+        "register_before": "n",
+        "source": "nguyen2004albania",
+        "weak": "dates and the finding are from one news source; the premise that nothing was declared before 2003 is not in an official source opened",
+        "where": "text",
+        "window_end": "2007-07-11",
+        "window_start": ""
+      },
+      "ar-2007": {
+        "amnesty": "y",
+        "class": "recovery",
+        "close_to_chips": "n",
+        "compensation": "y",
+        "contraband_after": "n",
+        "domain": "firearms",
+        "figures": [
+          {
+            "date": "2008-12",
+            "kind": "recovered",
+            "made": "after",
+            "quote": "Se recolectaron un total de 107.761 armas",
+            "source": "ronconi2011pevaf",
+            "unit": "firearms",
+            "value": "107761",
+            "where": "PDF p. 5",
+            "who": "Ronconi, Lenis and Schargrodsky"
+          },
+          {
+            "date": "2007",
+            "hi": "0.07",
+            "kind": "share",
+            "lo": "0.05",
+            "made": "before",
+            "quote": "107.761 armas, lo que representa entre un cinco por ciento y siete por ciento del stock total de armas estimado que hab\u00eda en el pa\u00eds",
+            "source": "ronconi2011pevaf",
+            "unit": "share of the estimated national stock",
+            "where": "PDF p. 5",
+            "who": "Ronconi et al., citing APP (2007) and DerGhougassian et al. (2007)"
+          },
+          {
+            "date": "2007",
+            "hi": "4000000",
+            "kind": "stock",
+            "lo": "3000000",
+            "made": "after",
+            "note": "Against 1,200,000 registered.",
+            "quote": "un aproximado de entre 3 y 4 millones de armas de fuego.",
+            "source": "inecip2023desarme",
+            "unit": "civilian firearms",
+            "where": "PDF p. 4",
+            "who": "ANMAC, from the 2007 victimisation survey, via INECIP"
+          },
+          {
+            "kind": "later",
+            "made": "after",
+            "quote": "un tercio de los participantes declara haber entregado solo algunas de las armas que pose\u00eda",
+            "source": "ronconi2011pevaf",
+            "where": "PDF p. 17",
+            "who": "Ronconi et al., survey of participants"
+          }
+        ],
+        "gap_found_by": "",
+        "independent_check": "n",
+        "items": "",
+        "jurisdiction": "Argentina",
+        "measure": "Programa Nacional de Entrega Voluntaria de Armas de Fuego (Law 26.216): paid, anonymous, with an amnesty for illegal possession",
+        "note": "Payments of 100 to 450 pesos (US$25 to 113) per gun; registered and unregistered guns both accepted. The programme was renewed later.",
+        "register_before": "partial",
+        "share": {
+          "central": 0.04342600027633215,
+          "count": 107761.0,
+          "hi": 0.07,
+          "lo": 0.02694025,
+          "readings": 2,
+          "unresolved": false
+        },
+        "share_of_draws_reaching_the_need": {
+          "1e24 bound": 0.0,
+          "1e26 bound": 0.0,
+          "1e26 median estimate": 0.0
+        },
+        "source": "ronconi2011pevaf",
+        "weak": "",
+        "where": "PDF pp. 5, 17",
+        "window_end": "2008-12",
+        "window_months": 17.215605749486652,
+        "window_start": "2007-07-10"
+      },
+      "au-1996": {
+        "amnesty": "y",
+        "class": "recovery",
+        "close_to_chips": "n",
+        "compensation": "y",
+        "contraband_after": "y",
+        "domain": "firearms",
+        "figures": [
+          {
+            "date": "1997-09-30",
+            "kind": "recovered",
+            "made": "after",
+            "note": "Leigh and Neill's state table sums to 659,690 guns collected; non-prohibited guns were also handed in unpaid.",
+            "quote": "It secured the surrender of about 640 000 prohibited firearms nationwide.",
+            "source": "anao1997gunbuyback",
+            "unit": "prohibited firearms",
+            "value": "640000",
+            "where": "para 7 (PDF p. 6)",
+            "who": "ANAO"
+          },
+          {
+            "date": "1996",
+            "kind": "stock",
+            "made": "before",
+            "note": "The Attorney-General's Department told the ANAO it was not possible to set a target.",
+            "quote": "these estimates were combined to produce an overall estimate of about 1.5 million relevant weapons",
+            "source": "anao1997gunbuyback",
+            "unit": "prohibited firearms",
+            "value": "1500000",
+            "where": "para 3.26 (PDF p. 33)",
+            "who": "APMC Senior Officers' Group, combining state estimates"
+          },
+          {
+            "date": "2003",
+            "hi": "0.9",
+            "kind": "share",
+            "lo": "0.5",
+            "made": "after",
+            "note": "Secondary: the primary chapter would not open. State-level shares, so the national share lies inside the range.",
+            "quote": "Reuter and Mouzos (2003) estimate that compliance was about 50 per cent in Queensland and New South Wales, 70 per cent in Victoria (the only state that previously required firearms to be registered) and 90 per cent in Tasmania.",
+            "source": "leigh2010buybacks",
+            "unit": "share of prohibited stock surrendered",
+            "where": "p. 18 (PDF p. 21)",
+            "who": "Reuter and Mouzos (2003), as reported by Leigh and Neill"
+          },
+          {
+            "kind": "profile",
+            "made": "during",
+            "note": "About three-quarters of the way through the scheme.",
+            "quote": "the total number of prohibited weapons surrendered at the conclusion of this survey was about 450 000.",
+            "source": "anao1997gunbuyback",
+            "unit": "prohibited firearms",
+            "value": "450000",
+            "where": "para 3.50 and fn 9 (PDF p. 50)",
+            "who": "Attorney-General's Department tracking survey, via the ANAO"
+          },
+          {
+            "kind": "later",
+            "made": "during",
+            "note": "Owners, not guns, three-quarters of the way through.",
+            "quote": "about 27 per cent (170 000) of owners of prohibited firearms still owned such a weapon",
+            "source": "anao1997gunbuyback",
+            "unit": "owners still holding a prohibited firearm",
+            "value": "170000",
+            "where": "para 3.49 (PDF p. 50)",
+            "who": "Attorney-General's Department tracking survey, via the ANAO"
+          },
+          {
+            "date": "2016",
+            "kind": "later",
+            "made": "after",
+            "note": "The whole illicit market twenty years on; its grey market is defined as long guns that should have been registered or surrendered in 1996-97 and were not.",
+            "quote": "the ACIC conservatively estimates there are 260,000 firearms (250,000 longarms and 10,000 handguns) in the domestic illicit market.",
+            "source": "acic2016illicit",
+            "unit": "illicit firearms",
+            "value": "260000",
+            "where": "p. 6 (PDF p. 7)",
+            "who": "Australian Criminal Intelligence Commission"
+          }
+        ],
+        "gap_found_by": "",
+        "independent_check": "partial",
+        "items": "",
+        "jurisdiction": "Australia",
+        "measure": "National Firearms Agreement: compensated buy-back of newly prohibited self-loading and pump-action long guns, with an amnesty for unlicensed holders",
+        "note": "Only Victoria and the ACT registered long guns before; the ANAO audited the process, not the count, and found no target was set.",
+        "profile_over_count": [
+          {
+            "note": "About three-quarters of the way through the scheme.",
+            "over_count": 0.703125,
+            "unit": "prohibited firearms",
+            "value": 450000.0
+          }
+        ],
+        "register_before": "partial",
+        "share": {
+          "central": 0.6196773353931867,
+          "count": 640000.0,
+          "hi": 0.9,
+          "lo": 0.4266666666666667,
+          "readings": 2,
+          "unresolved": false
+        },
+        "share_of_draws_reaching_the_need": {
+          "1e24 bound": 0.0,
+          "1e26 bound": 0.0,
+          "1e26 median estimate": 0.0
+        },
+        "source": "anao1997gunbuyback",
+        "weak": "",
+        "where": "paras 7, 3.26-3.27, 3.49-3.50",
+        "window_end": "1997-09-30",
+        "window_months": 11.958932238193018,
+        "window_start": "1996-10-01"
+      },
+      "au-act-1997": {
+        "amnesty": "",
+        "class": "records",
+        "close_to_chips": "n",
+        "compensation": "",
+        "contraband_after": "",
+        "domain": "firearms",
+        "figures": [
+          {
+            "kind": "total",
+            "made": "during",
+            "quote": "about 3350 of the 3800 prohibited weapons registered in the ACT had been surrendered.",
+            "source": "anao1997gunbuyback",
+            "unit": "registered prohibited weapons",
+            "value": "3800",
+            "where": "para 3.86",
+            "who": "ANAO"
+          },
+          {
+            "date": "1997-09-30",
+            "kind": "unaccounted",
+            "made": "after",
+            "quote": "The AFP advised that 144 prohibited weapons registered in the ACT to 137 owners remained outstanding.",
+            "source": "anao1997gunbuyback",
+            "unit": "registered prohibited weapons outstanding",
+            "value": "144",
+            "where": "para 3.87",
+            "who": "Australian Federal Police, via ANAO"
+          }
+        ],
+        "gap_found_by": "",
+        "independent_check": "n",
+        "items": "discrete",
+        "jurisdiction": "Australian Capital Territory",
+        "measure": "Registered prohibited firearms in the ACT under the 1996-97 buy-back",
+        "note": "5,380 prohibited weapons came in, more than were registered, so unregistered guns surfaced too.",
+        "records": {
+          "cp_hi": 0.04339223606193352,
+          "cp_lo": 0.03293370051472706,
+          "items": "discrete",
+          "register_before": "y",
+          "residual": 0.037894736842105266,
+          "total": 3800.0,
+          "unaccounted": 144.0,
+          "units": [
+            "registered prohibited weapons",
+            "registered prohibited weapons outstanding"
+          ]
+        },
+        "register_before": "y",
+        "source": "anao1997gunbuyback",
+        "weak": "",
+        "where": "paras 3.86-3.87",
+        "window_end": "1997-09-30",
+        "window_start": ""
+      },
+      "br-2004": {
+        "amnesty": "y",
+        "class": "recovery",
+        "close_to_chips": "n",
+        "compensation": "y",
+        "contraband_after": "n",
+        "domain": "firearms",
+        "figures": [
+          {
+            "date": "2005",
+            "kind": "recovered",
+            "made": "after",
+            "note": "The same report gives the federal police figure of 471,873 (PDF p. 53); a survey of 3,010 participants put about 54% of guns handed in as registered (PDF p. 52).",
+            "quote": "the 2004-05 buyback campaign which resulted in the handover of 459,855 weapons",
+            "source": "srr2010brazil",
+            "unit": "firearms",
+            "value": "459855",
+            "where": "PDF p. 68",
+            "who": "Small Arms Survey"
+          },
+          {
+            "date": "2007",
+            "kind": "stock",
+            "made": "after",
+            "note": "A model estimate made after the campaign, before subtracting the campaign's guns; no range is given.",
+            "quote": "(Circ) = 3,688,506 / 0.256 = 14,408,226",
+            "source": "srr2010brazil",
+            "unit": "civilian firearms in circulation, registered and unregistered",
+            "value": "14408226",
+            "where": "PDF p. 53",
+            "who": "Dreyfus, Lessing, Nascimento and Purcena (from seizure ratios)"
+          },
+          {
+            "date": "2007",
+            "kind": "later",
+            "made": "after",
+            "quote": "The total estimate for illicit weapons holding was therefore 9,499,847.",
+            "source": "srr2010brazil",
+            "unit": "illicit firearms",
+            "value": "9499847",
+            "where": "PDF p. 53",
+            "who": "Dreyfus et al."
+          }
+        ],
+        "gap_found_by": "",
+        "independent_check": "n",
+        "items": "",
+        "jurisdiction": "Brazil",
+        "measure": "Voluntary disarmament campaign under the Disarmament Statute: cash for any civilian gun, with an amnesty for unregistered ones",
+        "note": "The target is the whole civilian stock, registered or not; the end month of the campaign is not in the sources opened (it ran into late 2005). National registration began only in 1997.",
+        "register_before": "partial",
+        "share": {
+          "central": 0.03191614290336645,
+          "count": 459855.0,
+          "hi": 0.03191614290336645,
+          "lo": 0.03191614290336645,
+          "readings": 1,
+          "unresolved": false
+        },
+        "share_of_draws_reaching_the_need": {
+          "1e24 bound": 0.0,
+          "1e26 bound": 0.0,
+          "1e26 median estimate": 0.0
+        },
+        "source": "srr2010brazil",
+        "weak": "",
+        "where": "PDF pp. 45, 52-53, 68",
+        "window_end": "",
+        "window_start": "2004-07"
+      },
+      "ca-1995": {
+        "amnesty": "n",
+        "class": "recovery",
+        "close_to_chips": "n",
+        "compensation": "n",
+        "contraband_after": "y",
+        "domain": "firearms",
+        "figures": [
+          {
+            "date": "2003-01-04",
+            "kind": "recovered",
+            "made": "after",
+            "note": "All classes, including restricted and prohibited firearms re-registered.",
+            "quote": "(d) 5,893,447 firearms have been registered as of January 4, 2003.",
+            "source": "hansard2003q50",
+            "unit": "firearms registered",
+            "value": "5893447",
+            "where": "answer (d)",
+            "who": "Minister of Justice"
+          },
+          {
+            "date": "1995",
+            "kind": "stock",
+            "made": "before",
+            "quote": "less than three percent of an initially estimated seven million firearms had been registered.",
+            "source": "oag2002firearms",
+            "unit": "firearms",
+            "value": "7000000",
+            "where": "para 10.59",
+            "who": "Department of Justice, initial estimate"
+          },
+          {
+            "date": "2000-05",
+            "kind": "stock",
+            "made": "before",
+            "note": "The registry held 6,818,073 distinct firearms by the end of 2003 (cfc2003report, Table 8), more than this estimate.",
+            "quote": "firearms by over 1 million (from 7 million to 5.9 million).",
+            "source": "oag2002firearms",
+            "unit": "firearms",
+            "value": "5900000",
+            "where": "para 10.60",
+            "who": "Department of Justice, revised"
+          },
+          {
+            "date": "2001",
+            "kind": "stock",
+            "made": "before",
+            "quote": "The Department of Justice estimated that in 2001 there were about 2.46 million firearms owners and 7.9 million firearms in Canada.",
+            "source": "oag2002firearms",
+            "unit": "firearms",
+            "value": "7900000",
+            "where": "para 10.8",
+            "who": "Department of Justice"
+          },
+          {
+            "date": "2003-12-31",
+            "kind": "profile",
+            "made": "after",
+            "note": "1.3 million were registered in 2003, after the deadline; the total includes firearms acquired in 2003.",
+            "quote": "Total number of distinct firearms registered 1,324,128 6,818,073",
+            "source": "cfc2003report",
+            "unit": "distinct firearms registered",
+            "value": "6818073",
+            "where": "Table 8, p. 19 (columns 2003 and total to date)",
+            "who": "Canada Firearms Centre"
+          },
+          {
+            "date": "2006",
+            "hi": "600000",
+            "kind": "later",
+            "lo": "600000",
+            "made": "after",
+            "note": "They stayed on the old register, so their records still existed.",
+            "quote": "About half of the 1.2 million firearms registered in RWRS still have not been re-registered with the Centre",
+            "source": "oag2006firearms",
+            "unit": "restricted firearms on the old register not re-registered",
+            "where": "para 4.58",
+            "who": "Auditor General of Canada"
+          },
+          {
+            "kind": "later",
+            "made": "after",
+            "note": "The Centre withdrew its estimate that almost 90 percent of owners had complied with licensing.",
+            "quote": "The Centre told us that it had been concerned because the estimate of compliance was based on information that was becoming outdated.",
+            "source": "oag2006firearms",
+            "where": "para 4.37",
+            "who": "Auditor General of Canada"
+          }
+        ],
+        "gap_found_by": "",
+        "independent_check": "n",
+        "items": "",
+        "jurisdiction": "Canada",
+        "measure": "Firearms Act 1995: register every firearm by 2003-01-01; an unregistered firearm an offence after the deadline",
+        "note": "Only restricted and prohibited firearms (about 1.2 million) were registered before; long guns were not. A compliance amnesty came later.",
+        "profile_over_count": [
+          {
+            "note": "1.3 million were registered in 2003, after the deadline; the total includes firearms acquired in 2003.",
+            "over_count": 1.1568905260367999,
+            "unit": "distinct firearms registered",
+            "value": 6818073.0
+          }
+        ],
+        "register_before": "partial",
+        "share": {
+          "central": 0.8632365707015348,
+          "count": 5893447.0,
+          "hi": 0.9988893220338984,
+          "lo": 0.7460059493670886,
+          "readings": 3,
+          "unresolved": false
+        },
+        "share_of_draws_reaching_the_need": {
+          "1e24 bound": 0.0,
+          "1e26 bound": 0.0,
+          "1e26 median estimate": 0.00555
+        },
+        "source": "oag2002firearms",
+        "weak": "",
+        "where": "paras 10.8, 10.59-10.60",
+        "window_end": "2003-01-01",
+        "window_months": 48.558521560574945,
+        "window_start": "1998-12"
+      },
+      "ca-2020": {
+        "amnesty": "y",
+        "class": "recovery",
+        "close_to_chips": "n",
+        "compensation": "y",
+        "contraband_after": "y",
+        "domain": "firearms",
+        "figures": [
+          {
+            "date": "2026-03-31",
+            "kind": "recovered",
+            "made": "after",
+            "quote": "Over 68,000 firearms declared in the individual phase of the ASFCP from January 19 to March 31, 2026.",
+            "source": "psc2026amnesty",
+            "unit": "firearms declared by individuals",
+            "value": "68000",
+            "where": "news release",
+            "who": "Public Safety Canada"
+          },
+          {
+            "date": "2021",
+            "kind": "stock",
+            "made": "before",
+            "quote": "The Government estimates that there are roughly 150,000 affected firearms",
+            "source": "pbo2021buyback",
+            "unit": "affected firearms",
+            "value": "150000",
+            "where": "summary",
+            "who": "Government of Canada, via the Parliamentary Budget Officer"
+          },
+          {
+            "date": "2021",
+            "kind": "stock",
+            "made": "before",
+            "note": "The PBO: 'The variance largely relates to the difference in estimated non-registered firearms in Canada.'",
+            "quote": "the Canadian Sporting Arms and Ammunition Association (CSAAA) estimates approximately 518,000.",
+            "source": "pbo2021buyback",
+            "unit": "affected firearms",
+            "value": "518000",
+            "where": "summary",
+            "who": "Canadian Sporting Arms and Ammunition Association (industry), via the Parliamentary Budget Officer"
+          },
+          {
+            "date": "2026-06",
+            "kind": "profile",
+            "made": "during",
+            "note": "Mixes business inventory and individual declarations, so not like for like.",
+            "quote": "To date, over 142,000 assault-style firearms have been declared, collected, or destroyed",
+            "source": "psc2026amnesty",
+            "unit": "firearms declared, collected or destroyed, all phases",
+            "value": "142000",
+            "where": "news release",
+            "who": "Public Safety Canada"
+          }
+        ],
+        "gap_found_by": "",
+        "independent_check": "n",
+        "items": "",
+        "jurisdiction": "Canada",
+        "measure": "Assault-Style Firearms Compensation Program, individual phase: declare models prohibited in May 2020 for compensation, under an amnesty",
+        "note": "Still open: declared is not yet surrendered, and the amnesty now ends 90 days after a Supreme Court of Canada decision. Business inventory went through a separate phase.",
+        "profile_over_count": [
+          {
+            "note": "Mixes business inventory and individual declarations, so not like for like.",
+            "over_count": 2.088235294117647,
+            "unit": "firearms declared, collected or destroyed, all phases",
+            "value": 142000.0
+          }
+        ],
+        "register_before": "partial",
+        "share": {
+          "central": 0.24394864113361955,
+          "count": 68000.0,
+          "hi": 0.4533333333333333,
+          "lo": 0.13127413127413126,
+          "readings": 2,
+          "unresolved": false
+        },
+        "share_of_draws_reaching_the_need": {
+          "1e24 bound": 0.0,
+          "1e26 bound": 0.0,
+          "1e26 median estimate": 0.0
+        },
+        "source": "psc2026amnesty",
+        "weak": "",
+        "where": "news release, June 2026",
+        "window_end": "2026-03-31",
+        "window_months": 2.3326488706365502,
+        "window_start": "2026-01-19"
+      },
+      "cfc11-2018": {
+        "amnesty": "",
+        "class": "contrast",
+        "close_to_chips": "n",
+        "compensation": "",
+        "contraband_after": "",
+        "domain": "ozone-depleting substances",
+        "figures": [
+          {
+            "date": "2012",
+            "kind": "onset",
+            "made": "after",
+            "quote": "A simple model analysis of our findings suggests an increase in CFC-11 emissions of 13 \u00b1 5 gigagrams per year (25 \u00b1 13 per cent) since 2012",
+            "source": "montzka2018unexpected",
+            "where": "abstract",
+            "who": "Montzka et al."
+          },
+          {
+            "hi": "0.38",
+            "kind": "share",
+            "lo": "0.12",
+            "made": "after",
+            "note": "Their 3-D model suggests the increase may be up to half as large.",
+            "quote": "A simple model analysis of our findings suggests an increase in CFC-11 emissions of 13 \u00b1 5 gigagrams per year (25 \u00b1 13 per cent) since 2012",
+            "source": "montzka2018unexpected",
+            "unit": "undeclared share of global CFC-11 emissions (1 sigma)",
+            "value": "0.25",
+            "where": "abstract",
+            "who": "Montzka et al."
+          },
+          {
+            "date": "2018-05-16",
+            "kind": "found",
+            "made": "after",
+            "quote": "An unexpected and persistent increase in global emissions of ozone-depleting CFC-11",
+            "source": "montzka2018unexpected",
+            "where": "title; Europe PMC first publication date",
+            "who": "Montzka et al. (Nature, published online)"
+          },
+          {
+            "date": "2019",
+            "kind": "back",
+            "made": "after",
+            "quote": "global CFC-11 emissions decreased by 18 \u00b1 6 gigagrams per year (26 \u00b1 9 per cent; one standard deviation) from 2018 to 2019, to a 2019 value (52 \u00b1 10 gigagrams per year) that is similar to the 2008-2012 mean.",
+            "source": "montzka2021decline",
+            "where": "abstract",
+            "who": "Montzka et al."
+          },
+          {
+            "kind": "later",
+            "made": "after",
+            "note": "Eastern mainland China, 7.0 \u00b1 3.0 Gg/yr higher in 2014-2017 than in 2008-2012.",
+            "quote": "This increase accounts for a substantial fraction (at least 40 to 60 per cent) of the global rise",
+            "source": "rigby2019increase",
+            "where": "abstract",
+            "who": "Rigby et al."
+          },
+          {
+            "kind": "later",
+            "made": "after",
+            "quote": "The region(s) responsible for the remaining emissions have not been identified, owing to gaps in global observation capabilities.",
+            "source": "noaa2021cfc11factsheet",
+            "where": "text",
+            "who": "NOAA Global Monitoring Laboratory"
+          }
+        ],
+        "gap_found_by": "",
+        "independent_check": "y",
+        "items": "",
+        "jurisdiction": "global (eastern China)",
+        "measure": "Undeclared CFC-11 production under the Montreal Protocol's ban, found by atmospheric measurement",
+        "note": "Declared production was about zero since 2006. The co-emitted gases fell one to two years before CFC-11, so production may have begun falling before publication.",
+        "register_before": "y",
+        "source": "montzka2018unexpected",
+        "weak": "",
+        "where": "abstract",
+        "window_end": "",
+        "window_start": ""
+      },
+      "id-tax-2016": {
+        "amnesty": "y",
+        "class": "recovery",
+        "close_to_chips": "n",
+        "compensation": "n",
+        "contraband_after": "y",
+        "domain": "hidden assets",
+        "figures": [
+          {
+            "date": "2017-03-31",
+            "kind": "recovered",
+            "made": "after",
+            "note": "Read as 77.459 billion: the table prints thousands separators where decimals are meant.",
+            "quote": "Offshore Assets Declaration (in Billion US Dollars) ... 77,459",
+            "source": "said2017amnesty",
+            "unit": "US$ billion of offshore assets declared",
+            "value": "77.459",
+            "where": "Table 2",
+            "who": "Directorate General of Taxation, via Said"
+          },
+          {
+            "date": "2016",
+            "kind": "stock",
+            "made": "before",
+            "quote": "in 2016, a total of 250 billion US Dollars owned by Indonesia's high net worth individuals (\"HNWIs\") was stored outside of Indonesia.",
+            "source": "said2017amnesty",
+            "unit": "US$ billion held offshore by high net worth individuals",
+            "value": "250",
+            "where": "sec. 2, Figure 1",
+            "who": "Directorate General of Taxation, via Said"
+          },
+          {
+            "date": "2017-03-31",
+            "kind": "profile",
+            "made": "after",
+            "quote": "only 11,044 billion US Dollar from the repatriation of assets",
+            "source": "said2017amnesty",
+            "unit": "US$ billion repatriated",
+            "value": "11.044",
+            "where": "sec. 2",
+            "who": "Directorate General of Taxation, via Said"
+          }
+        ],
+        "gap_found_by": "",
+        "independent_check": "partial",
+        "items": "",
+        "jurisdiction": "Indonesia",
+        "measure": "Tax amnesty: declare onshore or offshore assets at a low redemption rate; a 200% penalty on assets found unreported after",
+        "note": "Valuable and hidable but not a physical item. 'Recovered' is assets declared offshore; repatriated was US$11.0 billion.",
+        "profile_over_count": [
+          {
+            "note": "",
+            "over_count": 0.14257865451400095,
+            "unit": "US$ billion repatriated",
+            "value": 11.044
+          }
+        ],
+        "register_before": "partial",
+        "share": {
+          "central": 0.309836,
+          "count": 77.459,
+          "hi": 0.309836,
+          "lo": 0.309836,
+          "readings": 1,
+          "unresolved": false
+        },
+        "share_of_draws_reaching_the_need": {
+          "1e24 bound": 0.0,
+          "1e26 bound": 0.0,
+          "1e26 median estimate": 0.0
+        },
+        "source": "said2017amnesty",
+        "weak": "the stock is all offshore wealth of the wealthy, not only the hidden part, and the count includes other filers; one source, which prints thousands separators for decimals",
+        "where": "sec. 2, Table 2",
+        "window_end": "2017-03-31",
+        "window_months": 8.969199178644764,
+        "window_start": "2016-07-01"
+      },
+      "iq-1991-biological": {
+        "amnesty": "n",
+        "class": "state",
+        "close_to_chips": "n",
+        "compensation": "n",
+        "contraband_after": "y",
+        "domain": "biological",
+        "figures": [
+          {
+            "kind": "multiple",
+            "made": "after",
+            "quote": "Quantities could be more at least double the stated amount",
+            "source": "unscom1999s199994",
+            "unit": "botulinum toxin, multiple of the declared 19,180 L",
+            "value": "2",
+            "where": "App. III table",
+            "who": "UNSCOM"
+          },
+          {
+            "kind": "multiple",
+            "made": "after",
+            "quote": "Quantities produced could be at least 3 times greater than stated",
+            "source": "unscom1999s199994",
+            "unit": "Bacillus anthracis, multiple of the declared 8,445 L",
+            "value": "3",
+            "where": "App. III table",
+            "who": "UNSCOM"
+          },
+          {
+            "kind": "multiple",
+            "made": "after",
+            "quote": "at least 15 times",
+            "source": "unscom1999s199994",
+            "unit": "Clostridium perfringens, multiple of the declared 340 L",
+            "value": "15",
+            "where": "App. III table",
+            "who": "UNSCOM"
+          },
+          {
+            "date": "1995-07",
+            "kind": "found",
+            "made": "during",
+            "quote": "until July 1995, Iraq denied that it had had any proscribed biological warfare (BW) activities",
+            "source": "unscom1999s199994",
+            "where": "main report para 37",
+            "who": "UNSCOM"
+          }
+        ],
+        "gap_found_by": "inspection",
+        "independent_check": "y",
+        "items": "",
+        "jurisdiction": "Iraq",
+        "measure": "Declarations of biological weapons under Resolution 687, verified by UNSCOM",
+        "note": "Each share is UNSCOM's floor on the multiple of the declared amount, so each is an upper bound on the share declared.",
+        "register_before": "n",
+        "share": {
+          "central": 0.18257418583505536,
+          "count": null,
+          "hi": 0.5,
+          "lo": 0.06666666666666667,
+          "readings": 3,
+          "unresolved": false
+        },
+        "source": "unscom1999s199994",
+        "weak": "",
+        "where": "main report para 37; App. III table",
+        "window_end": "1998-12",
+        "window_start": "1991-04",
+        "years_to_gap": 4.249144421629021
+      },
+      "iq-1991-chemical": {
+        "amnesty": "n",
+        "class": "state",
+        "close_to_chips": "n",
+        "compensation": "n",
+        "contraband_after": "y",
+        "domain": "chemical",
+        "figures": [
+          {
+            "date": "1991-01",
+            "kind": "recovered",
+            "made": "after",
+            "quote": "calculated quantities of precursors left over from the production of CW agents (5,650 tonnes) and quantities of precursors declared by Iraq as remaining in January 1991 (3,915 tonnes)",
+            "source": "unscom1999s199994",
+            "unit": "tonnes key precursors declared as remaining",
+            "value": "3915",
+            "where": "App. II para 20",
+            "who": "UNSCOM"
+          },
+          {
+            "date": "1999-01",
+            "kind": "stock",
+            "made": "after",
+            "quote": "calculated quantities of precursors left over from the production of CW agents (5,650 tonnes) and quantities of precursors declared by Iraq as remaining in January 1991 (3,915 tonnes)",
+            "source": "unscom1999s199994",
+            "unit": "tonnes key precursors left over, calculated",
+            "value": "5650",
+            "where": "App. II para 20",
+            "who": "UNSCOM"
+          },
+          {
+            "date": "1998-07",
+            "kind": "found",
+            "made": "during",
+            "quote": "Iraq consumed about 6,000 chemical aerial bombs less than it is stated in its declarations. This invalidates the starting point of the Commission's accounting",
+            "source": "unscom1999s199994",
+            "where": "main report para 32",
+            "who": "UNSCOM, from an Iraqi Air Force document"
+          },
+          {
+            "kind": "later",
+            "made": "after",
+            "quote": "Outstanding issues remain. These include the accounting for 2,000 unfilled and 550 filled special munitions.",
+            "source": "unscom1999s199994",
+            "where": "App. II para 49",
+            "who": "UNSCOM"
+          }
+        ],
+        "gap_found_by": "inspection",
+        "independent_check": "y",
+        "items": "",
+        "jurisdiction": "Iraq",
+        "measure": "Declarations of chemical weapons under Resolution 687, verified by UNSCOM",
+        "note": "The share is precursors declared as remaining over UNSCOM's calculation of what production left over.",
+        "register_before": "n",
+        "share": {
+          "central": 0.6929203539823009,
+          "count": 3915.0,
+          "hi": 0.6929203539823009,
+          "lo": 0.6929203539823009,
+          "readings": 1,
+          "unresolved": false
+        },
+        "source": "unscom1999s199994",
+        "weak": "",
+        "where": "main report para 32; App. II paras 15, 20, 46, 49-50",
+        "window_end": "1998-12",
+        "window_start": "1991-04",
+        "years_to_gap": 7.2498288843258045
+      },
+      "iq-1991-nuclear": {
+        "amnesty": "n",
+        "class": "state",
+        "close_to_chips": "n",
+        "compensation": "n",
+        "contraband_after": "y",
+        "domain": "nuclear",
+        "figures": [
+          {
+            "date": "1991-04-18",
+            "kind": "context",
+            "made": "during",
+            "quote": "Iraq submitted a declaration which indicated that it had nothing to declare that would fall under the terms of Security Council resolution 687.",
+            "source": "iaea1991iraq",
+            "where": "para 5",
+            "who": "IAEA Director General"
+          },
+          {
+            "date": "1991-07-07",
+            "kind": "found",
+            "made": "during",
+            "quote": "an additional declaration which disclosed a substantial clandestine uranium enrichment programme",
+            "source": "iaea1991iraq",
+            "where": "para 7",
+            "who": "IAEA Director General"
+          },
+          {
+            "kind": "later",
+            "made": "after",
+            "quote": "nearly 400 tonnes of natural uranium in various chemical forms which had never been reported to the IAEA before",
+            "source": "thorne-1992",
+            "unit": "tonnes natural uranium never reported",
+            "value": "400",
+            "where": "p. 6",
+            "who": "Thorne (IAEA)"
+          }
+        ],
+        "gap_found_by": "inspection",
+        "independent_check": "y",
+        "items": "",
+        "jurisdiction": "Iraq",
+        "measure": "Declarations of nuclear material and facilities under Security Council Resolution 687, checked by the IAEA Action Team",
+        "note": "No common unit for the stock, so no share: three declarations in three months, each incomplete.",
+        "register_before": "partial",
+        "source": "iaea1991iraq",
+        "weak": "",
+        "where": "paras 5, 7, 11, 13",
+        "window_end": "1991-07-28",
+        "window_start": "1991-04-18",
+        "years_to_gap": 0.2190280629705681
+      },
+      "iq-gao-2007": {
+        "amnesty": "",
+        "class": "records",
+        "close_to_chips": "n",
+        "compensation": "",
+        "contraband_after": "",
+        "domain": "small arms",
+        "figures": [
+          {
+            "kind": "total",
+            "made": "after",
+            "part": "1",
+            "quote": "the former MNSTC-I commander reported that about 185,000 AK-47 rifles, 170,000 pistols, 215,000 items of body armor, and 140,000 helmets were issued to Iraqi security forces as of September 2005",
+            "source": "gao2007iraq",
+            "unit": "AK-47 rifles reported issued",
+            "value": "185000",
+            "where": "p. 11",
+            "who": "former MNSTC-I commander, via GAO"
+          },
+          {
+            "kind": "total",
+            "made": "after",
+            "part": "1",
+            "quote": "the former MNSTC-I commander reported that about 185,000 AK-47 rifles, 170,000 pistols, 215,000 items of body armor, and 140,000 helmets were issued to Iraqi security forces as of September 2005",
+            "source": "gao2007iraq",
+            "unit": "pistols reported issued",
+            "value": "170000",
+            "where": "p. 11",
+            "who": "former MNSTC-I commander, via GAO"
+          },
+          {
+            "kind": "unaccounted",
+            "made": "after",
+            "quote": "Our analysis of the MNSTC-I property book records found that DOD and MNF-I cannot fully account for at least 190,000 weapons reported as issued to Iraqi forces as of September 22, 2005.",
+            "source": "gao2007iraq",
+            "unit": "weapons not on the property books",
+            "value": "190000",
+            "where": "p. 11",
+            "who": "GAO"
+          }
+        ],
+        "gap_found_by": "",
+        "independent_check": "y",
+        "items": "discrete",
+        "jurisdiction": "Iraq",
+        "measure": "GAO audit of weapons reported issued to Iraqi security forces against the property books",
+        "note": "No central record was kept from June 2004 to December 2005. A gap in the register, not proof of diversion.",
+        "records": {
+          "cp_hi": 0.536589363713386,
+          "cp_lo": 0.533832747020796,
+          "items": "discrete",
+          "register_before": "n",
+          "residual": 0.5352112676056338,
+          "total": 355000.0,
+          "unaccounted": 190000.0,
+          "units": [
+            "AK-47 rifles reported issued",
+            "pistols reported issued",
+            "weapons not on the property books"
+          ]
+        },
+        "register_before": "n",
+        "source": "gao2007iraq",
+        "weak": "",
+        "where": "p. 11",
+        "window_end": "2005-09-22",
+        "window_start": "2004-06"
+      },
+      "jp-tokai-2003": {
+        "amnesty": "",
+        "class": "records",
+        "close_to_chips": "n",
+        "compensation": "",
+        "contraband_after": "",
+        "domain": "plutonium",
+        "figures": [
+          {
+            "date": "2003-01",
+            "kind": "total",
+            "made": "after",
+            "note": "Summed with the 206 kg shortfall to give the projected total.",
+            "part": "1",
+            "quote": "has extracted 6,890 kg of plutonium from spent nuclear fuel -- falling 206 kg short of initial projections.",
+            "source": "japantimes2003short",
+            "unit": "kg plutonium extracted",
+            "value": "6890",
+            "where": "text",
+            "who": "Japan Nuclear Cycle Development Institute, via the Japan Times"
+          },
+          {
+            "date": "2003-01",
+            "kind": "total",
+            "made": "after",
+            "part": "1",
+            "quote": "has extracted 6,890 kg of plutonium from spent nuclear fuel -- falling 206 kg short of initial projections.",
+            "source": "japantimes2003short",
+            "unit": "kg plutonium short of projections",
+            "value": "206",
+            "where": "text",
+            "who": "Japan Nuclear Cycle Development Institute, via the Japan Times"
+          },
+          {
+            "date": "2003-04-01",
+            "kind": "unaccounted",
+            "made": "after",
+            "note": "The ministry called it the result of a computational error.",
+            "quote": "the actual amount was 59 kg, not 206 kg as initially reported",
+            "source": "japantimes2003revised",
+            "unit": "kg plutonium, after remeasurement",
+            "value": "59",
+            "where": "text",
+            "who": "science ministry, via the Japan Times"
+          }
+        ],
+        "gap_found_by": "",
+        "independent_check": "y",
+        "items": "bulk",
+        "jurisdiction": "Japan",
+        "measure": "Tokai reprocessing plant's plutonium balance, 1977 to 2002, corrected in 2003",
+        "note": "First reported as 206 kg short (2.9%); remeasurement found 106 kg in high-level waste, 29 kg decayed and 12 kg probably in fuel tubes. The IAEA kept its conclusion of no diversion (iaea2003tokai).",
+        "records": {
+          "items": "bulk",
+          "register_before": "y",
+          "residual": 0.008314543404735062,
+          "total": 7096.0,
+          "unaccounted": 59.0,
+          "units": [
+            "kg plutonium extracted",
+            "kg plutonium short of projections",
+            "kg plutonium, after remeasurement"
+          ]
+        },
+        "register_before": "y",
+        "source": "japantimes2003revised",
+        "weak": "",
+        "where": "text",
+        "window_end": "2003-04-01",
+        "window_start": "1977"
+      },
+      "kp-2008": {
+        "amnesty": "n",
+        "class": "state",
+        "close_to_chips": "n",
+        "compensation": "partial",
+        "contraband_after": "",
+        "domain": "nuclear",
+        "figures": [
+          {
+            "date": "2008-06-26",
+            "kind": "recovered",
+            "made": "after",
+            "note": "Also reported as 37 kg, probably total production.",
+            "quote": "Reports asserted that North Korea declared 30.8 kilograms of plutonium.",
+            "source": "niksch2009dprk",
+            "unit": "kg plutonium declared",
+            "value": "30.8",
+            "where": "text",
+            "who": "press reports, via CRS"
+          },
+          {
+            "date": "2009",
+            "hi": "50",
+            "kind": "stock",
+            "lo": "30",
+            "made": "after",
+            "quote": "it is estimated that North Korea has between 30 and 50 kilograms of separated plutonium",
+            "source": "nikitin2009dprk",
+            "unit": "kg separated plutonium",
+            "where": "Summary",
+            "who": "CRS (Nikitin)"
+          },
+          {
+            "date": "2006-12",
+            "kind": "stock",
+            "made": "before",
+            "quote": "concurred with U.S. estimates that North Korea's total stockpile of weapons-grade plutonium was 50 kg.",
+            "source": "nikitin2009dprk",
+            "unit": "kg weapons-grade plutonium",
+            "value": "50",
+            "where": "pp. 4-5",
+            "who": "South Korean defence white paper, concurring with US estimates, via CRS"
+          },
+          {
+            "date": "2008-05",
+            "hi": "60",
+            "kind": "stock",
+            "lo": "35",
+            "made": "before",
+            "quote": "The new estimates reportedly range from a baseline of about 35-40 kilograms to a high end of about 50-60 kilograms",
+            "source": "aca2008dprk",
+            "unit": "kg plutonium",
+            "where": "text",
+            "who": "revised US intelligence estimate, via the Washington Post, via the Arms Control Association"
+          }
+        ],
+        "gap_found_by": "never verified",
+        "independent_check": "n",
+        "items": "",
+        "jurisdiction": "DPRK",
+        "measure": "Declaration of plutonium under the Six-Party Talks, handed to China",
+        "note": "The declaration text was never published and never verified; the enrichment programme was left out.",
+        "register_before": "n",
+        "share": {
+          "central": 0.7164728420068226,
+          "count": 30.8,
+          "hi": 1.0,
+          "lo": 0.5133333333333333,
+          "readings": 3,
+          "unresolved": true
+        },
+        "source": "nikitin2009dprk",
+        "weak": "",
+        "where": "Summary; pp. 4-5, 16; fn 17",
+        "window_end": "2008-12",
+        "window_start": "2008-06-26"
+      },
+      "ly-2004": {
+        "amnesty": "n",
+        "class": "state",
+        "close_to_chips": "n",
+        "compensation": "n",
+        "contraband_after": "y",
+        "domain": "chemical",
+        "figures": [
+          {
+            "date": "2004-03",
+            "kind": "recovered",
+            "made": "during",
+            "note": "Later restated as 24.7 t (horner2014libya).",
+            "quote": "The declared Libyan chemical weapons stockpile includes: approximately 23 metric tonnes of mustard gas, as well as over 1,300 metric tonnes of precursor chemicals.",
+            "source": "opcw2004libyainspection",
+            "unit": "tonnes mustard declared",
+            "value": "23",
+            "where": "text",
+            "who": "OPCW"
+          },
+          {
+            "date": "2011-11-28",
+            "kind": "remaining",
+            "made": "after",
+            "quote": "1.6 MT of sulphur mustard loaded in projectiles, bombs and bomb cartridges",
+            "source": "opcw2013libyabulk",
+            "unit": "tonnes mustard in munitions, declared in 2011",
+            "value": "1.6",
+            "where": "text",
+            "who": "OPCW"
+          },
+          {
+            "kind": "context",
+            "made": "during",
+            "quote": "No filled munitions have been declared.",
+            "source": "opcw2004libyainspection",
+            "where": "text",
+            "who": "OPCW"
+          },
+          {
+            "date": "2011-11-28",
+            "kind": "found",
+            "made": "after",
+            "quote": "submitted a formal declaration of the weapons to the OPCW on 28 November",
+            "source": "opcw2012libyanewdeclared",
+            "where": "text",
+            "who": "OPCW"
+          }
+        ],
+        "gap_found_by": "regime change",
+        "independent_check": "y",
+        "items": "",
+        "jurisdiction": "Libya",
+        "measure": "Chemical Weapons Convention initial declaration, certified by the OPCW's initial inspection",
+        "note": "The part left out was the ready-to-use form: the 2004 declaration said no filled munitions.",
+        "register_before": "n",
+        "share": {
+          "central": 0.9349593495934959,
+          "count": 23.0,
+          "hi": 0.9349593495934959,
+          "lo": 0.9349593495934959,
+          "readings": 1,
+          "unresolved": false
+        },
+        "source": "opcw2004libyainspection",
+        "weak": "",
+        "where": "text",
+        "window_end": "2014-01-26",
+        "window_start": "2004-03-05",
+        "years_to_gap": 7.731690622861054
+      },
+      "ly-manpads-2011": {
+        "amnesty": "n",
+        "class": "recovery",
+        "close_to_chips": "y",
+        "compensation": "",
+        "contraband_after": "n",
+        "domain": "munitions",
+        "figures": [
+          {
+            "date": "2012",
+            "kind": "recovered",
+            "made": "after",
+            "quote": "These teams secured or otherwise accounted for roughly 5,000 MANPADS and components in 2012",
+            "source": "smallarmssurvey2015missing",
+            "unit": "MANPADS and components",
+            "value": "5000",
+            "where": "PDF p. 5",
+            "who": "US State Department (Shapiro 2012), via the Small Arms Survey"
+          },
+          {
+            "date": "2011-11",
+            "kind": "stock",
+            "made": "after",
+            "quote": "the Libyan government had received shipments containing at least 17,546 MANPADS missiles",
+            "source": "smallarmssurvey2015missing",
+            "unit": "MANPADS missiles in shipments",
+            "value": "17546",
+            "where": "PDF p. 4 and Table 2",
+            "who": "US State Department contractor, via the Small Arms Survey"
+          },
+          {
+            "date": "2013",
+            "kind": "stock",
+            "made": "after",
+            "quote": "identified shipments totalling 18,156 MANPADS missiles",
+            "source": "smallarmssurvey2015missing",
+            "unit": "MANPADS missiles in shipments",
+            "value": "18156",
+            "where": "PDF p. 4",
+            "who": "UN Support Mission in Libya, via the Small Arms Survey"
+          },
+          {
+            "date": "2011-04",
+            "kind": "stock",
+            "made": "during",
+            "note": "US officials later said he meant major components (missiles or gripstocks), not complete systems.",
+            "quote": "we do estimate that there were as many as 20,000 of these types of weapons in Libya before the conflict began",
+            "source": "smallarmssurvey2015missing",
+            "unit": "MANPADS major components",
+            "value": "20000",
+            "where": "PDF p. 4",
+            "who": "Gen. Carter Ham, US AFRICOM, via the Small Arms Survey"
+          },
+          {
+            "date": "2013",
+            "hi": "12000",
+            "kind": "remaining",
+            "lo": "3000",
+            "made": "after",
+            "quote": "A UK government official put the number of Libyan MANPADS not accounted for in 2013 at between 3,000 and 12,000 missiles",
+            "source": "smallarmssurvey2015missing",
+            "unit": "missiles not accounted for",
+            "where": "PDF p. 5, fn 13",
+            "who": "a UK government official, via the Small Arms Survey"
+          }
+        ],
+        "gap_found_by": "",
+        "independent_check": "n",
+        "items": "",
+        "jurisdiction": "Libya",
+        "measure": "US-funded teams identify, recover and secure shoulder-fired missiles from looted stores after the 2011 war",
+        "note": "A collection programme in a collapsed state, not a declaration regime; the start month is not in the sources opened.",
+        "register_before": "partial",
+        "share": {
+          "central": 0.39528470752104744,
+          "count": 5000.0,
+          "hi": 0.625,
+          "lo": 0.25,
+          "readings": 4,
+          "unresolved": false
+        },
+        "share_of_draws_reaching_the_need": {
+          "1e24 bound": 0.0,
+          "1e26 bound": 0.0,
+          "1e26 median estimate": 0.0
+        },
+        "source": "smallarmssurvey2015missing",
+        "weak": "the count mixes missiles and components; one stock figure is imports over four decades, not the stock on hand",
+        "where": "PDF pp. 4-5",
+        "window_end": "2012-02-02",
+        "window_start": ""
+      },
+      "nz-2019": {
+        "amnesty": "y",
+        "class": "recovery",
+        "close_to_chips": "n",
+        "compensation": "y",
+        "contraband_after": "y",
+        "domain": "firearms",
+        "figures": [
+          {
+            "date": "2020-02-13",
+            "kind": "recovered",
+            "made": "after",
+            "note": "Includes 2,717 modified and returned to owners (para 3.27).",
+            "quote": "As at 13 February 2020, the Police's provisional information reports that 61,332 firearms had been handed in or modified.",
+            "source": "oag2020buyback",
+            "unit": "prohibited firearms",
+            "value": "61332",
+            "where": "Overview (PDF p. 7)",
+            "who": "NZ Police provisional figures, via the Auditor-General"
+          },
+          {
+            "date": "2019-03/06",
+            "hi": "240000",
+            "kind": "stock",
+            "lo": "54910",
+            "made": "before",
+            "note": "Figure 4: Police 2019-03-20, 54,910 to 172,525; Police 2019-04-02, 60,000 to 240,000; KPMG 2019-06-07, 56,021 to 173,636. NZIER placed only a low level of confidence in them (para 3.95).",
+            "quote": "Taken together, these estimates range from about 55,000 to 240,000 firearms.",
+            "source": "oag2020buyback",
+            "unit": "prohibited firearms",
+            "where": "Overview (PDF p. 7); Figure 4 (PDF p. 38)",
+            "who": "NZ Police (two estimates) and KPMG for the Police"
+          },
+          {
+            "kind": "later",
+            "made": "after",
+            "quote": "there is no reliable picture of how many newly prohibited firearms, magazines, and parts remain in the community.",
+            "source": "oag2020buyback",
+            "where": "Overview (PDF p. 10)",
+            "who": "Controller and Auditor-General"
+          }
+        ],
+        "gap_found_by": "",
+        "independent_check": "n",
+        "items": "",
+        "jurisdiction": "New Zealand",
+        "measure": "Compensated buy-back and amnesty for semi-automatics, magazines and parts prohibited by the Arms (Prohibited Firearms, Magazines, and Parts) Amendment Act 2019",
+        "note": "Only the E-endorsed military-style semi-automatics were on Police records before (case nz-e-2019).",
+        "register_before": "partial",
+        "share": {
+          "central": 0.5055195347362949,
+          "count": 61332.0,
+          "hi": 1.0,
+          "lo": 0.25555,
+          "readings": 1,
+          "unresolved": true
+        },
+        "share_of_draws_reaching_the_need": {
+          "1e24 bound": 0.0,
+          "1e26 bound": 0.00035,
+          "1e26 median estimate": 0.0015
+        },
+        "source": "oag2020buyback",
+        "weak": "",
+        "where": "para 2.5; Figure 4; paras 3.90-3.103",
+        "window_end": "2019-12-20",
+        "window_months": 6.012320328542095,
+        "window_start": "2019-06-20"
+      },
+      "nz-e-2019": {
+        "amnesty": "",
+        "class": "records",
+        "close_to_chips": "n",
+        "compensation": "",
+        "contraband_after": "",
+        "domain": "firearms",
+        "figures": [
+          {
+            "kind": "total",
+            "made": "during",
+            "quote": "67% (10,009 out of 15,037) of firearms covered by an E endorsement were handed in as at 20 February 2020.",
+            "source": "oag2020buyback",
+            "unit": "E-endorsed firearms",
+            "value": "15037",
+            "where": "para 3.102",
+            "who": "NZ Police, via the Auditor-General"
+          },
+          {
+            "date": "2020-02-20",
+            "kind": "unaccounted",
+            "made": "after",
+            "note": "They include firearms legitimately kept by licensed owners for modification, so this is an upper bound on what is unaccounted for.",
+            "quote": "The Police are actively following up on the remaining estimated 817 firearms covered by an E endorsement to determine their status.",
+            "source": "oag2020buyback",
+            "unit": "E-endorsed firearms still followed up",
+            "value": "817",
+            "where": "para 3.103",
+            "who": "NZ Police, via the Auditor-General"
+          }
+        ],
+        "gap_found_by": "",
+        "independent_check": "n",
+        "items": "discrete",
+        "jurisdiction": "New Zealand",
+        "measure": "E-endorsed military-style semi-automatics, on Police records, in the 2019 buy-back",
+        "note": "67% were handed in; the rest were accounted for otherwise except those still followed up. The Police's own count of the class ranged from 13,175 to 15,037.",
+        "records": {
+          "cp_hi": 0.05747082982664292,
+          "cp_lo": 0.051322876363747126,
+          "items": "discrete",
+          "register_before": "y",
+          "residual": 0.05433264613952251,
+          "total": 15037.0,
+          "unaccounted": 817.0,
+          "units": [
+            "E-endorsed firearms",
+            "E-endorsed firearms still followed up"
+          ]
+        },
+        "register_before": "y",
+        "source": "oag2020buyback",
+        "weak": "",
+        "where": "paras 3.90, 3.102-3.103",
+        "window_end": "2020-02-20",
+        "window_start": "2019-06-20"
+      },
+      "sy-2013": {
+        "amnesty": "n",
+        "class": "state",
+        "close_to_chips": "n",
+        "compensation": "n",
+        "contraband_after": "y",
+        "domain": "chemical",
+        "figures": [
+          {
+            "date": "2013-10",
+            "kind": "context",
+            "made": "during",
+            "quote": "approximately 1,000 metric tonnes (MTs) of Category 1 chemical weapons (largely binary chemical weapon precursors), approximately 290 MTs of Category 2 chemical weapons, and approximately 1,230 unfilled chemical munitions",
+            "source": "opcw2013ecm34dg1",
+            "unit": "tonnes declared (about 1,000 Category 1 and 290 Category 2)",
+            "value": "1290",
+            "where": "para 4(a)",
+            "who": "OPCW Director-General"
+          },
+          {
+            "date": "2013-09-03",
+            "kind": "context",
+            "made": "before",
+            "note": "A floor, which the declaration exceeded.",
+            "quote": "With above 1000 ton of chemical agents and precursor chemicals, Damascus has one of the most important operational stockpile in the world",
+            "source": "france2013syria",
+            "unit": "tonnes agents and precursors",
+            "where": "sec. 1",
+            "who": "Government of France"
+          },
+          {
+            "date": "2025-09",
+            "kind": "recovered",
+            "made": "after",
+            "quote": "in addition to 26 chemical weapons-related locations officially declared, information made available to the Secretariat indicates that over 100 additional locations may have been involved in activities related to chemical weapons.",
+            "source": "opcw2025ec110dg15",
+            "unit": "chemical weapons-related locations declared",
+            "value": "26",
+            "where": "para 15",
+            "who": "OPCW Director-General"
+          },
+          {
+            "date": "2026-05",
+            "hi": "100",
+            "kind": "remaining",
+            "lo": "4",
+            "made": "after",
+            "note": "Low end: the four confirmed so far; high end: the 'over 100' of opcw2025ec110dg15 para 15.",
+            "quote": "at least four locations visited by the Secretariat could be declarable under the Convention",
+            "source": "opcw2026ec112dg10",
+            "unit": "further locations",
+            "where": "para 19",
+            "who": "OPCW Director-General"
+          },
+          {
+            "date": "2025-03",
+            "kind": "found",
+            "made": "after",
+            "note": "Doubts were raised from 2014, when the Declaration Assessment Team began.",
+            "quote": "visited five locations in the vicinity of Damascus, of which three were previously declared and two were never declared to the OPCW.",
+            "source": "opcw2025ec109dg3",
+            "where": "para 17",
+            "who": "OPCW Director-General"
+          },
+          {
+            "kind": "later",
+            "made": "after",
+            "quote": "dozens of undeclared chemical munitions such as aerial bombs and rockets, as well as separately found chemicals and related equipment",
+            "source": "opcw2026ec112dg10",
+            "where": "para 27",
+            "who": "OPCW Director-General"
+          },
+          {
+            "kind": "later",
+            "made": "after",
+            "quote": "the DAT has raised and reported a total of 26 outstanding issues, of which seven have been resolved, while the other 19 remain open.",
+            "source": "opcw2025ec108dg4",
+            "where": "para 18",
+            "who": "OPCW Director-General"
+          }
+        ],
+        "gap_found_by": "regime change",
+        "independent_check": "y",
+        "items": "",
+        "jurisdiction": "Syria",
+        "measure": "Chemical Weapons Convention accession and initial declaration, removal and destruction",
+        "note": "The declared chemicals (about 1,000 t Category 1 and 290 t Category 2) were removed by 2014-06-23 and destroyed by 2016-01-04. The share is of chemical weapons-related locations, the only unit in which the OPCW quantifies what was left out.",
+        "register_before": "n",
+        "share": {
+          "central": 0.422890031611031,
+          "count": 26.0,
+          "hi": 0.8666666666666667,
+          "lo": 0.20634920634920634,
+          "readings": 1,
+          "unresolved": false
+        },
+        "source": "opcw2025ec110dg15",
+        "weak": "",
+        "where": "para 15",
+        "window_end": "",
+        "window_start": "2013-10-23",
+        "years_to_gap": 11.392197125256674
+      },
+      "uk-1997": {
+        "amnesty": "n",
+        "class": "recovery",
+        "close_to_chips": "n",
+        "compensation": "y",
+        "contraband_after": "y",
+        "domain": "firearms",
+        "figures": [
+          {
+            "date": "1998-02-28",
+            "kind": "recovered",
+            "made": "after",
+            "quote": "As a result, the total number of handguns surrendered to the police in England, Wales and Scotland was 162,198.",
+            "source": "hansard1999surrender",
+            "unit": "handguns",
+            "value": "162198",
+            "where": "HL Deb 27 May 1999 vol 601 cc106-8WA",
+            "who": "Home Office"
+          },
+          {
+            "date": "1996-11-29",
+            "kind": "stock",
+            "made": "before",
+            "note": "Higher calibres; summed with the .22 rimfire estimate.",
+            "part": "1",
+            "quote": "The number of legally held handguns of higher calibres owned by private individuals in Great Britain is estimated to be 160,000.",
+            "source": "hansard1996handguns",
+            "unit": "handguns",
+            "value": "160000",
+            "where": "HC Deb 29 Nov 1996 vol 286 cc442-3W",
+            "who": "Home Office"
+          },
+          {
+            "date": "1996-11-29",
+            "kind": "stock",
+            "made": "before",
+            "note": "The small-calibre surrenders (45,554) exceeded this estimate, so it was too low.",
+            "part": "1",
+            "quote": "The number of .22 rimfire handguns is estimated to be 40,000.",
+            "source": "hansard1996handguns",
+            "unit": "handguns",
+            "value": "40000",
+            "where": "HC Deb 29 Nov 1996 vol 286 cc442-3W",
+            "who": "Home Office"
+          },
+          {
+            "date": "1997-09-30",
+            "kind": "profile",
+            "made": "during",
+            "quote": "just over 142,000 handguns were surrendered to police forces during the three month period which ended on 30 September.",
+            "source": "hansard1997surrender",
+            "unit": "handguns",
+            "value": "142000",
+            "where": "HC Deb 17 Nov 1997 vol 301 cc41-2W",
+            "who": "Home Office"
+          },
+          {
+            "kind": "later",
+            "made": "after",
+            "note": "The same answer: a sample of forces found all guns on their certificate records accounted for (some lawfully exported or deactivated rather than surrendered).",
+            "quote": "There is no central record of those weapons not surrendered to police forces.",
+            "source": "hansard1998firearms",
+            "where": "HC Deb 06 Apr 1998 vol 310 cc19-21W",
+            "who": "Home Office"
+          }
+        ],
+        "gap_found_by": "",
+        "independent_check": "partial",
+        "items": "",
+        "jurisdiction": "Great Britain",
+        "measure": "Compensated surrender of handguns prohibited by the Firearms (Amendment) Acts 1997",
+        "note": "Every gun was on a firearm certificate, but no national count by type was held, so the stock is an estimate. Large calibre surrendered 1997-07-01 to 1997-09-30; small calibre voluntarily from 1997-07, compulsorily in February 1998.",
+        "profile_over_count": [
+          {
+            "note": "",
+            "over_count": 0.8754731870923192,
+            "unit": "handguns",
+            "value": 142000.0
+          }
+        ],
+        "register_before": "y",
+        "share": {
+          "central": 0.81099,
+          "count": 162198.0,
+          "hi": 0.81099,
+          "lo": 0.81099,
+          "readings": 1,
+          "unresolved": false
+        },
+        "share_of_draws_reaching_the_need": {
+          "1e24 bound": 0.0,
+          "1e26 bound": 0.0,
+          "1e26 median estimate": 0.0
+        },
+        "source": "hansard1999surrender",
+        "weak": "",
+        "where": "HL Deb 27 May 1999 vol 601 cc106-8WA",
+        "window_end": "1998-02-28",
+        "window_months": 7.950718685831622,
+        "window_start": "1997-07-01"
+      },
+      "uk-heu-2002": {
+        "amnesty": "",
+        "class": "records",
+        "close_to_chips": "n",
+        "compensation": "",
+        "contraband_after": "",
+        "domain": "highly enriched uranium",
+        "figures": [
+          {
+            "kind": "total",
+            "made": "after",
+            "quote": "TOTAL HEU ACQUISITION 26.36 tonnes Uranium",
+            "source": "mod2006heu",
+            "unit": "t uranium in HEU acquired",
+            "value": "26.36",
+            "where": "p. 5",
+            "who": "UK Ministry of Defence"
+          },
+          {
+            "kind": "unaccounted",
+            "made": "after",
+            "quote": "The Material Unaccounted For (MUF) is the difference between the amount of material accounted for in this exercise and the total audited stock, ie. an apparent gain of 0.22 tonnes Uranium.",
+            "source": "mod2006heu",
+            "unit": "t uranium (stock over records)",
+            "value": "0.22",
+            "where": "p. 5",
+            "who": "UK Ministry of Defence"
+          }
+        ],
+        "gap_found_by": "",
+        "independent_check": "partial",
+        "items": "bulk",
+        "jurisdiction": "United Kingdom",
+        "measure": "MoD historical accounting for defence HEU to 2002-03-31",
+        "note": "A gain of material over records; many early records had been destroyed.",
+        "records": {
+          "items": "bulk",
+          "register_before": "y",
+          "residual": 0.00834597875569044,
+          "total": 26.36,
+          "unaccounted": 0.22,
+          "units": [
+            "t uranium (stock over records)",
+            "t uranium in HEU acquired"
+          ]
+        },
+        "register_before": "y",
+        "source": "mod2006heu",
+        "weak": "",
+        "where": "p. 5",
+        "window_end": "2002-03-31",
+        "window_start": ""
+      },
+      "uk-pu-1999": {
+        "amnesty": "",
+        "class": "records",
+        "close_to_chips": "n",
+        "compensation": "",
+        "contraband_after": "",
+        "domain": "plutonium",
+        "figures": [
+          {
+            "kind": "total",
+            "made": "after",
+            "quote": "Aldermaston acquired 16.83 tonnes of plutonium from the start of the programme until 31 March 1999",
+            "source": "mod2000plutonium",
+            "unit": "t plutonium acquired",
+            "value": "16.83",
+            "where": "summary, p. 1",
+            "who": "UK Ministry of Defence"
+          },
+          {
+            "kind": "unaccounted",
+            "made": "after",
+            "quote": "This 0.29 tonne excess of stockpile over what records suggest it should be represents some 1.7% of recorded acquisitions.",
+            "source": "mod2000plutonium",
+            "unit": "t plutonium (stockpile over records)",
+            "value": "0.29",
+            "where": "para 26",
+            "who": "UK Ministry of Defence"
+          }
+        ],
+        "gap_found_by": "",
+        "independent_check": "partial",
+        "items": "bulk",
+        "jurisdiction": "United Kingdom",
+        "measure": "MoD historical account of plutonium at Aldermaston to 1999-03-31",
+        "note": "A gain: the stockpile holds more than the records show, put down to older records' poorer quality and completeness. Its size is what is used.",
+        "records": {
+          "items": "bulk",
+          "register_before": "y",
+          "residual": 0.017231134878193704,
+          "total": 16.83,
+          "unaccounted": 0.29,
+          "units": [
+            "t plutonium (stockpile over records)",
+            "t plutonium acquired"
+          ]
+        },
+        "register_before": "y",
+        "source": "mod2000plutonium",
+        "weak": "",
+        "where": "summary p. 1; paras 25-26",
+        "window_end": "1999-03-31",
+        "window_start": ""
+      },
+      "us-ca-1989": {
+        "amnesty": "n",
+        "class": "recovery",
+        "close_to_chips": "n",
+        "compensation": "n",
+        "contraband_after": "y",
+        "domain": "firearms",
+        "figures": [
+          {
+            "date": "1991-01",
+            "kind": "recovered",
+            "made": "after",
+            "quote": "The Bureau chief's best estimate of the total number of assault weapon registration applications that the Bureau of Firearms ultimately will process, after all the envelopes are opened, will range near 20,000.",
+            "source": "carteryamauchi1991clash",
+            "unit": "registration applications",
+            "value": "20000",
+            "where": "ch. 3, p. 40",
+            "who": "Chief of the California Bureau of Firearms, via the Hawaii Legislative Reference Bureau"
+          },
+          {
+            "date": "1990",
+            "kind": "stock",
+            "made": "before",
+            "note": "'an estimate that even the National Rifle Association (NRA) calls conservative'.",
+            "quote": "the task would entail the registration of some 300,000 assault weapons in California",
+            "source": "carteryamauchi1991clash",
+            "unit": "assault weapons",
+            "value": "300000",
+            "where": "ch. 3, p. 39",
+            "who": "Chief of the California Bureau of Firearms"
+          },
+          {
+            "date": "1991-01",
+            "kind": "stock",
+            "made": "after",
+            "quote": "As a year-end deadline passed, only 18,000 of perhaps 200,000 such weapons had been registered.",
+            "source": "time1991california",
+            "unit": "assault weapons",
+            "value": "200000",
+            "where": "text",
+            "who": "Time, unattributed"
+          },
+          {
+            "date": "1990-12",
+            "kind": "profile",
+            "made": "during",
+            "note": "About half the final count came in the closing weeks.",
+            "quote": "more than 10,000 applications were received by the Bureau of Firearms through the mail during the closing weeks of 1990",
+            "source": "carteryamauchi1991clash",
+            "unit": "registration applications",
+            "value": "10000",
+            "where": "ch. 3, p. 40",
+            "who": "California Bureau of Firearms, via the Hawaii LRB"
+          }
+        ],
+        "gap_found_by": "",
+        "independent_check": "n",
+        "items": "",
+        "jurisdiction": "California, United States",
+        "measure": "Roberti-Roos Assault Weapons Control Act 1989: register assault weapons held before 1989-06-01",
+        "note": "A $20 fee per person; after the deadline, possession an infraction and then a misdemeanour or felony.",
+        "profile_over_count": [
+          {
+            "note": "About half the final count came in the closing weeks.",
+            "over_count": 0.5,
+            "unit": "registration applications",
+            "value": 10000.0
+          }
+        ],
+        "register_before": "n",
+        "share": {
+          "central": 0.08164965809277261,
+          "count": 20000.0,
+          "hi": 0.1,
+          "lo": 0.06666666666666667,
+          "readings": 2,
+          "unresolved": false
+        },
+        "share_of_draws_reaching_the_need": {
+          "1e24 bound": 0.0,
+          "1e26 bound": 0.0,
+          "1e26 median estimate": 0.0
+        },
+        "source": "carteryamauchi1991clash",
+        "weak": "the count is of applications (one per owner, any number of weapons), the stock of weapons; the stock is an official guess with no method",
+        "where": "ch. 3, pp. 39-40",
+        "window_end": "1991-01-01",
+        "window_months": 11.991786447638603,
+        "window_start": "1990-01-01"
+      },
+      "us-ct-2013": {
+        "amnesty": "partial",
+        "class": "recovery",
+        "close_to_chips": "n",
+        "compensation": "n",
+        "contraband_after": "y",
+        "domain": "firearms",
+        "figures": [
+          {
+            "date": "2014-01-01",
+            "kind": "recovered",
+            "made": "after",
+            "quote": "Lawlor says about 50,000 guns were registered with the state before last year's deadline.",
+            "source": "cohen2014connecticut",
+            "unit": "assault weapons registered",
+            "value": "50000",
+            "where": "transcript",
+            "who": "the governor's undersecretary for criminal justice, via NPR"
+          },
+          {
+            "date": "2014",
+            "kind": "share",
+            "made": "after",
+            "quote": "About 50,000 weapons have been registered, but that could represent as few as 15 percent of the firearms covered by the law, according to industry estimates.",
+            "source": "pazniokas2014late",
+            "unit": "share of covered firearms registered",
+            "value": "0.15",
+            "where": "text",
+            "who": "industry estimates reported by the Hartford Courant"
+          }
+        ],
+        "gap_found_by": "",
+        "independent_check": "n",
+        "items": "",
+        "jurisdiction": "Connecticut, United States",
+        "measure": "Public Act 13-3: certificate of possession for assault weapons held before the ban",
+        "note": "160 late weapon applications notarised by the deadline were accepted (malloy2014late).",
+        "register_before": "n",
+        "share": {
+          "central": 0.15,
+          "count": 50000.0,
+          "hi": 0.15,
+          "lo": 0.15,
+          "readings": 1,
+          "unresolved": false
+        },
+        "share_of_draws_reaching_the_need": {
+          "1e24 bound": 0.0,
+          "1e26 bound": 0.0,
+          "1e26 median estimate": 0.0
+        },
+        "source": "pazniokas2014late",
+        "weak": "the stock is known only as an industry share reported by the press; the state says it does not know",
+        "where": "text",
+        "window_end": "2014-01-01",
+        "window_months": 8.574948665297741,
+        "window_start": "2013-04"
+      },
+      "us-heu-1996": {
+        "amnesty": "",
+        "class": "records",
+        "close_to_chips": "n",
+        "compensation": "",
+        "contraband_after": "",
+        "domain": "highly enriched uranium",
+        "figures": [
+          {
+            "kind": "total",
+            "made": "after",
+            "quote": "From 1945 through September 30, 1996, the U.S. acquired a total of 864.4 MTU-235 contained in HEU.",
+            "source": "doe2005heu",
+            "unit": "t U-235 in HEU acquired",
+            "value": "864.4",
+            "where": "Sec. 4, p. 47",
+            "who": "DOE/NNSA"
+          },
+          {
+            "kind": "unaccounted",
+            "made": "after",
+            "quote": "The cumulative HEU inventory difference from 1945 through September 1996 is 3.2 MTU-235.",
+            "source": "doe2005heu",
+            "unit": "t U-235 inventory difference",
+            "value": "3.2",
+            "where": "Sec. 6, p. 104",
+            "who": "DOE/NNSA"
+          }
+        ],
+        "gap_found_by": "",
+        "independent_check": "n",
+        "items": "bulk",
+        "jurisdiction": "United States",
+        "measure": "DOE's historical HEU balance, 1945 to 1996",
+        "note": "Removals and classified transactions are redacted. The total-uranium balance differs by 9.6 t U, 1.3% of the inventory, put down to unrecorded blending before 1976.",
+        "records": {
+          "items": "bulk",
+          "register_before": "y",
+          "residual": 0.0037019898195279964,
+          "total": 864.4,
+          "unaccounted": 3.2,
+          "units": [
+            "t U-235 in HEU acquired",
+            "t U-235 inventory difference"
+          ]
+        },
+        "register_before": "y",
+        "source": "doe2005heu",
+        "weak": "",
+        "where": "Sec. 4 p. 47; Sec. 6 p. 104",
+        "window_end": "1996-09-30",
+        "window_start": "1945"
+      },
+      "us-ny-2013": {
+        "amnesty": "n",
+        "class": "recovery",
+        "close_to_chips": "n",
+        "compensation": "n",
+        "contraband_after": "y",
+        "domain": "firearms",
+        "figures": [
+          {
+            "date": "2015-06",
+            "kind": "recovered",
+            "made": "after",
+            "note": "Includes registrations after the deadline; 23,847 individuals applied.",
+            "quote": "showed 44,485 assault weapons were registered in the state since the law took effect in January 2013.",
+            "source": "lang2015safe",
+            "unit": "assault weapons registered",
+            "value": "44485",
+            "where": "text",
+            "who": "New York State Police records, as reported"
+          },
+          {
+            "date": "2015",
+            "kind": "stock",
+            "made": "after",
+            "quote": "estimates there are as many as 1 million assault weapons in New York that should be registered.",
+            "source": "lang2015safe",
+            "unit": "assault weapons",
+            "value": "1000000",
+            "where": "text",
+            "who": "National Shooting Sports Foundation (industry)"
+          },
+          {
+            "date": "2015",
+            "hi": "1000000",
+            "kind": "stock",
+            "lo": "800000",
+            "made": "after",
+            "quote": "between 800,000 and 1 million.",
+            "source": "lang2015safe",
+            "unit": "assault weapons",
+            "where": "text",
+            "who": "a gun-rights radio show's own figures"
+          }
+        ],
+        "gap_found_by": "",
+        "independent_check": "n",
+        "items": "",
+        "jurisdiction": "New York, United States",
+        "measure": "NY SAFE Act 2013: register assault weapons already held with the State Police",
+        "note": "",
+        "register_before": "n",
+        "share": {
+          "central": 0.049735741989539076,
+          "count": 44485.0,
+          "hi": 0.05560625,
+          "lo": 0.044485,
+          "readings": 2,
+          "unresolved": false
+        },
+        "share_of_draws_reaching_the_need": {
+          "1e24 bound": 0.0,
+          "1e26 bound": 0.0,
+          "1e26 median estimate": 0.0
+        },
+        "source": "lang2015safe",
+        "weak": "the stock estimates come from an industry association and a gun-rights radio show, with no method; the count is news reporting of released State Police records",
+        "where": "text",
+        "window_end": "2014-04-15",
+        "window_months": 14.948665297741274,
+        "window_start": "2013-01-15"
+      },
+      "us-pu-2009": {
+        "amnesty": "",
+        "class": "records",
+        "close_to_chips": "n",
+        "compensation": "",
+        "contraband_after": "",
+        "domain": "plutonium",
+        "figures": [
+          {
+            "kind": "total",
+            "made": "after",
+            "quote": "From 1944 to 2009, DOE and its predecessor organizations produced and acquired a total of 111.7 MT of plutonium",
+            "source": "doe2012plutonium",
+            "unit": "t plutonium produced and acquired",
+            "value": "111.7",
+            "where": "Sec. 4, p. 11",
+            "who": "DOE/NNSA"
+          },
+          {
+            "kind": "unaccounted",
+            "made": "after",
+            "quote": "The cumulative inventory difference for accountable plutonium is 2.4 MT, a 0.4 MT (14 %) decrease to the 2.8 MT made public in the 1996 plutonium report.",
+            "source": "doe2012plutonium",
+            "unit": "t plutonium inventory difference",
+            "value": "2.4",
+            "where": "p. 2",
+            "who": "DOE/NNSA"
+          }
+        ],
+        "gap_found_by": "",
+        "independent_check": "n",
+        "items": "bulk",
+        "jurisdiction": "United States",
+        "measure": "DOE's historical plutonium balance, 1944 to 2009",
+        "note": "The 1996 balance gave 2.8 t of 111.4 t; cleanup at Rocky Flats and Hanford later found 0.4 t. Differences are largely measurement and operations, not necessarily losses.",
+        "records": {
+          "items": "bulk",
+          "register_before": "y",
+          "residual": 0.021486123545210383,
+          "total": 111.7,
+          "unaccounted": 2.4,
+          "units": [
+            "t plutonium inventory difference",
+            "t plutonium produced and acquired"
+          ]
+        },
+        "register_before": "y",
+        "source": "doe2012plutonium",
+        "weak": "",
+        "where": "Exec. Summ. pp. 1-2; Sec. 4 p. 11",
+        "window_end": "2009-09-30",
+        "window_start": "1944"
+      },
+      "za-1991": {
+        "amnesty": "n",
+        "class": "state",
+        "close_to_chips": "n",
+        "compensation": "n",
+        "contraband_after": "",
+        "domain": "nuclear",
+        "figures": [
+          {
+            "date": "1994",
+            "hi": "805",
+            "kind": "stock",
+            "lo": "711",
+            "made": "after",
+            "quote": "about 843 \u00b1 52 kilograms of HEU (758 \u00b1 47 kilograms U-235) is estimated to have been produced.",
+            "source": "cochran1994heu",
+            "unit": "kg U-235 in HEU produced",
+            "value": "758",
+            "where": "p. 172",
+            "who": "Cochran (NRDC)"
+          },
+          {
+            "date": "1994",
+            "hi": "105",
+            "kind": "remaining",
+            "lo": "88",
+            "made": "after",
+            "note": "The discrepancy before the IAEA's 1993 review reduced it; bounded by a 2-sigma uncertainty of 526 kg.",
+            "quote": "There is an additional inventory discrepancy of 88 to 105 kilograms U-235 that the South African government claims is actually in the tails.",
+            "source": "cochran1994heu",
+            "unit": "kg U-235 inventory discrepancy",
+            "where": "p. 173",
+            "who": "Cochran (NRDC)"
+          },
+          {
+            "kind": "later",
+            "made": "after",
+            "quote": "it is reasonable to conclude that the amounts of HEU which could have been produced by the plant are consistent with the amounts declared in the initial report.",
+            "source": "iaea1993southafrica",
+            "where": "Att. 1, para 29",
+            "who": "IAEA Director General"
+          },
+          {
+            "kind": "later",
+            "made": "after",
+            "note": "Later measurements of waste added to the declared stock; nothing undeclared was found.",
+            "quote": "the changes, which add to the declared HEU stock, are estimated as relatively small",
+            "source": "albright2015southafrica",
+            "where": "pp. 1-2",
+            "who": "Albright (ISIS)"
+          }
+        ],
+        "gap_found_by": "none",
+        "independent_check": "y",
+        "items": "",
+        "jurisdiction": "South Africa",
+        "measure": "Initial report of nuclear material under its NPT safeguards agreement, checked by the IAEA for completeness",
+        "note": "The only case with an independent completeness check of a whole national stock. The declared HEU quantity was never published; the share here is an outside reading of the balance before the IAEA reduced its discrepancy.",
+        "register_before": "partial",
+        "share": {
+          "central": 0.8712908422219969,
+          "count": null,
+          "hi": 0.8906832298136647,
+          "lo": 0.8523206751054853,
+          "readings": 1,
+          "unresolved": false
+        },
+        "source": "iaea1993southafrica",
+        "weak": "",
+        "where": "Att. 1, paras 6 and 29",
+        "window_end": "1993-09",
+        "window_start": "1991-09-16"
+      }
+    },
+    "contrast_cfc11": {
+      "decline_years": 1.1252566735112937,
+      "detect_years": 5.8726899383983575,
+      "undeclared_share": {
+        "hi_1sigma": 0.38,
+        "lo_1sigma": 0.12,
+        "value": 0.25
+      }
+    },
+    "conventions": {
+      "central": "a case's central share is the geometric middle of its range",
+      "classes": {
+        "contrast": "undeclared new production found by an independent physical measurement",
+        "records": "a stock recorded from the start, and the share its records leave unaccounted for",
+        "recovery": "many holders, a stock largely off any register, brought under accounting by surrender or registration",
+        "state": "one party declaring its own stock"
+      },
+      "date_rules": {
+        "YYYY": "1 July of the year (an annual value or a year alone)",
+        "YYYY-MM": "the 15th of the month",
+        "YYYY-MM-DD": "that day"
+      },
+      "draws": "20000 draws; each case's share log-uniform across its range (no source gives a distribution); pooled share the median across cases resampled with replacement",
+      "fleet": "chips sold in 2024 and 2025 (phys-chips-sold-2024 + phys-chips-sold-2025), a lower bound on the fleet registration at birth would cover",
+      "kinds": {
+        "back": "when emissions were back near their earlier level",
+        "context": "a figure kept for context, not computed",
+        "found": "the date a state's declaration was found incomplete",
+        "later": "a later finding",
+        "multiple": "the stock as at least a multiple of what was declared (an upper bound on the share)",
+        "onset": "when undeclared production began",
+        "profile": "a count part way through",
+        "recovered": "the count declared, registered or surrendered",
+        "remaining": "what a source says remained out after, same population",
+        "share": "a share a source states directly",
+        "stock": "an estimate of the stock beforehand (parts with one label are summed)",
+        "total": "a records case's recorded stock (summed)",
+        "unaccounted": "what its records leave unaccounted for (summed)"
+      },
+      "share": "count over stock, over every sourced reading: each stock estimate, the count plus a sourced remainder, a share stated directly, one over a stated multiple; a stock below the count is read as the count (unresolved)",
+      "transfer": "pool times one minus the pooled share, against E8's chip floor; the pool's chips are read as H100e, as E8 reads them"
+    },
+    "draws": 20000,
+    "ledger_inputs": {
+      "claim-confidence": 0.9,
+      "e8-floor-1e24-pause-bound": 8.006085854984576,
+      "e8-floor-1e26-pause-bound": 800.6085854984576,
+      "e8-floor-1e26-pause-p50": 2856.658520716135,
+      "org-smuggled-cum": 660000.0,
+      "phys-chips-sold-2024": 5100000.0,
+      "phys-chips-sold-2025": 13610000.0,
+      "phys-chips-unaccounted": 1000000.0
+    },
+    "records_summary": {
+      "bulk_min": "us-heu-1996",
+      "discrete_min": "af-nvd-2008",
+      "median": 0.012788556816942073,
+      "min": "us-heu-1996",
+      "recorded_from_start": [
+        "af-nvd-2008",
+        "au-act-1997",
+        "jp-tokai-2003",
+        "nz-e-2019",
+        "uk-heu-2002",
+        "uk-pu-1999",
+        "us-heu-1996",
+        "us-pu-2009"
+      ],
+      "without_full_records": [
+        "af-gao-2009",
+        "iq-gao-2007"
+      ]
+    },
+    "recovery_pooled": {
+      "all": {
+        "cases": [
+          "af-stinger-1990",
+          "ar-2007",
+          "au-1996",
+          "br-2004",
+          "ca-1995",
+          "ca-2020",
+          "id-tax-2016",
+          "ly-manpads-2011",
+          "nz-2019",
+          "uk-1997",
+          "us-ca-1989",
+          "us-ct-2013",
+          "us-ny-2013"
+        ],
+        "hi": 0.5138670306944872,
+        "lo": 0.08579791402845988,
+        "median": 0.23250098209930942,
+        "n": 13
+      },
+      "compensated": {
+        "cases": [
+          "af-stinger-1990",
+          "ar-2007",
+          "au-1996",
+          "br-2004",
+          "ca-2020",
+          "nz-2019",
+          "uk-1997"
+        ],
+        "hi": 0.7894597050405002,
+        "lo": 0.040077284509535176,
+        "median": 0.2540506870627423,
+        "n": 7
+      },
+      "contraband after": {
+        "cases": [
+          "au-1996",
+          "ca-1995",
+          "ca-2020",
+          "id-tax-2016",
+          "nz-2019",
+          "uk-1997",
+          "us-ca-1989",
+          "us-ct-2013",
+          "us-ny-2013"
+        ],
+        "hi": 0.81099,
+        "lo": 0.15,
+        "median": 0.30983599999999994,
+        "n": 9
+      },
+      "firearms only": {
+        "cases": [
+          "ar-2007",
+          "au-1996",
+          "br-2004",
+          "ca-1995",
+          "ca-2020",
+          "nz-2019",
+          "uk-1997",
+          "us-ca-1989",
+          "us-ct-2013",
+          "us-ny-2013"
+        ],
+        "hi": 0.6941338114284666,
+        "lo": 0.05972449149031531,
+        "median": 0.19275295954513533,
+        "n": 10
+      },
+      "not firearms": {
+        "cases": [
+          "af-stinger-1990",
+          "id-tax-2016",
+          "ly-manpads-2011"
+        ],
+        "hi": 0.524137390430781,
+        "lo": 0.10212732972007448,
+        "median": 0.30983599999999994,
+        "n": 3
+      },
+      "not weak": {
+        "cases": [
+          "ar-2007",
+          "au-1996",
+          "br-2004",
+          "ca-1995",
+          "ca-2020",
+          "nz-2019",
+          "uk-1997"
+        ],
+        "hi": 0.81099,
+        "lo": 0.03916823367760586,
+        "median": 0.4568866071540113,
+        "n": 7
+      },
+      "untraced (no register, or only part of the stock on one, beforehand)": {
+        "cases": [
+          "af-stinger-1990",
+          "ar-2007",
+          "au-1996",
+          "br-2004",
+          "ca-1995",
+          "ca-2020",
+          "id-tax-2016",
+          "ly-manpads-2011",
+          "nz-2019",
+          "us-ca-1989",
+          "us-ct-2013",
+          "us-ny-2013"
+        ],
+        "hi": 0.4134804342859603,
+        "lo": 0.0791121818350396,
+        "median": 0.19349143352053338,
+        "n": 12
+      }
+    },
+    "searched_not_kept": {
+      "Australia's 2003 handgun buyback": "not researched within the budget",
+      "California's 2000 and 2017 registrations": "not researched within the budget",
+      "Germany, National Firearms Register and the 2009 amnesty": "no sourced estimate of the illegal stock",
+      "Ivory and other wildlife-trade stock declarations": "no estimate of the stock before registration",
+      "New Jersey 1990 assault firearms law": "no stock estimate; the state's report could not be opened",
+      "UK general firearms amnesties (1996 to 2019)": "no estimate of the illicit stock they targeted",
+      "US nuclear weapons lost and never recovered": "the commonly cited count is press analysis, with no official production total to set it against; not used",
+      "US offshore voluntary disclosure (2008 on)": "no estimate of the hidden stock beforehand was verified"
+    },
+    "state_summary": {
+      "after_regime_change": [
+        "ly-2004",
+        "sy-2013"
+      ],
+      "best": "ly-2004",
+      "found_incomplete": [
+        "al-2003",
+        "iq-1991-biological",
+        "iq-1991-chemical",
+        "iq-1991-nuclear",
+        "ly-2004",
+        "sy-2013"
+      ],
+      "median_central": 0.7046965979945617,
+      "resolved": [
+        "iq-1991-biological",
+        "iq-1991-chemical",
+        "ly-2004",
+        "sy-2013",
+        "za-1991"
+      ],
+      "with_share": [
+        "iq-1991-biological",
+        "iq-1991-chemical",
+        "kp-2008",
+        "ly-2004",
+        "sy-2013",
+        "za-1991"
+      ],
+      "years_to_gap": {
+        "iq-1991-biological": 4.249144421629021,
+        "iq-1991-chemical": 7.2498288843258045,
+        "iq-1991-nuclear": 0.2190280629705681,
+        "ly-2004": 7.731690622861054,
+        "sy-2013": 11.392197125256674
+      }
+    },
+    "transfer": {
+      "best_resolved_case": {
+        "case": "ca-1995",
+        "chips_left": 1110.6779661016476,
+        "share_hi": 0.9988893220338984
+      },
+      "cases_reaching_need": {
+        "1e24 bound": [
+          "nz-2019"
+        ],
+        "1e26 bound": [
+          "nz-2019"
+        ],
+        "1e26 median estimate": [
+          "ca-1995",
+          "nz-2019"
+        ]
+      },
+      "chips_left_hi": 914202.0859715401,
+      "chips_left_lo": 486132.96930551255,
+      "chips_left_median": 767499.0179006906,
+      "chips_left_untraced_subset_median": 806508.5664794666,
+      "fleet_h100e": 18710000.0,
+      "fleet_left_unaccounted_at_best_records": 69264.2295233688,
+      "fleet_left_unaccounted_at_median_records": 239273.89804498618,
+      "floors_h100e": {
+        "1e24 bound": 8.006085854984576,
+        "1e26 bound": 800.6085854984576,
+        "1e26 median estimate": 2856.658520716135
+      },
+      "pool_chips": 1000000.0,
+      "share_brought_in_needed": {
+        "1e24 bound": 0.9999919939141451,
+        "1e26 bound": 0.9991993914145015,
+        "1e26 median estimate": 0.9971433414792839
+      },
+      "share_left_out_needed": {
+        "1e24 bound": 8.006085854984576e-06,
+        "1e26 bound": 0.0008006085854984576,
+        "1e26 median estimate": 0.0028566585207161353
+      },
+      "smuggled_left_undeclared_at_best_state_share": 42926.8292682927
+    }
+  },
+  "experiment": "E27",
+  "name": "e27_pool_closure",
+  "numbers": {
+    "e27-cases": {
+      "fmt": ",.0f",
+      "label": "cases in the pool-closure table, every class",
+      "note": "",
+      "unit": "cases",
+      "value": 32.0
+    },
+    "e27-cfc-decline-years": {
+      "fmt": ".1f",
+      "label": "years from that publication to global CFC-11 emissions back near their earlier level (the 2019 annual value)",
+      "note": "",
+      "unit": "years",
+      "value": 1.1252566735112937
+    },
+    "e27-cfc-detect-years": {
+      "fmt": ".1f",
+      "label": "years from the start of undeclared CFC-11 production to its publication from atmospheric measurement",
+      "note": "",
+      "unit": "years",
+      "value": 5.8726899383983575
+    },
+    "e27-cfc-undeclared-share": {
+      "fmt": "%",
+      "label": "the unexpected rise as a share of global CFC-11 emissions (one standard deviation about 13 points)",
+      "note": "",
+      "unit": "",
+      "value": 0.25
+    },
+    "e27-fleet-after-median-over-floor-bound": {
+      "fmt": ",.0f",
+      "label": "the same at the median records residual",
+      "note": "",
+      "unit": "",
+      "value": 298.8650164125016
+    },
+    "e27-fleet-after-over-floor-bound": {
+      "fmt": ",.0f",
+      "label": "chips sold in 2024 and 2025 left unaccounted for at the best records residual in the table, over the bound floor",
+      "note": "",
+      "unit": "",
+      "value": 86.51447258743173
+    },
+    "e27-fleet-need-residual": {
+      "fmt": ".4%",
+      "label": "share of the chips sold in 2024 and 2025 that registration at birth may leave unaccounted for, for chip accounting to resolve the bound floor of a 1e26 FLOP run at a pause's run length",
+      "note": "",
+      "unit": "",
+      "value": 4.279041076955947e-05
+    },
+    "e27-need-residual-1e24-bound": {
+      "fmt": ".4%",
+      "label": "the same share against the bound floor of a 1e24 FLOP run at a pause's run length",
+      "note": "",
+      "unit": "",
+      "value": 8.006085854984576e-06
+    },
+    "e27-need-residual-bound": {
+      "fmt": ".2%",
+      "label": "share of the untraced pool a window may leave out for chip accounting to resolve the bound floor of a 1e26 FLOP run at a pause's run length (the floor over the pool)",
+      "note": "",
+      "unit": "",
+      "value": 0.0008006085854984576
+    },
+    "e27-need-residual-p50": {
+      "fmt": ".2%",
+      "label": "the same share against the floor's median estimate (BF16, utilisation drawn) instead of the bound",
+      "note": "",
+      "unit": "",
+      "value": 0.0028566585207161353
+    },
+    "e27-norecords-residual-min": {
+      "fmt": "%",
+      "label": "smallest share unaccounted for among items issued without full item records (af-gao-2009)",
+      "note": "",
+      "unit": "",
+      "value": 0.359504132231405
+    },
+    "e27-pool-after-below-floor-p50": {
+      "fmt": "%",
+      "label": "share of draws in which the chips left after a window at the pooled share fall below the floor's median estimate",
+      "note": "",
+      "unit": "",
+      "value": 0.0
+    },
+    "e27-pool-after-best-over-floor-bound": {
+      "fmt": ".1f",
+      "label": "untraced chips left at the most favourable reading of the best resolved case (ca-1995 at its lowest stock estimate), over the bound floor",
+      "note": "ca-1995's lowest stock estimate is below the count of distinct firearms its registry held by the end of 2003 (cfc2003report), a count that includes guns acquired in 2003",
+      "unit": "",
+      "value": 1.3872921003090934
+    },
+    "e27-pool-after-best-over-floor-p50": {
+      "fmt": ".2f",
+      "label": "the same, over the floor's median estimate: below 1, so this one reading would resolve the median floor",
+      "note": "ca-1995's lowest stock estimate is below the count of distinct firearms its registry held by the end of 2003 (cfc2003report), a count that includes guns acquired in 2003",
+      "unit": "",
+      "value": 0.3888031971785035
+    },
+    "e27-pool-after-hi": {
+      "fmt": ",.0f",
+      "label": "the same, 95th percentile",
+      "note": "",
+      "unit": "chips",
+      "value": 914202.0859715401
+    },
+    "e27-pool-after-lo": {
+      "fmt": ",.0f",
+      "label": "the same, 5th percentile",
+      "note": "",
+      "unit": "chips",
+      "value": 486132.96930551255
+    },
+    "e27-pool-after-median": {
+      "fmt": ",.0f",
+      "label": "untraced chips left after a window at the pooled recovery share; the pool is an assumed order of magnitude",
+      "note": "",
+      "unit": "chips",
+      "value": 767499.0179006906
+    },
+    "e27-pool-after-over-floor-1e24-bound": {
+      "fmt": ",.0f",
+      "label": "the same chips left over the bound floor of a 1e24 FLOP run at a pause's run length",
+      "note": "",
+      "unit": "",
+      "value": 95864.4500949046
+    },
+    "e27-pool-after-over-floor-bound": {
+      "fmt": ",.0f",
+      "label": "untraced chips left after a window at the pooled share, over the bound floor of a 1e26 FLOP run at a pause's run length (below 1 would mean chip accounting resolves it)",
+      "note": "",
+      "unit": "",
+      "value": 958.644500949046
+    },
+    "e27-pool-after-over-floor-bound-hi": {
+      "fmt": ",.0f",
+      "label": "the same ratio, 95th percentile of the pooled share",
+      "note": "",
+      "unit": "",
+      "value": 1141.8839399559515
+    },
+    "e27-pool-after-over-floor-bound-lo": {
+      "fmt": ",.0f",
+      "label": "the same ratio, 5th percentile of the pooled share",
+      "note": "",
+      "unit": "",
+      "value": 607.2042919735203
+    },
+    "e27-pool-after-over-floor-p50": {
+      "fmt": ",.0f",
+      "label": "the same chips left over the floor's median estimate instead of the bound",
+      "note": "",
+      "unit": "",
+      "value": 268.6702006329711
+    },
+    "e27-reach-bound-cases": {
+      "fmt": ",.0f",
+      "label": "recovery cases whose sourced range reaches the share the bound floor needs (only where the stock estimate is at or below the count)",
+      "note": "",
+      "unit": "cases",
+      "value": 1.0
+    },
+    "e27-reach-p50-cases": {
+      "fmt": ",.0f",
+      "label": "recovery cases whose sourced range reaches the share the floor's median estimate needs",
+      "note": "",
+      "unit": "cases",
+      "value": 2.0
+    },
+    "e27-records-best-over-need": {
+      "fmt": ",.0f",
+      "label": "best records residual in the table over the share registration at birth may leave out (chips sold in 2024 and 2025, bound floor)",
+      "note": "",
+      "unit": "",
+      "value": 86.51447258743174
+    },
+    "e27-records-bulk-min": {
+      "fmt": ".2%",
+      "label": "smallest share unaccounted for in a national fissile-material balance (us-heu-1996)",
+      "note": "",
+      "unit": "",
+      "value": 0.0037019898195279964
+    },
+    "e27-records-cases": {
+      "fmt": ",.0f",
+      "label": "records cases: a stock recorded from the start, and what its records leave unaccounted for",
+      "note": "",
+      "unit": "cases",
+      "value": 10.0
+    },
+    "e27-records-discrete-min": {
+      "fmt": ".2%",
+      "label": "smallest share unaccounted for among discrete items recorded from issue (af-nvd-2008, night vision devices)",
+      "note": "",
+      "unit": "",
+      "value": 0.004149377593360996
+    },
+    "e27-records-discrete-min-hi": {
+      "fmt": ".2%",
+      "label": "the same share, Clopper-Pearson 90% interval, high end",
+      "note": "",
+      "unit": "",
+      "value": 0.007028099108427326
+    },
+    "e27-records-discrete-min-lo": {
+      "fmt": ".2%",
+      "label": "the same share, Clopper-Pearson 90% interval, low end",
+      "note": "",
+      "unit": "",
+      "value": 0.002252877896587696
+    },
+    "e27-records-residual-median": {
+      "fmt": ".1%",
+      "label": "median share left unaccounted for, stocks recorded from the start (discrete items and bulk material)",
+      "note": "",
+      "unit": "",
+      "value": 0.012788556816942073
+    },
+    "e27-records-residual-min": {
+      "fmt": ".2%",
+      "label": "smallest share left unaccounted for by records kept from the start (us-heu-1996)",
+      "note": "",
+      "unit": "",
+      "value": 0.0037019898195279964
+    },
+    "e27-recovery-best-hi": {
+      "fmt": ".2%",
+      "label": "the highest share any reading allows in a recovery case whose stock is resolved: ca-1995 at its lowest stock estimate",
+      "note": "ca-1995's lowest stock estimate is below the count of distinct firearms its registry held by the end of 2003 (cfc2003report), a count that includes guns acquired in 2003",
+      "unit": "",
+      "value": 0.9988893220338984
+    },
+    "e27-recovery-case-max": {
+      "fmt": "%",
+      "label": "highest recovery case's share (geometric middle of its sourced range)",
+      "note": "",
+      "unit": "",
+      "value": 0.8632365707015348
+    },
+    "e27-recovery-case-min": {
+      "fmt": "%",
+      "label": "lowest recovery case's share (geometric middle of its sourced range)",
+      "note": "",
+      "unit": "",
+      "value": 0.03191614290336645
+    },
+    "e27-recovery-cases": {
+      "fmt": ",.0f",
+      "label": "recovery cases: a stock held by many, largely off any register, brought under accounting by surrender or registration",
+      "note": "",
+      "unit": "cases",
+      "value": 13.0
+    },
+    "e27-recovery-closest-hi": {
+      "fmt": "%",
+      "label": "the highest share any reading allows in the recovery cases flagged closest to chips (small, valuable, dual-use)",
+      "note": "",
+      "unit": "",
+      "value": 0.625
+    },
+    "e27-recovery-median": {
+      "fmt": "%",
+      "label": "median share of the stock brought under accounting across the recovery cases, each case drawn across its sourced stock estimates, cases resampled",
+      "note": "",
+      "unit": "",
+      "value": 0.23250098209930942
+    },
+    "e27-recovery-median-hi": {
+      "fmt": "%",
+      "label": "the same pooled share, 95th percentile",
+      "note": "",
+      "unit": "",
+      "value": 0.5138670306944872
+    },
+    "e27-recovery-median-lo": {
+      "fmt": "%",
+      "label": "the same pooled share, 5th percentile",
+      "note": "",
+      "unit": "",
+      "value": 0.08579791402845988
+    },
+    "e27-recovery-strong-median": {
+      "fmt": "%",
+      "label": "the same pooled share, the cases flagged weak left out",
+      "note": "",
+      "unit": "",
+      "value": 0.4568866071540113
+    },
+    "e27-recovery-strong-median-hi": {
+      "fmt": "%",
+      "label": "the same, 95th percentile",
+      "note": "",
+      "unit": "",
+      "value": 0.81099
+    },
+    "e27-recovery-strong-median-lo": {
+      "fmt": "%",
+      "label": "the same, 5th percentile",
+      "note": "",
+      "unit": "",
+      "value": 0.03916823367760586
+    },
+    "e27-recovery-unresolved": {
+      "fmt": ",.0f",
+      "label": "recovery cases whose lowest stock estimate is at or below the count, so the sources cannot tell a closed stock from an open one",
+      "note": "",
+      "unit": "cases",
+      "value": 1.0
+    },
+    "e27-recovery-untraced-median": {
+      "fmt": "%",
+      "label": "the same pooled share over the recovery cases whose stock was off any register, or only partly on one, beforehand: the untraced pool's analogue",
+      "note": "",
+      "unit": "",
+      "value": 0.19349143352053338
+    },
+    "e27-recovery-untraced-median-hi": {
+      "fmt": "%",
+      "label": "the same, 95th percentile",
+      "note": "",
+      "unit": "",
+      "value": 0.4134804342859603
+    },
+    "e27-recovery-untraced-median-lo": {
+      "fmt": "%",
+      "label": "the same, 5th percentile",
+      "note": "",
+      "unit": "",
+      "value": 0.0791121818350396
+    },
+    "e27-residual-af-gao-2009": {
+      "fmt": ".2%",
+      "label": "af-gao-2009: share left unaccounted for by its records",
+      "note": "",
+      "unit": "",
+      "value": 0.359504132231405
+    },
+    "e27-residual-af-nvd-2008": {
+      "fmt": ".2%",
+      "label": "af-nvd-2008: share left unaccounted for by its records",
+      "note": "",
+      "unit": "",
+      "value": 0.004149377593360996
+    },
+    "e27-residual-au-act-1997": {
+      "fmt": ".2%",
+      "label": "au-act-1997: share left unaccounted for by its records",
+      "note": "",
+      "unit": "",
+      "value": 0.037894736842105266
+    },
+    "e27-residual-iq-gao-2007": {
+      "fmt": ".2%",
+      "label": "iq-gao-2007: share left unaccounted for by its records",
+      "note": "",
+      "unit": "",
+      "value": 0.5352112676056338
+    },
+    "e27-residual-jp-tokai-2003": {
+      "fmt": ".2%",
+      "label": "jp-tokai-2003: share left unaccounted for by its records",
+      "note": "",
+      "unit": "",
+      "value": 0.008314543404735062
+    },
+    "e27-residual-nz-e-2019": {
+      "fmt": ".2%",
+      "label": "nz-e-2019: share left unaccounted for by its records",
+      "note": "",
+      "unit": "",
+      "value": 0.05433264613952251
+    },
+    "e27-residual-uk-heu-2002": {
+      "fmt": ".2%",
+      "label": "uk-heu-2002: share left unaccounted for by its records",
+      "note": "",
+      "unit": "",
+      "value": 0.00834597875569044
+    },
+    "e27-residual-uk-pu-1999": {
+      "fmt": ".2%",
+      "label": "uk-pu-1999: share left unaccounted for by its records",
+      "note": "",
+      "unit": "",
+      "value": 0.017231134878193704
+    },
+    "e27-residual-us-heu-1996": {
+      "fmt": ".2%",
+      "label": "us-heu-1996: share left unaccounted for by its records",
+      "note": "",
+      "unit": "",
+      "value": 0.0037019898195279964
+    },
+    "e27-residual-us-pu-2009": {
+      "fmt": ".2%",
+      "label": "us-pu-2009: share left unaccounted for by its records",
+      "note": "",
+      "unit": "",
+      "value": 0.021486123545210383
+    },
+    "e27-share-af-stinger-1990-hi": {
+      "fmt": ".1%",
+      "label": "af-stinger-1990: share brought under accounting, highest the sourced readings allow",
+      "note": "",
+      "unit": "",
+      "value": 0.16666666666666666
+    },
+    "e27-share-af-stinger-1990-lo": {
+      "fmt": ".1%",
+      "label": "af-stinger-1990: share brought under accounting, lowest the sourced readings allow",
+      "note": "",
+      "unit": "",
+      "value": 0.09090909090909091
+    },
+    "e27-share-ar-2007-hi": {
+      "fmt": ".1%",
+      "label": "ar-2007: share brought under accounting, highest the sourced readings allow",
+      "note": "",
+      "unit": "",
+      "value": 0.07
+    },
+    "e27-share-ar-2007-lo": {
+      "fmt": ".1%",
+      "label": "ar-2007: share brought under accounting, lowest the sourced readings allow",
+      "note": "",
+      "unit": "",
+      "value": 0.02694025
+    },
+    "e27-share-au-1996-hi": {
+      "fmt": ".1%",
+      "label": "au-1996: share brought under accounting, highest the sourced readings allow",
+      "note": "",
+      "unit": "",
+      "value": 0.9
+    },
+    "e27-share-au-1996-lo": {
+      "fmt": ".1%",
+      "label": "au-1996: share brought under accounting, lowest the sourced readings allow",
+      "note": "",
+      "unit": "",
+      "value": 0.4266666666666667
+    },
+    "e27-share-br-2004-hi": {
+      "fmt": ".1%",
+      "label": "br-2004: share brought under accounting, highest the sourced readings allow",
+      "note": "",
+      "unit": "",
+      "value": 0.03191614290336645
+    },
+    "e27-share-br-2004-lo": {
+      "fmt": ".1%",
+      "label": "br-2004: share brought under accounting, lowest the sourced readings allow",
+      "note": "",
+      "unit": "",
+      "value": 0.03191614290336645
+    },
+    "e27-share-ca-1995-hi": {
+      "fmt": ".1%",
+      "label": "ca-1995: share brought under accounting, highest the sourced readings allow",
+      "note": "",
+      "unit": "",
+      "value": 0.9988893220338984
+    },
+    "e27-share-ca-1995-lo": {
+      "fmt": ".1%",
+      "label": "ca-1995: share brought under accounting, lowest the sourced readings allow",
+      "note": "",
+      "unit": "",
+      "value": 0.7460059493670886
+    },
+    "e27-share-ca-2020-hi": {
+      "fmt": ".1%",
+      "label": "ca-2020: share brought under accounting, highest the sourced readings allow",
+      "note": "",
+      "unit": "",
+      "value": 0.4533333333333333
+    },
+    "e27-share-ca-2020-lo": {
+      "fmt": ".1%",
+      "label": "ca-2020: share brought under accounting, lowest the sourced readings allow",
+      "note": "",
+      "unit": "",
+      "value": 0.13127413127413126
+    },
+    "e27-share-id-tax-2016-hi": {
+      "fmt": ".1%",
+      "label": "id-tax-2016: share brought under accounting, highest the sourced readings allow",
+      "note": "",
+      "unit": "",
+      "value": 0.309836
+    },
+    "e27-share-id-tax-2016-lo": {
+      "fmt": ".1%",
+      "label": "id-tax-2016: share brought under accounting, lowest the sourced readings allow",
+      "note": "",
+      "unit": "",
+      "value": 0.309836
+    },
+    "e27-share-iq-1991-biological-hi": {
+      "fmt": ".1%",
+      "label": "iq-1991-biological: share declared, highest the sourced readings allow",
+      "note": "",
+      "unit": "",
+      "value": 0.5
+    },
+    "e27-share-iq-1991-biological-lo": {
+      "fmt": ".1%",
+      "label": "iq-1991-biological: share declared, lowest the sourced readings allow",
+      "note": "",
+      "unit": "",
+      "value": 0.06666666666666667
+    },
+    "e27-share-iq-1991-chemical-hi": {
+      "fmt": ".1%",
+      "label": "iq-1991-chemical: share declared, highest the sourced readings allow",
+      "note": "",
+      "unit": "",
+      "value": 0.6929203539823009
+    },
+    "e27-share-iq-1991-chemical-lo": {
+      "fmt": ".1%",
+      "label": "iq-1991-chemical: share declared, lowest the sourced readings allow",
+      "note": "",
+      "unit": "",
+      "value": 0.6929203539823009
+    },
+    "e27-share-kp-2008-hi": {
+      "fmt": ".1%",
+      "label": "kp-2008: share declared, highest the sourced readings allow (a stock estimate at or below the count)",
+      "note": "",
+      "unit": "",
+      "value": 1.0
+    },
+    "e27-share-kp-2008-lo": {
+      "fmt": ".1%",
+      "label": "kp-2008: share declared, lowest the sourced readings allow",
+      "note": "",
+      "unit": "",
+      "value": 0.5133333333333333
+    },
+    "e27-share-ly-2004-hi": {
+      "fmt": ".1%",
+      "label": "ly-2004: share declared, highest the sourced readings allow",
+      "note": "",
+      "unit": "",
+      "value": 0.9349593495934959
+    },
+    "e27-share-ly-2004-lo": {
+      "fmt": ".1%",
+      "label": "ly-2004: share declared, lowest the sourced readings allow",
+      "note": "",
+      "unit": "",
+      "value": 0.9349593495934959
+    },
+    "e27-share-ly-manpads-2011-hi": {
+      "fmt": ".1%",
+      "label": "ly-manpads-2011: share brought under accounting, highest the sourced readings allow",
+      "note": "",
+      "unit": "",
+      "value": 0.625
+    },
+    "e27-share-ly-manpads-2011-lo": {
+      "fmt": ".1%",
+      "label": "ly-manpads-2011: share brought under accounting, lowest the sourced readings allow",
+      "note": "",
+      "unit": "",
+      "value": 0.25
+    },
+    "e27-share-nz-2019-hi": {
+      "fmt": ".1%",
+      "label": "nz-2019: share brought under accounting, highest the sourced readings allow (a stock estimate at or below the count)",
+      "note": "",
+      "unit": "",
+      "value": 1.0
+    },
+    "e27-share-nz-2019-lo": {
+      "fmt": ".1%",
+      "label": "nz-2019: share brought under accounting, lowest the sourced readings allow",
+      "note": "",
+      "unit": "",
+      "value": 0.25555
+    },
+    "e27-share-sy-2013-hi": {
+      "fmt": ".1%",
+      "label": "sy-2013: share declared, highest the sourced readings allow",
+      "note": "",
+      "unit": "",
+      "value": 0.8666666666666667
+    },
+    "e27-share-sy-2013-lo": {
+      "fmt": ".1%",
+      "label": "sy-2013: share declared, lowest the sourced readings allow",
+      "note": "",
+      "unit": "",
+      "value": 0.20634920634920634
+    },
+    "e27-share-uk-1997-hi": {
+      "fmt": ".1%",
+      "label": "uk-1997: share brought under accounting, highest the sourced readings allow",
+      "note": "",
+      "unit": "",
+      "value": 0.81099
+    },
+    "e27-share-uk-1997-lo": {
+      "fmt": ".1%",
+      "label": "uk-1997: share brought under accounting, lowest the sourced readings allow",
+      "note": "",
+      "unit": "",
+      "value": 0.81099
+    },
+    "e27-share-us-ca-1989-hi": {
+      "fmt": ".1%",
+      "label": "us-ca-1989: share brought under accounting, highest the sourced readings allow",
+      "note": "",
+      "unit": "",
+      "value": 0.1
+    },
+    "e27-share-us-ca-1989-lo": {
+      "fmt": ".1%",
+      "label": "us-ca-1989: share brought under accounting, lowest the sourced readings allow",
+      "note": "",
+      "unit": "",
+      "value": 0.06666666666666667
+    },
+    "e27-share-us-ct-2013-hi": {
+      "fmt": ".1%",
+      "label": "us-ct-2013: share brought under accounting, highest the sourced readings allow",
+      "note": "",
+      "unit": "",
+      "value": 0.15
+    },
+    "e27-share-us-ct-2013-lo": {
+      "fmt": ".1%",
+      "label": "us-ct-2013: share brought under accounting, lowest the sourced readings allow",
+      "note": "",
+      "unit": "",
+      "value": 0.15
+    },
+    "e27-share-us-ny-2013-hi": {
+      "fmt": ".1%",
+      "label": "us-ny-2013: share brought under accounting, highest the sourced readings allow",
+      "note": "",
+      "unit": "",
+      "value": 0.05560625
+    },
+    "e27-share-us-ny-2013-lo": {
+      "fmt": ".1%",
+      "label": "us-ny-2013: share brought under accounting, lowest the sourced readings allow",
+      "note": "",
+      "unit": "",
+      "value": 0.044485
+    },
+    "e27-share-za-1991-hi": {
+      "fmt": ".1%",
+      "label": "za-1991: share declared, highest the sourced readings allow",
+      "note": "",
+      "unit": "",
+      "value": 0.8906832298136647
+    },
+    "e27-share-za-1991-lo": {
+      "fmt": ".1%",
+      "label": "za-1991: share declared, lowest the sourced readings allow",
+      "note": "",
+      "unit": "",
+      "value": 0.8523206751054853
+    },
+    "e27-state-cases": {
+      "fmt": ",.0f",
+      "label": "state cases: one party declaring its own stock",
+      "note": "",
+      "unit": "cases",
+      "value": 8.0
+    },
+    "e27-state-gap-after-regime-change": {
+      "fmt": ",.0f",
+      "label": "of those, found only after the government that made the declaration had fallen",
+      "note": "",
+      "unit": "cases",
+      "value": 2.0
+    },
+    "e27-state-gap-found": {
+      "fmt": ",.0f",
+      "label": "state declarations later found incomplete",
+      "note": "",
+      "unit": "cases",
+      "value": 6.0
+    },
+    "e27-state-gap-years-median": {
+      "fmt": ".1f",
+      "label": "median years from a state's declaration to the finding that it was incomplete, among those found",
+      "note": "",
+      "unit": "years",
+      "value": 7.2498288843258045
+    },
+    "e27-state-share-max": {
+      "fmt": ".1%",
+      "label": "highest share declared in a state case whose stock is resolved (ly-2004)",
+      "note": "",
+      "unit": "",
+      "value": 0.9349593495934959
+    },
+    "e27-state-share-median": {
+      "fmt": "%",
+      "label": "median share declared across the state cases with a share (geometric middle of each range)",
+      "note": "",
+      "unit": "",
+      "value": 0.7046965979945617
+    },
+    "e27-state-smuggled-after-over-floor-bound": {
+      "fmt": ",.0f",
+      "label": "compute smuggled into one country, declared at the best state share in the table, the undeclared part over the bound floor",
+      "note": "",
+      "unit": "",
+      "value": 53.61774785560977
+    },
+    "e27-stock-spread-max": {
+      "fmt": ".1f",
+      "label": "the largest such ratio",
+      "note": "",
+      "unit": "",
+      "value": 3.913128546272745
+    },
+    "e27-stock-spread-median": {
+      "fmt": ".1f",
+      "label": "median, over the recovery cases with a range, of the highest share the sources allow over the lowest: how roughly the stock was known",
+      "note": "",
+      "unit": "",
+      "value": 2.109375
+    },
+    "e27-weak-cases": {
+      "fmt": ",.0f",
+      "label": "recovery cases flagged weak (the stock only from industry, advocacy or press, or the count and the stock in different units)",
+      "note": "",
+      "unit": "cases",
+      "value": 6.0
+    },
+    "e27-window-months-max": {
+      "fmt": ".0f",
+      "label": "longest such window",
+      "note": "",
+      "unit": "months",
+      "value": 48.558521560574945
+    },
+    "e27-window-months-median": {
+      "fmt": ".0f",
+      "label": "median length of the declaration or surrender window, recovery cases with both dates",
+      "note": "",
+      "unit": "months",
+      "value": 10.464065708418891
+    },
+    "e27-window-months-min": {
+      "fmt": ".1f",
+      "label": "shortest such window",
+      "note": "",
+      "unit": "months",
+      "value": 2.3326488706365502
+    }
+  },
+  "script": "tools/exp/e27_pool_closure.py",
+  "seed": 20261128
+}

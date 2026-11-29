@@ -855,9 +855,18 @@ on the cap: the leak time must exceed m T_r.
 
 The expression assumes, without evidence, that effective compute is one scalar: that an OOM gained
 by post-training, by inference or by algorithms is worth the same OOM of training compute, so that
-the terms subtract from one headroom and one line in compute serves every path. Nothing here
-measures that, and the exchange rates of A2 vary by technique and by verifier. If the routes are
-not interchangeable, the headroom and the line have to be stated per route.
+the terms subtract from one headroom and one line in compute serves every path. This chapter's own
+evidence runs against it. In A2 the exchange rate differs by technique, from
+[1.18 OOM](numbers.md#comp-hex-exchange-oom) of inference per OOM of training on Hex to
+[2.0 OOM](numbers.md#comp-exchange-cheapver) with a cheap verifier, scaling the policy saves no
+training, each trade stops at a span, and test-time compute and pretraining are "not 1-to-1
+exchangeable" [@snell2024testtime]. Post-training is worth a multiple of its compute
+[@davidson2023enhancements], and distillation is worth what the teacher is, not what the student's
+FLOP are [@deepseek2025r1]. If the routes are not interchangeable, the headroom is not one number:
+the cap and the line have to be stated per route, or as a region in training, post-training and
+inference per task that each route moves through at its own rate, and J and S_v no longer subtract
+from one H. D3 states the same assumption for C*
+([D3](01-anatomy.md#d3-breakout-time)), and E10, which would measure the rates, has not run.
 
 ### What the numbers say
 

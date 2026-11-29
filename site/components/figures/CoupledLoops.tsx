@@ -26,46 +26,60 @@ export function CoupledLoops({ cite }: { cite: { href: string; label: string }[]
   const label = `Five improvement loops, ${LOOPS.join(", ")}, drawn as rings with light running round them and links carrying what each feeds the others. ${head} ${body}`;
   return (
     <figure className={`figure loops3d ${together ? "is-sub" : "is-critical"}`}>
-      <div className="figure-controls">
-        <label htmlFor={gid}>
-          Each loop&apos;s own gain <var>g</var>
-        </label>
-        <input
-          id={gid}
-          type="range"
-          min={0.3}
-          max={1.1}
-          step={0.01}
-          value={g}
-          onChange={(e) => setG(Number(e.target.value))}
-          aria-valuetext={`g = ${g.toFixed(2)}`}
-        />
-        <output htmlFor={gid} className="mono">
-          {g.toFixed(2)}
-        </output>
+      <div className="loops3d-grid">
+        <div className="loops3d-side">
+          <div className="figure-controls">
+            <label htmlFor={gid}>
+              Each loop&apos;s own gain <var>g</var>
+            </label>
+            <output htmlFor={gid} className="mono">
+              {g.toFixed(2)}
+            </output>
+            <input
+              id={gid}
+              type="range"
+              min={0.3}
+              max={1.1}
+              step={0.01}
+              value={g}
+              onChange={(e) => setG(Number(e.target.value))}
+              aria-valuetext={`g = ${g.toFixed(2)}`}
+            />
+          </div>
+          <div className="figure-controls">
+            <label htmlFor={cid}>
+              Coupling <var>c</var>
+            </label>
+            <output htmlFor={cid} className="mono">
+              {c.toFixed(3)}
+            </output>
+            <input
+              id={cid}
+              type="range"
+              min={0}
+              max={0.2}
+              step={0.005}
+              value={c}
+              onChange={(e) => setC(Number(e.target.value))}
+              aria-valuetext={`c = ${c.toFixed(3)}`}
+            />
+          </div>
+          <p className="loops3d-sum" aria-live="polite">
+            <span className="loops3d-sum-label">Combined gain, g + {N - 1}c</span>
+            <span className="loops3d-sum-value mono">{radius.toFixed(2)}</span>
+            <span className="loops3d-sum-state">
+              {together ? "below 1: subcritical" : "1 or more: supercritical"}
+            </span>
+          </p>
+        </div>
+        <Stage scene="loops" param={g} param2={c} label={label} className="stage-loops">
+          {LOOPS.map((name, i) => (
+            <span key={name} className="stage-label" data-anchor={i} aria-hidden="true">
+              {name}
+            </span>
+          ))}
+        </Stage>
       </div>
-      <div className="figure-controls">
-        <label htmlFor={cid}>
-          Coupling <var>c</var>
-        </label>
-        <input
-          id={cid}
-          type="range"
-          min={0}
-          max={0.2}
-          step={0.005}
-          value={c}
-          onChange={(e) => setC(Number(e.target.value))}
-          aria-valuetext={`c = ${c.toFixed(3)}`}
-        />
-        <output htmlFor={cid} className="mono">
-          {c.toFixed(3)}
-        </output>
-      </div>
-      <Stage scene="loops" param={g} param2={c} label={label} className="stage-loops" />
-      <p className="loop-names">
-        Clockwise from the top: {LOOPS.join(", ")}. The glow in the middle is the capability gained.
-      </p>
       <figcaption>
         <strong className="state">{head}</strong> {body}{" "}
         <span className="muted">

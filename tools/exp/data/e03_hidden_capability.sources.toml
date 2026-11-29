@@ -1,0 +1,20 @@
+# Sources E3 (tools/exp/e03_hidden_capability.py) reads that no note or chapter had listed: the
+# open-weight models of the CPU pilot, each opened (model card, licence and file listing at the
+# pinned revision) by the experiment's builder on 2026-11-28. tools/sources_from_notes.py merges
+# them into research/sources.toml.
+
+[source.qwen2024qwen25halfb]
+type = "code"
+title = "Qwen/Qwen2.5-0.5B-Instruct (model weights, Apache-2.0), revision 7ae557604adf67be50417f59c2c2f167def9a775"
+authors = "Qwen Team, Alibaba Cloud"
+year = 2024
+url = "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct"
+opened = "2026-11-28"
+
+[source.hf2024smollm2135m]
+type = "code"
+title = "HuggingFaceTB/SmolLM2-135M-Instruct (model weights, Apache-2.0), revision 12fd25f77366fa6b3b4b768ec3050bf629380bac"
+authors = "Hugging Face (HuggingFaceTB)"
+year = 2024
+url = "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct"
+opened = "2026-11-28"

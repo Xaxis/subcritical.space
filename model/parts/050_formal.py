@@ -6,8 +6,9 @@ run under a pause recomputed as a bound, at full utilisation and at the FP8 peak
 in production training), with the same floor for a run held to BF16 and the untraced stock against
 the bound (C8); the largest closure at which the software loop's own corrected upper gain stays
 below 1 (C6); and how far a line computed at launch speed must rise when a run absorbs algorithmic
-drift while it runs (C1). No inputs of its own: every number is derived from other parts' inputs and
-results. Every id starts with formal-.
+drift while it runs, and how many attempts defeat the line when halts leave progress intact (C1). No
+inputs of its own: every number is derived from other parts' inputs and results. Every id starts
+with formal-.
 """
 
 from __future__ import annotations
@@ -112,6 +113,21 @@ def build(L, here) -> None:
         "(e^(a x) - 1) / (a x), a = ln(phys-algo-growth-high), x = prot-margin * (org-dprk-months + prot-licence-months) / 12",
         fmt=".1f",
         label="the same factor at the high end of the ledger's algorithmic drift interval",
+        defined_in=here(),
+    )
+
+    # C1: attempts when a halt leaves progress intact (Proposition 1.11(a)). Each attempt runs at
+    # least the response time past its finding, so a party on the margin-m line succeeds with
+    # certainty by attempt ceil(m T_r / T_resp_min). Illustration: every halt takes one licence period.
+    L.derive(
+        "formal-attempts-progress-kept",
+        lambda q: math.ceil(
+            q["prot-margin"] * (q["org-dprk-months"] + q["prot-licence-months"]) / q["prot-licence-months"] - 1e-9
+        ),
+        "ceil(prot-margin * (org-dprk-months + prot-licence-months) / prot-licence-months)",
+        unit="attempts",
+        fmt=",.0f",
+        label="attempts by which a party on the margin-2 line succeeds with certainty if halts leave its progress intact and each halt takes one licence period (Proposition 1.11(a))",
         defined_in=here(),
     )
 

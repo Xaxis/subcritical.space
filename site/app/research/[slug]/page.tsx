@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Markdown } from "@/components/Markdown";
 import { Page } from "@/components/Page";
 import { researchDocs } from "@/lib/docs";
+import { groupOf, inOrder, shortTitle, summary, where } from "@/lib/outline";
 import { repoLink } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -19,25 +20,37 @@ export async function generateMetadata({
   if (!doc) return {};
   return {
     title: doc.title,
-    description: doc.lead.replace(/[*_`[\]]|\([^)]*\)/g, "").slice(0, 200),
+    description: summary(doc),
     alternates: { canonical: `/research/${slug}` },
   };
 }
 
 export default async function ResearchDoc({ params }: PageProps<"/research/[slug]">) {
   const { slug } = await params;
-  const doc = researchDocs().find((d) => d.slug === slug);
+  const docs = researchDocs();
+  const doc = docs.find((d) => d.slug === slug);
   if (!doc) notFound();
+  const order = inOrder(docs);
+  const at = order.indexOf(doc);
+  const link = (d: (typeof docs)[number] | undefined) =>
+    d && { href: `/research/${d.slug}`, title: shortTitle(d.title), where: where(d, docs) };
+  const group = groupOf(doc.file);
   return (
     <Page
       current="/research"
-      eyebrow="Research"
+      crumbs={[
+        { href: "/research", label: "Research" },
+        ...(group ? [{ href: `/research#${group.id}`, label: where(doc, docs) }] : []),
+      ]}
+      prev={link(order[at - 1])}
+      next={link(order[at + 1])}
       title={doc.title}
-      lead={doc.lead ? <Markdown md={doc.lead} /> : undefined}
+      lead={<p>{summary(doc)}</p>}
       toc={doc.headings}
     >
+      {/* The file's own opening, kept as written, starts the chapter under the reader's lede. */}
       <article className="prose">
-        <Markdown md={doc.body} />
+        <Markdown md={doc.lead ? `${doc.lead}\n\n${doc.body}` : doc.body} />
       </article>
       <p className="file">
         Source:{" "}

@@ -21,13 +21,13 @@ not shown calibrated, that overshoots at the top. The line's capability axis is 
 ## A2. The exchange rate between training and inference compute
 
 The exchange rate is the OOM of inference replacing one OOM of training at fixed capability; the span
-is where that holds. Both depend on technique and verifier cost, and both are prior work
+is where that holds. Both depend on technique and verifier cost and are prior work
 [@jones2021boardgames; @villalobos2023tradeoff; @snell2024testtime], as is the leak of a training cap
 through inference [@ord2025inferencegov; @ord2025govaireport]. A cheap verifier trades
 [3 OOM](../research/numbers.md#comp-span-cheapver-train) of training for
 [6 OOM](../research/numbers.md#comp-span-cheapver-inf) of inference, extrapolated with low confidence
 [@villalobos2023tradeoff]; distillation beats RL on the same base [@deepseek2025r1]. Every measured
-rate costs more inference than it saves, visible on registered chips but not on consumer GPUs running
+rate costs more inference than it saves, visible on registered chips, not on consumer GPUs running
 distributed RL [@primeintellect2025intellect2]. Stacking is unmeasured.
 
 ## A3. Algorithmic progress
@@ -72,16 +72,20 @@ structure. Our search found no measure of transfer to threshold.
 A capped party has headroom h, in OOM, to the agreed level C*. Post-training jumps J of
 [0.7 OOM](../research/numbers.md#comp-oneoff-lo-oom) to
 [1.3 OOM](../research/numbers.md#comp-oneoff-hi-oom) [@davidson2023enhancements]; inference adds a
-span S_v, largest with a cheap verifier; algorithms drift at a yearly gain gamma; distillation enters
-at the teacher's level plus an uplift, since a student can exceed its teacher [@furlanello2018born;
-@burns2023weak]. The leak time, t = max(0, (h - J - S_v) / log10 gamma), is breakout time (D3) at
+span S_v; algorithms drift at a yearly gain gamma; distillation enters at the teacher's level plus
+an uplift, since a student can exceed its teacher [@furlanello2018born; @burns2023weak].
+The leak time, t = max(0, (h - J - S_v) / log10 gamma), is breakout time (D3) at
 fixed compute, a combination of prior work: fleet accounting [@fithian2026hardwired], a breakout
 clock [@gan2026clock], additive accounting of the routes [@pistillo2025loopholes], the verifier span
-[@villalobos2023tradeoff] and scale dependence [@gundlach2025origin]. It assumes, without evidence,
-that an OOM from any route equals one of training; if not, headroom and line go per route. It
-inherits all the uncertainty of C*, a convention with no error bound: one OOM of C* moves it by
-[2.3 years](../research/numbers.md#comp-years-per-oom-ho), more than the illustrative line of
-[2.0 years](../research/numbers.md#prot-line-declared).
+[@villalobos2023tradeoff] and scale dependence [@gundlach2025origin]. It assumes that effective compute
+is one scalar, an OOM from any route worth one of training, and the evidence, A2's included, runs
+against it: test-time and pretraining compute are "not 1-to-1 exchangeable" [@snell2024testtime],
+post-training is worth a multiple of its FLOP [@davidson2023enhancements] and distillation the
+teacher's level [@deepseek2025r1]. If the routes differ, J and S_v no longer subtract from one
+headroom: cap and line go per route, or as a region each route crosses at its own rate, which E10
+would measure. The leak time also inherits all the uncertainty of C*, a convention with no error
+bound: one OOM of C* moves it by [2.3 years](../research/numbers.md#comp-years-per-oom-ho), more than
+the illustrative line of [2.0 years](../research/numbers.md#prot-line-declared).
 
 At [3 OOM](../research/numbers.md#comp-example-headroom-oom) of headroom without a cheap verifier, E18
 puts the leak time at [2.2 years](../research/numbers.md#e18-leak-part1-lo) to
@@ -99,7 +103,8 @@ at zero headroom, a delay the expression lacks.
 
 ## What this perspective gives the line
 
-Compute held, inference and RL rollouts included, is what a chip count meters, and it absorbs the
-inference leak. Drift, post-training and distillation, invisible to it (E5 misses distillation
+A chip count meters compute held, inference and RL rollouts included, absorbing the inference
+leak. Drift, post-training and distillation, invisible to it (E5 misses distillation
 with certainty; undeclared efficiency is unsized), show only in capability at declared checkpoints,
-or are gated at teacher outputs. With the rate unidentified and the leak in jumps, headroom is a design choice until E10 and E15 report.
+or are gated at teacher outputs. With the rate unidentified and the leak in jumps, headroom is a
+design choice until E10 and E15 report.

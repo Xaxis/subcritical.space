@@ -7,10 +7,12 @@ const repoRoot = path.join(import.meta.dirname, "..");
 
 // Every page is static and the site takes no input, so the policy is strict about where things
 // load from. Next inlines its hydration data and the theme script, which a static page cannot give
-// a nonce, so scripts allow 'unsafe-inline' from this origin only.
+// a nonce, so scripts allow 'unsafe-inline' from this origin only. The site search (Pagefind) runs
+// its index as WebAssembly, so 'wasm-unsafe-eval' lets WebAssembly compile; it does not allow eval()
+// of JavaScript.
 const CSP = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self'",

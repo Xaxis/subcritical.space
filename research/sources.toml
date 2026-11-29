@@ -43,6 +43,15 @@ url = "https://www.armscontrol.org/act/2026-03/news/new-start-expires-us-urges-m
 opened = "2026-11-27"
 found_in = "research/notes/08-arms-control.md"
 
+[source.aca2008dprk]
+type = "news"
+title = "NK Delivers Plutonium Documentation (Arms Control Today, June 2008)"
+authors = "Arms Control Association"
+year = 2008
+url = "https://www.armscontrol.org/act/2008-06/nk-delivers-plutonium-documentation"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
 [source.aca2022dprkchron]
 type = "report"
 title = "Chronology of U.S.-North Korean Nuclear and Missile Diplomacy, 1985-2022"
@@ -69,6 +78,15 @@ year = 2023
 url = "https://www.armscontrol.org/factsheets/timeline-syrian-chemical-weapons-activity-2012-2022"
 opened = "2026-11-27"
 found_in = "tools/exp/data/e24_response_latency.sources.toml"
+
+[source.acic2016illicit]
+type = "report"
+title = "Illicit firearms in Australia"
+authors = "Australian Criminal Intelligence Commission"
+year = 2016
+url = "https://web.archive.org/web/20261112100537id_/https://www.acic.gov.au/sites/default/files/2020-08/illicit_firearms_in_australia.pdf"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
 
 [source.aghion2017ai]
 type = "report"
@@ -141,6 +159,15 @@ year = 2002
 url = "https://isis-online.org/isis-reports/detail/iraqs-programs-to-make-highly-enriched-uranium-and-plutonium-for-nuclear-we"
 opened = "2026-11-27"
 found_in = "research/notes/08-arms-control.md"
+
+[source.albright2015southafrica]
+type = "report"
+title = "Highly Enriched Uranium Inventories in South Africa: Status as of end of 2014"
+authors = "David Albright (Institute for Science and International Security)"
+year = 2015
+url = "https://mail.isis-online.org/uploads/isis-reports/documents/Highly_Enriched_Uranium_Inventories_in_South_Africa_November_2015.pdf"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
 
 [source.ali2019coalitions]
 type = "preprint"
@@ -226,6 +253,15 @@ url = "https://www.darioamodei.com/essay/machines-of-loving-grace"
 opened = "2026-11-27"
 found_in = "research/notes/05-cognition.md"
 
+[source.anao1997gunbuyback]
+type = "report"
+title = "The Gun Buy-Back Scheme (Audit Report No. 25, 1997-98)"
+authors = "Australian National Audit Office"
+year = 1997
+url = "https://web.archive.org/web/20250206215318id_/https://www.anao.gov.au/sites/default/files/anao_report_1997-98_25.pdf"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
 [source.ansari2026inferencegov]
 type = "preprint"
 title = "Beyond Training: A Feasibility Taxonomy for Inference-Time AI Governance"
@@ -280,6 +316,15 @@ year = 2025
 url = "https://assets.anthropic.com/m/12f214efcc2f457a/original/claude-sonnet-4-5-system-card.pdf"
 opened = "2026-11-27"
 found_in = "research/notes/10-gameable-evals.md"
+
+[source.anthropic2026distillation]
+type = "vendor"
+title = "Detecting and preventing distillation attacks"
+authors = "Anthropic"
+year = 2026
+url = "https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks"
+opened = "2026-11-28"
+found_in = "research/verification/c12-blind-grade-1.md"
 
 [source.anthropic2026pace]
 type = "vendor"
@@ -526,6 +571,24 @@ arxiv = "1607.07730"
 opened = "2026-11-27"
 found_in = "research/verification/l1-prior-art-c7-c12.md"
 
+[source.bcbs1996backtesting]
+type = "report"
+title = "Supervisory framework for the use of \"backtesting\" in conjunction with the internal models approach to market risk capital requirements"
+authors = "Basle Committee on Banking Supervision"
+year = 1996
+url = "https://www.bis.org/publ/bcbs22.pdf"
+opened = "2026-11-28"
+found_in = "research/verification/l1-searches-2.md"
+
+[source.bearman2026distillation]
+type = "report"
+title = "AI Distillation Attacks: The Case for Targeted Government Intervention"
+authors = "Theo Bearman (Institute for AI Policy and Strategy)"
+year = 2026
+url = "https://www.iaps.ai/research/ai-distillation-attacks-the-case-for-targeted-government-intervention"
+opened = "2026-11-28"
+found_in = "research/verification/l1-searches-2.md"
+
 [source.becker2025rct]
 type = "preprint"
 title = "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity"
@@ -543,6 +606,15 @@ year = 2003
 arxiv = "physics/0210005"
 opened = "2026-11-27"
 found_in = "research/notes/02-physics.md"
+
+[source.benson2026constantcompute]
+type = "essay"
+title = "Modeling a Constant-Compute Automated AI R&D Process"
+authors = "Satya Benson"
+year = 2026
+url = "https://www.lesswrong.com/posts/9Dn5wFGhwN3taHiTM/modeling-a-constant-compute-automated-ai-r-and-d-process"
+opened = "2026-11-28"
+found_in = "research/verification/l1-searches-2.md"
 
 [source.benton2024sabotage]
 type = "preprint"
@@ -772,6 +844,15 @@ opened = "2026-11-27"
 found_in = "research/notes/05-cognition.md, research/notes/01-definitions.md"
 aliases = ["bostrom1998long"]
 
+[source.bostrom2014fiveways]
+type = "essay"
+title = "Five ways the superintelligence revolution might happen"
+authors = "Nick Bostrom"
+year = 2014
+url = "https://theconversation.com/five-ways-the-superintelligence-revolution-might-happen-32124"
+opened = "2026-11-28"
+found_in = "research/verification/l1-searches-2.md"
+
 [source.brass2024location]
 type = "report"
 title = "Location Verification for AI Chips"
@@ -825,6 +906,24 @@ year = 2026
 url = "https://bfi.uchicago.edu/wp-content/uploads/2026/09/The-AGI-Race-and-Existential-Risk-2.pdf"
 opened = "2026-11-27"
 found_in = "research/notes/06-economics.md"
+
+[source.buhren2019sev]
+type = "peer-reviewed"
+title = "Insecure Until Proven Updated: Analyzing AMD SEV's Remote Attestation"
+authors = "Robert Buhren, Christian Werling, Jean-Pierre Seifert"
+year = 2019
+arxiv = "1908.11680"
+opened = "2026-11-28"
+found_in = "research/06-protocol.md"
+
+[source.buhren2021glitch]
+type = "peer-reviewed"
+title = "One Glitch to Rule Them All: Fault Injection Attacks Against AMD's Secure Encrypted Virtualization"
+authors = "Robert Buhren, Hans Niklas Jacob, Thilo Krachenfels, Jean-Pierre Seifert"
+year = 2021
+arxiv = "2108.04575"
+opened = "2026-11-28"
+found_in = "research/06-protocol.md"
 
 [source.bukkapatnam2026absent]
 type = "preprint"
@@ -881,6 +980,24 @@ opened = "2026-11-27"
 found_in = "research/notes/04-dynamics.md, research/notes/01-definitions.md"
 aliases = ["burtsev2026recursive"]
 
+[source.burtsev2026ecosystems]
+type = "preprint"
+title = "Recursive Criticality in AI Research-Agent Ecosystems"
+authors = "Mikhail Burtsev"
+year = 2026
+url = "https://openreview.net/forum?id=U9YPZSYcCx"
+opened = "2026-11-28"
+found_in = "research/verification/l1-searches-2.md"
+
+[source.burtsev2026fast]
+type = "preprint"
+title = "Critical Dynamics of AI Self-Improvement"
+authors = "Mikhail Burtsev"
+year = 2026
+url = "https://openreview.net/forum?id=JcCVI2UQGA"
+opened = "2026-11-28"
+found_in = "research/verification/l1-searches-2.md"
+
 [source.busbridge2025distillation]
 type = "peer-reviewed"
 title = "Distillation Scaling Laws"
@@ -925,6 +1042,24 @@ year = 2020
 url = "https://www.openphilanthropy.org/research/how-much-computational-power-does-it-take-to-match-the-human-brain/"
 opened = "2026-11-27"
 found_in = "research/notes/02-physics.md"
+
+[source.carteryamauchi1991clash]
+type = "report"
+title = "A Clash of Arms: The Great American Gun Debate (Report No. 1, 1991)"
+authors = "Charlotte A. Carter-Yamauchi, Legislative Reference Bureau, State of Hawaii"
+year = 1991
+url = "https://www.ojp.gov/pdffiles1/Digitization/137307NCJRS.pdf"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
+[source.cfc2003report]
+type = "report"
+title = "Report of the Commissioner of Firearms, January 1 to December 31, 2003"
+authors = "Canada Firearms Centre"
+year = 2004
+url = "https://bac-lac.wayback.archive-it.org/web/20060205132531/http://dsp-psd.pwgsc.gc.ca/Collection/PS96-2003E.pdf"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
 
 [source.chan2024mlebench]
 type = "preprint"
@@ -997,6 +1132,15 @@ year = 2024
 url = "https://openai.com/index/introducing-swe-bench-verified/"
 opened = "2026-11-27"
 found_in = "research/notes/05-cognition.md"
+
+[source.chrome-ct-policy]
+type = "vendor"
+title = "Chrome Certificate Transparency Policy"
+authors = "Google Chrome"
+undated = true
+url = "https://googlechrome.github.io/CertificateTransparency/ct_policy.html"
+opened = "2026-11-28"
+found_in = "research/verification/l1-searches-2.md"
 
 [source.chuang2026teefail]
 type = "peer-reviewed"
@@ -1088,6 +1232,15 @@ url = "https://npolicy.org/adequacy-of-iaeas-safeguards-for-achieving-timely-det
 opened = "2026-11-27"
 found_in = "research/notes/08-arms-control.md"
 
+[source.cochran1994heu]
+type = "peer-reviewed"
+title = "Highly enriched uranium production for South African nuclear weapons"
+authors = "Thomas B. Cochran"
+year = 1994
+doi = "10.1080/08929889408426398"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
 [source.codata2022-k]
 type = "official-docs"
 title = "CODATA 2022 value: Boltzmann constant"
@@ -1105,6 +1258,15 @@ year = 2020
 doi = "10.1017/S000305541900073X"
 opened = "2026-11-27"
 found_in = "research/notes/09-mechanism-design.md"
+
+[source.cohen2014connecticut]
+type = "news"
+title = "New Law Stubs Toe On A Tough Unknown: Who Owns The Guns?"
+authors = "Jeff Cohen (NPR, All Things Considered)"
+year = 2014
+url = "https://www.npr.org/2014/02/21/280759195/new-law-stubs-toe-on-a-tough-unknown-who-owns-the-illegal-guns"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
 
 [source.cohen2015dimona]
 type = "report"
@@ -1325,6 +1487,24 @@ url = "https://www.iaps.ai/research/strategic-visions-in-ai-governance"
 opened = "2026-11-27"
 found_in = "research/verification/l1-prior-art-c7-c12.md"
 
+[source.doe2005heu]
+type = "report"
+title = "Highly Enriched Uranium: Striking a Balance, Revision 1"
+authors = "US Department of Energy, National Nuclear Security Administration"
+year = 2005
+url = "https://fissilematerials.org/library/doe01rev.pdf"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
+[source.doe2012plutonium]
+type = "report"
+title = "The United States Plutonium Balance, 1944-2009"
+authors = "US Department of Energy, National Nuclear Security Administration"
+year = 2012
+url = "https://fissilematerials.org/library/doe12.pdf"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
 [source.doj2026supermicro]
 type = "official-docs"
 title = "Three Charged with Conspiring to Unlawfully Divert Cutting Edge U.S. Artificial Intelligence Technology to China"
@@ -1443,6 +1623,15 @@ year = 2025
 url = "https://digital-strategy.ec.europa.eu/en/faqs/guidelines-obligations-gpai-providers"
 opened = "2026-11-27"
 found_in = "research/notes/01-definitions.md"
+
+[source.ec2025gpaiguidelines]
+type = "official-docs"
+title = "Commission Guidelines on the scope of the obligations for providers of general-purpose AI models established by Regulation (EU) 2024/1689 (AI Act), C(2025) 7719 final"
+authors = "European Commission"
+year = 2025
+url = "https://ec.europa.eu/newsroom/dae/redirection/document/118340"
+opened = "2026-11-28"
+found_in = "research/verification/l1-searches-2.md"
 
 [source.edwards2026openclosed]
 type = "report"
@@ -1711,7 +1900,7 @@ found_in = "tools/exp/data/e23_durability.sources.toml"
 
 [source.eu-ai-act-2024]
 type = "legislation"
-title = "Regulation (EU) 2024/1689 (Artificial Intelligence Act), Articles 51 and 52 and Annex XIII"
+title = "Regulation (EU) 2024/1689 (Artificial Intelligence Act), Articles 43(4), 51 and 52 and Annex XIII"
 authors = "European Parliament and Council of the European Union"
 year = 2024
 url = "https://artificialintelligenceact.eu/article/51/"
@@ -1789,6 +1978,15 @@ year = 2007
 url = "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/statistical-guidance-reporting-results-studies-evaluating-diagnostic-tests-guidance-industry-and-fda"
 opened = "2026-11-27"
 found_in = "research/verification/l1-prior-art-c1-c6.md"
+
+[source.fda2025pccp]
+type = "official-docs"
+title = "Marketing Submission Recommendations for a Predetermined Change Control Plan for Artificial Intelligence-Enabled Device Software Functions"
+authors = "US Food and Drug Administration"
+year = 2025
+url = "https://www.fda.gov/media/166704/download"
+opened = "2026-11-28"
+found_in = "research/verification/l1-searches-2.md"
 
 [source.feldgoise2025offensive]
 type = "report"
@@ -1881,6 +2079,25 @@ url = "https://fpf.org/blog/californias-sb-53-the-first-frontier-ai-law-explaine
 opened = "2026-11-27"
 found_in = "research/notes/01-definitions.md"
 
+[source.france2013syria]
+type = "official-docs"
+title = "Syria/Syrian chemical programme: national executive summary of declassified intelligence (3 September 2013)"
+authors = "Government of France"
+year = 2013
+url = "https://www.globalsecurity.org/wmd/library/report/2013/france-syria-cw-130903.htm"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
+[source.frechet1935bounds]
+type = "peer-reviewed"
+title = "Généralisations du théorème des probabilités totales"
+authors = "Maurice Fréchet"
+year = 1935
+doi = "10.4064/fm-25-1-379-387"
+url = "http://web.archive.org/web/20230408171726/http://matwbn.icm.edu.pl/ksiazki/fm/fm25/fm25132.pdf"
+opened = "2026-11-28"
+found_in = "research/verification/l1-searches-2.md"
+
 [source.freckleton2006census]
 type = "peer-reviewed"
 title = "Census error and the detection of density dependence"
@@ -1927,6 +2144,24 @@ opened = "2026-11-27"
 found_in = "research/notes/07-compute-governance.md, research/notes/08-arms-control.md"
 aliases = ["gan-2026-clock"]
 
+[source.gao2007iraq]
+type = "report"
+title = "Stabilizing Iraq: DOD Cannot Ensure That U.S.-Funded Equipment Has Reached Iraqi Security Forces (GAO-07-711)"
+authors = "US Government Accountability Office"
+year = 2007
+url = "https://web.archive.org/web/2010id_/http://www.gao.gov/new.items/d07711.pdf"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
+[source.gao2009afghanistan]
+type = "report"
+title = "Afghanistan Security: Lack of Systematic Tracking Raises Significant Accountability Concerns about Weapons Provided to Afghan National Security Forces (GAO-09-267)"
+authors = "US Government Accountability Office"
+year = 2009
+url = "https://web.archive.org/web/2024id_/https://www.gao.gov/assets/gao-09-267.pdf"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
 [source.gargiulo2026sidechannel]
 type = "preprint"
 title = "Workload Identification with Physical Side Channels for AI Governance"
@@ -1953,6 +2188,15 @@ year = 2026
 url = "https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/strengthening-our-frontier-safety-framework/frontier-safety-framework_3-1.pdf"
 opened = "2026-11-27"
 found_in = "research/notes/01-definitions.md"
+
+[source.gemma-terms-2026]
+type = "vendor"
+title = "Gemma Terms of Use"
+authors = "Google"
+year = 2026
+url = "https://ai.google.dev/gemma/terms"
+opened = "2026-11-28"
+found_in = "research/verification/l1-searches-2.md"
 
 [source.genewein2026agiasi]
 type = "preprint"
@@ -2080,6 +2324,33 @@ url = "https://www.lesswrong.com/posts/semvkn56ZFcXBNc2d/superintelligence-5-for
 opened = "2026-11-27"
 found_in = "research/notes/05-cognition.md"
 
+[source.grace2014srg3]
+type = "essay"
+title = "Superintelligence Reading Group 3: AI and Uploads"
+authors = "Katja Grace"
+year = 2014
+url = "https://www.lesswrong.com/posts/hopzyM5ckzMNHwcQR/superintelligence-reading-group-3-ai-and-uploads"
+opened = "2026-11-28"
+found_in = "research/verification/l1-searches-2.md"
+
+[source.grace2014srg4]
+type = "essay"
+title = "SRG 4: Biological Cognition, BCIs, Organizations"
+authors = "Katja Grace"
+year = 2014
+url = "https://www.lesswrong.com/posts/SEtkbLgusgtQ9dAzX/srg-4-biological-cognition-bcis-organizations"
+opened = "2026-11-28"
+found_in = "research/verification/l1-searches-2.md"
+
+[source.grace2015srg27]
+type = "essay"
+title = "Superintelligence 27: Pathways and enablers"
+authors = "Katja Grace"
+year = 2015
+url = "https://www.lesswrong.com/posts/sfGBkyDyu96eePZZ6/superintelligence-27-pathways-and-enablers"
+opened = "2026-11-28"
+found_in = "research/verification/l1-searches-2.md"
+
 [source.greenblatt2024alignfaking]
 type = "preprint"
 title = "Alignment faking in large language models"
@@ -2190,6 +2461,51 @@ arxiv = "2503.04761"
 opened = "2026-11-27"
 found_in = "research/notes/05-cognition.md"
 
+[source.hansard1996handguns]
+type = "official-docs"
+title = "Handguns, HC Deb 29 November 1996 vol 286 cc442-3W"
+authors = "UK House of Commons"
+year = 1996
+url = "https://api.parliament.uk/historic-hansard/written-answers/1996/nov/29/handguns"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
+[source.hansard1997surrender]
+type = "official-docs"
+title = "Firearms Surrender (Compensation), HC Deb 17 November 1997 vol 301 cc41-2W"
+authors = "UK House of Commons"
+year = 1997
+url = "https://api.parliament.uk/historic-hansard/written-answers/1997/nov/17/firearms-surrender-compensation"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
+[source.hansard1998firearms]
+type = "official-docs"
+title = "Firearms, HC Deb 06 April 1998 vol 310 cc19-21W"
+authors = "UK House of Commons"
+year = 1998
+url = "https://api.parliament.uk/historic-hansard/written-answers/1998/apr/06/firearms"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
+[source.hansard1999surrender]
+type = "official-docs"
+title = "Handgun Surrender Figures, HL Deb 27 May 1999 vol 601 cc106-8WA"
+authors = "UK House of Lords"
+year = 1999
+url = "https://api.parliament.uk/historic-hansard/written-answers/1999/may/27/handgun-surrender-figures"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
+[source.hansard2003q50]
+type = "official-docs"
+title = "House of Commons Debates, 27 January 2003, Question No. 50, answer of the Minister of Justice"
+authors = "House of Commons of Canada"
+year = 2003
+url = "https://openparliament.ca/debates/2003/1/27/martin-cauchon-6/only"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
 [source.harack2025oxford]
 type = "report"
 title = "Verification for International AI Governance"
@@ -2264,6 +2580,15 @@ year = 2020
 arxiv = "2005.04305"
 opened = "2026-11-27"
 found_in = "research/notes/03-algorithms.md"
+
+[source.hf2024smollm2135m]
+type = "code"
+title = "HuggingFaceTB/SmolLM2-135M-Instruct (model weights, Apache-2.0), revision 12fd25f77366fa6b3b4b768ec3050bf629380bac"
+authors = "Hugging Face (HuggingFaceTB)"
+year = 2024
+url = "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e03_hidden_capability.sources.toml"
 
 [source.ho-2023]
 type = "preprint"
@@ -2511,6 +2836,15 @@ url = "https://www.iaea.org/sites/default/files/gov2011-65.pdf"
 opened = "2026-11-27"
 found_in = "tools/exp/data/e05_detection.sources.toml"
 
+[source.iaea-s-1997-779]
+type = "official-docs"
+title = "Fourth consolidated report of the Director General of the IAEA under paragraph 16 of Security Council resolution 1051 (1996) (S/1997/779)"
+authors = "International Atomic Energy Agency"
+year = 1997
+url = "https://documents.un.org/api/symbol/access?s=S/1997/779&l=en&t=pdf"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e26_footprint.csv"
+
 [source.iaea-sir-2024]
 type = "official-docs"
 title = "The Safeguards Implementation Report for 2024: Safeguards Statement"
@@ -2519,6 +2853,24 @@ year = 2025
 url = "https://www.iaea.org/sites/default/files/25/06/sir-2024.pdf"
 opened = "2026-11-27"
 found_in = "research/notes/08-arms-control.md"
+
+[source.iaea1991iraq]
+type = "official-docs"
+title = "Iraq's non-compliance with its safeguards obligations: note by the Director General (GC(XXXV)/INF/299)"
+authors = "IAEA Director General"
+year = 1991
+url = "https://www.iaea.org/sites/default/files/gc/gc35inf-299_en.pdf"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
+[source.iaea1993southafrica]
+type = "official-docs"
+title = "The denuclearization of Africa: report by the Director General (GC(XXXVII)/1075)"
+authors = "IAEA Director General"
+year = 1993
+url = "https://www.iaea.org/sites/default/files/gc/gc37-1075_en.pdf"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
 
 [source.iaea2022glossary]
 type = "official-docs"
@@ -2547,6 +2899,15 @@ year = 2026
 url = "https://aleximas.substack.com/p/are-we-approaching-an-intelligence"
 opened = "2026-11-27"
 found_in = "research/verification/l1-prior-art-c1-c6.md"
+
+[source.inecip2023desarme]
+type = "report"
+title = "Desarme: 15 anos de una politica publica impulsada por la sociedad"
+authors = "INECIP"
+year = 2023
+url = "https://inecip.org/wp-content/uploads/2023/02/Desarme-15-anos-de-una-politica-publica-impulsada-por-la-sociedad.pdf"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
 
 [source.infcirc-540]
 type = "legislation"
@@ -2593,6 +2954,24 @@ arxiv = "2604.28182"
 opened = "2026-11-27"
 found_in = "research/notes/10-gameable-evals.md"
 
+[source.japantimes2003revised]
+type = "news"
+title = "Tokai plutonium removal figures revised"
+authors = "The Japan Times"
+year = 2003
+url = "https://www.japantimes.co.jp/news/2003/04/02/national/tokai-plutonium-removal-figures-revised/"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
+[source.japantimes2003short]
+type = "news"
+title = "Plutonium extracted from spent fuel is 206 kg short"
+authors = "The Japan Times"
+year = 2003
+url = "https://www.japantimes.co.jp/news/2003/01/29/national/plutonium-extracted-from-spent-fuel-is-206-kg-short/"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
 [source.jia2021pol]
 type = "peer-reviewed"
 title = "Proof-of-Learning: Definitions and Practice"
@@ -2619,6 +2998,15 @@ year = 2021
 arxiv = "2104.03113"
 opened = "2026-11-27"
 found_in = "research/notes/03-algorithms.md"
+
+[source.jones2026aird]
+type = "report"
+title = "Artificial Intelligence in Research and Development"
+authors = "Benjamin Jones"
+year = 2026
+url = "https://www.ipr.northwestern.edu/documents/working-papers/2026/wp-26-09.pdf"
+opened = "2026-11-28"
+found_in = "research/verification/l1-searches-2.md"
 
 [source.jrc2008eurocodes]
 type = "official-docs"
@@ -2870,6 +3258,15 @@ url = "https://www.rand.org/pubs/working_papers/WRA3056-1.html"
 opened = "2026-11-27"
 found_in = "research/notes/07-compute-governance.md"
 
+[source.kuperman1999stinger]
+type = "peer-reviewed"
+title = "The Stinger Missile and U.S. Intervention in Afghanistan"
+authors = "Alan J. Kuperman"
+year = 1999
+doi = "10.2307/2657738"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
 [source.kwa2025horizon]
 type = "peer-reviewed"
 title = "Measuring AI Ability to Complete Long Software Tasks"
@@ -2897,6 +3294,15 @@ doi = "10.1147/rd.53.0183"
 opened = "2026-11-27"
 found_in = "research/notes/02-physics.md"
 
+[source.lang2015safe]
+type = "news"
+title = "New Yorkers Defy Cuomo's SAFE Act: Records Show Fewer Than 45,000 Assault Weapons Registered"
+authors = "Mary Lou Lang (Washington Free Beacon)"
+year = 2015
+url = "https://freebeacon.com/?p=437257"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
 [source.laurie2013ct]
 type = "spec"
 title = "Certificate Transparency (RFC 6962)"
@@ -2917,6 +3323,15 @@ url = "https://www.rfc-editor.org/rfc/rfc9162"
 opened = "2026-11-27"
 found_in = "tools/exp/data/e25_licence_log.sources.toml"
 
+[source.lavabit2014court]
+type = "legislation"
+title = "In re Under Seal (United States v. Lavabit, LLC), Nos. 13-4625 and 13-4626 (4th Cir. 2014)"
+authors = "United States Court of Appeals for the Fourth Circuit"
+year = 2014
+url = "https://www.ca4.uscourts.gov/Opinions/Published/134625.P.pdf"
+opened = "2026-11-28"
+found_in = "research/06-protocol.md"
+
 [source.le2026grafting]
 type = "preprint"
 title = "Reference-Grafting Matches Fine-Tuning at Eliciting Sandbagged Capabilities"
@@ -2934,6 +3349,24 @@ year = 2025
 url = "https://epoch.ai/data-insights/gpt-4s-trainable"
 opened = "2026-11-27"
 found_in = "research/notes/02-physics.md"
+
+[source.leigh2010buybacks]
+type = "report"
+title = "Do Gun Buybacks Save Lives? Evidence from Panel Data (IZA Discussion Paper 4995)"
+authors = "Andrew Leigh, Christine Neill"
+year = 2010
+url = "https://docs.iza.org/dp4995.pdf"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
+[source.letz2019blockquick]
+type = "preprint"
+title = "BlockQuick: Super-Light Client Protocol for Blockchain Validation on Constrained Devices"
+authors = "Dominic Letz"
+year = 2019
+url = "https://eprint.iacr.org/2019/579"
+opened = "2026-11-28"
+found_in = "research/verification/l1-searches-2.md"
 
 [source.levy2021]
 type = "peer-reviewed"
@@ -3024,6 +3457,15 @@ year = 2025
 arxiv = "2506.24119"
 opened = "2026-11-27"
 found_in = "research/notes/03-algorithms.md"
+
+[source.llama31-license]
+type = "vendor"
+title = "Llama 3.1 Community License Agreement"
+authors = "Meta"
+year = 2024
+url = "https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/LICENSE"
+opened = "2026-11-28"
+found_in = "research/verification/l1-searches-2.md"
 
 [source.long2024protocol]
 type = "preprint"
@@ -3322,6 +3764,24 @@ url = "https://www.mlgw.com/images/content/files/pdf/new/5-5-25%20xAI%20Update.p
 opened = "2026-11-27"
 found_in = "research/notes/02-physics.md"
 
+[source.mod2000plutonium]
+type = "official-docs"
+title = "Plutonium and Aldermaston: an historical account"
+authors = "UK Ministry of Defence"
+year = 2000
+url = "https://fissilematerials.org/library/mod00.pdf"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
+[source.mod2006heu]
+type = "official-docs"
+title = "Historical Accounting for UK Defence Highly Enriched Uranium"
+authors = "UK Ministry of Defence"
+year = 2006
+url = "https://web.archive.org/web/20080109180515id_/http://www.mod.uk/NR/rdonlyres/DDDBEE8B-F36D-457E-B472-C6C2877EE804/0/HistoricalAccountingForDefenceHighlyEnrichedUranium.pdf"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
 [source.moddednanogpt]
 type = "code"
 title = "Modded-NanoGPT (the NanoGPT speedrun)"
@@ -3330,6 +3790,24 @@ undated = true
 url = "https://github.com/KellerJordan/modded-nanogpt"
 opened = "2026-11-27"
 found_in = "research/notes/03-algorithms.md"
+
+[source.montzka2018unexpected]
+type = "peer-reviewed"
+title = "An unexpected and persistent increase in global emissions of ozone-depleting CFC-11"
+authors = "Stephen A. Montzka, Geoff S. Dutton, Pengfei Yu, Eric Ray, Robert W. Portmann, John S. Daniel, Lambert Kuijpers, Brad D. Hall, et al."
+year = 2018
+doi = "10.1038/s41586-018-0106-2"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
+[source.montzka2021decline]
+type = "peer-reviewed"
+title = "A decline in global CFC-11 emissions during 2018-2019"
+authors = "Stephen A. Montzka, Geoffrey S. Dutton, Robert W. Portmann, Martyn P. Chipperfield, Sean Davis, Wuhu Feng, Alistair J. Manning, et al."
+year = 2021
+doi = "10.1038/s41586-021-03260-5"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
 
 [source.morris2023levels]
 type = "peer-reviewed"
@@ -3377,6 +3855,16 @@ arxiv = "2505.23836"
 opened = "2026-11-27"
 found_in = "research/notes/10-gameable-evals.md"
 
+[source.nemec2017roca]
+type = "peer-reviewed"
+title = "The Return of Coppersmith's Attack: Practical Factorization of Widely Used RSA Moduli"
+authors = "Matus Nemec, Marek Sys, Petr Svenda, Dusan Klinec, Vashek Matyas"
+year = 2017
+doi = "10.1145/3133956.3133969"
+url = "https://crocs.fi.muni.cz/public/papers/rsa_ccs17"
+opened = "2026-11-28"
+found_in = "research/06-protocol.md"
+
 [source.nevo2024securing]
 type = "report"
 title = "Securing AI Model Weights: Preventing Theft and Misuse of Frontier Models"
@@ -3404,6 +3892,42 @@ url = "https://www.lesswrong.com/posts/BoA3agdkAzL6HQtQP/clarifying-and-predicti
 opened = "2026-11-27"
 found_in = "research/notes/05-cognition.md"
 
+[source.nguyen2004albania]
+type = "news"
+title = "Albania to Receive Nunn-Lugar Assistance"
+authors = "Michael Nguyen (Arms Control Today)"
+year = 2004
+url = "https://armscontrol.org/act/2004-12/albania-receive-nunn-lugar-assistance"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
+[source.nikitin2009dprk]
+type = "report"
+title = "North Korea's Nuclear Weapons: Technical Issues (CRS RL34256)"
+authors = "Mary Beth Nikitin (Congressional Research Service)"
+year = 2009
+url = "https://www.everycrsreport.com/files/20091216_RL34256_42237fbd2ea14b55e2f42e9b45474c285cfbf51c.html"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
+[source.niksch2009dprk]
+type = "report"
+title = "North Korea's Nuclear Weapons Development and Diplomacy (CRS RL33590)"
+authors = "Larry A. Niksch (Congressional Research Service)"
+year = 2009
+url = "https://www.everycrsreport.com/files/20090330_RL33590_7da3c7136c28799cad09230825ec9cc6fcb28289.html"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
+[source.nist2019beacon]
+type = "report"
+title = "A Reference for Randomness Beacons: Format and Protocol Version 2 (Draft NISTIR 8213)"
+authors = "John Kelsey, Luís T. A. N. Brandão, René Peralta, Harold Booth"
+year = 2019
+doi = "10.6028/NIST.IR.8213-draft"
+opened = "2026-11-28"
+found_in = "research/verification/l1-searches-2.md"
+
 [source.niyigaba2026structural]
 type = "preprint"
 title = "Eliciting sandbagged LLM capability via structural interventions on attention-head functional networks"
@@ -3412,6 +3936,15 @@ year = 2026
 arxiv = "2611.31615"
 opened = "2026-11-27"
 found_in = "research/notes/10-gameable-evals.md"
+
+[source.noaa2021cfc11factsheet]
+type = "official-docs"
+title = "Factsheet for two papers that will appear in Nature's 18 February 2021 issue (CFC-11)"
+authors = "NOAA Global Monitoring Laboratory"
+year = 2021
+url = "https://gml.noaa.gov/hats/combined/FactSheet_CFC-11_2021_v2.pdf"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
 
 [source.nordhaus2015climate]
 type = "peer-reviewed"
@@ -3449,6 +3982,24 @@ doi = "10.17226/12849"
 url = "https://www.nationalacademies.org/read/12849/chapter/5"
 opened = "2026-11-27"
 found_in = "research/notes/08-arms-control.md"
+
+[source.nureg2001cr6698]
+type = "report"
+title = "Guide for Validation of Nuclear Criticality Safety Calculational Methodology (NUREG/CR-6698)"
+authors = "J. C. Dean, R. W. Tayloe Jr. (Science Applications International Corporation, for the US NRC)"
+year = 2001
+url = "https://www.nrc.gov/docs/ML0502/ML050250061.pdf"
+opened = "2026-11-28"
+found_in = "research/verification/l1-searches-2.md"
+
+[source.nvd2018tegrarcm]
+type = "official-docs"
+title = "CVE-2018-6242: buffer overflow in NVIDIA Tegra BootROM Recovery Mode"
+authors = "National Institute of Standards and Technology, National Vulnerability Database"
+year = 2018
+url = "https://nvd.nist.gov/vuln/detail/CVE-2018-6242"
+opened = "2026-11-28"
+found_in = "research/06-protocol.md"
 
 [source.nvidia-a100]
 type = "vendor"
@@ -3531,6 +4082,33 @@ url = "https://legislation.nysenate.gov/pdf/bills/2025/A9449"
 opened = "2026-11-27"
 found_in = "research/notes/01-definitions.md"
 
+[source.oag2002firearms]
+type = "report"
+title = "2002 Report of the Auditor General of Canada, December, Chapter 10: Department of Justice, Costs of Implementing the Canadian Firearms Program"
+authors = "Office of the Auditor General of Canada"
+year = 2002
+url = "https://bac-lac.wayback.archive-it.org/web/20061025201654/http://www.oag-bvg.gc.ca/domino/reports.nsf/html/20021210ce.html"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
+[source.oag2006firearms]
+type = "report"
+title = "2006 Status Report of the Auditor General of Canada, Chapter 4: Canadian Firearms Program"
+authors = "Office of the Auditor General of Canada"
+year = 2006
+url = "https://bac-lac.wayback.archive-it.org/web/20061027065828/http://www.oag-bvg.gc.ca/domino/reports.nsf/html/20060504ce.html"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
+[source.oag2020buyback]
+type = "report"
+title = "Implementing the firearms buy-back and amnesty scheme (B.29[20b])"
+authors = "Controller and Auditor-General of New Zealand"
+year = 2020
+url = "https://web.archive.org/web/20200517012902id_/https://oag.parliament.nz/2020/firearms-buy-back/docs/firearms-buy-back.pdf"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
 [source.opcw-ec109-dg22]
 type = "official-docs"
 title = "Update on the Technical Secretariat's Readiness to Conduct a Challenge Inspection or an Investigation of Alleged Use (EC-109/DG.22)"
@@ -3548,6 +4126,87 @@ year = 2026
 url = "https://www.opcw.org/media-centre/opcw-numbers"
 opened = "2026-11-27"
 found_in = "research/notes/08-arms-control.md"
+
+[source.opcw2004libyainspection]
+type = "official-docs"
+title = "Initial Inspection in Libya Completed"
+authors = "OPCW"
+year = 2004
+url = "https://www.opcw.org/media-centre/news/2004/03/initial-inspection-libya-completed"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
+[source.opcw2007albania]
+type = "official-docs"
+title = "Albania the First Country to Destroy All Its Chemical Weapons"
+authors = "OPCW"
+year = 2007
+url = "https://opcw.org/news/article/albania-the-first-country-to-destroy-all-its-chemical-weapons"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
+[source.opcw2012libyanewdeclared]
+type = "official-docs"
+title = "OPCW Inspectors Verify Newly Declared Chemical Weapons Materials in Libya"
+authors = "OPCW"
+year = 2012
+url = "https://www.opcw.org/news/article/opcw-inspectors-verify-newly-declared-chemical-weapons-materials-in-libya"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
+[source.opcw2013ecm34dg1]
+type = "official-docs"
+title = "Progress in the Elimination of the Syrian Chemical Weapons Programme (EC-M-34/DG.1)"
+authors = "OPCW Director-General"
+year = 2013
+url = "https://www.opcw.org/fileadmin/OPCW/EC/M-34/ecm34dg01_e_.pdf"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
+[source.opcw2013libyabulk]
+type = "official-docs"
+title = "Libya Completes Destruction of Its Bulk Sulfur Mustard Stockpile"
+authors = "OPCW"
+year = 2013
+url = "https://www.opcw.org/news/article/libya-completes-destruction-of-its-bulk-sulfur-mustard-stockpile"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
+[source.opcw2025ec108dg4]
+type = "official-docs"
+title = "Progress in the Elimination of the Syrian Chemical Weapons Programme (EC-108/DG.4)"
+authors = "OPCW Director-General"
+year = 2025
+url = "https://opcw.org/sites/default/files/documents/2025/01/ec108dg04%28e%29.pdf"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
+[source.opcw2025ec109dg3]
+type = "official-docs"
+title = "Progress in the Elimination of the Syrian Chemical Weapons Programme (EC-109/DG.3)"
+authors = "OPCW Director-General"
+year = 2025
+url = "https://www.opcw.org/sites/default/files/documents/2025/04/ec109dg03%28e%29.pdf"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
+[source.opcw2025ec110dg15]
+type = "official-docs"
+title = "Progress in the Elimination of the Syrian Chemical Weapons Programme (EC-110/DG.15)"
+authors = "OPCW Director-General"
+year = 2025
+url = "https://www.opcw.org/sites/default/files/documents/2025/09/ec110dg15%28e%29.pdf"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
+[source.opcw2026ec112dg10]
+type = "official-docs"
+title = "Progress in the Elimination of the Syrian Chemical Weapons Programme (EC-112/DG.10)"
+authors = "OPCW Director-General"
+year = 2026
+url = "https://www.opcw.org/sites/default/files/documents/2026/05/ec112dg10%28e%29.pdf"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
 
 [source.openai-stargate-2025]
 type = "vendor"
@@ -3740,6 +4399,24 @@ arxiv = "2510.04374"
 opened = "2026-11-27"
 found_in = "research/notes/05-cognition.md"
 
+[source.pazniokas2014late]
+type = "news"
+title = "Connecticut to accept some late gun registrations"
+authors = "Mark Pazniokas (CT Mirror)"
+year = 2014
+url = "https://ctmirror.org/2014/02/14/connecticut-to-accept-some-late-gun-registrations/"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
+[source.pbo2021buyback]
+type = "report"
+title = "Cost Estimate of the Firearm Buy-Back Program (RP-2122-011-M)"
+authors = "Office of the Parliamentary Budget Officer"
+year = 2021
+url = "https://pbo-dpb.ca/en/publications/RP-2122-011-M--cost-estimate-firearm-buy-back-program--evaluation-cout-programme-rachat-armes-feu"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
 [source.pellis2021doubling]
 type = "peer-reviewed"
 title = "Challenges in control of COVID-19: short doubling time and long delay to effect of interventions"
@@ -3850,6 +4527,24 @@ year = 2025
 arxiv = "2505.07291"
 opened = "2026-11-27"
 found_in = "research/notes/07-compute-governance.md"
+
+[source.psc2026amnesty]
+type = "official-docs"
+title = "Firearms compensation program for businesses closes, amnesty period extended due to the Supreme Court of Canada process"
+authors = "Public Safety Canada"
+year = 2026
+url = "https://www.canada.ca/en/public-safety-canada/news/2026/06/firearms-compensation-program-for-businesses-closes--amnesty-period-extended-due-to-the-supreme-court-of-canada-process.html"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
+[source.qwen2024qwen25halfb]
+type = "code"
+title = "Qwen/Qwen2.5-0.5B-Instruct (model weights, Apache-2.0), revision 7ae557604adf67be50417f59c2c2f167def9a775"
+authors = "Qwen Team, Alibaba Cloud"
+year = 2024
+url = "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e03_hidden_capability.sources.toml"
 
 [source.rahman2025nonparty]
 type = "essay"
@@ -3968,6 +4663,15 @@ url = "https://www.thestar.com.my/business/business-news/2025/12/11/nvidia-build
 opened = "2026-11-27"
 found_in = "research/notes/07-compute-governance.md"
 
+[source.rigby2019increase]
+type = "peer-reviewed"
+title = "Increase in CFC-11 emissions from eastern China based on atmospheric observations"
+authors = "M. Rigby, S. Park, T. Saito, L. M. Western, A. L. Redington, X. Fang, S. Henne, A. J. Manning, et al."
+year = 2019
+doi = "10.1038/s41586-019-1193-4"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
 [source.roberts2003typer]
 type = "peer-reviewed"
 title = "A new method for estimating the effort required to control an infectious disease"
@@ -3995,6 +4699,15 @@ url = "https://github.com/FabienRoger/sandbagging"
 opened = "2026-11-27"
 found_in = "research/notes/10-gameable-evals.md"
 
+[source.ronconi2011pevaf]
+type = "peer-reviewed"
+title = "Evaluacion del Programa de Entrega Voluntaria de Armas de Fuego en Argentina (Perspectivas sobre el Desarrollo 9(1): 14-34)"
+authors = "Lucas Ronconi, David Lenis, Ernesto Schargrodsky"
+year = 2011
+url = "https://repositorio.utdt.edu/bitstreams/5a5067a0-c579-4da5-b04a-e3637bb0ec8a/download"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
 [source.rosendorff2001optimal]
 type = "peer-reviewed"
 title = "The Optimal Design of International Trade Institutions: Uncertainty and Escape"
@@ -4021,6 +4734,15 @@ year = 2023
 arxiv = "2301.11913"
 opened = "2026-11-27"
 found_in = "research/notes/07-compute-governance.md"
+
+[source.said2017amnesty]
+type = "peer-reviewed"
+title = "Tax Policy in Action: 2016 Tax Amnesty Experience of the Republic of Indonesia"
+authors = "Emmiryzan Said"
+year = 2017
+doi = "10.3390/laws6040016"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
 
 [source.salvi2025persuasion]
 type = "peer-reviewed"
@@ -4331,6 +5053,15 @@ arxiv = "2504.20879"
 opened = "2026-11-27"
 found_in = "research/notes/10-gameable-evals.md"
 
+[source.smallarmssurvey2015missing]
+type = "report"
+title = "Missing Missiles: The Proliferation of Man-portable Air Defence Systems in North Africa (SANA Issue Brief 2)"
+authors = "Small Arms Survey"
+year = 2015
+url = "https://www.smallarmssurvey.org/sites/default/files/resources/SAS-SANA-IB2-Missing-Missiles.pdf"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
 [source.smith2026]
 type = "report"
 title = "United States Data Center Energy Usage Report: 2025 Update (LBNL-2001758)"
@@ -4413,6 +5144,15 @@ arxiv = "2609.26457"
 opened = "2026-11-27"
 found_in = "research/verification/l1-prior-art-c1-c6.md"
 
+[source.srr2010brazil]
+type = "report"
+title = "Small Arms in Brazil: Production, Trade, and Holdings (Small Arms Survey Special Report 11)"
+authors = "Pablo Dreyfus, Benjamin Lessing, Marcelo de Sousa Nascimento, Julio Cesar Purcena"
+year = 2010
+url = "https://www.smallarmssurvey.org/sites/default/files/resources/SAS-SR11-Small-Arms-in-Brazil.pdf"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
 [source.stafford2022safety]
 type = "preprint"
 title = "Safety Not Guaranteed: International Races for Risky Technologies"
@@ -4430,6 +5170,25 @@ year = 2025
 arxiv = "2504.01848"
 opened = "2026-11-27"
 found_in = "research/notes/04-dynamics.md"
+
+[source.starkex-dac]
+type = "vendor"
+title = "StarkEx documentation: Data availability modes (Data Availability Committee)"
+authors = "StarkWare"
+undated = true
+url = "https://docs.starkware.co/starkex/con_data_availability.html"
+opened = "2026-11-28"
+found_in = "research/verification/l1-searches-2.md"
+
+[source.syta2016cosi]
+type = "peer-reviewed"
+title = "Keeping Authorities \"Honest or Bust\" with Decentralized Witness Cosigning"
+authors = "Ewa Syta, Iulia Tamas, Dylan Visher, David Isaac Wolinsky, Philipp Jovanovic, Linus Gasser, Nicolas Gailly, Ismail Khoffi, Bryan Ford"
+year = 2016
+doi = "10.1109/SP.2016.38"
+arxiv = "1503.08768"
+opened = "2026-11-28"
+found_in = "research/verification/l1-searches-2.md"
 
 [source.ta2026automatedaudit]
 type = "preprint"
@@ -4521,6 +5280,15 @@ year = 2025
 url = "https://github.com/camtice/noise_injection_extended"
 opened = "2026-11-27"
 found_in = "research/notes/10-gameable-evals.md"
+
+[source.time1991california]
+type = "news"
+title = "California: Concealed Weapons"
+authors = "Time"
+year = 1991
+url = "https://time.com/archive/6716847/california-concealed-weapons/"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
 
 [source.titotal2025critique]
 type = "essay"
@@ -4676,6 +5444,15 @@ url = "https://www.un.org/Depts/unscom/Chronology/chronology.htm"
 opened = "2026-11-27"
 found_in = "tools/exp/data/e05_detection.sources.toml"
 
+[source.unscom1999s199994]
+type = "official-docs"
+title = "Letter dated 27 January 1999 transmitting the UNSCOM reports of 25 January 1999 (S/1999/94)"
+authors = "United Nations Special Commission (UNSCOM)"
+year = 1999
+url = "https://www.un.org/Depts/unscom/s99-94.htm"
+opened = "2026-11-28"
+found_in = "tools/exp/data/e27_pool_closure.sources.toml"
+
 [source.vahdati2026arc]
 type = "preprint"
 title = "The ARC of Progress towards AGI: A Living Survey of Abstraction and Reasoning"
@@ -4684,6 +5461,15 @@ year = 2026
 arxiv = "2603.13372"
 opened = "2026-11-27"
 found_in = "research/notes/05-cognition.md"
+
+[source.vanbulck2018foreshadow]
+type = "peer-reviewed"
+title = "Foreshadow: Extracting the Keys to the Intel SGX Kingdom with Transient Out-of-Order Execution"
+authors = "Jo Van Bulck, Marina Minkin, Ofir Weisse, Daniel Genkin, Baris Kasikci, Frank Piessens, Mark Silberstein, Thomas F. Wenisch, Yuval Yarom, Raoul Strackx"
+year = 2018
+url = "https://www.usenix.org/conference/usenixsecurity18/presentation/bulck"
+opened = "2026-11-28"
+found_in = "research/06-protocol.md"
 
 [source.vanderweij2024sandbagging]
 type = "peer-reviewed"
@@ -4740,6 +5526,24 @@ year = 2023
 url = "https://epoch.ai/publications/trading-off-compute-in-training-and-inference"
 opened = "2026-11-27"
 found_in = "research/notes/03-algorithms.md"
+
+[source.vls2021blockgap]
+type = "code"
+title = "blockgap: finds periods with scarce Bitcoin block production"
+authors = "Validating Lightning Signer project"
+year = 2021
+url = "https://gitlab.com/lightning-signer/blockgap"
+opened = "2026-11-28"
+found_in = "research/verification/l1-searches-2.md"
+
+[source.vls2026signer]
+type = "code"
+title = "Validating Lightning Signer: vls-core chain tracker, STM32 port and security design notes"
+authors = "Validating Lightning Signer contributors"
+year = 2026
+url = "https://gitlab.com/lightning-signer/validating-lightning-signer"
+opened = "2026-11-28"
+found_in = "research/verification/l1-searches-2.md"
 
 [source.vonbaeckmann-1995]
 type = "official-docs"
@@ -5004,6 +5808,15 @@ year = 2026
 url = "https://epoch.ai/blog/introducing-the-ai-chip-owners-explorer"
 opened = "2026-11-27"
 found_in = "research/notes/06-economics.md"
+
+[source.yubico2024eucleak]
+type = "vendor"
+title = "Security Advisory YSA-2024-03: Infineon ECDSA Private Key Recovery"
+authors = "Yubico"
+year = 2024
+url = "https://www.yubico.com/support/security-advisories/ysa-2024-03/"
+opened = "2026-11-28"
+found_in = "research/06-protocol.md"
 
 [source.yudkowsky2013iem]
 type = "report"

@@ -2,12 +2,12 @@
 // D4, the line between useful AI and the path to superintelligence, as something to move: a holding
 // is weapons-grade when its breakout time is shorter than the margin times the regime's guaranteed
 // time to detect and respond.
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { weaponsGrade } from "@/lib/detection";
+import { useWidth } from "./useWidth";
 
 const SPAN = 60; // months shown
-const W = 640;
-const H = 120;
+const H = 150;
 const PAD = { l: 12, r: 12 };
 
 function Slider(p: {
@@ -41,6 +41,8 @@ function Slider(p: {
 }
 
 export function TheLine() {
+  const box = useRef<SVGSVGElement>(null);
+  const W = useWidth(box, 640);
   const [breakout, setBreakout] = useState(30);
   const [response, setResponse] = useState(6);
   const [margin, setMargin] = useState(2);
@@ -81,31 +83,48 @@ export function TheLine() {
         value={margin}
         set={setMargin}
       />
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={verdict}>
-        <rect className="window" x={x(0)} y={30} width={x(window_) - x(0)} height={44} rx={4} />
-        <text className="window-label" x={x(0) + 8} y={56}>
-          margin x response = {window_} mo
+      <svg ref={box} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={verdict}>
+        {/* Breakouts shorter than the window are weapons-grade; longer ones are useful AI. */}
+        <rect className="zone zone-weapons" x={x(0)} y={40} width={x(window_) - x(0)} height={52} />
+        <rect
+          className="zone zone-useful"
+          x={x(window_)}
+          y={40}
+          width={Math.max(0, x(SPAN) - x(window_))}
+          height={52}
+        />
+        <text className="zone-label" x={x(0)} y={32}>
+          weapons-grade: under {window_} mo
         </text>
-        <line className="axis" x1={x(0)} x2={x(SPAN)} y1={86} y2={86} />
+        {window_ < SPAN * 0.8 && (
+          <text className="zone-label zone-label-useful" x={x(SPAN)} y={32} textAnchor="end">
+            useful AI
+          </text>
+        )}
+        <line className="axis" x1={x(0)} x2={x(SPAN)} y1={104} y2={104} />
         {[0, 12, 24, 36, 48, 60].map((t) => (
           <g key={t}>
-            <line className="axis" x1={x(t)} x2={x(t)} y1={86} y2={91} />
+            <line className="axis" x1={x(t)} x2={x(t)} y1={104} y2={109} />
             <text
               className="tick"
               x={x(t)}
-              y={106}
+              y={124}
               textAnchor={t === 0 ? "start" : t === SPAN ? "end" : "middle"}
             >
               {t}
             </text>
           </g>
         ))}
-        <line className="breakout" x1={x(breakout)} x2={x(breakout)} y1={18} y2={86} />
+        <text className="tick" x={x(SPAN / 2)} y={144} textAnchor="middle">
+          months
+        </text>
+        <line className="breakout" x1={x(breakout)} x2={x(breakout)} y1={36} y2={104} />
+        <circle className="breakout-dot" cx={x(breakout)} cy={66} r={5} />
         <text
           className="breakout-label"
-          x={x(breakout)}
-          y={13}
-          textAnchor={breakout > SPAN * 0.8 ? "end" : breakout < SPAN * 0.2 ? "start" : "middle"}
+          x={x(breakout) + (breakout > SPAN * 0.7 ? -9 : 9)}
+          y={70}
+          textAnchor={breakout > SPAN * 0.7 ? "end" : "start"}
         >
           breakout {breakout} mo
         </text>
@@ -113,8 +132,8 @@ export function TheLine() {
       <figcaption>
         <strong className="state">{head}</strong> {body}{" "}
         <span className="muted">
-          The positions are for illustration. No breakout time has been computed yet: that is
-          definition D3, from measured inputs.
+          The positions are for illustration, not any party&apos;s: the work can evaluate the line
+          today only on the declared path, with illustrative inputs.
         </span>
       </figcaption>
     </figure>

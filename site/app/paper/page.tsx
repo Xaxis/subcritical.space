@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import { Markdown } from "@/components/Markdown";
 import { Page } from "@/components/Page";
+import { SetText } from "@/components/SetText";
 import { paperSections, verificationReports } from "@/lib/docs";
-import { repoLink } from "@/lib/site";
+import { repoLink, SITE } from "@/lib/site";
+
+// The commit this page was built from, as the layout reads it; "dev" in a local build.
+const BUILD = process.env.SUBCRITICAL_BUILD ?? "dev";
 
 export const metadata: Metadata = {
   title: "The paper",
@@ -53,14 +57,33 @@ export default function Paper() {
       <article className="prose paper">
         {sections.map((s, i) => (
           <section key={s.id} aria-labelledby={s.id}>
-            {(i === 0 || sections[i - 1]?.part !== s.part) && (
+            {(i === 0 || sections[i - 1]?.part !== s.part) && s.part !== s.title && (
               <p className="paper-part">{s.part}</p>
             )}
-            <h2 id={s.id}>{s.title}</h2>
+            <h2 id={s.id}>
+              <SetText text={s.title} />
+            </h2>
             <Markdown md={s.body} shift={1} idPrefix={`${s.id}-`} />
           </section>
         ))}
       </article>
+      <section className="cite-box" aria-labelledby="cite-this">
+        <h2 id="cite-this">Cite this draft</h2>
+        <p>
+          The paper changes as the work does, so cite the version you read: this page was built from
+          commit <code>{BUILD}</code>, and the repository keeps every version.
+        </p>
+        {/* biome-ignore lint/a11y/noNoninteractiveTabindex: a wide code block scrolls, and a keyboard must reach it */}
+        <pre tabIndex={0}>
+          <code>{`@misc{subcritical${SITE.started.slice(0, 4)},
+  title  = {Subcritical},
+  author = {{Subcritical}},
+  year   = {${SITE.started.slice(0, 4)}},
+  note   = {The paper, a draft, at commit ${BUILD}},
+  url    = {${SITE.url}/paper}
+}`}</code>
+        </pre>
+      </section>
       <p className="file">
         Source:{" "}
         <a href={repoLink("paper/")} rel="noopener">

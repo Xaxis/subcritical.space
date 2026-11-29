@@ -13,8 +13,12 @@ Data, all fetched with their sha256 recorded.
 - Ho and Whitfill's three AI domains (computer vision, Atari reinforcement learning, language
   models): their notebook (pinned commit) for the counts and doubling times they used; the same
   OpenAlex queries rerun today; Epoch's model data for each domain's training compute.
-- Their frontier-firm case (OpenAI, 2022 to 2025): staff counts and compute estimates from their
-  repository (pinned commit).
+- Their frontier-firm case (OpenAI, 2022 to 2025): staff counts, compute estimates and the growth
+  code from their repository at two commits made on the essay's date. The first ("First commit",
+  6272466) is what the essay's g_K of 1.3 comes from, and the reproduction check uses it. Five hours
+  later the authors revised the compute file ("Update numbers", 86f8cc0), raising the FLOPs per
+  year by 3.6 to 5.4 times with the dollars unchanged. The OpenAI estimates use the revised file,
+  their latest, and the first file's g_K, r and K are reported beside them.
 - Erdil, Besiroglu and Ho's cases: their notebook (pinned commit) for the SAT, linear-programming,
   vision and Atari inputs; their Stockfish sheet (Elo history, Fishtest test runs and CPU-years);
   their US TFP sheet.
@@ -78,7 +82,10 @@ DRAWS = 20_000
 BOOT = 200
 SHARES = np.round(np.linspace(0.0, 1.0, 101), 2)
 
+# Ho and Whitfill's repository: the revised compute file (used for the estimates) and the first
+# version (used to check the essay's printed figure), both of 2025-11-14.
 HW_COMMIT = "86f8cc092316640b3a01530aa58784575ef10e2a"
+HW_FIRST_COMMIT = "6272466e5b0676368131f76cd1af069f471934a9"
 HW_RAW = f"https://raw.githubusercontent.com/parkerwhitfill/epoch_RRD/{HW_COMMIT}/"
 ERDIL_COMMIT = "cbd19e55919587c55aea1ba38a503153f95b38fd"
 ERDIL_RAW = f"https://raw.githubusercontent.com/ege-erdil/estimating-returns-to-rnd/{ERDIL_COMMIT}/"
@@ -452,16 +459,19 @@ def steady_other(res, table, erdil_code):
     return out
 
 
-def frontier_firm(res, ledger, table, gen):
-    """Ho and Whitfill's Appendix C: OpenAI's staff and compute, 2022 to 2025, with a free."""
-    staff_path = fetch(HW_RAW + "data/ai_companies/ai_companies_staff_reports.csv",
-                       f"epoch_rrd/{HW_COMMIT[:7]}/ai_companies_staff_reports.csv", res,
-                       what="Ho and Whitfill's copy of Epoch's AI-company staff reports")
-    spend_path = fetch(HW_RAW + "data/openai_rd_spend_flops.csv",
-                       f"epoch_rrd/{HW_COMMIT[:7]}/openai_rd_spend_flops.csv", res,
-                       what="Ho and Whitfill's estimates of OpenAI's research compute")
-    code_path = fetch(HW_RAW + "code/steady_state.py", f"epoch_rrd/{HW_COMMIT[:7]}/steady_state.py", res,
-                      what="Ho and Whitfill's steady-state code (its constants are read, not run)")
+def openai_inputs(res, commit, code_file, version):
+    """OpenAI's staff and compute growth from Ho and Whitfill's files at one commit, by their method:
+    least-squares slopes of log staff on the decimal year and of log FLOPs on the year, from their
+    START_YEAR to 2025. The code is read for its constants, not run."""
+    raw = f"https://raw.githubusercontent.com/parkerwhitfill/epoch_RRD/{commit}/"
+    tag = f"epoch_rrd/{commit[:7]}/"
+    staff_path = fetch(raw + "data/ai_companies/ai_companies_staff_reports.csv",
+                       tag + "ai_companies_staff_reports.csv", res,
+                       what=f"Ho and Whitfill's copy of Epoch's AI-company staff reports ({version})")
+    spend_path = fetch(raw + "data/openai_rd_spend_flops.csv", tag + "openai_rd_spend_flops.csv", res,
+                       what=f"Ho and Whitfill's estimates of OpenAI's research compute ({version})")
+    code_path = fetch(raw + f"code/{code_file}", tag + code_file, res,
+                      what=f"Ho and Whitfill's growth code, read for its constants ({version})")
     code = code_path.read_text(encoding="utf-8")
     const = {k: float(v) for k, v in re.findall(r"^([A-Z_]+)\s*=\s*([0-9.]+)\s*$", code, flags=re.M)}
     start = int(const["START_YEAR"])
@@ -475,14 +485,31 @@ def frontier_firm(res, ledger, table, gen):
         if d.year >= start and n > 0:
             t_staff.append(d.year + (d.timetuple().tm_yday - 1) / 365.25)
             l_staff.append(math.log(n))
-    yrs, lk = [], []
+    flops = {}
     for r in csv.DictReader(spend_path.open(encoding="utf-8")):
         y = int(float(r["year"]))
         if start <= y <= 2025 and r["estimated_total_flops"]:
-            yrs.append(y)
-            lk.append(math.log(float(r["estimated_total_flops"])))
+            flops[y] = float(r["estimated_total_flops"])
+    yrs = sorted(flops)
     gl, gl_se, _ = ols(t_staff, l_staff)
-    gk, gk_se, _ = ols(yrs, lk)
+    gk, gk_se, _ = ols(yrs, np.log([flops[y] for y in yrs]))
+    return {"commit": commit, "version": version, "code_file": code_file, "constants": const,
+            "g_L": gl, "g_L_se": gl_se, "g_K": gk, "g_K_se": gk_se, "staff_points": len(l_staff),
+            "compute_years": yrs, "flops": {str(y): flops[y] for y in yrs}}
+
+
+def frontier_firm(res, ledger, table, gen):
+    """Ho and Whitfill's Appendix C: OpenAI's staff and compute, 2022 to 2025, with a free. The
+    estimates use the authors' revised compute file; the first-day file is what the essay printed."""
+    first = openai_inputs(res, HW_FIRST_COMMIT, "calc_growth.py",
+                          "first commit, 2025-11-14 11:43 UTC, the version the essay's figures come from")
+    rev = openai_inputs(res, HW_COMMIT, "steady_state.py",
+                        "the authors' revision of 2025-11-14 16:41 UTC, used for the estimates")
+    const = rev["constants"]
+    for k in ("START_YEAR", "SHARE_MODE", "SHARE_MIN", "SHARE_MAX", "NUMERATOR_MULTIPLIER_POINT",
+              "NUMERATOR_MULTIPLIER_LOWER", "NUMERATOR_MULTIPLIER_UPPER", "NUMERATOR_CI_LEVEL"):
+        assert first["constants"][k] == const[k], f"Ho and Whitfill changed {k} between the commits"
+    gl, gl_se, gk, gk_se = rev["g_L"], rev["g_L_se"], rev["g_K"], rev["g_K_se"]
     ga = math.log(ledger["dyn-algo-efficiency-growth"])
     # Numerator draws as in their code: a 90% range of yearly multiples, lognormal.
     z90 = stats.norm.ppf(0.5 + const["NUMERATOR_CI_LEVEL"] / 2)
@@ -504,9 +531,23 @@ def frontier_firm(res, ledger, table, gen):
         grid.append({"share": float(a), "r": float(r_of_share(ga, gl, gk, a)), "k": float(k_of_share(ga, gl, gk, a)),
                      "k_p95": q(kda, 0.95), "p_k_above_1": float((kda > 1).mean())})
     published = {k: table[f"openai-{k}-2025"]["value"] for k in ("gk", "gl", "ga")}
+    s_first = float(r_of_share(ga, first["g_L"], first["g_K"], s_mode))
+    first.update({"r_share": s_first, "k_share": (1 - s_mode) * s_first,
+                  "critical_share": critical_share(ga, first["g_L"], first["g_K"])})
+    revision = {y: rev["flops"][y] / first["flops"][y] for y in first["flops"] if y in rev["flops"]}
     return {
-        "g_L": gl, "g_L_se": gl_se, "g_K": gk, "g_K_se": gk_se, "g_A": ga, "staff_points": len(l_staff),
-        "compute_years": yrs, "their_constants": const, "published_inputs": published,
+        "g_L": gl, "g_L_se": gl_se, "g_K": gk, "g_K_se": gk_se, "g_A": ga, "staff_points": rev["staff_points"],
+        "compute_years": rev["compute_years"], "their_constants": const, "published_inputs": published,
+        "versions": {"first": first, "revised": rev},
+        "revision_flops_factor_by_year": revision,
+        "which_file": {
+            "revised (86f8cc0)": ["e9-openai-gl", "e9-openai-gk", "e9-openai-r-labour", "e9-openai-r-compute",
+                                  "e9-openai-r", "e9-openai-r-hi", "e9-openai-r-above1", "e9-openai-k-fixed",
+                                  "e9-openai-k-fixed-hi", "e9-openai-k-fixed-above1", "e9-openai-share-crit",
+                                  "frontier_firm_openai grid and draws"],
+            "first (6272466)": ["e9-openai-gk-first", "e9-openai-r-first", "e9-openai-k-fixed-first",
+                                "the reproduction check of the essay's g_K and g_L"],
+        },
         "r_labour": float(r_of_share(ga, gl, gk, 0.0)), "r_compute": float(r_of_share(ga, gl, gk, 1.0)),
         "r_share": float(r_of_share(ga, gl, gk, s_mode)),
         "k_share": (1 - s_mode) * float(r_of_share(ga, gl, gk, s_mode)),
@@ -1007,9 +1048,9 @@ def main() -> int:
                    label=f"r for {o['name']} with today's OpenAlex works counts instead of unique authors (labour only)")
 
     res.number("e9-openai-gl", firm["g_L"], unit="per year", fmt=".2f",
-               label="growth of OpenAI's staff, 2022 to 2025, refitted from Ho and Whitfill's files (natural log a year)")
+               label="growth of OpenAI's staff, 2022 to 2025, refitted from Ho and Whitfill's files (natural log a year; the staff file is the same in both versions)")
     res.number("e9-openai-gk", firm["g_K"], unit="per year", fmt=".2f",
-               label="growth of OpenAI's estimated compute, 2022 to 2025, refitted from Ho and Whitfill's files (natural log a year)")
+               label="growth of OpenAI's estimated compute, 2022 to 2025, from Ho and Whitfill's revised compute file (natural log a year)")
     res.number("e9-openai-r-labour", firm["r_labour"], fmt=".2f",
                label="r at OpenAI with staff as the only input (a = 0), efficiency growing 3x a year")
     res.number("e9-openai-r-compute", firm["r_compute"], fmt=".2f",
@@ -1028,6 +1069,13 @@ def main() -> int:
                label="share of the OpenAI draws with the fixed-compute loop gain above 1")
     res.number("e9-openai-share-crit", firm["critical_share"], fmt=".2f",
                label="compute's share of research input above which OpenAI's fixed-compute loop gain is below 1")
+    f1 = firm["versions"]["first"]
+    res.number("e9-openai-gk-first", f1["g_K"], unit="per year", fmt=".2f",
+               label="growth of OpenAI's estimated compute, 2022 to 2025, from Ho and Whitfill's first-day compute file, the one the essay's 1.3 comes from (natural log a year)")
+    res.number("e9-openai-r-first", f1["r_share"], fmt=".2f",
+               label="r at OpenAI at the compute share 0.67, on Ho and Whitfill's first-day compute file")
+    res.number("e9-openai-k-fixed-first", f1["k_share"], fmt=".2f",
+               label="loop gain at fixed compute at OpenAI, (1 - a) r at a = 0.67, on Ho and Whitfill's first-day compute file")
 
     agg = bloom["aggregate"]
     res.number("e9-us-bloom-beta", agg["beta"], fmt=".1f",
@@ -1142,9 +1190,18 @@ def main() -> int:
                "their files and method, lambda = 1")
     recomputed("beta, Moore's Law (Bloom et al.)", ledger["dyn-bloom-beta-moore"],
                bloom["moore"]["Broad"]["beta"], "their files and method, broad R&D, lambda = 1", tol=0.1)
+    f1, f2 = firm["versions"]["first"], firm["versions"]["revised"]
     for k, label in (("gk", "growth of OpenAI's compute"), ("gl", "growth of OpenAI's staff")):
         recomputed(f"{label} (Ho and Whitfill, Appendix C)", firm["published_inputs"][k],
-                   firm["g_K"] if k == "gk" else firm["g_L"], "their files, least-squares slope")
+                   f1["g_K"] if k == "gk" else f1["g_L"],
+                   f"their first-day files and code (commit {HW_FIRST_COMMIT[:7]}), least-squares slope")
+    # Not a reproduction: the authors' own revision of the compute file, five hours later.
+    comp.append({"estimate": "growth of OpenAI's compute on the authors' same-day revision (Ho and Whitfill)",
+                 "kind": "authors' revision", "published": firm["published_inputs"]["gk"], "ours": f2["g_K"],
+                 "how": f"their revised compute file (commit {HW_COMMIT[:7]}, 'Update numbers'), same code and rows",
+                 "gap": f2["g_K"] / firm["published_inputs"]["gk"] - 1,
+                 "verdict": "the authors' revised file gives a higher value than the essay printed; the essay's "
+                            "figure predates it, so this is not counted as a reproduction or a failure"})
     rec = [c for c in comp if c["kind"] == "recomputation"]
     ref = [c for c in comp if c["kind"] == "refit"]
     res.number("e9-recomputed", len(rec), fmt=".0f",

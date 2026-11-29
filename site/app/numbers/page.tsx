@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { LedgerFilter } from "@/components/LedgerFilter";
+import { Display } from "@/components/Markdown";
 import { Page } from "@/components/Page";
 import { BASES, type Entry, ledger } from "@/lib/ledger";
+import { readRepoFile, repoFileExists } from "@/lib/repo";
 import { repoLink } from "@/lib/site";
 import { capital } from "@/lib/text";
 
@@ -22,18 +24,35 @@ function definedAt(where: string) {
   );
 }
 
-/** The file a number comes from, named for a reader: which part of the work, and what kind. */
-function groupName(file: string): string {
-  if (file === "data/inputs.toml") return "The memo's placeholders";
-  const input = /^data\/inputs\/\d+-([a-z0-9-]+)\.toml$/.exec(file);
-  if (input) return `${capital((input[1] as string).replace(/-/g, " "))}: inputs`;
-  const part = /^model\/parts\/\d+_([a-z0-9_]+)\.py$/.exec(file);
-  if (part) return `${capital((part[1] as string).replace(/_/g, " "))}: derived`;
-  if (file.startsWith("model/")) return "Derived in the model";
+/**
+ * The topic a number belongs to, for a reader: a part of the work (its inputs and what the model
+ * derives from them together), an experiment, or the memo's placeholders.
+ */
+function topicOf(file: string): { key: string; name: string } {
+  if (file === "data/inputs.toml" || file === "model/subcritical.py")
+    return { key: "000", name: "The memo's placeholders and the core model" };
+  const part = /^(?:data\/inputs\/|model\/parts\/)(\d+)[-_]([a-z0-9_-]+)\.(?:toml|py)$/.exec(file);
+  if (part)
+    return {
+      key: part[1] as string,
+      name: capital((part[2] as string).replace(/[-_]/g, " ")),
+    };
   const result = /^data\/results\/e(\d+)_([a-z0-9_]+)\.json$/.exec(file);
   if (result)
-    return `E${Number(result[1])}, ${(result[2] as string).replace(/_/g, " ")}: experiment`;
-  return file;
+    return {
+      key: `e${(result[1] as string).padStart(3, "0")}`,
+      name: `Experiment E${Number(result[1])}: ${(result[2] as string).replace(/_/g, " ")}`,
+    };
+  return { key: file, name: file };
+}
+
+/** The ledger ids a paper file links, in the order it first links them. */
+function linkedIn(file: string): string[] {
+  if (!repoFileExists(file)) return [];
+  const ids = [...readRepoFile(file).matchAll(/numbers\.md#([a-z0-9-]+)\)/g)].map(
+    (m) => m[1] as string,
+  );
+  return [...new Set(ids)];
 }
 
 function Row({ id, e, all }: { id: string; e: Entry; all: Record<string, Entry> }) {
@@ -47,7 +66,9 @@ function Row({ id, e, all }: { id: string; e: Entry; all: Record<string, Entry> 
       <summary>
         <code className="lrow-id">{id}</code>
         <span className="lrow-label">{e.label}</span>
-        <span className="lrow-value mono">{e.display}</span>
+        <span className="lrow-value mono">
+          <Display text={e.display} />
+        </span>
       </summary>
       <dl className="meta">
         <dt>basis</dt>
@@ -105,29 +126,56 @@ export default function Numbers() {
     acc[b] = (acc[b] ?? 0) + 1;
     return acc;
   }, {});
-  // One group per file, in the ledger's order.
-  const groups = new Map<string, string[]>();
+  // One group per topic: a part's inputs with what is derived from them, or one experiment.
+  const topics = new Map<string, { name: string; ids: string[] }>();
   for (const id of ids) {
-    const file = (L[id]?.defined_in ?? "").split("#")[0] ?? "";
-    groups.set(file, [...(groups.get(file) ?? []), id]);
+    const t = topicOf((L[id]?.defined_in ?? "").split("#")[0] ?? "");
+    const g = topics.get(t.key) ?? { name: t.name, ids: [] };
+    g.ids.push(id);
+    topics.set(t.key, g);
   }
+  const groups = [...topics].sort(([a], [b]) => a.localeCompare(b));
+  // The numbers the paper's opening and close rest on, read from those files, not picked here.
+  const headline = [
+    ...new Set([...linkedIn("paper/01-introduction.md"), ...linkedIn("paper/40-conclusion.md")]),
+  ].filter((id) => L[id]);
   return (
     <Page
       current="/numbers"
-      eyebrow="The ledger"
+      eyebrow="Numbers"
       title="Every number, and where it comes from"
       lead={
         <p>
           Each of the {ids.length.toLocaleString("en-US")} numbers is an input with a stated basis
           and source, or is computed from inputs by the model in the repository. The research links
           to these entries instead of typing numbers, and the check fails if any link shows a stale
-          value. Open a row for its formula, its inputs and where it is defined.
+          value. They are grouped by the part of the work or the experiment they belong to; open a
+          row for its formula, its inputs, its source and where it is defined.
         </p>
       }
     >
+      {headline.length > 0 && (
+        <section className="headline" aria-labelledby="headline">
+          <h2 id="headline">The numbers the paper opens and closes on</h2>
+          <ul className="headline-list">
+            {headline.map((id) => {
+              const e = L[id] as Entry;
+              return (
+                <li key={id}>
+                  <a href={`#${id}`} className={`headline-value basis-${e.basis}`}>
+                    <Display text={e.display} />
+                  </a>
+                  <span className="headline-label">{e.label}</span>
+                  <span className={`headline-basis basis-${e.basis}`}>{e.basis}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
       <LedgerFilter
         total={ids.length}
-        files={groups.size}
+        files={groups.length}
         bases={Object.keys(BASES).map((b) => ({
           basis: b,
           meaning: BASES[b] ?? "",
@@ -135,15 +183,14 @@ export default function Numbers() {
         }))}
       />
       <div className="ledger">
-        {[...groups].map(([file, members]) => (
-          <details key={file} className="lgroup" data-group>
+        {groups.map(([key, g]) => (
+          <details key={key} className="lgroup" data-group>
             <summary>
-              <span className="lgroup-name">{groupName(file)}</span>
-              <span className="lgroup-count mono">{members.length}</span>
-              <code className="lgroup-file">{file}</code>
+              <span className="lgroup-name">{g.name}</span>
+              <span className="lgroup-count mono">{g.ids.length}</span>
             </summary>
             <div className="lrows">
-              {members.map((id) => {
+              {g.ids.map((id) => {
                 const e = L[id];
                 return e ? <Row key={id} id={id} e={e} all={L} /> : null;
               })}

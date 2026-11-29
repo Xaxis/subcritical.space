@@ -3,6 +3,8 @@ import { IBM_Plex_Mono, IBM_Plex_Sans, Newsreader } from "next/font/google";
 import Script from "next/script";
 import type { ReactNode } from "react";
 import "./globals.css";
+import { TableCues } from "@/components/TableCues";
+import { Tips } from "@/components/Tips";
 import { SITE } from "@/lib/site";
 import { THEME_SCRIPT } from "@/lib/theme-script";
 
@@ -72,6 +74,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to the content
         </a>
         {children}
+        <Tips />
+        <TableCues />
       </body>
     </html>
   );

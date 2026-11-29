@@ -77,6 +77,8 @@ export function build({ small }: BuildContext): Built {
   return {
     scene,
     camera,
+    // Each loop's label sits at the near edge of its ring, so it never covers the pulses.
+    anchors: centres.map((c) => c.clone().add(new THREE.Vector3(0, 0, r + 0.12))),
     update(frame: Frame) {
       const { t, dt, state } = frame;
       const g = state.param;

@@ -1,0 +1,467 @@
+# Sources the E27 pool-closure case tables cite that no note or chapter had listed, each opened on
+# 2026-11-28 by the helpers who compiled the cases (the quote each figure rests on is in
+# e27_pool_closure_figures.csv). tools/sources_from_notes.py merges them into research/sources.toml.
+# Where a primary would not load, the copy opened is the URL given (an archive or a mirror).
+
+# ---- firearms buy-backs and amnesties
+
+[source.anao1997gunbuyback]
+type = "report"
+title = "The Gun Buy-Back Scheme (Audit Report No. 25, 1997-98)"
+authors = "Australian National Audit Office"
+year = 1997
+url = "https://web.archive.org/web/20250206215318id_/https://www.anao.gov.au/sites/default/files/anao_report_1997-98_25.pdf"
+opened = "2026-11-28"
+
+[source.acic2016illicit]
+type = "report"
+title = "Illicit firearms in Australia"
+authors = "Australian Criminal Intelligence Commission"
+year = 2016
+url = "https://web.archive.org/web/20261112100537id_/https://www.acic.gov.au/sites/default/files/2020-08/illicit_firearms_in_australia.pdf"
+opened = "2026-11-28"
+
+[source.leigh2010buybacks]
+type = "report"
+title = "Do Gun Buybacks Save Lives? Evidence from Panel Data (IZA Discussion Paper 4995)"
+authors = "Andrew Leigh, Christine Neill"
+year = 2010
+url = "https://docs.iza.org/dp4995.pdf"
+opened = "2026-11-28"
+
+[source.oag2020buyback]
+type = "report"
+title = "Implementing the firearms buy-back and amnesty scheme (B.29[20b])"
+authors = "Controller and Auditor-General of New Zealand"
+year = 2020
+url = "https://web.archive.org/web/20200517012902id_/https://oag.parliament.nz/2020/firearms-buy-back/docs/firearms-buy-back.pdf"
+opened = "2026-11-28"
+
+[source.hansard1996handguns]
+type = "official-docs"
+title = "Handguns, HC Deb 29 November 1996 vol 286 cc442-3W"
+authors = "UK House of Commons"
+year = 1996
+url = "https://api.parliament.uk/historic-hansard/written-answers/1996/nov/29/handguns"
+opened = "2026-11-28"
+
+[source.hansard1997surrender]
+type = "official-docs"
+title = "Firearms Surrender (Compensation), HC Deb 17 November 1997 vol 301 cc41-2W"
+authors = "UK House of Commons"
+year = 1997
+url = "https://api.parliament.uk/historic-hansard/written-answers/1997/nov/17/firearms-surrender-compensation"
+opened = "2026-11-28"
+
+[source.hansard1998firearms]
+type = "official-docs"
+title = "Firearms, HC Deb 06 April 1998 vol 310 cc19-21W"
+authors = "UK House of Commons"
+year = 1998
+url = "https://api.parliament.uk/historic-hansard/written-answers/1998/apr/06/firearms"
+opened = "2026-11-28"
+
+[source.hansard1999surrender]
+type = "official-docs"
+title = "Handgun Surrender Figures, HL Deb 27 May 1999 vol 601 cc106-8WA"
+authors = "UK House of Lords"
+year = 1999
+url = "https://api.parliament.uk/historic-hansard/written-answers/1999/may/27/handgun-surrender-figures"
+opened = "2026-11-28"
+
+[source.srr2010brazil]
+type = "report"
+title = "Small Arms in Brazil: Production, Trade, and Holdings (Small Arms Survey Special Report 11)"
+authors = "Pablo Dreyfus, Benjamin Lessing, Marcelo de Sousa Nascimento, Julio Cesar Purcena"
+year = 2010
+url = "https://www.smallarmssurvey.org/sites/default/files/resources/SAS-SR11-Small-Arms-in-Brazil.pdf"
+opened = "2026-11-28"
+
+[source.ronconi2011pevaf]
+type = "peer-reviewed"
+title = "Evaluacion del Programa de Entrega Voluntaria de Armas de Fuego en Argentina (Perspectivas sobre el Desarrollo 9(1): 14-34)"
+authors = "Lucas Ronconi, David Lenis, Ernesto Schargrodsky"
+year = 2011
+url = "https://repositorio.utdt.edu/bitstreams/5a5067a0-c579-4da5-b04a-e3637bb0ec8a/download"
+opened = "2026-11-28"
+
+[source.inecip2023desarme]
+type = "report"
+title = "Desarme: 15 anos de una politica publica impulsada por la sociedad"
+authors = "INECIP"
+year = 2023
+url = "https://inecip.org/wp-content/uploads/2023/02/Desarme-15-anos-de-una-politica-publica-impulsada-por-la-sociedad.pdf"
+opened = "2026-11-28"
+
+# ---- firearm registration with contraband status after
+
+[source.oag2002firearms]
+type = "report"
+title = "2002 Report of the Auditor General of Canada, December, Chapter 10: Department of Justice, Costs of Implementing the Canadian Firearms Program"
+authors = "Office of the Auditor General of Canada"
+year = 2002
+url = "https://bac-lac.wayback.archive-it.org/web/20061025201654/http://www.oag-bvg.gc.ca/domino/reports.nsf/html/20021210ce.html"
+opened = "2026-11-28"
+
+[source.oag2006firearms]
+type = "report"
+title = "2006 Status Report of the Auditor General of Canada, Chapter 4: Canadian Firearms Program"
+authors = "Office of the Auditor General of Canada"
+year = 2006
+url = "https://bac-lac.wayback.archive-it.org/web/20061027065828/http://www.oag-bvg.gc.ca/domino/reports.nsf/html/20060504ce.html"
+opened = "2026-11-28"
+
+[source.hansard2003q50]
+type = "official-docs"
+title = "House of Commons Debates, 27 January 2003, Question No. 50, answer of the Minister of Justice"
+authors = "House of Commons of Canada"
+year = 2003
+url = "https://openparliament.ca/debates/2003/1/27/martin-cauchon-6/only"
+opened = "2026-11-28"
+
+[source.cfc2003report]
+type = "report"
+title = "Report of the Commissioner of Firearms, January 1 to December 31, 2003"
+authors = "Canada Firearms Centre"
+year = 2004
+url = "https://bac-lac.wayback.archive-it.org/web/20060205132531/http://dsp-psd.pwgsc.gc.ca/Collection/PS96-2003E.pdf"
+opened = "2026-11-28"
+
+[source.pbo2021buyback]
+type = "report"
+title = "Cost Estimate of the Firearm Buy-Back Program (RP-2122-011-M)"
+authors = "Office of the Parliamentary Budget Officer"
+year = 2021
+url = "https://pbo-dpb.ca/en/publications/RP-2122-011-M--cost-estimate-firearm-buy-back-program--evaluation-cout-programme-rachat-armes-feu"
+opened = "2026-11-28"
+
+[source.psc2026amnesty]
+type = "official-docs"
+title = "Firearms compensation program for businesses closes, amnesty period extended due to the Supreme Court of Canada process"
+authors = "Public Safety Canada"
+year = 2026
+url = "https://www.canada.ca/en/public-safety-canada/news/2026/06/firearms-compensation-program-for-businesses-closes--amnesty-period-extended-due-to-the-supreme-court-of-canada-process.html"
+opened = "2026-11-28"
+
+[source.carteryamauchi1991clash]
+type = "report"
+title = "A Clash of Arms: The Great American Gun Debate (Report No. 1, 1991)"
+authors = "Charlotte A. Carter-Yamauchi, Legislative Reference Bureau, State of Hawaii"
+year = 1991
+url = "https://www.ojp.gov/pdffiles1/Digitization/137307NCJRS.pdf"
+opened = "2026-11-28"
+
+[source.time1991california]
+type = "news"
+title = "California: Concealed Weapons"
+authors = "Time"
+year = 1991
+url = "https://time.com/archive/6716847/california-concealed-weapons/"
+opened = "2026-11-28"
+
+[source.lang2015safe]
+type = "news"
+title = "New Yorkers Defy Cuomo's SAFE Act: Records Show Fewer Than 45,000 Assault Weapons Registered"
+authors = "Mary Lou Lang (Washington Free Beacon)"
+year = 2015
+url = "https://freebeacon.com/?p=437257"
+opened = "2026-11-28"
+
+[source.pazniokas2014late]
+type = "news"
+title = "Connecticut to accept some late gun registrations"
+authors = "Mark Pazniokas (CT Mirror)"
+year = 2014
+url = "https://ctmirror.org/2014/02/14/connecticut-to-accept-some-late-gun-registrations/"
+opened = "2026-11-28"
+
+[source.cohen2014connecticut]
+type = "news"
+title = "New Law Stubs Toe On A Tough Unknown: Who Owns The Guns?"
+authors = "Jeff Cohen (NPR, All Things Considered)"
+year = 2014
+url = "https://www.npr.org/2014/02/21/280759195/new-law-stubs-toe-on-a-tough-unknown-who-owns-the-illegal-guns"
+opened = "2026-11-28"
+
+# ---- small, valuable, dual-use goods and hidden assets
+
+[source.smallarmssurvey2015missing]
+type = "report"
+title = "Missing Missiles: The Proliferation of Man-portable Air Defence Systems in North Africa (SANA Issue Brief 2)"
+authors = "Small Arms Survey"
+year = 2015
+url = "https://www.smallarmssurvey.org/sites/default/files/resources/SAS-SANA-IB2-Missing-Missiles.pdf"
+opened = "2026-11-28"
+
+[source.kuperman1999stinger]
+type = "peer-reviewed"
+title = "The Stinger Missile and U.S. Intervention in Afghanistan"
+authors = "Alan J. Kuperman"
+year = 1999
+doi = "10.2307/2657738"
+opened = "2026-11-28"
+# Political Science Quarterly 114(2): 219-263; the full text opened was the DTIC copy ADA413880
+
+[source.gao2007iraq]
+type = "report"
+title = "Stabilizing Iraq: DOD Cannot Ensure That U.S.-Funded Equipment Has Reached Iraqi Security Forces (GAO-07-711)"
+authors = "US Government Accountability Office"
+year = 2007
+url = "https://web.archive.org/web/2010id_/http://www.gao.gov/new.items/d07711.pdf"
+opened = "2026-11-28"
+
+[source.gao2009afghanistan]
+type = "report"
+title = "Afghanistan Security: Lack of Systematic Tracking Raises Significant Accountability Concerns about Weapons Provided to Afghan National Security Forces (GAO-09-267)"
+authors = "US Government Accountability Office"
+year = 2009
+url = "https://web.archive.org/web/2024id_/https://www.gao.gov/assets/gao-09-267.pdf"
+opened = "2026-11-28"
+
+[source.said2017amnesty]
+type = "peer-reviewed"
+title = "Tax Policy in Action: 2016 Tax Amnesty Experience of the Republic of Indonesia"
+authors = "Emmiryzan Said"
+year = 2017
+doi = "10.3390/laws6040016"
+opened = "2026-11-28"
+
+[source.montzka2018unexpected]
+type = "peer-reviewed"
+title = "An unexpected and persistent increase in global emissions of ozone-depleting CFC-11"
+authors = "Stephen A. Montzka, Geoff S. Dutton, Pengfei Yu, Eric Ray, Robert W. Portmann, John S. Daniel, Lambert Kuijpers, Brad D. Hall, et al."
+year = 2018
+doi = "10.1038/s41586-018-0106-2"
+opened = "2026-11-28"
+# abstract and publication date opened through Europe PMC
+
+[source.rigby2019increase]
+type = "peer-reviewed"
+title = "Increase in CFC-11 emissions from eastern China based on atmospheric observations"
+authors = "M. Rigby, S. Park, T. Saito, L. M. Western, A. L. Redington, X. Fang, S. Henne, A. J. Manning, et al."
+year = 2019
+doi = "10.1038/s41586-019-1193-4"
+opened = "2026-11-28"
+# abstract opened through Europe PMC
+
+[source.montzka2021decline]
+type = "peer-reviewed"
+title = "A decline in global CFC-11 emissions during 2018-2019"
+authors = "Stephen A. Montzka, Geoffrey S. Dutton, Robert W. Portmann, Martyn P. Chipperfield, Sean Davis, Wuhu Feng, Alistair J. Manning, et al."
+year = 2021
+doi = "10.1038/s41586-021-03260-5"
+opened = "2026-11-28"
+# abstract opened through Europe PMC
+
+[source.noaa2021cfc11factsheet]
+type = "official-docs"
+title = "Factsheet for two papers that will appear in Nature's 18 February 2021 issue (CFC-11)"
+authors = "NOAA Global Monitoring Laboratory"
+year = 2021
+url = "https://gml.noaa.gov/hats/combined/FactSheet_CFC-11_2021_v2.pdf"
+opened = "2026-11-28"
+
+# ---- nuclear material: declarations and historical balances
+
+[source.iaea1993southafrica]
+type = "official-docs"
+title = "The denuclearization of Africa: report by the Director General (GC(XXXVII)/1075)"
+authors = "IAEA Director General"
+year = 1993
+url = "https://www.iaea.org/sites/default/files/gc/gc37-1075_en.pdf"
+opened = "2026-11-28"
+
+[source.cochran1994heu]
+type = "peer-reviewed"
+title = "Highly enriched uranium production for South African nuclear weapons"
+authors = "Thomas B. Cochran"
+year = 1994
+doi = "10.1080/08929889408426398"
+opened = "2026-11-28"
+# Science & Global Security 4(2)
+
+[source.albright2015southafrica]
+type = "report"
+title = "Highly Enriched Uranium Inventories in South Africa: Status as of end of 2014"
+authors = "David Albright (Institute for Science and International Security)"
+year = 2015
+url = "https://mail.isis-online.org/uploads/isis-reports/documents/Highly_Enriched_Uranium_Inventories_in_South_Africa_November_2015.pdf"
+opened = "2026-11-28"
+
+[source.doe2012plutonium]
+type = "report"
+title = "The United States Plutonium Balance, 1944-2009"
+authors = "US Department of Energy, National Nuclear Security Administration"
+year = 2012
+url = "https://fissilematerials.org/library/doe12.pdf"
+opened = "2026-11-28"
+
+[source.doe2005heu]
+type = "report"
+title = "Highly Enriched Uranium: Striking a Balance, Revision 1"
+authors = "US Department of Energy, National Nuclear Security Administration"
+year = 2005
+url = "https://fissilematerials.org/library/doe01rev.pdf"
+opened = "2026-11-28"
+
+[source.mod2000plutonium]
+type = "official-docs"
+title = "Plutonium and Aldermaston: an historical account"
+authors = "UK Ministry of Defence"
+year = 2000
+url = "https://fissilematerials.org/library/mod00.pdf"
+opened = "2026-11-28"
+
+[source.mod2006heu]
+type = "official-docs"
+title = "Historical Accounting for UK Defence Highly Enriched Uranium"
+authors = "UK Ministry of Defence"
+year = 2006
+url = "https://web.archive.org/web/20080109180515id_/http://www.mod.uk/NR/rdonlyres/DDDBEE8B-F36D-457E-B472-C6C2877EE804/0/HistoricalAccountingForDefenceHighlyEnrichedUranium.pdf"
+opened = "2026-11-28"
+
+[source.nikitin2009dprk]
+type = "report"
+title = "North Korea's Nuclear Weapons: Technical Issues (CRS RL34256)"
+authors = "Mary Beth Nikitin (Congressional Research Service)"
+year = 2009
+url = "https://www.everycrsreport.com/files/20091216_RL34256_42237fbd2ea14b55e2f42e9b45474c285cfbf51c.html"
+opened = "2026-11-28"
+
+[source.niksch2009dprk]
+type = "report"
+title = "North Korea's Nuclear Weapons Development and Diplomacy (CRS RL33590)"
+authors = "Larry A. Niksch (Congressional Research Service)"
+year = 2009
+url = "https://www.everycrsreport.com/files/20090330_RL33590_7da3c7136c28799cad09230825ec9cc6fcb28289.html"
+opened = "2026-11-28"
+
+[source.aca2008dprk]
+type = "news"
+title = "NK Delivers Plutonium Documentation (Arms Control Today, June 2008)"
+authors = "Arms Control Association"
+year = 2008
+url = "https://www.armscontrol.org/act/2008-06/nk-delivers-plutonium-documentation"
+opened = "2026-11-28"
+
+[source.iaea1991iraq]
+type = "official-docs"
+title = "Iraq's non-compliance with its safeguards obligations: note by the Director General (GC(XXXV)/INF/299)"
+authors = "IAEA Director General"
+year = 1991
+url = "https://www.iaea.org/sites/default/files/gc/gc35inf-299_en.pdf"
+opened = "2026-11-28"
+
+[source.japantimes2003short]
+type = "news"
+title = "Plutonium extracted from spent fuel is 206 kg short"
+authors = "The Japan Times"
+year = 2003
+url = "https://www.japantimes.co.jp/news/2003/01/29/national/plutonium-extracted-from-spent-fuel-is-206-kg-short/"
+opened = "2026-11-28"
+
+[source.japantimes2003revised]
+type = "news"
+title = "Tokai plutonium removal figures revised"
+authors = "The Japan Times"
+year = 2003
+url = "https://www.japantimes.co.jp/news/2003/04/02/national/tokai-plutonium-removal-figures-revised/"
+opened = "2026-11-28"
+
+# ---- chemical and biological weapons declarations
+
+[source.opcw2013ecm34dg1]
+type = "official-docs"
+title = "Progress in the Elimination of the Syrian Chemical Weapons Programme (EC-M-34/DG.1)"
+authors = "OPCW Director-General"
+year = 2013
+url = "https://www.opcw.org/fileadmin/OPCW/EC/M-34/ecm34dg01_e_.pdf"
+opened = "2026-11-28"
+
+[source.opcw2025ec108dg4]
+type = "official-docs"
+title = "Progress in the Elimination of the Syrian Chemical Weapons Programme (EC-108/DG.4)"
+authors = "OPCW Director-General"
+year = 2025
+url = "https://opcw.org/sites/default/files/documents/2025/01/ec108dg04%28e%29.pdf"
+opened = "2026-11-28"
+
+[source.opcw2025ec109dg3]
+type = "official-docs"
+title = "Progress in the Elimination of the Syrian Chemical Weapons Programme (EC-109/DG.3)"
+authors = "OPCW Director-General"
+year = 2025
+url = "https://www.opcw.org/sites/default/files/documents/2025/04/ec109dg03%28e%29.pdf"
+opened = "2026-11-28"
+
+[source.opcw2025ec110dg15]
+type = "official-docs"
+title = "Progress in the Elimination of the Syrian Chemical Weapons Programme (EC-110/DG.15)"
+authors = "OPCW Director-General"
+year = 2025
+url = "https://www.opcw.org/sites/default/files/documents/2025/09/ec110dg15%28e%29.pdf"
+opened = "2026-11-28"
+
+[source.opcw2026ec112dg10]
+type = "official-docs"
+title = "Progress in the Elimination of the Syrian Chemical Weapons Programme (EC-112/DG.10)"
+authors = "OPCW Director-General"
+year = 2026
+url = "https://www.opcw.org/sites/default/files/documents/2026/05/ec112dg10%28e%29.pdf"
+opened = "2026-11-28"
+
+[source.france2013syria]
+type = "official-docs"
+title = "Syria/Syrian chemical programme: national executive summary of declassified intelligence (3 September 2013)"
+authors = "Government of France"
+year = 2013
+url = "https://www.globalsecurity.org/wmd/library/report/2013/france-syria-cw-130903.htm"
+opened = "2026-11-28"
+
+[source.opcw2004libyainspection]
+type = "official-docs"
+title = "Initial Inspection in Libya Completed"
+authors = "OPCW"
+year = 2004
+url = "https://www.opcw.org/media-centre/news/2004/03/initial-inspection-libya-completed"
+opened = "2026-11-28"
+
+[source.opcw2012libyanewdeclared]
+type = "official-docs"
+title = "OPCW Inspectors Verify Newly Declared Chemical Weapons Materials in Libya"
+authors = "OPCW"
+year = 2012
+url = "https://www.opcw.org/news/article/opcw-inspectors-verify-newly-declared-chemical-weapons-materials-in-libya"
+opened = "2026-11-28"
+
+[source.opcw2013libyabulk]
+type = "official-docs"
+title = "Libya Completes Destruction of Its Bulk Sulfur Mustard Stockpile"
+authors = "OPCW"
+year = 2013
+url = "https://www.opcw.org/news/article/libya-completes-destruction-of-its-bulk-sulfur-mustard-stockpile"
+opened = "2026-11-28"
+
+[source.unscom1999s199994]
+type = "official-docs"
+title = "Letter dated 27 January 1999 transmitting the UNSCOM reports of 25 January 1999 (S/1999/94)"
+authors = "United Nations Special Commission (UNSCOM)"
+year = 1999
+url = "https://www.un.org/Depts/unscom/s99-94.htm"
+opened = "2026-11-28"
+
+[source.opcw2007albania]
+type = "official-docs"
+title = "Albania the First Country to Destroy All Its Chemical Weapons"
+authors = "OPCW"
+year = 2007
+url = "https://opcw.org/news/article/albania-the-first-country-to-destroy-all-its-chemical-weapons"
+opened = "2026-11-28"
+
+[source.nguyen2004albania]
+type = "news"
+title = "Albania to Receive Nunn-Lugar Assistance"
+authors = "Michael Nguyen (Arms Control Today)"
+year = 2004
+url = "https://armscontrol.org/act/2004-12/albania-receive-nunn-lugar-assistance"
+opened = "2026-11-28"

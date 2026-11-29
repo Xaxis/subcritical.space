@@ -1,5 +1,7 @@
 import { NAV, SITE } from "@/lib/site";
+import { HeaderScroll } from "./HeaderScroll";
 import { Logo } from "./Logo";
+import { Search } from "./Search";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function Header({ current }: { current?: string }) {
@@ -17,8 +19,12 @@ export function Header({ current }: { current?: string }) {
             </a>
           ))}
         </nav>
-        <ThemeToggle />
+        <div className="header-tools">
+          <Search />
+          <ThemeToggle />
+        </div>
       </div>
+      <HeaderScroll />
     </header>
   );
 }

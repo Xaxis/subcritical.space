@@ -1,0 +1,812 @@
+# Part I, 6: the pathways, ranked by evidence (research/02-pathways.md).
+# Inputs for the theft-of-weights pathway, from Nevo et al.'s RAND report (opened 2026-11-28, PDF
+# text searched). Counts the report makes are measured; the report's definitions of its attacker
+# classes are spec; its time estimate, given as an example, is an assumption. Then a provider's
+# report on distillation campaigns it detected, and the ranking's grades: ours after the fold, and
+# each blind grader's, with the grade file named in each note. Derived numbers are in
+# model/parts/020_pathways.py.
+
+[path-rand-attack-vectors]
+value = 38
+unit = "attack vectors"
+basis = "measured"
+fmt = ",.0f"
+label = "distinct attack vectors on model weights the report identifies ('approximately 38')"
+source = "nevo2024securing"
+date = "2024"
+note = "Figure 1.1 and Chapter 5: '38 attack vectors in total, divided into 9 categories'; 'an organization's vulnerability to just one of these vectors can compromise its security'"
+
+[path-rand-state-only-vectors]
+value = 12
+unit = "attack vectors"
+basis = "measured"
+fmt = ",.0f"
+label = "attack vectors judged feasible for state actors but likely infeasible for nonstate actors ('about a dozen')"
+source = "nevo2024securing"
+date = "2024"
+note = "Figure 1.1; feasibility is the authors' assessment with 31 experts, and 'expert opinions vary significantly on the capabilities of state actors'"
+
+[path-rand-oc5-people]
+value = 1000
+unit = "people"
+basis = "spec"
+fmt = ",.0f"
+label = "staff of the most capable attacker class (OC5), as the report defines it"
+source = "nevo2024securing"
+date = "2024"
+note = "Chapter 4, OC5: 'roughly less capable than or comparable to 1,000 individuals ... spending years'"
+
+[path-rand-oc5-budget]
+value = 1
+unit = "billion USD"
+basis = "spec"
+fmt = ",.0f"
+label = "budget ceiling of one operation in the most capable attacker class (OC5), as the report defines it"
+source = "nevo2024securing"
+date = "2024"
+note = "Chapter 4, OC5: 'a total budget of up to $1 billion on the specific operation'"
+
+[path-rand-hardening-years]
+value = 5
+unit = "years"
+basis = "assumption"
+fmt = ",.0f"
+label = "time the report gives as an example for building the security needed against the most capable actors"
+source = "nevo2024securing"
+date = "2024"
+note = "Summary: 'may take significant time (e.g., five years)'; an example, not an estimate with an interval. SL5 'is currently not possible'"
+
+[path-distill-exchanges]
+value = 16
+unit = "million exchanges"
+basis = "vendor"
+fmt = ",.0f"
+label = "exchanges with one provider's model that three labs' distillation campaigns generated, as the provider reports ('over')"
+source = "anthropic2026distillation"
+date = "2026-02-23"
+note = "'These labs generated over 16 million exchanges with Claude through approximately 24,000 fraudulent accounts'; detected and attributed by the provider, one campaign 'while it was still active'; no detection delay given"
+
+[path-distill-accounts]
+value = 24000
+unit = "accounts"
+basis = "vendor"
+fmt = ",.0f"
+label = "fraudulent accounts the same campaigns ran through, as the provider reports ('approximately')"
+source = "anthropic2026distillation"
+date = "2026-02-23"
+note = "same sentence; one proxy network 'managed more than 20,000 fraudulent accounts simultaneously, mixing distillation traffic with unrelated customer requests to make detection harder'"
+
+# Our grades on the ranking's two criteria, after the three blind grades were read. The grades
+# the graders were blind to are claim-c12-effect-* and claim-c12-hidden-* (data/inputs/040-claims.toml);
+# each note here says whether a grade changed and why. A grade changed only where at least two
+# graders differed from ours in the same direction and the evidence supports their reason.
+
+[path-grade-effect-rsi]
+value = 3
+basis = "assumption"
+fmt = ",.0f"
+label = "pathway grade, recursive self-improvement: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3"
+note = "unchanged from claim-c12-effect-rsi, the grade the blind graders did not see; all three gave 3, on the tail"
+
+[path-grade-hidden-rsi]
+value = 2
+basis = "assumption"
+fmt = ",.0f"
+label = "pathway grade, recursive self-improvement: how hard it is to see, 0 to 3"
+note = "was 3 (claim-c12-hidden-rsi); all three blind graders gave 2. The chapter lists declarations, staged evaluations, chip accounting for research compute and insiders as each seeing part of it, more channels than see undeclared compute; no physical channel sees the labour"
+
+[path-grade-effect-uc]
+value = 3
+basis = "assumption"
+fmt = ",.0f"
+label = "pathway grade, undeclared compute: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3"
+note = "unchanged; the graders gave 3, 2 and 2. The two who gave 2 judged the smuggled stock small beside the declared frontier, an effect on T_b; this grade rests on its effect on T_r (E5), so it is held, and the tie at the top rests on it"
+
+[path-grade-hidden-uc]
+value = 3
+basis = "assumption"
+fmt = ",.0f"
+label = "pathway grade, undeclared compute: how hard it is to see, 0 to 3"
+note = "unchanged; all three blind graders gave 3"
+
+[path-grade-effect-ds]
+value = 3
+basis = "assumption"
+fmt = ",.0f"
+label = "pathway grade, scaling of declared compute: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3"
+note = "unchanged; all three blind graders gave 3, with high confidence"
+
+[path-grade-hidden-ds]
+value = 0
+basis = "assumption"
+fmt = ",.0f"
+label = "pathway grade, scaling of declared compute: how hard it is to see, 0 to 3"
+note = "was 1 (claim-c12-hidden-ds); all three blind graders gave 0: chip accounting and power see it well, as the chapter says in calling it the best-seen pathway"
+
+[path-grade-effect-theft]
+value = 2
+basis = "assumption"
+fmt = ",.0f"
+label = "pathway grade, theft of weights: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3"
+note = "first graded after the blind grades were read, from the chapter's section written before them; all three graders gave 2: a theft carries the thief to its victim's holding, not past it"
+
+[path-grade-hidden-theft]
+value = 3
+basis = "assumption"
+fmt = ",.0f"
+label = "pathway grade, theft of weights: how hard it is to see, 0 to 3"
+note = "first graded after the blind grades were read, from the chapter's section written before them; all three graders gave 3: no compute channel sees it, only the victim's own monitoring and intelligence, and intrusions persist for years"
+
+[path-grade-effect-dist]
+value = 2
+basis = "assumption"
+fmt = ",.0f"
+label = "pathway grade, distillation from a stronger model: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3"
+note = "unchanged; the graders gave 1, 2 and 1. Held: the measured gain is large and a student can exceed its teacher, the chapter's evidence, though two graders put it a grade below theft, which transfers the whole model"
+
+[path-grade-hidden-dist]
+value = 2
+basis = "assumption"
+fmt = ",.0f"
+label = "pathway grade, distillation from a stronger model: how hard it is to see, 0 to 3"
+note = "was 3 (claim-c12-hidden-dist), given there only because the table did not separate it from the top; the graders gave 1, 3 and 2, and one provider reports detecting and attributing three campaigns, one while it was active (anthropic2026distillation): a channel sees it, though not reliably"
+
+[path-grade-effect-repl]
+value = 1
+basis = "assumption"
+fmt = ",.0f"
+label = "pathway grade, self-replication and resource acquisition: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3"
+note = "unchanged; all three blind graders gave 1"
+
+[path-grade-hidden-repl]
+value = 2
+basis = "assumption"
+fmt = ",.0f"
+label = "pathway grade, self-replication and resource acquisition: how hard it is to see, 0 to 3"
+note = "unchanged; all three blind graders gave 2"
+
+[path-grade-effect-cl]
+value = 1
+basis = "assumption"
+fmt = ",.0f"
+label = "pathway grade, continual learning: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3"
+note = "unchanged; all three blind graders gave 1"
+
+[path-grade-hidden-cl]
+value = 2
+basis = "assumption"
+fmt = ",.0f"
+label = "pathway grade, continual learning: how hard it is to see, 0 to 3"
+note = "unchanged; the graders gave 2, 2 and 3"
+
+[path-grade-effect-lha]
+value = 1
+basis = "assumption"
+fmt = ",.0f"
+label = "pathway grade, long-horizon autonomy: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3"
+note = "was 0 (claim-c12-effect-lha); the graders gave 1, 1 and 2: its effect runs through the loops it lets close, and long-horizon competence is part of D1, as L6 also said (M8)"
+
+[path-grade-hidden-lha]
+value = 1
+basis = "assumption"
+fmt = ",.0f"
+label = "pathway grade, long-horizon autonomy: how hard it is to see, 0 to 3"
+note = "was 0 (claim-c12-hidden-lha); all three blind graders gave 1: evaluations see it in public, but the long end is thin and an internal model is seen only when its developer allows, so it is seen less well than declared compute"
+
+# Our place for each pathway in the ranking table, after the fold (ties share a number), and before it.
+
+[path-rank-rsi]
+value = 1
+basis = "assumption"
+fmt = ",.0f"
+label = "place of recursive self-improvement in the chapter's ranking (ties share a number)"
+note = "the ranking table after the blind grades were folded in"
+
+[path-rank-uc]
+value = 1
+basis = "assumption"
+fmt = ",.0f"
+label = "place of undeclared compute in the chapter's ranking (ties share a number)"
+note = "the ranking table after the blind grades were folded in"
+
+[path-rank-ds]
+value = 3
+basis = "assumption"
+fmt = ",.0f"
+label = "place of scaling of declared compute in the chapter's ranking (ties share a number)"
+note = "the ranking table after the blind grades were folded in"
+
+[path-rank-theft]
+value = 4
+basis = "assumption"
+fmt = ",.0f"
+label = "place of theft of weights in the chapter's ranking (ties share a number)"
+note = "the ranking table after the blind grades were folded in"
+
+[path-rank-dist]
+value = 5
+basis = "assumption"
+fmt = ",.0f"
+label = "place of distillation from a stronger model in the chapter's ranking (ties share a number)"
+note = "the ranking table after the blind grades were folded in"
+
+[path-rank-repl]
+value = 6
+basis = "assumption"
+fmt = ",.0f"
+label = "place of self-replication and resource acquisition in the chapter's ranking (ties share a number)"
+note = "the ranking table after the blind grades were folded in"
+
+[path-rank-cl]
+value = 6
+basis = "assumption"
+fmt = ",.0f"
+label = "place of continual learning in the chapter's ranking (ties share a number)"
+note = "the ranking table after the blind grades were folded in"
+
+[path-rank-lha]
+value = 8
+basis = "assumption"
+fmt = ",.0f"
+label = "place of long-horizon autonomy in the chapter's ranking (ties share a number)"
+note = "the ranking table after the blind grades were folded in"
+
+[path-pre-rank-rsi]
+value = 1
+basis = "assumption"
+fmt = ",.0f"
+label = "place of recursive self-improvement in the chapter's ranking before the blind grades were read (ties share a number)"
+note = "the ranking table the blind graders did not see, with theft of weights unranked"
+
+[path-pre-rank-uc]
+value = 1
+basis = "assumption"
+fmt = ",.0f"
+label = "place of undeclared compute in the chapter's ranking before the blind grades were read (ties share a number)"
+note = "the ranking table the blind graders did not see, with theft of weights unranked"
+
+[path-pre-rank-ds]
+value = 3
+basis = "assumption"
+fmt = ",.0f"
+label = "place of scaling of declared compute in the chapter's ranking before the blind grades were read (ties share a number)"
+note = "the ranking table the blind graders did not see, with theft of weights unranked"
+
+[path-pre-rank-dist]
+value = 4
+basis = "assumption"
+fmt = ",.0f"
+label = "place of distillation from a stronger model in the chapter's ranking before the blind grades were read (ties share a number)"
+note = "the ranking table the blind graders did not see, with theft of weights unranked"
+
+[path-pre-rank-repl]
+value = 5
+basis = "assumption"
+fmt = ",.0f"
+label = "place of self-replication and resource acquisition in the chapter's ranking before the blind grades were read (ties share a number)"
+note = "the ranking table the blind graders did not see, with theft of weights unranked"
+
+[path-pre-rank-cl]
+value = 6
+basis = "assumption"
+fmt = ",.0f"
+label = "place of continual learning in the chapter's ranking before the blind grades were read (ties share a number)"
+note = "the ranking table the blind graders did not see, with theft of weights unranked"
+
+[path-pre-rank-lha]
+value = 7
+basis = "assumption"
+fmt = ",.0f"
+label = "place of long-horizon autonomy in the chapter's ranking before the blind grades were read (ties share a number)"
+note = "the ranking table the blind graders did not see, with theft of weights unranked"
+
+# Blind grader 1, from research/verification/c12-blind-grade-1.md: its grades table and its overall order (effect first, hiddenness breaking ties).
+
+[path-g1-effect-rsi]
+value = 3
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 1's grade, recursive self-improvement: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3"
+note = "source: research/verification/c12-blind-grade-1.md, grades table, row 5; confidence medium"
+
+[path-g1-hidden-rsi]
+value = 2
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 1's grade, recursive self-improvement: how hard it is to see, 0 to 3"
+note = "source: research/verification/c12-blind-grade-1.md, grades table, row 5; confidence low"
+
+[path-g1-effect-uc]
+value = 3
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 1's grade, undeclared compute: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3"
+note = "source: research/verification/c12-blind-grade-1.md, grades table, row 8; confidence high"
+
+[path-g1-hidden-uc]
+value = 3
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 1's grade, undeclared compute: how hard it is to see, 0 to 3"
+note = "source: research/verification/c12-blind-grade-1.md, grades table, row 8; confidence medium"
+
+[path-g1-effect-ds]
+value = 3
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 1's grade, scaling of declared compute: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3"
+note = "source: research/verification/c12-blind-grade-1.md, grades table, row 3; confidence high"
+
+[path-g1-hidden-ds]
+value = 0
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 1's grade, scaling of declared compute: how hard it is to see, 0 to 3"
+note = "source: research/verification/c12-blind-grade-1.md, grades table, row 3; confidence high"
+
+[path-g1-effect-theft]
+value = 2
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 1's grade, theft of weights: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3"
+note = "source: research/verification/c12-blind-grade-1.md, grades table, row 2; confidence medium"
+
+[path-g1-hidden-theft]
+value = 3
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 1's grade, theft of weights: how hard it is to see, 0 to 3"
+note = "source: research/verification/c12-blind-grade-1.md, grades table, row 2; confidence medium"
+
+[path-g1-effect-dist]
+value = 1
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 1's grade, distillation from a stronger model: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3"
+note = "source: research/verification/c12-blind-grade-1.md, grades table, row 7; confidence medium"
+
+[path-g1-hidden-dist]
+value = 1
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 1's grade, distillation from a stronger model: how hard it is to see, 0 to 3"
+note = "source: research/verification/c12-blind-grade-1.md, grades table, row 7; confidence low"
+
+[path-g1-effect-repl]
+value = 1
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 1's grade, self-replication and resource acquisition: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3"
+note = "source: research/verification/c12-blind-grade-1.md, grades table, row 4; confidence medium"
+
+[path-g1-hidden-repl]
+value = 2
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 1's grade, self-replication and resource acquisition: how hard it is to see, 0 to 3"
+note = "source: research/verification/c12-blind-grade-1.md, grades table, row 4; confidence low"
+
+[path-g1-effect-cl]
+value = 1
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 1's grade, continual learning: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3"
+note = "source: research/verification/c12-blind-grade-1.md, grades table, row 1; confidence low"
+
+[path-g1-hidden-cl]
+value = 2
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 1's grade, continual learning: how hard it is to see, 0 to 3"
+note = "source: research/verification/c12-blind-grade-1.md, grades table, row 1; confidence medium"
+
+[path-g1-effect-lha]
+value = 1
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 1's grade, long-horizon autonomy: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3"
+note = "source: research/verification/c12-blind-grade-1.md, grades table, row 6; confidence medium"
+
+[path-g1-hidden-lha]
+value = 1
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 1's grade, long-horizon autonomy: how hard it is to see, 0 to 3"
+note = "source: research/verification/c12-blind-grade-1.md, grades table, row 6; confidence medium"
+
+[path-g1-rank-rsi]
+value = 2
+basis = "assumption"
+fmt = ",.0f"
+label = "place of recursive self-improvement in blind grader 1's overall order, as numbered there (ties share a number)"
+note = "source: research/verification/c12-blind-grade-1.md, overall order (effect first, hiddenness breaking ties)"
+
+[path-g1-rank-uc]
+value = 1
+basis = "assumption"
+fmt = ",.0f"
+label = "place of undeclared compute in blind grader 1's overall order, as numbered there (ties share a number)"
+note = "source: research/verification/c12-blind-grade-1.md, overall order (effect first, hiddenness breaking ties)"
+
+[path-g1-rank-ds]
+value = 3
+basis = "assumption"
+fmt = ",.0f"
+label = "place of scaling of declared compute in blind grader 1's overall order, as numbered there (ties share a number)"
+note = "source: research/verification/c12-blind-grade-1.md, overall order (effect first, hiddenness breaking ties)"
+
+[path-g1-rank-theft]
+value = 4
+basis = "assumption"
+fmt = ",.0f"
+label = "place of theft of weights in blind grader 1's overall order, as numbered there (ties share a number)"
+note = "source: research/verification/c12-blind-grade-1.md, overall order (effect first, hiddenness breaking ties)"
+
+[path-g1-rank-dist]
+value = 7
+basis = "assumption"
+fmt = ",.0f"
+label = "place of distillation from a stronger model in blind grader 1's overall order, as numbered there (ties share a number)"
+note = "source: research/verification/c12-blind-grade-1.md, overall order (effect first, hiddenness breaking ties)"
+
+[path-g1-rank-repl]
+value = 5
+basis = "assumption"
+fmt = ",.0f"
+label = "place of self-replication and resource acquisition in blind grader 1's overall order, as numbered there (ties share a number)"
+note = "source: research/verification/c12-blind-grade-1.md, overall order (effect first, hiddenness breaking ties)"
+
+[path-g1-rank-cl]
+value = 5
+basis = "assumption"
+fmt = ",.0f"
+label = "place of continual learning in blind grader 1's overall order, as numbered there (ties share a number)"
+note = "source: research/verification/c12-blind-grade-1.md, overall order (effect first, hiddenness breaking ties)"
+
+[path-g1-rank-lha]
+value = 7
+basis = "assumption"
+fmt = ",.0f"
+label = "place of long-horizon autonomy in blind grader 1's overall order, as numbered there (ties share a number)"
+note = "source: research/verification/c12-blind-grade-1.md, overall order (effect first, hiddenness breaking ties)"
+
+# Blind grader 2, from research/verification/c12-blind-grade-2.md: its grades table and its overall order (the sum of the two grades, ties kept).
+
+[path-g2-effect-rsi]
+value = 3
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 2's grade, recursive self-improvement: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3"
+note = "source: research/verification/c12-blind-grade-2.md, grades table, row 6; confidence low"
+
+[path-g2-hidden-rsi]
+value = 2
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 2's grade, recursive self-improvement: how hard it is to see, 0 to 3"
+note = "source: research/verification/c12-blind-grade-2.md, grades table, row 6; confidence low"
+
+[path-g2-effect-uc]
+value = 2
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 2's grade, undeclared compute: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3"
+note = "source: research/verification/c12-blind-grade-2.md, grades table, row 3; confidence medium"
+
+[path-g2-hidden-uc]
+value = 3
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 2's grade, undeclared compute: how hard it is to see, 0 to 3"
+note = "source: research/verification/c12-blind-grade-2.md, grades table, row 3; confidence medium"
+
+[path-g2-effect-ds]
+value = 3
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 2's grade, scaling of declared compute: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3"
+note = "source: research/verification/c12-blind-grade-2.md, grades table, row 8; confidence high"
+
+[path-g2-hidden-ds]
+value = 0
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 2's grade, scaling of declared compute: how hard it is to see, 0 to 3"
+note = "source: research/verification/c12-blind-grade-2.md, grades table, row 8; confidence high"
+
+[path-g2-effect-theft]
+value = 2
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 2's grade, theft of weights: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3"
+note = "source: research/verification/c12-blind-grade-2.md, grades table, row 5; confidence medium"
+
+[path-g2-hidden-theft]
+value = 3
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 2's grade, theft of weights: how hard it is to see, 0 to 3"
+note = "source: research/verification/c12-blind-grade-2.md, grades table, row 5; confidence medium"
+
+[path-g2-effect-dist]
+value = 2
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 2's grade, distillation from a stronger model: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3"
+note = "source: research/verification/c12-blind-grade-2.md, grades table, row 1; confidence medium"
+
+[path-g2-hidden-dist]
+value = 3
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 2's grade, distillation from a stronger model: how hard it is to see, 0 to 3"
+note = "source: research/verification/c12-blind-grade-2.md, grades table, row 1; confidence medium"
+
+[path-g2-effect-repl]
+value = 1
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 2's grade, self-replication and resource acquisition: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3"
+note = "source: research/verification/c12-blind-grade-2.md, grades table, row 7; confidence medium"
+
+[path-g2-hidden-repl]
+value = 2
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 2's grade, self-replication and resource acquisition: how hard it is to see, 0 to 3"
+note = "source: research/verification/c12-blind-grade-2.md, grades table, row 7; confidence medium"
+
+[path-g2-effect-cl]
+value = 1
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 2's grade, continual learning: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3"
+note = "source: research/verification/c12-blind-grade-2.md, grades table, row 4; confidence low"
+
+[path-g2-hidden-cl]
+value = 2
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 2's grade, continual learning: how hard it is to see, 0 to 3"
+note = "source: research/verification/c12-blind-grade-2.md, grades table, row 4; confidence low"
+
+[path-g2-effect-lha]
+value = 1
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 2's grade, long-horizon autonomy: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3"
+note = "source: research/verification/c12-blind-grade-2.md, grades table, row 2; confidence medium"
+
+[path-g2-hidden-lha]
+value = 1
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 2's grade, long-horizon autonomy: how hard it is to see, 0 to 3"
+note = "source: research/verification/c12-blind-grade-2.md, grades table, row 2; confidence medium"
+
+[path-g2-rank-rsi]
+value = 1
+basis = "assumption"
+fmt = ",.0f"
+label = "place of recursive self-improvement in blind grader 2's overall order, as numbered there (ties share a number)"
+note = "source: research/verification/c12-blind-grade-2.md, overall order (the sum of the two grades, ties kept)"
+
+[path-g2-rank-uc]
+value = 1
+basis = "assumption"
+fmt = ",.0f"
+label = "place of undeclared compute in blind grader 2's overall order, as numbered there (ties share a number)"
+note = "source: research/verification/c12-blind-grade-2.md, overall order (the sum of the two grades, ties kept)"
+
+[path-g2-rank-ds]
+value = 2
+basis = "assumption"
+fmt = ",.0f"
+label = "place of scaling of declared compute in blind grader 2's overall order, as numbered there (ties share a number)"
+note = "source: research/verification/c12-blind-grade-2.md, overall order (the sum of the two grades, ties kept)"
+
+[path-g2-rank-theft]
+value = 1
+basis = "assumption"
+fmt = ",.0f"
+label = "place of theft of weights in blind grader 2's overall order, as numbered there (ties share a number)"
+note = "source: research/verification/c12-blind-grade-2.md, overall order (the sum of the two grades, ties kept)"
+
+[path-g2-rank-dist]
+value = 1
+basis = "assumption"
+fmt = ",.0f"
+label = "place of distillation from a stronger model in blind grader 2's overall order, as numbered there (ties share a number)"
+note = "source: research/verification/c12-blind-grade-2.md, overall order (the sum of the two grades, ties kept)"
+
+[path-g2-rank-repl]
+value = 2
+basis = "assumption"
+fmt = ",.0f"
+label = "place of self-replication and resource acquisition in blind grader 2's overall order, as numbered there (ties share a number)"
+note = "source: research/verification/c12-blind-grade-2.md, overall order (the sum of the two grades, ties kept)"
+
+[path-g2-rank-cl]
+value = 2
+basis = "assumption"
+fmt = ",.0f"
+label = "place of continual learning in blind grader 2's overall order, as numbered there (ties share a number)"
+note = "source: research/verification/c12-blind-grade-2.md, overall order (the sum of the two grades, ties kept)"
+
+[path-g2-rank-lha]
+value = 3
+basis = "assumption"
+fmt = ",.0f"
+label = "place of long-horizon autonomy in blind grader 2's overall order, as numbered there (ties share a number)"
+note = "source: research/verification/c12-blind-grade-2.md, overall order (the sum of the two grades, ties kept)"
+
+# Blind grader 3, from research/verification/c12-blind-grade-3.md: its grades table and its overall order (the sum of the two grades, effect breaking some ties).
+
+[path-g3-effect-rsi]
+value = 3
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 3's grade, recursive self-improvement: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3"
+note = "source: research/verification/c12-blind-grade-3.md, grades table, row 4; confidence low"
+
+[path-g3-hidden-rsi]
+value = 2
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 3's grade, recursive self-improvement: how hard it is to see, 0 to 3"
+note = "source: research/verification/c12-blind-grade-3.md, grades table, row 4; confidence medium"
+
+[path-g3-effect-uc]
+value = 2
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 3's grade, undeclared compute: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3"
+note = "source: research/verification/c12-blind-grade-3.md, grades table, row 2; confidence medium"
+
+[path-g3-hidden-uc]
+value = 3
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 3's grade, undeclared compute: how hard it is to see, 0 to 3"
+note = "source: research/verification/c12-blind-grade-3.md, grades table, row 2; confidence medium"
+
+[path-g3-effect-ds]
+value = 3
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 3's grade, scaling of declared compute: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3"
+note = "source: research/verification/c12-blind-grade-3.md, grades table, row 5; confidence high"
+
+[path-g3-hidden-ds]
+value = 0
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 3's grade, scaling of declared compute: how hard it is to see, 0 to 3"
+note = "source: research/verification/c12-blind-grade-3.md, grades table, row 5; confidence high"
+
+[path-g3-effect-theft]
+value = 2
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 3's grade, theft of weights: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3"
+note = "source: research/verification/c12-blind-grade-3.md, grades table, row 7; confidence medium"
+
+[path-g3-hidden-theft]
+value = 3
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 3's grade, theft of weights: how hard it is to see, 0 to 3"
+note = "source: research/verification/c12-blind-grade-3.md, grades table, row 7; confidence low"
+
+[path-g3-effect-dist]
+value = 1
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 3's grade, distillation from a stronger model: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3"
+note = "source: research/verification/c12-blind-grade-3.md, grades table, row 8; confidence medium"
+
+[path-g3-hidden-dist]
+value = 2
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 3's grade, distillation from a stronger model: how hard it is to see, 0 to 3"
+note = "source: research/verification/c12-blind-grade-3.md, grades table, row 8; confidence medium"
+
+[path-g3-effect-repl]
+value = 1
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 3's grade, self-replication and resource acquisition: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3"
+note = "source: research/verification/c12-blind-grade-3.md, grades table, row 1; confidence medium"
+
+[path-g3-hidden-repl]
+value = 2
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 3's grade, self-replication and resource acquisition: how hard it is to see, 0 to 3"
+note = "source: research/verification/c12-blind-grade-3.md, grades table, row 1; confidence low"
+
+[path-g3-effect-cl]
+value = 1
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 3's grade, continual learning: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3"
+note = "source: research/verification/c12-blind-grade-3.md, grades table, row 6; confidence low"
+
+[path-g3-hidden-cl]
+value = 3
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 3's grade, continual learning: how hard it is to see, 0 to 3"
+note = "source: research/verification/c12-blind-grade-3.md, grades table, row 6; confidence low"
+
+[path-g3-effect-lha]
+value = 2
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 3's grade, long-horizon autonomy: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3"
+note = "source: research/verification/c12-blind-grade-3.md, grades table, row 3; confidence medium"
+
+[path-g3-hidden-lha]
+value = 1
+basis = "assumption"
+fmt = ",.0f"
+label = "blind grader 3's grade, long-horizon autonomy: how hard it is to see, 0 to 3"
+note = "source: research/verification/c12-blind-grade-3.md, grades table, row 3; confidence medium"
+
+[path-g3-rank-rsi]
+value = 1
+basis = "assumption"
+fmt = ",.0f"
+label = "place of recursive self-improvement in blind grader 3's overall order, as numbered there (ties share a number)"
+note = "source: research/verification/c12-blind-grade-3.md, overall order (the sum of the two grades, effect breaking some ties)"
+
+[path-g3-rank-uc]
+value = 1
+basis = "assumption"
+fmt = ",.0f"
+label = "place of undeclared compute in blind grader 3's overall order, as numbered there (ties share a number)"
+note = "source: research/verification/c12-blind-grade-3.md, overall order (the sum of the two grades, effect breaking some ties)"
+
+[path-g3-rank-ds]
+value = 3
+basis = "assumption"
+fmt = ",.0f"
+label = "place of scaling of declared compute in blind grader 3's overall order, as numbered there (ties share a number)"
+note = "source: research/verification/c12-blind-grade-3.md, overall order (the sum of the two grades, effect breaking some ties)"
+
+[path-g3-rank-theft]
+value = 1
+basis = "assumption"
+fmt = ",.0f"
+label = "place of theft of weights in blind grader 3's overall order, as numbered there (ties share a number)"
+note = "source: research/verification/c12-blind-grade-3.md, overall order (the sum of the two grades, effect breaking some ties)"
+
+[path-g3-rank-dist]
+value = 4
+basis = "assumption"
+fmt = ",.0f"
+label = "place of distillation from a stronger model in blind grader 3's overall order, as numbered there (ties share a number)"
+note = "source: research/verification/c12-blind-grade-3.md, overall order (the sum of the two grades, effect breaking some ties)"
+
+[path-g3-rank-repl]
+value = 4
+basis = "assumption"
+fmt = ",.0f"
+label = "place of self-replication and resource acquisition in blind grader 3's overall order, as numbered there (ties share a number)"
+note = "source: research/verification/c12-blind-grade-3.md, overall order (the sum of the two grades, effect breaking some ties)"
+
+[path-g3-rank-cl]
+value = 2
+basis = "assumption"
+fmt = ",.0f"
+label = "place of continual learning in blind grader 3's overall order, as numbered there (ties share a number)"
+note = "source: research/verification/c12-blind-grade-3.md, overall order (the sum of the two grades, effect breaking some ties)"
+
+[path-g3-rank-lha]
+value = 3
+basis = "assumption"
+fmt = ",.0f"
+label = "place of long-horizon autonomy in blind grader 3's overall order, as numbered there (ties share a number)"
+note = "source: research/verification/c12-blind-grade-3.md, overall order (the sum of the two grades, effect breaking some ties)"
+

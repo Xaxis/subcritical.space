@@ -3,3 +3,14 @@
 numpy==2.3.5
 scipy==1.16.3
 pyyaml==6.0.3
+
+# E3 (e03_hidden_capability.py) fine-tunes and samples small open models on CPU. The torch wheel is
+# the CPU-only build, from PyTorch's CPU index (not the CUDA or ROCm wheels on PyPI).
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+transformers==5.24.1
+peft==0.22.0
+accelerate==1.16.0
+tokenizers==0.23.3
+safetensors==0.8.0
+huggingface-hub==2.5.0

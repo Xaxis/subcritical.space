@@ -3,21 +3,55 @@
 import type { ReactNode } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { glossary } from "@/lib/glossary";
 import { entry, ledger } from "@/lib/ledger";
-import { sourceIndex } from "@/lib/sources";
+import { powerOfTen } from "@/lib/math";
+import { remarkSet } from "@/lib/remark-set";
+import { sourceHref, sourceIndex } from "@/lib/sources";
 import { citeLabel, docHref, ledgerId, linkCitations, slugify } from "@/lib/text";
 
-/** A number from the ledger, linked to its entry; its basis shows in its style and its title. */
+/** Where a number comes from, in a few words, for its preview: a source, an experiment or a formula. */
+function provenance(e: ReturnType<typeof entry>): { src?: string; formula?: string } {
+  if (e.source) {
+    const s = sourceIndex().get(e.source);
+    return { src: s ? citeLabel(s, e.source) : e.source };
+  }
+  const exp = /results\/e0*(\d+)_/.exec(e.defined_in);
+  if (exp) return { src: `experiment E${exp[1]}` };
+  return e.formula ? { formula: e.formula } : {};
+}
+
+/**
+ * A number from the ledger, linked to its entry; its basis shows in its rule, and its label, basis
+ * and source in the preview Tips draws from these attributes.
+ */
 export function Num({ id }: { id: string }) {
   const e = entry(id);
+  const from = provenance(e);
   return (
     <a
       className={`num basis-${e.basis}`}
       href={`/numbers#${id}`}
-      title={`${e.label} (${e.basis}${e.basis === "assumption" ? ", not yet sourced" : ""})`}
+      data-label={e.label}
+      data-basis={e.basis}
+      data-src={from.src}
+      data-formula={from.formula}
     >
-      {e.display}
+      <Display text={e.display} />
     </a>
+  );
+}
+
+/** A ledger display with e-notation set as a power of ten. */
+export function Display({ text }: { text: string }) {
+  const p = powerOfTen(text);
+  if (!p) return <>{text}</>;
+  return (
+    <>
+      {p.before}
+      <sup>{p.exp}</sup>
+      {p.after}
+    </>
   );
 }
 
@@ -29,10 +63,19 @@ function text(children: ReactNode): string {
   return "";
 }
 
-/** A heading `shift` levels below the Markdown's, with an id from its text and the prefix. */
-function Heading(p: { level: number; shift: number; prefix: string; children?: ReactNode }) {
+/**
+ * A heading `shift` levels below the Markdown's, with the prefix before its id, which remarkSet
+ * takes from the heading's text as written.
+ */
+function Heading(p: {
+  level: number;
+  shift: number;
+  prefix: string;
+  id?: string;
+  children?: ReactNode;
+}) {
   const Tag = `h${Math.min(6, p.level + p.shift)}` as "h2";
-  return <Tag id={`${p.prefix}${slugify(text(p.children))}`}>{p.children}</Tag>;
+  return <Tag id={`${p.prefix}${p.id ?? slugify(text(p.children))}`}>{p.children}</Tag>;
 }
 
 function components(
@@ -42,7 +85,16 @@ function components(
   prefix: string,
 ): Components {
   return {
-    a({ href = "", children }) {
+    a({ href = "", children, className, ...rest }) {
+      // A code linked to its glossary entry (remark-set's terms); Tips previews its name.
+      if (className === "term") {
+        const d = rest as Record<string, string | undefined>;
+        return (
+          <a className="term" href={href} data-term={d["data-term"]} data-kind={d["data-kind"]}>
+            {children}
+          </a>
+        );
+      }
       const id = ledgerId(href);
       if (id && asWritten) {
         const now = ledger()[id];
@@ -68,12 +120,22 @@ function components(
       if (id && ledger()[id]) return <Num id={id} />;
       const doc = docHref(href);
       if (doc) return <a href={doc}>{children}</a>;
-      if (href.startsWith("/sources#"))
+      if (href.startsWith("/sources#")) {
+        const s = sourceIndex().get(href.slice("/sources#".length));
         return (
-          <a className={text(children).length > 28 ? "cite cite-long" : "cite"} href={href}>
+          <a
+            className={text(children).length > 28 ? "cite cite-long" : "cite"}
+            href={href}
+            data-title={s?.title}
+            data-by={s?.authors}
+            data-year={s?.year ?? (s ? "n.d." : undefined)}
+            data-type={s?.type}
+            data-out={s ? (sourceHref(s) ?? undefined) : undefined}
+          >
             {children}
           </a>
         );
+      }
       if (/^https?:/.test(href))
         return (
           <a href={href} rel="noopener">
@@ -82,18 +144,18 @@ function components(
         );
       return <a href={href}>{children}</a>;
     },
-    h2: ({ children }) => (
-      <Heading level={2} shift={shift} prefix={prefix}>
+    h2: ({ id, children }) => (
+      <Heading level={2} shift={shift} prefix={prefix} id={id}>
         {children}
       </Heading>
     ),
-    h3: ({ children }) => (
-      <Heading level={3} shift={shift} prefix={prefix}>
+    h3: ({ id, children }) => (
+      <Heading level={3} shift={shift} prefix={prefix} id={id}>
         {children}
       </Heading>
     ),
-    h4: ({ children }) => (
-      <Heading level={4} shift={shift} prefix={prefix}>
+    h4: ({ id, children }) => (
+      <Heading level={4} shift={shift} prefix={prefix} id={id}>
         {children}
       </Heading>
     ),
@@ -102,9 +164,11 @@ function components(
       <pre tabIndex={0}>{children}</pre>
     ),
     table: ({ children }) => (
-      // biome-ignore lint/a11y/noNoninteractiveTabindex: a wide table scrolls, and a keyboard must reach it
-      <div className="table-wrap" tabIndex={0}>
-        <table>{children}</table>
+      <div className="table-scroll">
+        {/* biome-ignore lint/a11y/noNoninteractiveTabindex: a wide table scrolls, and a keyboard must reach it */}
+        <div className="table-wrap" tabIndex={0}>
+          <table>{children}</table>
+        </div>
       </div>
     ),
     ...(inline ? { p: ({ children }) => <>{children}</> } : {}),
@@ -121,10 +185,13 @@ export function Markdown({
   asWritten = false,
   shift = 0,
   idPrefix = "",
+  terms = true,
 }: {
   md: string;
   inline?: boolean;
   asWritten?: boolean;
+  /** Link the work's codes (D4, C12, E5, L3) to their entries; off for the survey's raw notes. */
+  terms?: boolean;
   /** Render each heading this many levels lower, for Markdown set under a page's own headings. */
   shift?: number;
   /** Put before every heading's id, where several files share one page. */
@@ -138,7 +205,7 @@ export function Markdown({
   );
   return (
     <ReactMarkdown
-      remarkPlugins={[remarkGfm]}
+      remarkPlugins={[remarkGfm, [remarkSet, { terms: terms ? glossary() : undefined }]]}
       components={components(inline, asWritten, shift, idPrefix)}
     >
       {withCites}

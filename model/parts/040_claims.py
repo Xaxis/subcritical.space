@@ -143,9 +143,9 @@ def build(L, here) -> None:
     L.derive(
         "claim-c12-pairs",
         lambda q: len(pathways) * (len(pathways) - 1) / 2,
-        "n * (n - 1) / 2 for the pathways chapter's n pathways",
+        "n * (n - 1) / 2 for the n = 7 routes ranked before theft of weights joined the ranking",
         fmt=",.0f",
-        label="pairs of pathways in the pathways chapter's ranking",
+        label="pairs of pathways among the seven routes ranked before theft of weights joined the ranking (the earlier grades; path-pairs counts the eight now ranked)",
         defined_in=here(),
     )
     L.derive(

@@ -10,8 +10,9 @@ five perspective chapters gathered.
 
 The short version:
 
-- **Seven pathways, not five.** Two routes the memo listed only as failure modes become pathways:
-  undeclared compute and distillation from a stronger model. Inference-time search and distributed
+- **Eight pathways, not five.** Two routes the memo listed only as failure modes become pathways:
+  undeclared compute and distillation from a stronger model. A third, theft of weights, which the
+  first pass named and left out, is added in the second. Inference-time search and distributed
   training fold into existing pathways.
 - **Recursive self-improvement keeps first place, tied with undeclared compute.** The memo put
   self-improvement first as the route around a compute cap, which the evidence weakens. It stays
@@ -20,19 +21,24 @@ The short version:
   regime's detection time, on the historical record to decades. The tie is a judgement: it sets an
   effect on the response side of the line against one on the breakout side, with no common scale.
 - **Scaling of declared compute falls to third as a risk and rises as the backbone.** It is the
-  largest measured driver of capability and the pathway the regime sees best.
-- **The rest.** Distillation is fourth, self-replication fifth, continual learning sixth.
-  Long-horizon autonomy is seventh, recast as the clock of closure: watched, and used to space the
-  protocol's gates, not limited.
-- **No part of the order is fixed by evidence.** Of the [21](numbers.md#claim-c12-pairs) pairs of
-  pathways, [12](numbers.md#claim-c12-pareto-two) are Pareto-ordered under our grades, one pathway
-  graded higher on both criteria: every pathway over long-horizon autonomy, and self-improvement,
-  undeclared compute and distillation each over continual learning and over self-replication. The
-  grades are our judgements, entered as assumptions, so the count describes our reading, not the
-  evidence, and the pairs over autonomy all rest on its grades on effect and visibility, both
-  [0](numbers.md#claim-c12-effect-lha). None orders the first three places. Every other order, the tie included, is a stated judgement too. Theft of
-  weights is not ranked, so this is a ranking of the seven routes assessed, not of every route. The
-  cost of a limit sets each pathway's response (restrict, meter or watch), not its rank.
+  largest measured driver of capability and the pathway the regime sees best. Every reader, three
+  blind graders and us, grades its effect the top; it ranks third because it is the best seen.
+- **The rest.** Theft of weights is fourth: it moves a thief to its victim's holding at once and
+  almost nothing sees it, but it cannot carry anyone past what the victim held. Distillation is
+  fifth; self-replication and continual learning share sixth. Long-horizon autonomy is eighth,
+  recast as the clock of closure: watched, and used to space the protocol's gates, not limited.
+- **No part of the order is fixed by evidence, and readers differ.** Three graders blind to this
+  order graded all eight pathways. Of the [28](numbers.md#path-pairs) pairs, their grades
+  Pareto-order [10](numbers.md#path-pareto-g1), [10](numbers.md#path-pareto-g2) and
+  [5](numbers.md#path-pareto-g3), one pathway graded higher on both criteria; ours, revised where the
+  graders and the evidence agreed, order [9](numbers.md#path-pareto-ours). Only
+  [3](numbers.md#path-pareto-consensus) pairs are ordered the same way by every grader, and our
+  grades order [3](numbers.md#path-pareto-consensus-ours) of them so too: undeclared compute and
+  theft of weights each over self-replication, and self-improvement over long-horizon autonomy. A
+  pair one reader orders is reversed by another in [0](numbers.md#path-pareto-reversed) cases. No
+  reader's grades order the first three places. The graders are one AI model family and read the same notes, so they are
+  less independent than human graders. The cost of a limit sets each pathway's response (restrict,
+  meter or watch), not its rank.
 
 Every judgement below rests on proxies. Nobody has reached D1, the effective compute that would
 reach it is a convention rather than a measurement ([D3 in the anatomy chapter](01-anatomy.md#d3-breakout-time)),
@@ -183,16 +189,17 @@ fabricated, and the dynamical chapter's conclusion is to count it, not limit it
 is unmeasured, and the edge the protocol holds is the one from money to compute
 ([Y1c](013-dynamical.md#y1c-the-economic-loop)).
 
-**Not assessed: theft of weights.** It is the obvious sibling of distillation, and Remler and
-Hayum's second axis is industrial espionage [@remler2026distillation]. Nevo et al. set out the
-routes by which frontier weights could be stolen and the security a lab would need against each
-class of attacker, up to the most capable states [@nevo2024securing]. Part I gathered no evidence
-on how often weights are stolen or how well they are protected. For a state it plausibly ranks
-first on both criteria: a theft moves the thief's breakout time to its victim's at once, and no
-compute channel sees it. It is named here as a gap for Part II, not ranked, and its absence means
-the ranking below covers the seven routes assessed, not every route to superintelligence.
+**Added in the second pass: theft of weights.** It is the sibling of distillation, and Remler and
+Hayum's second axis is industrial espionage [@remler2026distillation]. The first pass named it as a
+gap and left it out; the fresh review found that the ranking then covered only the routes assessed
+([M8](verification/l6-fresh-review.md#major)). It is distinct by the three tests. Its mechanism is a
+copy of the trained artefact itself, not of its outputs, so it needs neither the teacher's
+continued service nor any training. No compute channel sees it, and the victim's own security
+monitoring, which no other pathway relies on, is one of the few that can. And its limit is the
+security of the weights, which no other pathway's limit supplies. It ranks fourth
+([below](#rank-4-theft-of-weights)).
 
-That leaves seven pathways. The sections below take them in the order of the new ranking.
+That leaves eight pathways. The sections below take them in the order of the ranking.
 
 ## Rank 1, tied: recursive self-improvement
 
@@ -373,11 +380,13 @@ worst-placed party.
 
 **Why it ties with self-improvement.** Self-improvement's effect on T_b is larger in the tail but
 uncertain; undeclared compute exists now, with a moderate effect on T_b and an extreme one on T_r.
-Both are hard to see. On T_b alone undeclared compute is weak: the smuggled stock at fixed
-algorithms needs [555 years](numbers.md#prot-pool-years-fixed) to reach the one published budget.
-The tie sets an effect on T_r against one on T_b, which share no scale, so it is a judgement, not a
-finding, and its T_r side assumes that detection does not scale with a breakout's intensity (above). That both can be limited at little cost to useful AI sets their response, restrict, not
-their rank.
+Both are hard to see, undeclared compute more so. Of three blind graders, two tie them and one puts
+undeclared compute first ([the ranking](#the-ranking)). On T_b alone undeclared compute is weak: the
+smuggled stock at fixed algorithms needs [555 years](numbers.md#prot-pool-years-fixed) to reach the
+one published budget. The tie sets an effect on T_r against one on T_b, which share no scale, so it
+is a judgement, not a finding, and its T_r side assumes that detection does not scale with a
+breakout's intensity (above). That both can be limited at little cost to useful AI sets their
+response, restrict, not their rank.
 
 **What would change its rank.** Chip accounting with a resolution finer than the aggregate floor at
 the pause run length would drop it; so would E5 fitting a discovery rate near the memo's
@@ -469,7 +478,9 @@ high jump, the figures are [1.5 OOM](numbers.md#comp-headroom-needed-small) to
 
 **Why third.** It moves T_b most, but the regime sees it best, meters it continuously and computes
 the line from it. As a risk the protocol might miss, it ranks below the two that are hard to see. As
-architecture it is first: the backbone the other limits stand on.
+architecture it is first: the backbone the other limits stand on. All three blind graders, like us,
+grade its effect the top, and the one who orders by effect first also places it third
+([the ranking](#the-ranking)).
 
 **What would change its rank.** Evidence that the Rosetta reading holds at the cap's own scale, with
 algorithms carrying most of the growth, would lower it and raise self-improvement. E1 has run and
@@ -478,7 +489,90 @@ models, so the test falls to E15. E10 finding
 that inference techniques stack would raise it. Frontier-relevant training on unregistered consumer
 hardware would move part of it into undeclared compute.
 
-## Rank 4: distillation from a stronger model
+## Rank 4: theft of weights
+
+Copying a model's trained weights out of the party that trained them, by intrusion, an insider or
+espionage. Compromising the weights, in Nevo et al.'s words, gives an attacker "the crown jewels of
+an AI organization's work" [@nevo2024securing]. This section was written before three graders,
+blind to the chapter's order, graded all eight pathways; its grades were set after, and match all
+three graders' ([the ranking](#the-ranking)).
+
+**Necessary? No.** A party can train its own model.
+
+**Sufficient? Not for D1 unless the stolen weights are already near it; yes for taking a party with
+compute across the line when they are.** Breakout time is the minimum over the paths open to a
+party (D3), so a stolen checkpoint is a new holding: the thief's T_b becomes no longer than the
+victim's capability carried forward on the thief's own compute (our reasoning from the definition).
+A thief with compute comparable to its victim's has its breakout time moved to the victim's at once;
+one with less closes the capability gap and keeps only the compute gap. Nothing has to be trained
+first, which is what separates theft from distillation. Once an attacker holds the weights,
+"abusing the model without restrictions or monitoring is eminently feasible", with two
+prerequisites: compute for inference, and the architecture, which "might be inferred from the
+structure of the weights" [@nevo2024securing].
+
+**How it is measured, and by whom.** How often weights are stolen is not measured. Nevo et al.
+identify [38 attack vectors](numbers.md#path-rand-attack-vectors), and judge
+[12 attack vectors](numbers.md#path-rand-state-only-vectors) of them feasible for state actors and
+likely infeasible for others; "an organization's vulnerability to just one of these vectors can
+compromise its security". Their most capable attacker class runs operations of up to
+[1,000 people](numbers.md#path-rand-oc5-people), spending years and up to
+[1 billion USD](numbers.md#path-rand-oc5-budget) on one operation. Against such actors, protecting
+internet-connected models "is currently not feasible", and "Achieving SL5 is currently not possible"
+[@nevo2024securing]. What can be measured is a lab's security, by audit and red-teaming against
+benchmarks like theirs, though they say their security levels "are not meant to be used as a
+standard". The record of thefts is biased low: an analysis based on detected operations "would
+systematically underestimate the feasibility and frequency of advanced attack vectors"
+[@nevo2024securing].
+
+**Which channel sees it.** No compute channel. A theft moves weights, which reach "terabytes of
+required weight storage" [@nevo2024securing], not compute, and using them takes only inference
+compute. The victim's own monitoring may see an exfiltration, and a declared breach would carry it
+into the regime, but "Most APTs persist for years before discovery" [@nevo2024securing]. That leaves
+intelligence and insiders, as for undeclared compute. Evaluations see a stolen model only if the
+thief declares it: a declared model whose capability exceeds what its declared compute could produce
+is a flag, as for distillation. Sealed weight hashes, D6's gate on weights, and Part II's
+attestation of the models registered chips load would identify an unaltered copy and keep an
+undeclared one off registered chips, but not a copy the thief changes a little and declares as its
+own, whose hash is then its own (our reasoning: any change to the weights changes the hash). Only
+the evaluation flag above catches that copy. Chip accounting and power see the thief's later use
+only on registered chips, and only at inference scale.
+
+**Cost of a limit to useful AI: low for most AI, high for the few labs holding weights near the
+line, and not yet achievable against the strongest attackers.** A limit binds only on weights near
+the line, so most of AI is untouched, except the open release of such weights: once a model is
+public, "there is no longer value in securing specific copies of it" [@nevo2024securing]. For the
+labs that hold them, Nevo et al.'s urgent measures are "feasible to achieve within about a year
+given prioritization", but higher levels risk "compromises in operational efficiency", the measures
+expected to carry "significant costs to productivity, collaboration, and culture" were the most
+disputed among their experts, and building security against the most capable actors may take
+[5 years](numbers.md#path-rand-hardening-years), their example rather than an estimate
+[@nevo2024securing].
+
+**Place in breakout time.** It acts on both sides of the line. On T_b, at once at the end of the
+operation, though an operation in the most capable class may run for years before it. On T_r, no
+channel sees it reliably, so a stolen holding can sit outside the line's detection for years. The
+economics favour the thief as runs grow: that class's budget ceiling,
+[1 billion USD](numbers.md#path-rand-oc5-budget), is the cost the largest training runs are
+projected to exceed by 2027, [1 billion USD](numbers.md#org-largest-run-cost-2027), a trend
+extrapolation [@cottier2024rising], and a theft saves the time and the chips as well as the money.
+It is also an edge between parties that Part II's coupled-gain certificate leaves ungated, and Part
+II gives it two rules and a stated hole, not a limit on a mechanism
+([stolen weights](06-protocol.md#stolen-weights-a-pathway-without-a-mechanism)).
+
+**Why fourth.** Every reader, the three blind graders and us, grades it
+[2](numbers.md#path-grade-effect-theft) on effect and [3](numbers.md#path-grade-hidden-theft) on
+how hard it is to see. It moves a thief to its victim's holding at once and almost nothing sees it,
+but it cannot carry anyone past what the victim held, which the three routes above can. No reader's
+grades order it against those three, so its place among them is a judgement for every reader: the
+two graders who sum the grades tie it first, and the one who orders by effect first puts it fourth,
+as we do. It ranks above distillation, which is easier to see and transfers part of a model rather
+than all of it.
+
+**What would change its rank.** A measured rate of thefts, or of attempts caught. Security
+against the most capable class becoming feasible and verifiable by inspection. Release of weights
+near the line, which would make theft moot, since the release decision would then govern.
+
+## Rank 5: distillation from a stronger model
 
 Training a model on the outputs of a stronger one, across firms or across parties.
 
@@ -506,11 +600,16 @@ scaling curve. Access is measured where outputs leave: by the providers' logs.
 
 **Which channel sees it.** Declarations by model providers (output-access logs, identity checks at
 the interface); evaluations at declared checkpoints, which catch a capability jump without matching
-compute; intelligence. Chip accounting and power do not see it, because its compute is small.
-Remler and Hayum report that adversarial distillation campaigns "are engineered to evade detection",
-through networks of fraudulent accounts [@remler2026distillation]. Outputs are information, and
-policing their use for training looks more like the Biological Weapons Convention than like nuclear
-safeguards.
+compute; intelligence. Chip accounting and power do not see it, because its compute is small. Remler
+and Hayum report that adversarial distillation campaigns "are engineered to evade detection",
+through networks of fraudulent accounts [@remler2026distillation]. Yet one provider reports
+campaigns by three labs, over [16 million exchanges](numbers.md#path-distill-exchanges) through
+about [24,000 accounts](numbers.md#path-distill-accounts), that it detected and attributed, one
+"while it was still active" [@anthropic2026distillation]: the provider's channel can see it. The
+report gives no detection delay, one proxy network mixed distillation with ordinary traffic "to make
+detection harder", and a teacher with open weights leaves no provider log at all. Outputs are
+information, and policing their use for training looks more like the Biological Weapons Convention
+than like nuclear safeguards.
 
 **Cost of a limit to useful AI: moderate to high if broad, lower if keyed to the teacher.** Training
 small models on large models' outputs is a large part of how useful AI is made cheap. A gate has to
@@ -526,13 +625,22 @@ It is also the cross-party edge of coupling: in Burtsev's scenario, blocs that a
 reach a network reproduction number of [1.15](numbers.md#dyn-burtsev-network-rho) through transfer
 [@burtsev2026criticality].
 
+**Why fifth.** It is graded [2](numbers.md#path-grade-effect-dist) on effect and
+[2](numbers.md#path-grade-hidden-dist) on how hard it is to see, the second lowered after the
+blind grades: the provider's report shows a channel that sees it. The graders split on its effect,
+[1](numbers.md#path-g1-effect-dist), [2](numbers.md#path-g2-effect-dist) and
+[1](numbers.md#path-g3-effect-dist): two put it a grade below theft, which transfers the whole
+model. We hold it there, with the second grader, because the measured gain is large and a student
+can exceed its teacher. Its place above self-replication and continual learning rests on that
+grade; a grade lower, the three would share a rank.
+
 **What would change its rank.** E10's distillation arm finding a gain worth well over the
 [1 OOM](numbers.md#comp-heim-buffer-oom) post-training buffer, or a large uplift above the teacher,
 would raise it; a workable gate on
 teacher outputs would lower it. Release of weights near the line would make it moot, since transfer
 would then be free and the release decision would govern instead.
 
-## Rank 5: self-replication and resource acquisition
+## Rank 6, tied: self-replication and resource acquisition
 
 Copies of a model running outside its operator's control and acquiring compute and money: the
 acquisitive loop ([Y1e](013-dynamical.md#y1e-the-acquisitive-loop)).
@@ -568,7 +676,7 @@ checkpoints.
 **What would change its rank.** Any real-world success at the identity gates would raise it sharply.
 The replication reproduction-number test would show which stage dominates.
 
-## Rank 6: continual learning
+## Rank 6, tied: continual learning
 
 A deployed model updating its own weights or memory from experience: the experiential loop
 ([Y1d](013-dynamical.md#y1d-the-experiential-loop)).
@@ -599,11 +707,17 @@ lineage's training compute. Its effect is unmeasured and small on present eviden
 is the fastest of the loops, [30 s](numbers.md#dyn-seal-edit-s-lo) to
 [45 s](numbers.md#dyn-seal-edit-s-hi) a self-edit.
 
+**Why tied with self-replication.** Both are graded [1](numbers.md#path-grade-effect-cl) on effect
+and [2](numbers.md#path-grade-hidden-cl) on how hard they are to see, by us and by two of the three
+blind graders; the third grades continual learning harder to see. This chapter first ranked
+self-replication above it, on the replication components being measured and rising. No grader
+does, and the grades do not separate them, so they share a rank.
+
 **What would change its rank.** E7 measuring a gain near 1, or update compute crossing a training
 threshold quickly, would raise it. Evidence that the hazardous form runs through context rather than
 weights would move its channel from compute to evaluation.
 
-## Rank 7: long-horizon autonomy
+## Rank 8: long-horizon autonomy
 
 AI working reliably, unattended, on long tasks.
 
@@ -626,7 +740,9 @@ the [3](numbers.md#dyn-ord-ratio) a constant hazard predicts [@ord2025halflife].
 [5](numbers.md#cog-th11-long-baselined) of [31 tasks](numbers.md#cog-th11-long-tasks) over eight hours
 have a human baseline.
 
-**Which channel sees it.** Evaluations, well, and in public. No other channel is needed.
+**Which channel sees it.** Evaluations, in public, but less well than chip accounting sees declared
+compute: the long end is thin, and an internal model is evaluated only when its developer lets
+evaluators reach it.
 
 **Cost of a limit to useful AI: high.** Autonomy is much of what makes AI useful. Gates must move
 apart as horizons grow or they start to bind on useful work. But the horizon is measured in human
@@ -637,8 +753,10 @@ is measured for each system ([C11.4](verification/l4-red-team.md#c11)). What cha
 spaced by the 80% horizon read as wall-clock hours. If the 80% horizon grew at the 50% horizon's rate,
 it would reach about [22 hours](numbers.md#path-horizon-p80-next-year) in a year (our arithmetic).
 
-**Place in breakout time.** No direct effect. It sets the clock of closure: how much work a loop can
-do between human-held gates. One model puts one-month 80% horizons
+**Place in breakout time.** No direct effect: what it does to the line runs through the loops it
+lets close, which is why it is graded [1](numbers.md#path-grade-effect-lha) on effect, not
+[0](numbers.md#claim-c12-effect-lha) as before the blind grades. It sets the clock of closure: how
+much work a loop can do between human-held gates. One model puts one-month 80% horizons
 [7 years](numbers.md#dyn-horizon-compute-delay) later than trend under a compute slowdown, but it
 assumes horizon growth proportional to compute growth, which rules out a software-only singularity
 by construction [@whitfill2025horizon].
@@ -659,46 +777,124 @@ protocol relies on first.
 | Recursive self-improvement | No, on indirect evidence | Only if the gain at fixed compute exceeds 1; the interval spans 1 | D2: staged runs at fixed compute, lab declarations, matched-budget AI-research battery | Low to moderate if aimed at closed-loop frontier training research | 1 (tied) | 1 | Weakened as the route around a compute cap (compute complements research); kept as the loop closest to closing, with its labour invisible | Declarations and staged evaluations; chip accounting for research compute only |
 | Undeclared compute | Only for a covert breakout by a metered party | Not for D1 on the published budget; yes against any cap at or below 1e26 FLOP | Estimated: smuggling models, untraced pool, outside output estimates | Low; the costs are diplomatic, and a low cap on unmonitored clusters | 1 (tied) | not ranked (a failure mode) | The registry's hole exceeds the floor of any cap; covert work went undetected for years | Chip accounting at birth; intelligence and rewarded insiders |
 | Scaling of declared compute, training and inference | Not in principle; nearly in practice at the frontier | Unknown; assumed at the agreed C* | Chip registry, power metering, declarations | Low today at a line above the frontier; rises as breakout times shrink | 3 | 2 | Stronger as the backbone (compute explains most frontier differences); lower as a risk because it is best seen; inference folded in | Chip accounting and power |
-| Distillation from a stronger model | No | Unknown for D1 (starts at the teacher and can exceed it; the uplift is unmeasured); yes for a follower near the line | Output-access logs; E10 distillation arm | Moderate to high if broad; lower if keyed to the teacher | 4 | not listed | Moves capability at nil compute and across parties | Provider declarations; evaluations at checkpoints |
-| Self-replication and resource acquisition | No | No while identity gates hold | Replication evaluations; gate audits | Very low | 5 | 3 | Components rising fast, but failing at human-held gates; open weights escape them | Evaluations; identity checks on compute and payment |
-| Continual learning | No | No evidence | Update compute, attested weight differences, re-evaluation | Moderate | 6 | 4 | Not one capability; forgetting brakes it; context-based adaptation escapes weight accounting | Compute metering and re-evaluation |
-| Long-horizon autonomy | Long-horizon competence is part of D1; unattended operation only for closure | No | Time horizons at 50% and 80% | High | 7 | 5 | Recast as the clock of closure: watched and used to space gates, not limited | Evaluations, in public |
+| Theft of weights | No | Not for D1 unless the stolen weights are near it; yes for a party with compute when they are | Not measured; security audits against benchmarks like RAND's levels | Low for most AI; high for the few labs holding weights near the line; not yet achievable against the strongest attackers | 4 | not listed | Added in the second pass: moves the thief to its victim's holding at once, capped by what the victim held | The victim's own monitoring; intelligence and insiders |
+| Distillation from a stronger model | No | Unknown for D1 (starts at the teacher and can exceed it; the uplift is unmeasured); yes for a follower near the line | Output-access logs; E10 distillation arm | Moderate to high if broad; lower if keyed to the teacher | 5 | not listed | Moves capability at nil compute and across parties; a provider's detection of campaigns shows a channel that sees it | Provider declarations; evaluations at checkpoints |
+| Self-replication and resource acquisition | No | No while identity gates hold | Replication evaluations; gate audits | Very low | 6 (tied) | 3 | Components rising fast, but failing at human-held gates; open weights escape them; the grades do not separate it from continual learning | Evaluations; identity checks on compute and payment |
+| Continual learning | No | No evidence | Update compute, attested weight differences, re-evaluation | Moderate | 6 (tied) | 4 | Not one capability; forgetting brakes it; context-based adaptation escapes weight accounting | Compute metering and re-evaluation |
+| Long-horizon autonomy | Long-horizon competence is part of D1; unattended operation only for closure | No | Time horizons at 50% and 80% | High | 8 | 5 | Recast as the clock of closure: watched and used to space gates, not limited | Evaluations, in public, thin at the long end |
 
 The reasons, briefly. The top two act on opposite sides of the line and are both hard to see:
 self-improvement's effect on T_b ranges, on the evidence, from a modest multiplier to a runaway;
 undeclared compute exists now and lengthens T_r to decades. Declared scaling moves T_b most of any
-measured pathway but is the best seen. Distillation is invisible to compute channels but needs a
-teacher: it starts from the best model a party can query, with an unmeasured uplift above it.
-Self-replication is blocked today by human-held gates and seen by evaluations and
-identity checks; that it is cheap to forbid sets its response, not its rank. Continual learning is
-unmeasured and damped by forgetting. Autonomy adds nothing by itself and is seen in public.
+measured pathway but is the best seen. Theft of weights hands a thief its victim's holding at once,
+is seen by almost nothing, and is capped by what the victim held. Distillation needs a teacher: it
+starts from the best model a party can query, with an unmeasured uplift above it, and the teacher's
+provider can see the queries. Self-replication is blocked today by human-held gates and seen by
+evaluations and identity checks; that it is cheap to forbid sets its response, not its rank.
+Continual learning is unmeasured and damped by forgetting, and the grades do not separate the two.
+Autonomy acts only through the loops it lets close and is seen in public, thinly at the long end.
 
-**What the grades fix.** Graded on the table's entries, with equal grades wherever the entries
-do not separate two pathways, [12](numbers.md#claim-c12-pareto-two) of the
-[21](numbers.md#claim-c12-pairs) pairs are Pareto-ordered under our grades, one pathway graded
-higher on both criteria: every pathway over
-long-horizon autonomy, and self-improvement, undeclared compute and distillation each over continual
-learning and over self-replication
-([C12](04-claims.md#c12-the-pathways-ranked-by-their-effect-on-the-line)). The same grades with cost
-as a third criterion give the red team's [9](numbers.md#claim-c12-pareto-three)
-([C12.1](verification/l4-red-team.md#c12)); taking cost out of the rank adds self-improvement,
-undeclared compute and distillation over self-replication, whose cheap limit had kept those pairs
-open. The grades are our judgements, entered in the model as assumptions, so the count is a
-property of our reading, not of evidence. The pairs over long-horizon autonomy all rest on its
-grades on both criteria, effect [0](numbers.md#claim-c12-effect-lha) and visibility
-[0](numbers.md#claim-c12-hidden-lha), though long-horizon competence is part of D1. No independent grader, blind to this order,
-has graded the table, so the count's spread across readers is unknown; a different reading reruns
-it. None orders the first three places. The tie between self-improvement and undeclared compute, declared scaling's
-place below both, and every other order are judgements.
+**What the grades fix.** Each pathway is graded 0 to 3 on each criterion, with equal grades wherever
+the evidence does not separate two pathways, and each grade is a ledger input with basis
+"assumption". A pair is Pareto-ordered when one pathway is graded higher on both criteria. Under our
+grades, [9](numbers.md#path-pareto-ours) of the [28](numbers.md#path-pairs) pairs are: undeclared
+compute over distillation, self-replication, continual learning and long-horizon autonomy; theft of
+weights over the last three; and self-improvement and distillation over long-horizon autonomy
+([C12](04-claims.md#c12-the-pathways-ranked-by-their-effect-on-the-line)). None orders the first
+three places, or theft against them. The tie at the top, declared scaling's place below it and every
+other order are judgements on top of the grades. Before the blind grades were read, our grades
+Pareto-ordered [12](numbers.md#claim-c12-pareto-two) of the [21](numbers.md#claim-c12-pairs) pairs
+of the seven routes then ranked; on the same seven, the revised grades order
+[6](numbers.md#path-pareto-ours-seven). The pairs over long-horizon autonomy, which the fresh review
+found resting on its grades of [0](numbers.md#claim-c12-effect-lha)
+([M8](verification/l6-fresh-review.md#major)), are now [4](numbers.md#path-pareto-over-lha). With
+cost as a third criterion, the earlier grades gave the red team's
+[9](numbers.md#claim-c12-pareto-three) of [21](numbers.md#claim-c12-pairs)
+([C12.1](verification/l4-red-team.md#c12)).
 
-Of the judgements, three are weakest. Distillation against declared scaling: if a gate on teacher
-outputs proves unworkable, distillation's invisibility may matter more than scaling's size.
-Self-replication against continual learning: both gains are unmeasured; the order rested partly on
-self-replication's cheap limit, which no longer ranks, and now rests on the replication components
-being measured and rising, so it may reverse. And the tie at the top could break either way on E4's
-staged runs. E5 has run and left undeclared compute's side at decades of detection time, and in E11
-no pathway's gate, cut alone, issues the coupled-gain certificate with honest bounds: the gate sets
-that issue it join several pathways' gates, which fits a top the evidence does not order.
+**What three blind graders found.** Three graders, blind to this chapter's grades and order, graded
+all eight pathways on the same two criteria, from the survey notes and the sources they opened
+([grader 1](verification/c12-blind-grade-1.md), [grader 2](verification/c12-blind-grade-2.md),
+[grader 3](verification/c12-blind-grade-3.md)); their grades and orders are ledger inputs too. Of
+our [12](numbers.md#claim-c12-pareto-two) earlier pairs, which they did not see, their grades order
+[4](numbers.md#path-blind-confirm-g1), [7](numbers.md#path-blind-confirm-g2) and
+[2](numbers.md#path-blind-confirm-g3) the same way. Of the pairs either side orders, the share both
+order the same way averages [0.34](numbers.md#path-blind-agree-ours) between a grader and us,
+against [0.40](numbers.md#path-blind-agree-graders) between two graders: we agree with them about as
+well as they agree with each other, which is not well. On all eight pathways their grades order
+[10](numbers.md#path-pareto-g1), [10](numbers.md#path-pareto-g2) and [5](numbers.md#path-pareto-g3)
+pairs, at an agreement of [0.43](numbers.md#path-agree-graders) between two graders; all three
+order [3](numbers.md#path-pareto-consensus) the same way, and our grades order
+[3](numbers.md#path-pareto-consensus-ours) of those three as they do. A pair one reader orders is
+reversed by another in [0](numbers.md#path-pareto-reversed) cases: readers differ on which pairs the
+grades fix, not on their direction. Their overall orders have a Kendall's W, corrected for ties, of
+[0.71](numbers.md#path-w-graders) over the eight pathways, where 1 is full agreement; over the seven
+earlier routes it is [0.69](numbers.md#path-w-graders-seven), and
+[0.72](numbers.md#path-w-blind) with our earlier order added. W is meaningful here only as a
+description: ties are many (one grader's order has three places), and two graders built their
+orders by summing the grades and one by effect first, so W measures agreement on orders, rules
+included, not on grades.
+
+The graders are less independent than human graders would be. All three are AI helpers of one
+model family, the family whose helpers also wrote this chapter's grades, and all three graded from
+the program's own survey notes; one read the memo's earlier ranking there before grading, and says
+so. Shared training and a shared reading list can make readers agree, so their agreement with each
+other and with us overstates what independent graders would show, and their disagreement is likely
+the least that independent graders would show.
+
+**What changed, and what did not.** We changed a grade only where at least two graders differed
+from ours in the same direction and the evidence supports their reason. Five grades moved.
+Self-improvement's visibility fell from [3](numbers.md#claim-c12-hidden-rsi) to
+[2](numbers.md#path-grade-hidden-rsi), as all three graders had it: declarations, staged evaluations,
+chip accounting of research compute and insiders each see part of it, more channels than see
+undeclared compute. Declared scaling's fell from [1](numbers.md#claim-c12-hidden-ds) to
+[0](numbers.md#path-grade-hidden-ds), as all three had it: chip accounting and power see it well.
+Long-horizon autonomy's effect rose from [0](numbers.md#claim-c12-effect-lha) to
+[1](numbers.md#path-grade-effect-lha), the graders giving [1](numbers.md#path-g1-effect-lha),
+[1](numbers.md#path-g2-effect-lha) and [2](numbers.md#path-g3-effect-lha), because its effect runs
+through the loops it lets close and long-horizon competence is part of D1; its visibility rose from
+[0](numbers.md#claim-c12-hidden-lha) to [1](numbers.md#path-grade-hidden-lha), as all three had it,
+because the long end of the measurements is thin. Distillation's visibility fell from
+[3](numbers.md#claim-c12-hidden-dist) to [2](numbers.md#path-grade-hidden-dist), the graders giving
+[1](numbers.md#path-g1-hidden-dist), [3](numbers.md#path-g2-hidden-dist) and
+[2](numbers.md#path-g3-hidden-dist): the earlier grade marked only that the table did not separate
+it from the top, and a provider's report shows a channel that sees it. Theft of weights is graded as
+all three graders graded it.
+
+Two splits are held. Undeclared compute's effect: the graders gave
+[3](numbers.md#path-g1-effect-uc), [2](numbers.md#path-g2-effect-uc) and
+[2](numbers.md#path-g3-effect-uc). The two who gave less judged the smuggled stock small beside the
+declared frontier, an effect on T_b; our grade rests on its effect on T_r, decades of detection time
+at E5's rate, which the first grader counted under visibility. Distillation's effect, on which the
+graders disagree with each other, is held as its section says. And declared scaling: every reader
+grades its effect the top, [3](numbers.md#path-grade-effect-ds), and it is the only pathway all three
+graders grade so with high confidence, where self-improvement's top grade rests on its tail. On
+effect alone it would share first place or take it. It ranks third because the ranking also weighs
+how hard a pathway is to see, and every reader now grades it the best seen. The graders' own orders
+agree: the one who orders by effect first places it third, as we do, and the two who sum the grades
+place it lower, level with continual learning and self-replication or with long-horizon autonomy.
+No reader's grades order it against any other pathway, so its place is a judgement for every
+reader.
+
+The ranks that moved: theft of weights enters fourth; distillation falls to fifth, below it, as two
+graders' orders put it and none reverses; self-replication and continual learning share sixth,
+which two graders' orders give and none puts self-replication above, as this chapter first did;
+long-horizon autonomy is eighth. The tie at the
+top stays, as two graders' orders keep it. With self-improvement now a grade easier to see than
+undeclared compute, the tie rests on one thing: that an effect on T_r and one on T_b share no scale,
+so equal effect grades do not mean equal effects. Read as equal, undeclared compute would rank first
+alone, as the first grader ranks it.
+
+Of the judgements, four are weakest. Theft of weights and distillation against declared scaling:
+weighed by visibility over size, as the two summing graders weigh them, theft rises above it, and if
+a gate on teacher outputs proves unworkable, distillation's invisibility to compute channels may
+matter more than scaling's size. The tie at the top, which could break either way on E4's staged
+runs. Distillation against self-replication and continual learning, which rests on an effect grade
+the graders split on. And long-horizon autonomy's last place, which one grader's order puts above
+distillation and self-replication. E5 has run and left undeclared compute's side at decades of
+detection time, and in E11 no pathway's gate, cut alone, issues the coupled-gain certificate with
+honest bounds: the gate sets that issue it join several pathways' gates, which fits a top the
+evidence does not order.
 
 ## What the ranking means for the protocol
 
@@ -737,18 +933,27 @@ metered (counted against the line) or watched (measured, not limited).
    agreed tables; let thresholds fall with algorithmic progress measured at the cap's own scale;
    allow more headroom in domains with a cheap verifier; evaluate at declared checkpoints about every
    [4](numbers.md#comp-rsp-cadence)x of effective compute.
-4. **Distillation: restrict, keyed to the teacher.** Bulk generation of training data from a model
+4. **Theft of weights: restrict, by securing the weights.** Weights near the line secured against
+   states to a level the regime names, evaluators' copies included; no open release near the line;
+   registered chips attest the models they load, so an undeclared stolen copy runs only on
+   unregistered chips or broken secure elements, the covert path, while an altered copy declared as
+   the thief's own is left to evaluations, which flag capability without matching compute
+   ([Part II](06-protocol.md#stolen-weights-a-pathway-without-a-mechanism)). Security against the
+   most capable attacker class is not yet achievable [@nevo2024securing], so until it is, the line
+   for any checkpoint near it has to be computed as if such an attacker could hold a copy, as it is
+   for the untraced chip pool.
+5. **Distillation: restrict, keyed to the teacher.** Bulk generation of training data from a model
    above a capability threshold set below the line goes through the same gate as compute; providers
    log output access; evaluations catch a capability jump without matching compute; release decisions
    for weights near the line carry the same weight.
-5. **Self-replication and resource acquisition: restrict.** No deployment of models whose
+6. **Self-replication and resource acquisition: restrict.** No deployment of models whose
    replication capability exceeds a threshold; identity checks on compute and payment, with
    structuring counted; evaluations at declared training checkpoints; for open weights, the release
    decision.
-6. **Continual learning: meter.** Count update compute toward the lineage's training compute; attest
+7. **Continual learning: meter.** Count update compute toward the lineage's training compute; attest
    weight differences; re-evaluate on drift; evaluate the deployed system with its memory and
    scaffolding.
-7. **Long-horizon autonomy: watch.** Measure the 50% and 80% horizons; space human-held gates by the
+8. **Long-horizon autonomy: watch.** Measure the 50% and 80% horizons; space human-held gates by the
    agent's completed tasks at the 80% horizon, not by hours, until its own wall-clock time on such
    tasks is measured, since the horizon itself is measured in human time; no limit.
 
@@ -764,12 +969,14 @@ or with unmeasured entries set to zero. Only [2 entries](numbers.md#e11-entries-
 [10 entries](numbers.md#e11-entries) have a measured bound
 ([C6](04-claims.md#c6-the-coupled-gain-certificate-as-a-treaty-test)).
 
-Against the memo's protocol shape, six changes follow: undeclared compute joins the restricted set
-at the top, with breakout times counting the untraced pool; distillation gets a gate keyed to the
-teacher; the compute limit is on compute held, not training compute per run; the self-improvement
-limit is a ban on the closed loop at frontier scale until its gain can be measured tightly enough to
-decide on, and compute verification is mandatory; the ban on self-replication is paired
-with release control for open weights; and autonomy is measured and used as a clock, not limited.
+Against the memo's protocol shape, seven changes follow: undeclared compute joins the restricted set
+at the top, with breakout times counting the untraced pool; weights near the line are secured
+against states, with the line computed as if the strongest attacker could hold a copy; distillation
+gets a gate keyed to the teacher; the compute limit is on compute held, not training compute per
+run; the self-improvement limit is a ban on the closed loop at frontier scale until its gain can be
+measured tightly enough to decide on, and compute verification is mandatory; the ban on
+self-replication is paired with release control for open weights; and autonomy is measured and used
+as a clock, not limited.
 
 ## Prior work, and our search
 
@@ -820,7 +1027,9 @@ comparison. What we found and opened, and what it covers:
 - **Routes for a party short of compute.** Remler and Hayum list compute (smuggling, remote access,
   indigenous chips), industrial espionage and adversarial distillation as three axes, without ranking
   them [@remler2026distillation]. Rahman asks whether distributed training undermines compute
-  governance [@rahman2026].
+  governance [@rahman2026]. Nevo et al. catalogue the attack vectors on frontier weights and the
+  security needed against each class of attacker [@nevo2024securing]: theft as a route, studied for
+  security, not compared with other routes.
 - **Scenarios, not pathways.** Barnett and Scher organise their agenda around four geopolitical
   scenarios for the response to advanced AI, not around pathways [@barnett2025governance].
 
@@ -834,13 +1043,13 @@ should check it.
 
 **Label: prior work, applied.** The method is acquisition path analysis [@allen-2015-llnl], and the
 candidate pathways, their modelling and the loops' comparison are prior work; treating undeclared
-compute and distillation as routes is prior work in substance [@fithian2026hardwired;
-@remler2026distillation]. What remains ours is the ranking itself: these seven routes, loops and
-supply and transfer routes together, each judged on stated proxies and tied to the terms of D4, to
+compute, distillation and theft of weights as routes is prior work in substance
+[@fithian2026hardwired; @remler2026distillation; @nevo2024securing]. What remains ours is the
+ranking itself: these routes, loops and supply and transfer routes together, each judged on stated proxies and tied to the terms of D4, to
 the channel that sees it and to the cost of a limit. It is a judgement made with a known method, in
-which [12](numbers.md#claim-c12-pareto-two) of [21](numbers.md#claim-c12-pairs) pairs are
-Pareto-ordered under our grades, which are judgements, and none among the first three places
-([C12](04-claims.md#c12-the-pathways-ranked-by-their-effect-on-the-line)). It ranks the seven
-routes assessed; theft of weights, which may rank first for a state, is not among them
-[@nevo2024securing]. "Not found" is a claim
+which [9](numbers.md#path-pareto-ours) of [28](numbers.md#path-pairs) pairs are Pareto-ordered
+under our grades, which are judgements, and none among the first three places; three blind graders'
+grades order [10](numbers.md#path-pareto-g1), [10](numbers.md#path-pareto-g2) and
+[5](numbers.md#path-pareto-g3), and all three order only [3](numbers.md#path-pareto-consensus)
+([C12](04-claims.md#c12-the-pathways-ranked-by-their-effect-on-the-line)). "Not found" is a claim
 about our search and level 1's, not about the world, and the later levels may still lower it.

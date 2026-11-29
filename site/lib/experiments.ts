@@ -82,3 +82,38 @@ export function parseExperiments(claims: string): Phase[] {
   flush();
   return phases;
 }
+
+/** The claims file's "## What the tests found": the work's findings in short, and one per experiment. */
+export interface Findings {
+  /** Each a sentence or two of Markdown, in the file's order. */
+  inShort: string[];
+  /** By experiment code (E4), as Markdown. */
+  byExperiment: Map<string, string>;
+}
+
+/** Bullets under a line that starts with `label`, up to the next such line or the section's end. */
+function bullets(section: string, label: RegExp): string[] {
+  const lines = section.split("\n");
+  const at = lines.findIndex((l) => label.test(l));
+  if (at < 0) return [];
+  const out: string[] = [];
+  for (const line of lines.slice(at + 1)) {
+    if (/^- /.test(line)) out.push(line.slice(2).trim());
+    else if (/^\s+\S/.test(line) && out.length > 0) out[out.length - 1] += ` ${line.trim()}`;
+    else if (line.trim() !== "" && out.length > 0) break;
+  }
+  return out;
+}
+
+export function parseFindings(claims: string): Findings | null {
+  const at = claims.search(/^## What the tests found\b/m);
+  if (at < 0) return null;
+  const section = (claims.slice(at).split(/\n## /)[0] ?? "").replace(/^## .*\n/, "");
+  const inShort = bullets(section, /^In short\b/);
+  const byExperiment = new Map<string, string>();
+  for (const b of bullets(section, /^By experiment\b/)) {
+    const m = /^\*\*(E\d+)[^*]*\*\*\s*([\s\S]*)$/.exec(b);
+    if (m) byExperiment.set(m[1] as string, (m[2] as string).trim());
+  }
+  return { inShort, byExperiment };
+}

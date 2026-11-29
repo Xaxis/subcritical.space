@@ -1,9 +1,10 @@
 "use client";
 // The detection bound, with the ledger's inputs as the starting point: how likely independent
 // channels are to all miss a secret program for its whole breakout time.
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { missAll, missOneChannel } from "@/lib/detection";
 import { fmtProb } from "@/lib/format";
+import { useWidth } from "./useWidth";
 
 export interface Inputs {
   inspections: number;
@@ -62,8 +63,9 @@ export function DetectionBound({ start, record }: { start: Inputs; record?: Prec
   const one = missOneChannel(lam, p, years);
   const all = missAll(one, channels);
   const atLedger = lam === start.inspections && p === start.detect && years === start.years;
-  const W = 640;
-  const H = 150;
+  const box = useRef<SVGSVGElement>(null);
+  const W = useWidth(box, 640);
+  const H = 170;
   const bw = (W - 24) / MAX_CHANNELS;
   return (
     <figure className="figure detect">
@@ -104,6 +106,7 @@ export function DetectionBound({ start, record }: { start: Inputs; record?: Prec
         set={setChannels}
       />
       <svg
+        ref={box}
         viewBox={`0 0 ${W} ${H}`}
         role="img"
         aria-label={`Chance all ${channels} channels miss: ${fmtProb(all)}`}
@@ -112,8 +115,12 @@ export function DetectionBound({ start, record }: { start: Inputs; record?: Prec
           const k = n - 1;
           const miss = missAll(one, k + 1);
           // Scaled to one channel's miss chance, so the fall with each added channel stays visible.
-          const h = (one > 0 ? miss / one : 0) * (H - 40);
+          const h = (one > 0 ? miss / one : 0) * (H - 54);
           const x = 12 + k * bw + bw * 0.18;
+          const cx = x + bw * 0.32;
+          // On a phone a bar is narrower than "1 in 1,339", so "1 in N" is set on two lines there.
+          const label = fmtProb(miss);
+          const odds = bw < 72 ? /^1 in (.+)$/.exec(label) : null;
           return (
             <g key={n} className={n === channels ? "chosen" : ""}>
               <rect
@@ -124,10 +131,21 @@ export function DetectionBound({ start, record }: { start: Inputs; record?: Prec
                 height={Math.max(h, 1)}
                 rx={3}
               />
-              <text className="tick" x={x + bw * 0.32} y={H - 22 - h - 6} textAnchor="middle">
-                {fmtProb(miss)}
+              <text className="tick" x={cx} y={H - 22 - h - 6} textAnchor="middle">
+                {odds ? (
+                  <>
+                    <tspan x={cx} dy="-1.15em">
+                      1 in
+                    </tspan>
+                    <tspan x={cx} dy="1.15em">
+                      {odds[1]}
+                    </tspan>
+                  </>
+                ) : (
+                  label
+                )}
               </text>
-              <text className="tick" x={x + bw * 0.32} y={H - 6} textAnchor="middle">
+              <text className="tick" x={cx} y={H - 6} textAnchor="middle">
                 {k + 1} ch
               </text>
             </g>

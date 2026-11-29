@@ -115,6 +115,31 @@ try {
     (await caption(page, loops)).startsWith("Subcritical together."),
     "coupled loops start subcritical together",
   );
+  // Each ring's name follows its ring: every label placed, all inside the stage, none on another.
+  await page.waitForTimeout(300);
+  const placed = await page.evaluate(() => {
+    const st = document.querySelector("figure.loops3d .stage")?.getBoundingClientRect();
+    const boxes = [...document.querySelectorAll("figure.loops3d .stage-label")].map((l) =>
+      l.getBoundingClientRect(),
+    );
+    const inside = (b: DOMRect) =>
+      !!st && b.left >= st.left && b.right <= st.right && b.top >= st.top && b.bottom <= st.bottom;
+    const apart = boxes.every((a, i) =>
+      boxes.every(
+        (b, j) =>
+          i === j ||
+          a.right <= b.left ||
+          b.right <= a.left ||
+          a.bottom <= b.top ||
+          b.bottom <= a.top,
+      ),
+    );
+    return { n: boxes.length, inside: boxes.every(inside), apart };
+  });
+  expect(
+    placed.n === 5 && placed.inside && placed.apart,
+    `the five loops are labelled in the scene (${JSON.stringify(placed)})`,
+  );
   const pause = stage.getByRole("button", { name: "Pause the animation" });
   await pause.click();
   expect((await pause.getAttribute("aria-pressed")) === "true", "the stage's pause button pauses");
@@ -137,7 +162,10 @@ try {
   // The theme.
   const theme = () => page.evaluate(() => document.documentElement.dataset.theme ?? "");
   const was = await theme();
-  await page.locator(".site-header .icon-button").click();
+  await page
+    .locator(".site-header")
+    .getByRole("button", { name: /^Switch/ })
+    .click();
   const now = await theme();
   expect(
     now !== was && (now === "dark" || now === "light"),
@@ -150,7 +178,93 @@ try {
   await page.goto(`${base}/research/memo`, { waitUntil: "networkidle" });
   const num = page.locator('a.num[href="/numbers#miss-prob-one-channel"]');
   expect((await num.count()) > 0, "the memo shows its ledger number as a link to the ledger");
+
+  // A number previews its value, basis and source on focus, and Escape puts the preview away.
+  // The previews attach once the page hydrates, which a loaded machine can reach after "networkidle",
+  // so focus again until they answer (up to about nine seconds).
+  const tip = page.locator("#tip");
+  for (let i = 0; i < 3 && !(await tip.isVisible()); i++) {
+    await num.first().evaluate((a) => (a as HTMLElement).blur());
+    await num.first().focus();
+    await tip.waitFor({ state: "visible", timeout: 3000 }).catch(() => {});
+  }
+  const said = (await tip.textContent().catch(() => "")) ?? "";
+  expect(
+    (await tip.isVisible()) && /Open in the ledger/.test(said),
+    "a ledger number previews on focus",
+  );
+  await page.keyboard.press("Escape");
+  await tip.waitFor({ state: "hidden", timeout: 2000 }).catch(() => {});
+  expect(!(await tip.isVisible()), "Escape hides the preview");
+
+  // The findings page says what was found, claim by claim and experiment by experiment.
+  await page.goto(`${base}/findings`, { waitUntil: "networkidle" });
+  expect(
+    (await page.locator(".takeaways li").count()) >= 3 &&
+      (await page.locator(".found-list li").count()) >= 10 &&
+      (await page.locator(".claim-title").count()) > 0,
+    "the findings page shows the findings, the claims and each experiment's finding",
+  );
+
+  // The site search finds the paper's sections from the header, with "/" as its key.
+  await page.keyboard.press("/");
+  const searchBox = page.locator("dialog.search-sheet input[type=search]");
+  await searchBox.waitFor({ state: "visible", timeout: 3000 }).catch(() => {});
+  await searchBox.fill("breakout time");
+  await page
+    .locator(".search-hit")
+    .first()
+    .waitFor({ timeout: 10_000 })
+    .catch(() => {});
+  const found = await page.locator(".search-hit").count();
+  const firstHref =
+    found > 0 ? ((await page.locator(".search-hit").first().getAttribute("href")) ?? "") : "";
+  expect(
+    found > 0 && !firstHref.includes(".html"),
+    `the site search finds pages for "breakout time" (${found}, first ${firstHref})`,
+  );
+  const def = page.locator(".search-def").first();
+  await def.waitFor({ timeout: 5000 }).catch(() => {});
+  const defHref = (await def.count()) > 0 ? ((await def.getAttribute("href")) ?? "") : "";
+  expect(
+    defHref.startsWith("/research/anatomy#d3-"),
+    `the search lists where "breakout time" is defined first (${defHref || "none"})`,
+  );
+  await page.keyboard.press("Escape");
+
+  // The source list narrows to a search.
+  await page.goto(`${base}/sources`, { waitUntil: "networkidle" });
+  const all = await page.locator(".source").count();
+  await page.locator("main .lsearch").fill("superintelligence");
+  await page.waitForTimeout(200);
+  const hits = await page.locator(".source:visible").count();
+  expect(hits > 0 && hits < all, `searching the sources narrows the list (${hits} of ${all})`);
   await context.close();
+
+  // On a phone: the header steps aside on the way down, and a long page's contents open as a sheet.
+  const phone = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+  });
+  const pp = await phone.newPage();
+  await pp.goto(`${base}/research/pathways`, { waitUntil: "networkidle" });
+  await pp.mouse.wheel(0, 2400);
+  await pp.waitForTimeout(700);
+  expect(
+    (await pp.locator(".site-header").getAttribute("data-away")) !== null,
+    "on a phone the header steps aside while reading down",
+  );
+  const fab = pp.locator(".toc-fab");
+  expect(await fab.isVisible(), "on a phone a contents button appears mid-read");
+  await fab.tap();
+  const sheetOpen = () =>
+    pp.locator("dialog.toc-sheet").evaluate((d) => (d as HTMLDialogElement).open);
+  expect(await sheetOpen(), "the contents button opens the contents");
+  await pp.locator("dialog.toc-sheet a").nth(2).tap();
+  await pp.waitForTimeout(300);
+  expect(!(await sheetOpen()) && pp.url().includes("#"), "an entry closes the sheet and jumps");
+  await phone.close();
 
   // Reduced motion: a still frame, so no pause button.
   const still = await browser.newContext({

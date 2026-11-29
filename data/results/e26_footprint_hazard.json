@@ -1,0 +1,690 @@
+{
+  "data": [],
+  "details": {
+    "count_rules": {
+      "A to B": "geometric midpoint; A and B are the low and high codings",
+      "N": "the count the source states, or the number of sites it names",
+      "alternative": "another reading the source allows; the low and high codings take it"
+    },
+    "cox_by_growth": {
+      "0.0": {
+        "boot_draws": 5000,
+        "boot_hi": 1.027616414343175,
+        "boot_lo": 0.03817521076921841,
+        "boot_share_at_bound": 0.0,
+        "hi": 1.0201129949184173,
+        "hr_decade": 0.2656722683706009,
+        "lo": 0.06060979633831041,
+        "lr_p": 0.105295131577681,
+        "slope": -1.3254918036220977
+      },
+      "0.5": {
+        "boot_draws": 5000,
+        "boot_hi": 5.263065769017575,
+        "boot_lo": 0.18701903907787282,
+        "boot_share_at_bound": 0.0,
+        "hi": 3.4277878312374694,
+        "hr_decade": 0.848067315379676,
+        "lo": 0.19700700191486842,
+        "lr_p": 0.8475958532383434,
+        "slope": -0.16479526499680872
+      },
+      "1.0": {
+        "boot_draws": 5000,
+        "boot_hi": 40.45315893732898,
+        "boot_lo": 1.170534343891805,
+        "boot_share_at_bound": 0.0004,
+        "hi": 14.8565723267571,
+        "hr_decade": 3.2821197990961415,
+        "lo": 0.7903654993922987,
+        "lr_p": 0.1703040023079753,
+        "slope": 1.1884894938591697
+      }
+    },
+    "footprint": {
+      "aum-shinrikyo": {
+        "discovered": 1,
+        "sites": 5.0,
+        "sites_high": 5.0,
+        "sites_low": 3.0,
+        "source": "danzig2012aum",
+        "staff": null,
+        "where": "p. 20 (pdf 22) timeline and pp. 29-30 (pdf 31-32): the Namino facility, Kameido, the Mount Fuji and K2 facilities and Kamikuishiki (Satyan 7)",
+        "years": 4.5859
+      },
+      "dprk-enrichment": {
+        "discovered": 1,
+        "sites": 1.0,
+        "sites_high": 1.0,
+        "sites_low": 1.0,
+        "source": "cia2002dprk",
+        "staff": null,
+        "where": "Uranium Enrichment: the North is constructing a plant",
+        "years": 1.87
+      },
+      "dprk-plutonium": {
+        "discovered": 1,
+        "sites": 3.0,
+        "sites_high": 3.0,
+        "sites_low": 1.0,
+        "source": "aca2022dprkchron",
+        "staff": null,
+        "where": "entries May 4, 1992, February 9, 1993 and March 21, 1994: the reprocessing plant at Yongbyon and the two sites believed to store nuclear waste for which special inspections were demanded",
+        "years": 3.206
+      },
+      "iran-centrifuge": {
+        "discovered": 1,
+        "sites": 4.0,
+        "sites_high": 4.0,
+        "sites_low": 4.0,
+        "source": "iaea-gov-2003-75",
+        "staff": null,
+        "where": "Annex 1, paras 34-35: Natanz (PFEP and FEP), the Kalaye Electric Company workshop, Amir Khabir University and AEOI premises in Tehran (rotor tests); the Tehran store of para. 41 came after the discovery",
+        "years": 17.1198
+      },
+      "iran-fordow": {
+        "discovered": 1,
+        "sites": 1.0,
+        "sites_high": 1.0,
+        "sites_low": 1.0,
+        "source": "iaea-gov-2009-74",
+        "staff": null,
+        "where": "section A.2: the Fordow Fuel Enrichment Plant, about 20 km north of Qom",
+        "years": 3.2334
+      },
+      "iran-laser": {
+        "discovered": 0,
+        "sites": 3.0,
+        "sites_high": 3.0,
+        "sites_low": 3.0,
+        "source": "iaea-gov-2003-75",
+        "staff": null,
+        "where": "para. 48(b)(ii): the laser laboratories at TNRC and Lashkar Ab'ad and the waste storage facility at Karaj",
+        "years": 12.0
+      },
+      "iran-weaponisation": {
+        "discovered": 1,
+        "sites": 4.0,
+        "sites_high": 4.0,
+        "sites_low": 4.0,
+        "source": "iaea-gov-2011-65",
+        "staff": null,
+        "where": "Annex paras 19, 20 (footnote 27), 43 and 49: the PHRC at Lavisan-Shian, a location on Orchid Street, the Marivan region and the Parchin military complex",
+        "years": 16.0
+      },
+      "iraq-biological": {
+        "discovered": 1,
+        "sites": 7.0,
+        "sites_high": 7.0,
+        "sites_low": 7.0,
+        "source": "un-s-1995-864",
+        "staff": null,
+        "where": "para. 75: Muthanna, Al Salman, Taji, Al Hakam, Fudaliyah, Daura and the Muhammadiyat test range",
+        "years": 10.0808
+      },
+      "iraq-nuclear": {
+        "discovered": 1,
+        "sites": 8.0,
+        "sites_high": 8.0,
+        "sites_low": 7.0,
+        "source": "iaea-s-1997-779",
+        "staff": null,
+        "where": "paras 51 and 59: seven undeclared facilities named (Al Jesira, Al Tarmiya, Al Sharqat, Al Atheer, Al Qa Qaa, Al Rashdiya, Al Furat) and the undeclared EMIS and reprocessing work at the declared Tuwaitha site",
+        "years": 9.6016
+      },
+      "israel-dimona": {
+        "discovered": 1,
+        "sites": 1.0,
+        "sites_high": 1.0,
+        "sites_low": 1.0,
+        "source": "cohen2015dimona",
+        "staff": null,
+        "where": "SNIE 100-8-60 as quoted: a nuclear reactor complex in the Negev near Beersheba",
+        "years": 2.7351
+      },
+      "libya-nuclear": {
+        "discovered": 1,
+        "sites": 12.0,
+        "sites_high": 12.0,
+        "sites_low": 12.0,
+        "source": "iaea-gov-2004-12",
+        "staff": null,
+        "where": "para. 10 and Annex I: twelve different sites involved in the undeclared programme since the beginning of the 1980s",
+        "years": 22.2861
+      },
+      "rok-laser": {
+        "discovered": 0,
+        "sites": 1.0,
+        "sites_high": 1.0,
+        "sites_low": 1.0,
+        "source": "iaea-gov-2004-84",
+        "staff": 14.0,
+        "where": "paras 2 and 15: KAERI facilities in Daejeon",
+        "years": 4.6051
+      },
+      "rok-plutonium": {
+        "discovered": 1,
+        "sites": 2.0,
+        "sites_high": 2.0,
+        "sites_low": 2.0,
+        "source": "iaea-gov-2004-84",
+        "staff": null,
+        "where": "paras 27-28: the mini-assembly made at KAERI in Daejeon and irradiated and processed at the TRIGA III reactor and hot cell in Seoul",
+        "years": 16.3231
+      },
+      "south-africa": {
+        "discovered": 1,
+        "sites": 4.0,
+        "sites_high": 4.0,
+        "sites_low": 4.0,
+        "source": "barletta1999sa",
+        "staff": 400.0,
+        "where": "entries 1971 to mid-1977: the Y-plant, the Somchem propulsion laboratory, the Vastrap test range in the Kalahari and the weapons facilities built at Pelindaba; Kentron Circle (1981) and Advena (1989-91) came after the discovery",
+        "years": 3.0773
+      },
+      "syria-reactor": {
+        "discovered": 1,
+        "sites": 4.0,
+        "sites_high": 4.0,
+        "sites_low": 1.0,
+        "source": "iaea-gov-2011-30",
+        "staff": null,
+        "where": "para. 2: the Dair Alzour site and three other locations alleged to be functionally related to it",
+        "years": 6.204
+      },
+      "ussr-biopreparat": {
+        "discovered": 1,
+        "sites": 24.49489742783178,
+        "sites_high": 47.0,
+        "sites_low": 20.0,
+        "source": "fas-biopreparat",
+        "staff": 28284.2712474619,
+        "where": "a network of 20 to 30 military and civilian laboratories and research institutions",
+        "years": 16.3149
+      }
+    },
+    "form_checks_g0": {
+      "exponential": {
+        "at_bound": false,
+        "hi": 0.29342517178955624,
+        "hr_decade": 0.4118802909247214,
+        "lo": -2.116050770182365,
+        "loglik": -46.37285723488024,
+        "lr_p": 0.21810421752779233,
+        "slope": -0.8870225278601436
+      },
+      "weibull": {
+        "at_bound": false,
+        "hi": -0.17920930417548916,
+        "hr_decade": 0.22125271944990302,
+        "lo": -2.9666611047717537,
+        "loglik": -43.89566044247359,
+        "lr_p": 0.06074271992435232,
+        "shape": 1.6833733898200458,
+        "slope": -1.5084497038706388
+      }
+    },
+    "growth": {
+      "grid": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "model": "sites grow as c t^g from the programme's start; the covariate is log10 c"
+    },
+    "leave_one_out": {
+      "0.0": {
+        "aum-shinrikyo": 0.245831,
+        "dprk-enrichment": 0.347617,
+        "dprk-plutonium": 0.260402,
+        "iran-centrifuge": 0.309182,
+        "iran-fordow": 0.307431,
+        "iran-laser": 0.252335,
+        "iran-weaponisation": 0.280574,
+        "iraq-biological": 0.254459,
+        "iraq-nuclear": 0.24564,
+        "israel-dimona": 0.347617,
+        "libya-nuclear": 0.46629,
+        "rok-laser": 0.180707,
+        "rok-plutonium": 0.168559,
+        "south-africa": 0.239404,
+        "syria-reactor": 0.288352,
+        "ussr-biopreparat": 0.169724
+      },
+      "0.5": {
+        "aum-shinrikyo": 0.766178,
+        "dprk-enrichment": 1.017603,
+        "dprk-plutonium": 0.795222,
+        "iran-centrifuge": 0.80587,
+        "iran-fordow": 1.035621,
+        "iran-laser": 0.736656,
+        "iran-weaponisation": 0.857764,
+        "iraq-biological": 0.815123,
+        "iraq-nuclear": 0.800959,
+        "israel-dimona": 1.081025,
+        "libya-nuclear": 1.451505,
+        "rok-laser": 0.702224,
+        "rok-plutonium": 0.552437,
+        "south-africa": 0.729429,
+        "syria-reactor": 0.858229,
+        "ussr-biopreparat": 0.926601
+      },
+      "1.0": {
+        "aum-shinrikyo": 2.973339,
+        "dprk-enrichment": 3.46719,
+        "dprk-plutonium": 2.907849,
+        "iran-centrifuge": 2.769491,
+        "iran-fordow": 3.874029,
+        "iran-laser": 2.749816,
+        "iran-weaponisation": 3.61408,
+        "iraq-biological": 3.121935,
+        "iraq-nuclear": 3.138947,
+        "israel-dimona": 3.961355,
+        "libya-nuclear": 4.388423,
+        "rok-laser": 2.953557,
+        "rok-plutonium": 3.06701,
+        "south-africa": 2.708169,
+        "syria-reactor": 3.18623,
+        "ussr-biopreparat": 7.465379
+      }
+    },
+    "ledger_inputs": {
+      "claim-confidence": 0.9,
+      "e5-cases": 16.0,
+      "e5-events": 14.0,
+      "e5-exposure-years": 149.24298425735796,
+      "e5-hazard": 0.093806754599989,
+      "e8-power-1e26-now-p50": 20.336261298598025,
+      "e8-power-1e26-pause-p50": 3.8130489934871292
+    },
+    "sensitivity": {
+      "0.0": {
+        "high site coding": {
+          "cases": 16,
+          "events": 14,
+          "hi": 1.1092624547487222,
+          "hr_decade": 0.3261128629397147,
+          "lo": 0.07981919410010849,
+          "lr_p": 0.13441590637654713
+        },
+        "low site coding": {
+          "cases": 16,
+          "events": 14,
+          "hi": 0.667850071535376,
+          "hr_decade": 0.1673011189380747,
+          "lo": 0.033637076449935556,
+          "lr_p": 0.03099470413022336
+        },
+        "nuclear only": {
+          "cases": 13,
+          "events": 11,
+          "hi": 0.7290204315220394,
+          "hr_decade": 0.11237649905184026,
+          "lo": 0.012934136453734285,
+          "lr_p": 0.05271192353099571
+        },
+        "programmes only (no single experiments)": {
+          "cases": 14,
+          "events": 13,
+          "hi": 0.4549080054252413,
+          "hr_decade": 0.08893184768251952,
+          "lo": 0.014331658429822283,
+          "lr_p": 0.01299812731318425
+        },
+        "states only": {
+          "cases": 15,
+          "events": 13,
+          "hi": 0.9964048793122221,
+          "hr_decade": 0.24583105084567913,
+          "lo": 0.050796284991089985,
+          "lr_p": 0.09909288090629405
+        },
+        "without the USSR (most sites)": {
+          "cases": 15,
+          "events": 13,
+          "hi": 0.8832698813071171,
+          "hr_decade": 0.16972414387183996,
+          "lo": 0.028889222338046538,
+          "lr_p": 0.07667008453868464
+        }
+      },
+      "0.5": {
+        "high site coding": {
+          "cases": 16,
+          "events": 14,
+          "hi": 2.709424805359044,
+          "hr_decade": 0.8490973203144249,
+          "lo": 0.23011025195241092,
+          "lr_p": 0.8241852868575822
+        },
+        "low site coding": {
+          "cases": 16,
+          "events": 14,
+          "hi": 2.02697758389728,
+          "hr_decade": 0.47946339950875333,
+          "lo": 0.09961403359681716,
+          "lr_p": 0.40775265145790107
+        },
+        "nuclear only": {
+          "cases": 13,
+          "events": 11,
+          "hi": 4.857832184719096,
+          "hr_decade": 0.649953428412235,
+          "lo": 0.07830518465968753,
+          "lr_p": 0.725940141039435
+        },
+        "programmes only (no single experiments)": {
+          "cases": 14,
+          "events": 13,
+          "hi": 2.1086384647370013,
+          "hr_decade": 0.3789486749242943,
+          "lo": 0.057892913982729145,
+          "lr_p": 0.35869474677278634
+        },
+        "states only": {
+          "cases": 15,
+          "events": 13,
+          "hi": 3.246521102423996,
+          "hr_decade": 0.766178500695557,
+          "lo": 0.1645165439470083,
+          "lr_p": 0.7650841979472129
+        },
+        "without the USSR (most sites)": {
+          "cases": 15,
+          "events": 13,
+          "hi": 5.894892877956733,
+          "hr_decade": 0.926601393194678,
+          "lo": 0.14848324132840765,
+          "lr_p": 0.9449690228992458
+        }
+      },
+      "1.0": {
+        "high site coding": {
+          "cases": 16,
+          "events": 14,
+          "hi": 6.732554780192672,
+          "hr_decade": 2.152307528604337,
+          "lo": 0.6670437638184405,
+          "lr_p": 0.27651366172428604
+        },
+        "low site coding": {
+          "cases": 16,
+          "events": 14,
+          "hi": 9.473728832231743,
+          "hr_decade": 2.062792995446357,
+          "lo": 0.4580056220854371,
+          "lr_p": 0.42624127025257375
+        },
+        "nuclear only": {
+          "cases": 13,
+          "events": 11,
+          "hi": 50.59214078741562,
+          "hr_decade": 5.871574443053279,
+          "lo": 0.8071190999331265,
+          "lr_p": 0.14285324278721082
+        },
+        "programmes only (no single experiments)": {
+          "cases": 14,
+          "events": 13,
+          "hi": 15.055286513612879,
+          "hr_decade": 2.612351180724112,
+          "lo": 0.4819827438687532,
+          "lr_p": 0.34936056026400764
+        },
+        "states only": {
+          "cases": 15,
+          "events": 13,
+          "hi": 13.940330236182225,
+          "hr_decade": 2.9733395280449937,
+          "lo": 0.6762487609208475,
+          "lr_p": 0.2261150390503831
+        },
+        "without the USSR (most sites)": {
+          "cases": 15,
+          "events": 13,
+          "hi": 60.53132789972765,
+          "hr_decade": 7.465379086758975,
+          "lo": 1.1767099833989056,
+          "lr_p": 0.07257806651799013
+        }
+      }
+    },
+    "staff": {
+      "cases": [
+        "ussr-biopreparat",
+        "south-africa",
+        "rok-laser"
+      ],
+      "note": "stated for too few programmes to fit"
+    },
+    "td_fast_over_slow_by_growth": {
+      "0.0": {
+        "hi": 7.675202061432725,
+        "lo": 0.9856272713143065,
+        "point": 2.621196400937605
+      },
+      "0.5": {
+        "hi": 3.257698848520863,
+        "lo": 0.40836221565753217,
+        "point": 1.1272780798130468
+      },
+      "1.0": {
+        "hi": 1.1865305718978185,
+        "lo": 0.14061014395397237,
+        "point": 0.42146002318529135
+      }
+    },
+    "transfer": {
+      "assumption": "the hazard ratio per tenfold sites applies per tenfold facility power",
+      "decades": 0.7269987279362624,
+      "fails_where": [
+        "weapons programmes were found mostly by intelligence, defectors and inspectors; an AI run's power and chips are a different signature",
+        "a fast AI run concentrates more power at the same number of sites; sites, not power, were measured",
+        "the record holds no case whose discovery is measured against power"
+      ],
+      "power_ratio": 5.333333333333334
+    }
+  },
+  "experiment": "E26",
+  "name": "e26_footprint_hazard",
+  "numbers": {
+    "e26-cases": {
+      "fmt": ",.0f",
+      "label": "E5's covert programmes given a footprint (sites named or counted by the sources)",
+      "note": "",
+      "unit": "cases",
+      "value": 16.0
+    },
+    "e26-cox-hr-decade": {
+      "fmt": "sig2",
+      "label": "Cox hazard ratio of discovery per tenfold more sites, every site in place from the start (g = 0); above 1, larger programmes found sooner",
+      "note": "",
+      "unit": "",
+      "value": 0.2656722683706009
+    },
+    "e26-cox-hr-decade-g05": {
+      "fmt": "sig2",
+      "label": "Cox hazard ratio of discovery per tenfold more sites, sites growing as the square root of time (g = 0.5); above 1, larger programmes found sooner",
+      "note": "",
+      "unit": "",
+      "value": 0.848067315379676
+    },
+    "e26-cox-hr-decade-g05-hi": {
+      "fmt": "sig2",
+      "label": "the same ratio (sites growing as the square root of time (g = 0.5)), upper end of the 90% profile-likelihood interval",
+      "note": "",
+      "unit": "",
+      "value": 3.4277878312374694
+    },
+    "e26-cox-hr-decade-g05-lo": {
+      "fmt": "sig2",
+      "label": "the same ratio (sites growing as the square root of time (g = 0.5)), lower end of the 90% profile-likelihood interval",
+      "note": "",
+      "unit": "",
+      "value": 0.19700700191486842
+    },
+    "e26-cox-hr-decade-g1": {
+      "fmt": "sig2",
+      "label": "Cox hazard ratio of discovery per tenfold more sites, sites added at a steady rate (g = 1); above 1, larger programmes found sooner",
+      "note": "",
+      "unit": "",
+      "value": 3.2821197990961415
+    },
+    "e26-cox-hr-decade-g1-hi": {
+      "fmt": "sig2",
+      "label": "the same ratio (sites added at a steady rate (g = 1)), upper end of the 90% profile-likelihood interval",
+      "note": "",
+      "unit": "",
+      "value": 14.8565723267571
+    },
+    "e26-cox-hr-decade-g1-lo": {
+      "fmt": "sig2",
+      "label": "the same ratio (sites added at a steady rate (g = 1)), lower end of the 90% profile-likelihood interval",
+      "note": "",
+      "unit": "",
+      "value": 0.7903654993922987
+    },
+    "e26-cox-hr-decade-hi": {
+      "fmt": "sig2",
+      "label": "the same ratio (every site in place from the start (g = 0)), upper end of the 90% profile-likelihood interval",
+      "note": "",
+      "unit": "",
+      "value": 1.0201129949184173
+    },
+    "e26-cox-hr-decade-lo": {
+      "fmt": "sig2",
+      "label": "the same ratio (every site in place from the start (g = 0)), lower end of the 90% profile-likelihood interval",
+      "note": "",
+      "unit": "",
+      "value": 0.06060979633831041
+    },
+    "e26-cox-lr-p": {
+      "fmt": ".2f",
+      "label": "p-value of the likelihood-ratio test of no change in hazard with sites, every site in place from the start (g = 0)",
+      "note": "",
+      "unit": "",
+      "value": 0.105295131577681
+    },
+    "e26-cox-lr-p-g05": {
+      "fmt": ".2f",
+      "label": "p-value of the likelihood-ratio test of no change in hazard with sites, sites growing as the square root of time (g = 0.5)",
+      "note": "",
+      "unit": "",
+      "value": 0.8475958532383434
+    },
+    "e26-cox-lr-p-g1": {
+      "fmt": ".2f",
+      "label": "p-value of the likelihood-ratio test of no change in hazard with sites, sites added at a steady rate (g = 1)",
+      "note": "",
+      "unit": "",
+      "value": 0.1703040023079753
+    },
+    "e26-events": {
+      "fmt": ",.0f",
+      "label": "of those, discovered from outside (the rest censored at self-disclosure)",
+      "note": "",
+      "unit": "discoveries",
+      "value": 14.0
+    },
+    "e26-hr-decade-max": {
+      "fmt": "sig2",
+      "label": "highest end of any 90% interval of the hazard ratio per tenfold sites, over the growth assumptions",
+      "note": "",
+      "unit": "",
+      "value": 14.8565723267571
+    },
+    "e26-hr-decade-min": {
+      "fmt": "sig2",
+      "label": "lowest end of any 90% interval of the hazard ratio per tenfold sites, over the growth assumptions",
+      "note": "",
+      "unit": "",
+      "value": 0.06060979633831041
+    },
+    "e26-loo-hr-max": {
+      "fmt": "sig2",
+      "label": "highest Cox ratio per tenfold sites leaving out one case at a time, over the growth assumptions",
+      "note": "",
+      "unit": "",
+      "value": 7.465379334240387
+    },
+    "e26-loo-hr-min": {
+      "fmt": "sig2",
+      "label": "lowest Cox ratio per tenfold sites leaving out one case at a time, over the growth assumptions",
+      "note": "",
+      "unit": "",
+      "value": 0.16855873875363095
+    },
+    "e26-power-ratio": {
+      "fmt": ".1f",
+      "label": "facility power of a 1e26 FLOP run over today's longest sensible run over a pause's (E8 medians)",
+      "note": "",
+      "unit": "",
+      "value": 5.333333333333334
+    },
+    "e26-sens-hr-max": {
+      "fmt": "sig2",
+      "label": "highest Cox ratio per tenfold sites across codings, subsets and growth assumptions",
+      "note": "",
+      "unit": "",
+      "value": 7.465379086758975
+    },
+    "e26-sens-hr-min": {
+      "fmt": "sig2",
+      "label": "lowest Cox ratio per tenfold sites across codings, subsets and growth assumptions",
+      "note": "",
+      "unit": "",
+      "value": 0.08893184768251952
+    },
+    "e26-sites-decades": {
+      "fmt": ".1f",
+      "label": "orders of magnitude the site counts span",
+      "note": "",
+      "unit": "",
+      "value": 1.389075625191822
+    },
+    "e26-sites-max": {
+      "fmt": ",.0f",
+      "label": "most sites of any programme in the table (main coding)",
+      "note": "",
+      "unit": "sites",
+      "value": 24.49489742783178
+    },
+    "e26-sites-min": {
+      "fmt": ",.0f",
+      "label": "fewest sites of any programme in the table",
+      "note": "",
+      "unit": "sites",
+      "value": 1.0
+    },
+    "e26-slope-identified": {
+      "fmt": ",.0f",
+      "label": "1 if every growth assumption's 90% interval excludes no change on the same side, 0 if the slope is not identified",
+      "note": "",
+      "unit": "",
+      "value": 0.0
+    },
+    "e26-staff-cases": {
+      "fmt": ",.0f",
+      "label": "programmes whose sources state a staff count: too few to fit staff as a footprint",
+      "note": "",
+      "unit": "cases",
+      "value": 3.0
+    },
+    "e26-td-fast-over-slow-max": {
+      "fmt": "sig2",
+      "label": "the same, highest over the 90% intervals and growth assumptions",
+      "note": "",
+      "unit": "",
+      "value": 7.675202061432725
+    },
+    "e26-td-fast-over-slow-min": {
+      "fmt": "sig2",
+      "label": "a fast run's detection time over a slow run's, lowest over the 90% intervals and growth assumptions, if the ratio per tenfold sites held per tenfold power (an assumption)",
+      "note": "",
+      "unit": "",
+      "value": 0.14061014395397237
+    }
+  },
+  "script": "tools/exp/e26_footprint_hazard.py",
+  "seed": 20261128
+}

@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { claimTitle } from "@/components/ClaimCards";
 import { Markdown, Num } from "@/components/Markdown";
 import { Page } from "@/components/Page";
-import { experimentPlan, experimentResult, verificationRecord } from "@/lib/docs";
+import { StatusLegend } from "@/components/StatusLegend";
+import { experimentPlan, experimentResult, findings, verificationRecord } from "@/lib/docs";
 import type { Planned } from "@/lib/experiments";
 import { entry } from "@/lib/ledger";
 import { repoLink } from "@/lib/site";
@@ -18,6 +19,15 @@ export const metadata: Metadata = {
 };
 
 /** One anchor per item: E4's later parts share its code, so they take their place in the order. */
+/** A chip's label: the code, with its parts when the title names them, "E4(b, d, e)". */
+function chip(e: Planned): string {
+  const parts = /\bparts? ([a-e](?:(?:,| and) [a-e])*)$/.exec(e.title);
+  if (!parts) return /\bpilot$/.test(e.title) ? `${e.code} pilot` : e.code;
+  // In letter order, whatever order the title gives them in.
+  const letters = (parts[1] as string).split(/,? and |, /).sort();
+  return `${e.code}(${letters.join(", ")})`;
+}
+
 function anchor(e: Planned, seen: Set<string>): string {
   const base = e.code.toLowerCase();
   const id = seen.has(base) ? `${base}-${e.order}` : base;
@@ -59,24 +69,36 @@ function Verdicts({ e, record }: { e: Planned; record: VerificationRecord | null
   );
 }
 
-function Item({ e, id, record }: { e: Planned; id: string; record: VerificationRecord | null }) {
+function Item({
+  e,
+  id,
+  record,
+  finding,
+}: {
+  e: Planned;
+  id: string;
+  record: VerificationRecord | null;
+  finding?: string;
+}) {
   const result = e.script ? experimentResult(e.script) : null;
   return (
     <li className={`exp${result ? " has-result" : ""}`} id={id}>
       <div className="exp-head">
-        <span className="exp-code">{e.code}</span>
+        <span className="exp-code">{chip(e)}</span>
         <h3>{capital(e.title)}</h3>
-        <span className={`exp-state ${result ? "state-ran" : "state-planned"}`}>
-          {result ? "has results" : "planned"}
-        </span>
+        {!result && <span className="exp-state state-planned">planned</span>}
       </div>
+      {result && finding && (
+        <p className="exp-finding">
+          <Markdown md={finding} inline />
+        </p>
+      )}
       <p className="exp-meta">
         {e.runner && (
           <span>
             {e.runner === "gpu" ? "GPU" : "CPU"}, {e.time}
           </span>
         )}
-        {e.browser && <span>could run in a browser</span>}
         {e.serves && (
           <span>
             Serves <Markdown md={e.serves} inline />
@@ -144,8 +166,15 @@ function Item({ e, id, record }: { e: Planned; id: string; record: VerificationR
 }
 
 export default function Experiments() {
-  const plan = experimentPlan();
-  if (!plan) notFound();
+  const planned = experimentPlan();
+  if (!planned) notFound();
+  // Within each phase, in number order, so E1 comes before E4 whatever order they were built in.
+  const num = (e: Planned) => Number(e.code.slice(1));
+  const plan = planned.map((p) => ({
+    ...p,
+    items: [...p.items].sort((a, b) => num(a) - num(b) || a.order - b.order),
+  }));
+  const found = findings();
   const record = verificationRecord();
   const all = plan.flatMap((p) => p.items);
   const codes = new Set(all.map((e) => e.code));
@@ -189,7 +218,7 @@ export default function Experiments() {
                     className={`exp-chip ${hasResult(e) ? "state-ran" : "state-planned"}`}
                     title={`${e.code}, ${e.title}: ${hasResult(e) ? "has results" : "planned"}`}
                   >
-                    {e.code}
+                    {chip(e)}
                   </a>
                 </li>
               ))}
@@ -201,12 +230,19 @@ export default function Experiments() {
           <span className="exp-chip state-planned">planned</span>
         </p>
       </nav>
+      <StatusLegend />
       {plan.map((p) => (
         <section key={p.title} aria-labelledby={slugify(p.title)} className="exp-phase">
           <h2 id={slugify(p.title)}>{p.title}</h2>
           <ol className="exps">
             {p.items.map((e) => (
-              <Item key={`${e.code}-${e.order}`} e={e} id={ids.get(e) ?? ""} record={record} />
+              <Item
+                key={`${e.code}-${e.order}`}
+                e={e}
+                id={ids.get(e) ?? ""}
+                record={record}
+                finding={found?.byExperiment.get(e.code)}
+              />
             ))}
           </ol>
         </section>

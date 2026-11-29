@@ -42,7 +42,7 @@ it goes (Corollary 1.6a), and that re-admitting caught members raises the reward
 
 | Claim | L2 verdict | Statements | Check | What the claim must change |
 |---|---|---|---|---|
-| C1 | Proved under stated assumptions; corrected three times (per path, then adaptive evaders and repeated attempts, then in-run drift) | Lemma 1.1, Props 1.2, 1.4 to 1.9, Cors 1.3, 1.6a | `c1_margin.py` | State the line per attempt and bound the attempts; per path only where progress restarts and responses beat every breakout; where progress carries over, c_min x* >= ln(1/beta); count precursors the evader can see as findings; compute T_b with the drift a run absorbs while it runs, or raise a launch-speed line to G(m T_r) |
+| C1 | Proved under stated assumptions; corrected three times (per path, then adaptive evaders and repeated attempts, then in-run drift) | Lemma 1.1, Props 1.2, 1.4 to 1.11, Cors 1.3, 1.6a, 1.10a, 1.10b | `c1_margin.py`, `c1_drift_attempts.py` | State the line per attempt, and bound the attempts only with halts that delete progress and consume holdings (A1.8); per path only where progress restarts and responses beat every breakout; where progress carries over, c_min x* >= ln(1/beta); count precursors the evader can see as findings; compute T_b with the drift a run absorbs while it runs, or raise a launch-speed line to G(m T_r); against an adaptive evader under drift, divide each path's line by the speed's rise between re-checks |
 | C2 | Formal part proved under monotone inputs; the rest empirical | Thm 2.1, Cors 2.2, 2.3 | `c2_monotone.py` | Assume, and test, that no input lowers breakout's left side; pair each path with its own T_r |
 | C3 | Proved under stated assumptions; Thm 3.2 restricted | Thms 3.1 to 3.3, Cor 3.4 | `c3_evader.py` | Merging is safe under any dependence; "between the larger rate and the sum" needs positive dependence; an anchor the evader can break is a path with rate zero; common cause needs a scalar or independent-component latent |
 | C4 | Identity proved (exact in a transformed form; the claim's form is first-order); coverage empirical; trigger corrected; the claim is now a measurement design | Lemmas 4.1, 4.2, Props 4.3 to 4.6, Cor 4.5a | `c4_identity.py` | Trigger on the gain K, not on the per-round ratio g_k against a fixed g* below 1; drop "bounded at 2.7 times"; do not rely on two held-out sets, a remedy E4 shows fails at calibrated noise; quote the false-alarm rate of the K rule, not of r; wait on E4(b) |
@@ -100,7 +100,8 @@ may rise with intensity by an amount nothing here measures. Every result that re
 as stated only where the hazard does not rise with intensity. Where the Phi_p used is only a lower
 bound on the hazard at the evader's intensity, the guarantees that a path is stopped still hold, as
 one-sided bounds, but a verdict that a path fails the line may not
-([Part II, response time](06-protocol.md#response-time)). (A1.2) A finding at time D halts the breakout at D + T_resp(p); the breakout
+([Part II, response time](06-protocol.md#response-time)); E26's test of the direction is read after
+Corollary 1.10b. (A1.2) A finding at time D halts the breakout at D + T_resp(p); the breakout
 succeeds if D + T_resp(p) >= T_b(p). (A1.3) The regime's estimates err in the unsafe direction by at
 most known factors: T_b(p) >= T_b_hat(p) / e_b and T_r(p) <= e_r T_r_hat(p), with e_b, e_r >= 1.
 (A1.4) The evader chooses its path, and P(H) contains every path it can take.
@@ -185,7 +186,7 @@ most v0 G(tau) of its work v0 T_b0, so it cannot finish before G(T) >= T_b0. Lau
 declarations, its T_b0 is at least G(m T_r) by the choice of phi0; G is continuous and increasing,
 so T >= m T_r. At speed v0 g(tau) the work done is exactly v0 G(tau), and T = G^-1(T_b0). ∎
 
-E6 measures the gap. A coalition that passes the margin-2 line computed at launch speed, at the
+E6 measures the gap. A coalition that passes the protocol's line computed at launch speed, at the
 hardwired-pause paper's bullish budget, then grows until the next declaration, succeeds per attempt
 with at most [0.009](numbers.md#e6-staged-pi-line) if its algorithms are fixed at launch, but with
 [0.076](numbers.md#e6-staged-pi-line-inrun), above beta, if the run absorbs algorithmic drift as it
@@ -201,8 +202,8 @@ of Proposition 1.6 computed at launch speed that succeeds with more than beta, a
 Corollary 1.6a on random instances.
 
 Proposition 1.8 does not cover this. It carries progress between paths, each worked at a constant
-speed; drift raises the speed within a run. Propositions 1.7 and 1.8 assume constant speeds, and we
-have not proved them for a run whose speed rises.
+speed; drift raises the speed within a run. Proposition 1.10 below extends Propositions 1.7 and 1.8
+to speeds that rise, where something caps the rise, and says where the guarantee stops.
 
 A path in Proposition 1.5 has a fixed T_b and a fixed hazard. An evader that moves its progress between paths when
 it sees a signal has neither. The level 4 red team used one to break the earlier form of
@@ -281,19 +282,129 @@ rate lengthens T_d by ln(n) / mu. *Proof:* the union bound, the product for inde
 T_d(beta / n) = ln(n / beta) / mu. ∎
 
 This answers the red team's [C1.4](verification/l4-red-team.md#c1): at beta per attempt,
-independent attempts compound to 1 - (1 - beta)^n. Two things follow. The protocol must bound n, for
-instance by having a halt remove the holdings it acted on, so that a second attempt starts from less.
-And a halt later reversed with the progress intact was not a halt: T_resp must be measured to a halt
-that holds, and progress kept across a reversed halt is progress carried over between attempts, to
-which Proposition 1.8 applies.
+independent attempts compound to 1 - (1 - beta)^n. The protocol must therefore bound n, and
+Proposition 1.11 says what can. A halt later reversed with the progress intact was not a halt:
+T_resp must be measured to a halt that holds.
+
+**Proposition 1.10 (adaptive evader, rising speed).** Keep (A1.5) and (A1.6), and let the evader's
+speed on path p vary with time, from zero (idling, which meets no finding, since under (A1.5)
+findings come at mu_p per unit of time worked on p) up to a cap that never exceeds 1 / T_hat(p).
+Then Proposition 1.8 holds with T_hat in place of T_b: where progress carries over, every strategy
+succeeds with probability at most exp(-c_hat max(0, x_hat)), with c_hat = min_p mu_p T_hat(p) and
+x_hat = 1 - max_p T_resp(p) / min_p T_hat(p). Proposition 1.7 holds with T_hat too: where progress
+restarts and T_resp(p) < T_hat(q) for all p and q, at most max_p exp(-mu_p (T_hat(p) - T_resp(p))).
+Both bounds are attained at constant speeds 1 / T_hat(p). The same holds if the finding rate on p
+depends on the speed v, as a footprint that grows with speed would make it, provided
+mu_p(v) / v is nonincreasing in v, with mu_p read at the cap.
+
+*Proof.* The proofs of Propositions 1.7 and 1.8 use the speeds through two facts only, and both hold
+for any speeds at or below the caps. A share dx of the work on p takes at least T_hat(p) dx of
+working time, so it meets at least mu_p T_hat(p) dx findings in expectation, whatever the speed at
+which it is done (at speed v it meets mu_p(v) dx / v, which under the proviso is at least the value
+at the cap); idling adds time but neither progress nor findings. And after a finding, a
+remaining share y takes at least y min_p T_hat(p), or y T_hat(q) on q's own stretch where progress
+restarts, so the condition for finishing inside the response is no weaker than before. Before the
+first finding the evader still learns nothing that predicts findings, so its schedule is a
+randomised plan, and both arguments go through line by line. ∎
+
+**Corollary 1.10a (drift with re-checks).** Let the line be re-checked at declarations on every path
+the evader can use, each re-check requiring the launch-speed time at current holdings and algorithms
+to be at least L(p), and let a party's speed on any path rise by at most a factor Gamma between
+re-checks, from holdings and drift together (phi0 e^(a Delta) for re-checks every Delta at drift
+rate a). Then T_hat(p) = L(p) / Gamma, and Proposition 1.10's lines hold for an adaptive evader whose
+speed rises with drift. *Proof:* at each re-check the speed on p is at most 1 / L(p), and until the
+next it rises by at most Gamma. ∎
+
+So the drift gap closes where a re-check caps the speed: the line for an adaptive evader under drift
+is Proposition 1.8's, with each L(p) divided by Gamma. **Where the guarantee stops.** If nothing
+re-checks a path and findings come only while the evader works, it can idle until drift has made
+its run shorter than the response, after which no finding comes in time: at a constant drift rate a,
+waiting ln(a T_b0 / (e^(a T_resp) - 1)) / a and then running at full speed succeeds with certainty,
+whatever T_b0. `c1_drift_attempts.py` records such a run whose launch speed meets Corollary 1.6a's
+line; under re-checks every licence period, the same evader is held to Proposition 1.10.
+
+**Corollary 1.10b (holding hazard).** If instead findings on a path come at a rate per unit of
+holding time, whether the evader runs or waits, as E5 measures covert programmes from their start,
+then with a continuous cumulative hazard Phi from launch a single-path run succeeds with probability
+exp(-Phi(F - T_resp)) at finish time F, and the best plan is to run at once at full speed. Corollary
+1.6a with m = 1 is then exact: success is at most beta iff T_b0 >= G(T_d + T_resp). *Proof:* by any
+time tau the run has done at most G(tau) of its launch-speed work, with equality at full speed from
+launch, so F >= G^-1(T_b0); waiting and slower speeds only delay F, and Lemma 1.1 applies with
+T_b = G^-1(T_b0). ∎
+
+So for a covert path the regime cannot re-check, the drift line holds only if the path's hazard runs
+on holding time, as E5's does; for a declared path it holds through re-checks. An adaptive evader
+that combines a covert path whose hazard runs on holding time with a declared one whose hazard runs
+on working time is covered by neither argument, and we have not proved that case.
+
+**Hazard and footprint (E26).** The proviso in Proposition 1.10 is where (A1.1)'s one-sided reading
+lives. If the finding rate rises with footprint, but no faster than speed, a rate measured on slow
+programmes is a lower bound for a fast breakout: the guarantees that a path is stopped hold, and a
+verdict that a fast path fails the line is pessimistic. If it rises faster than speed, a slow run
+meets ever fewer findings per unit of progress, c_hat falls towards 0 and no rate-based line holds
+against it: `c1_drift_attempts.py` records a run at a small share of its cap, under a rate rising as
+the square of speed, that succeeds with far more than beta while the bound at the cap is below it.
+If the rate falls with footprint, the measured rate overstates detection of a fast run and the
+guarantees themselves fail. E26 cannot tell which. On [16 cases](numbers.md#e26-cases) it reports the
+slope as not identified, with [90%](numbers.md#claim-confidence) intervals for the hazard ratio per
+tenfold sites from [0.061](numbers.md#e26-hr-decade-min) to [15](numbers.md#e26-hr-decade-max) over
+its growth assumptions; read per tenfold power, which is an assumption, a fast run's detection time
+is [0.14](numbers.md#e26-td-fast-over-slow-min) to [7.7](numbers.md#e26-td-fast-over-slow-max) times a
+slow run's. The lower end puts the rate falling with footprint, and the upper end, read the same
+way, rising faster than speed. So (A1.1) stays an assumption in both directions:
+the one-sided bounds hold only where the hazard does not fall with footprint, and Proposition 1.10
+only where it does not rise faster than speed, and nothing measured shows either.
+
+**Proposition 1.11 (attempts).** A failed attempt ends in a halt. Let T_resp_min > 0 be the shortest
+time from a finding to a halt that holds, and let a party on holdings H progress at speed at most
+1 / T_b(H).
+(a) If halts leave progress intact, each attempt adds at least T_resp_min / T_b(H_i) of the work
+before its halt, whatever the detection rate, so success is certain by the first attempt at which
+these shares sum to 1: within ceil(T_b / T_resp_min) attempts on the same holdings, and, with
+T_b(H) = h / H, once the holdings a party commits over the regime's life reach h / T_resp_min, the
+holding that would finish the work within one response.
+(b) If each halt removes the progress and the holdings it acted on, the holdings a party commits over
+the regime's life total at most H_tot, every attempt meets the line with holdings at most H_line,
+and the per-attempt success sigma(H) has sigma(H) / H nondecreasing on (0, H_line] with
+sigma(H_line) <= beta, then the chance that any attempt succeeds is at most beta H_tot / H_line,
+however the party chooses the H_i. At a constant rate with T_b(H) = h / H, sigma(H) / H is
+nondecreasing for H <= mu h, which the line gives when beta <= 1/e, since then
+mu T_b(H_line) >= ln(1/beta) >= 1.
+(c) If halts remove progress but not holdings, only the regime's life Y bounds the attempts: a
+failed attempt is halted within T_b, so at least floor(Y / T_b) fit, and with S the chance per
+attempt the party succeeds with at least 1 - (1 - S)^floor(Y / T_b), which tends to 1.
+
+*Proof.* (a) An attempt works at full speed until its halt, at least T_resp_min after its finding,
+or finishes. (b) Given the history before attempt i, the findings to come are still Poisson, so
+attempt i succeeds with probability at most sigma(H_i) <= beta H_i / H_line; summing,
+P(some success) <= E[sum sigma(H_i)] <= beta H_tot / H_line, since each halt removes H_i and a
+success ends the sequence. For the condition, d/dH ln(sigma(H) / H) = mu h / H^2 - 1 / H, which is
+at least 0 for H <= mu h. (c) A failed attempt is halted before T_b, and independent attempts at S
+all fail with probability (1 - S)^n. ∎
+
+So the number of attempts is bounded only by a halt that deletes the progress it acted on and takes
+the holdings it acted on out of use, from a supply that is finite over the regime's life (C8, E22).
+We name this (A1.8); without it no bound on attempts exists, by (a) and (c). Neither half comes with
+the response. A licence lapse stops chips: it removes holdings only if lapsed chips stay lapsed for
+that party, and it removes no progress, since weights and checkpoints are files and their deletion
+must be verified, which no channel in this work does. If progress survives and every halt takes one
+licence period, a party on the protocol's line succeeds with certainty within
+[8 attempts](numbers.md#formal-attempts-progress-kept). A penalty bounds attempts only through a
+budget: if each caught attempt costs P from a budget B, at most floor(B / P) are caught, and with
+progress deleted the chance of success is at most (floor(B / P) + 1) beta (Proposition 1.9); with
+re-admission and no
+penalty collected nothing bounds them (C7, repeated play). `c1_drift_attempts.py` checks all three
+parts and records an instance with mu T_b(H_line) < 1 where (b)'s step fails.
 
 **What C1 should say.** C1 writes the line with one T_b (C2's minimum over paths) and one T_d (C3's
 evader's best path). Read literally, that is the scalar test: safe, and stricter than needed. The
-line should be stated per attempt, with the number of attempts bounded (Proposition 1.9); as the
+line should be stated per attempt, with the number of attempts bounded (Proposition 1.9), which
+needs halts that delete progress and consume holdings (Proposition 1.11); as the
 per-path test only where progress restarts and responses are faster than any breakout
 (Proposition 1.7); and as Proposition 1.8's c_min x* >= ln(1/beta) where progress carries over. Its
 T_b must count the drift a run absorbs while it runs; a T_b computed at launch speed must meet
-G(m T_r), not m T_r (Corollary 1.6a). In
+G(m T_r), not m T_r (Corollary 1.6a); against an adaptive evader under drift, each path's line is
+divided by the speed's rise between re-checks (Corollary 1.10a). In
 `c1_margin.py`, every path met the line while the scalar test failed in 524 of 6,000 fixed-path
 instances; with a common response time, every path met the line while a strategy carrying progress
 across paths exceeded beta in 9 of 1,848 random instances, which rarely put paths near the line.
@@ -311,15 +422,21 @@ heavy-tailed T_resp whose quantile E24 cannot bound.
 **Prior work and ours.** The prevention identity is Gan's [@gan2026clock]; the inequality in words,
 Barnett and Scher's [@barnett2025governance]; per-path analysis, acquisition path analysis
 [@allen-2015-llnl]. The union bound and the Weibull are textbook, and Corollary 1.6a is an
-elementary bound on an integral; what it adds is that a launch-speed line must use it. Possibly ours: the margin as a
-stated error budget, the rate-error rule, the quantile form for a drilled response, and the
+elementary bound on an integral; what it adds is that a launch-speed line must use it. Propositions
+1.10 and 1.11 are elementary consequences of the same stopping arguments, a speed cap and the union
+bound. Possibly ours: the margin as a stated error budget, the rate-error rule, the quantile form for a drilled response, and the
 adaptive-evader lines of Propositions 1.7 and 1.8, which are short stopping arguments we have not
 searched for and may well be known. *Checked* on 6,000 seeded instances per statement (constant,
 Weibull with shapes from 0.3 to 4 and piecewise-constant hazards with blind stretches; response times
 dependent on detection; two to six paths), and on 24,000 random adaptive plans for each of
 Propositions 1.7 and 1.8, and on 6,000 runs whose speed rises under an exponential or power envelope
 (the envelope itself or step speeds below it) for Corollary 1.6a, by `tools/formal/c1_margin.py`; no
-counterexample. The check also reproduces the red team's instance (0.105 by switching on an
+counterexample. Propositions 1.10 and 1.11 and Corollaries 1.10a and 1.10b are checked by
+`tools/formal/c1_drift_attempts.py` on 18,000 random plans under speed caps that rise, vary or follow
+re-checks, 3,000 more under a finding rate that rises with speed, 3,000 runs under a holding hazard
+and 9,000 attempt sequences, with exact success
+computed for each plan; no counterexample. On the same caps, Proposition 1.8's bound computed at
+each path's speed at launch is beaten in 1,039 of the 3,000 plans whose caps rise. The check also reproduces the red team's instance (0.105 by switching on an
 escapable precursor) and confirms that the corrected line rejects it. Proposition 1.6's line taken
 at launch speed let success exceed beta in 4,267 of the 6,000 drift instances, which put the speed's
 rise over m T_r as high as a factor e^8.
@@ -1137,11 +1254,19 @@ outside the model.
    against a real evader; the rates are transfers from simulation and other fields. The hazard's shape
    is assumed constant unless E5 fits it. Independence across channel groups is assumed, never
    tested. An adaptive evader is covered only at constant rates, with every precursor it can see
-   counted as a finding and every finding halting the whole party, and only at constant speeds:
-   Propositions 1.7 and 1.8 are not proved for a run whose speed rises with drift.
+   counted as a finding and every finding halting the whole party. Under drift it is covered only
+   where a re-check caps its speed (Corollary 1.10a) or, on one path, where the hazard runs on
+   holding time (Corollary 1.10b); on a path nothing re-checks, with findings only while it works,
+   an evader that waits for drift succeeds with certainty, and a mix of the two kinds of path is not
+   proved. Proposition 1.10 also needs a finding rate that rises no faster than speed, and the
+   one-sided bounds one that does not fall with footprint; E26 identifies neither.
 2. **Response and attempts (C1, C7).** No AI regime has measured T_resp; E24 transfers latencies from
    arms control. Against a major power no response may exist. The guarantee is per attempt, and
-   nothing yet bounds the number of attempts.
+   attempts are bounded only under (A1.8): halts that delete the progress they act on, verified, and
+   take holdings out of use from a lifetime supply that is finite (Proposition 1.11). Nothing in the
+   protocol yet verifies a deletion, and with progress kept, a party on the line succeeds with
+   certainty within [8 attempts](numbers.md#formal-attempts-progress-kept) if every halt takes one
+   licence period.
 3. **Bounded errors (C1, C2).** Proposition 1.2 needs one-sided errors with known bounds. C* is a
    convention whose distance from D1 nobody can measure, so its error has no bound: m covers error in
    applying the agreed tables, not in the tables' truth.

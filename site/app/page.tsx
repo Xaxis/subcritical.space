@@ -6,9 +6,16 @@ import { LoopGain } from "@/components/figures/LoopGain";
 import { TheLine } from "@/components/figures/TheLine";
 import { Header } from "@/components/Header";
 import { Markdown } from "@/components/Markdown";
+import { StatusLegend } from "@/components/StatusLegend";
 import { Stage } from "@/components/three/Stage";
 import { VerificationGrid } from "@/components/VerificationGrid";
-import { experimentPlan, experimentResult, ranking, verificationRecord } from "@/lib/docs";
+import {
+  experimentPlan,
+  experimentResult,
+  findings,
+  ranking,
+  verificationRecord,
+} from "@/lib/docs";
 import { entry, ledger } from "@/lib/ledger";
 import { LOOPS } from "@/lib/loops";
 import { progress } from "@/lib/progress";
@@ -39,9 +46,13 @@ export default function Home() {
     rows.every((r) => r.levels[i]?.status === "pending"),
   );
   const plan = (experimentPlan() ?? []).flatMap((p) => p.items);
+  const inShort = findings()?.inShort ?? [];
   const planned = new Set(plan.map((e) => e.code)).size;
-  const ran = new Set(plan.filter((e) => e.script && experimentResult(e.script)).map((e) => e.code))
-    .size;
+  const ranCodes = new Set(
+    plan.filter((e) => e.script && experimentResult(e.script)).map((e) => e.code),
+  );
+  const ran = ranCodes.size;
+  const e4Tested = ranCodes.has("E4");
   const numbers = Object.keys(ledger()).length;
   const sourceCount = sources().length;
   const byKey = sourceIndex();
@@ -57,7 +68,7 @@ export default function Home() {
   return (
     <>
       <Header />
-      <main id="main">
+      <main id="main" data-pagefind-body data-pagefind-meta="section:Home">
         <section className="hero on-dark" aria-labelledby="hero-title">
           <div className="wrap hero-grid">
             <div className="hero-text">
@@ -78,7 +89,7 @@ export default function Home() {
                 <span>Nothing here is deployed or tested against a real adversary.</span>
               </p>
               <p className="actions">
-                <a className="button primary" href="#findings">
+                <a className="button primary" href={inShort.length > 0 ? "#found" : "#findings"}>
                   What the tests found
                 </a>
                 <a className="button" href="/paper">
@@ -133,6 +144,29 @@ export default function Home() {
           </div>
         </section>
 
+        {inShort.length > 0 && (
+          <section className="chapter found" id="found" aria-labelledby="found-title">
+            <div className="wrap">
+              <p className="kicker">
+                <span className="kicker-n">In short</span>what the tests found
+              </p>
+              <h2 id="found-title">What the work has found so far</h2>
+              <ol className="takeaways">
+                {inShort.map((t) => (
+                  <li key={t}>
+                    <span>
+                      <Markdown md={t} inline />
+                    </span>
+                  </li>
+                ))}
+              </ol>
+              <p className="chapter-more">
+                <a href="/findings">The findings in full: each claim and each experiment</a>
+              </p>
+            </div>
+          </section>
+        )}
+
         <section className="chapter" id="line" aria-labelledby="line-title">
           <div className="wrap chapter-grid">
             <div className="chapter-text">
@@ -179,7 +213,7 @@ export default function Home() {
                   that gain for a real system; the work sets out what measuring it would take.
                 </p>
               </div>
-              <LoopGain />
+              <LoopGain tested={e4Tested} />
             </div>
             <div className="chapter-wide">
               <CoupledLoops cite={[cite("davidson2026feedback"), cite("burtsev2026criticality")]} />
@@ -241,6 +275,7 @@ export default function Home() {
                   `, and ${unrun.length === 1 ? "one level" : `${word(unrun.length)} levels`} (${unrun.join(", ")}) ${unrun.length === 1 ? "has" : "have"} not run`}
                 .
               </p>
+              <StatusLegend levels={record.levels} />
               <ClaimCards record={record} />
               <details className="grid-details">
                 <summary>Every claim, level by level</summary>
@@ -308,29 +343,25 @@ export default function Home() {
               </a>
               , so this list cannot claim more than has been written. Written is not verified.
             </p>
-            <ul className="step-cards">
-              {steps.map((s) => (
-                <li key={s.name} className={`step-card state-${s.state.replace(" ", "-")}`}>
-                  {s.state === "not begun" ? (
-                    <div className="step-inner">
-                      <span className="step-state">{s.state}</span>
-                      <span className="step-name">{s.name}</span>
-                      <span className="step-detail">{s.detail}</span>
-                    </div>
+            <ol className="step-list">
+              {steps.map((s) => {
+                const name =
+                  s.state === "not begun" ? (
+                    s.name
                   ) : (
-                    <a
-                      className="step-inner"
-                      href={s.href ?? repoLink(s.where)}
-                      rel={s.href ? undefined : "noopener"}
-                    >
-                      <span className="step-state">{s.state}</span>
-                      <span className="step-name">{s.name}</span>
-                      <span className="step-detail">{s.detail}</span>
+                    <a href={s.href ?? repoLink(s.where)} rel={s.href ? undefined : "noopener"}>
+                      {s.name}
                     </a>
-                  )}
-                </li>
-              ))}
-            </ul>
+                  );
+                return (
+                  <li key={s.name} className={`step-row state-${s.state.replace(" ", "-")}`}>
+                    <span className="step-state">{s.state}</span>
+                    <span className="step-name">{name}</span>
+                    <span className="step-detail">{s.detail}</span>
+                  </li>
+                );
+              })}
+            </ol>
           </div>
         </section>
       </main>

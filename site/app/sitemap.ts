@@ -1,9 +1,11 @@
 import type { MetadataRoute } from "next";
 import {
   experimentPlan,
+  findings,
   paperSections,
   researchDocs,
   surveyNotes,
+  verificationRecord,
   verificationReports,
 } from "@/lib/docs";
 import { SITE } from "@/lib/site";
@@ -14,6 +16,7 @@ export const dynamic = "force-static";
 function pages(): string[] {
   return [
     "/",
+    ...(findings() && verificationRecord() ? ["/findings"] : []),
     ...(paperSections().length > 0 ? ["/paper"] : []),
     "/research",
     ...researchDocs().map((d) => `/research/${d.slug}`),

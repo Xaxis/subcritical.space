@@ -25,6 +25,8 @@ tools/exp/cache/
 # the site
 node_modules/
 .next/
+# the search index, built after the site by Pagefind
+site/public/pagefind/
 *.tsbuildinfo
 next-env.d.ts
 .vercel/

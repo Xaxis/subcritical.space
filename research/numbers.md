@@ -9567,6 +9567,1003 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - source: [@dyck2007whistle], 2007
 - defined in: `data/inputs/015-organisational.toml#L1608`
 
+<a id="path-rand-attack-vectors"></a>
+### path-rand-attack-vectors
+
+**38 attack vectors**: distinct attack vectors on model weights the report identifies ('approximately 38')
+
+- basis: measured
+- source: [@nevo2024securing], 2024
+- note: Figure 1.1 and Chapter 5: '38 attack vectors in total, divided into 9 categories'; 'an organization's vulnerability to just one of these vectors can compromise its security'
+- defined in: `data/inputs/020-pathways.toml#L9`
+
+<a id="path-rand-state-only-vectors"></a>
+### path-rand-state-only-vectors
+
+**12 attack vectors**: attack vectors judged feasible for state actors but likely infeasible for nonstate actors ('about a dozen')
+
+- basis: measured
+- source: [@nevo2024securing], 2024
+- note: Figure 1.1; feasibility is the authors' assessment with 31 experts, and 'expert opinions vary significantly on the capabilities of state actors'
+- defined in: `data/inputs/020-pathways.toml#L19`
+
+<a id="path-rand-oc5-people"></a>
+### path-rand-oc5-people
+
+**1,000 people**: staff of the most capable attacker class (OC5), as the report defines it
+
+- basis: spec
+- source: [@nevo2024securing], 2024
+- note: Chapter 4, OC5: 'roughly less capable than or comparable to 1,000 individuals ... spending years'
+- defined in: `data/inputs/020-pathways.toml#L29`
+
+<a id="path-rand-oc5-budget"></a>
+### path-rand-oc5-budget
+
+**1 billion USD**: budget ceiling of one operation in the most capable attacker class (OC5), as the report defines it
+
+- basis: spec
+- source: [@nevo2024securing], 2024
+- note: Chapter 4, OC5: 'a total budget of up to $1 billion on the specific operation'
+- defined in: `data/inputs/020-pathways.toml#L39`
+
+<a id="path-rand-hardening-years"></a>
+### path-rand-hardening-years
+
+**5 years**: time the report gives as an example for building the security needed against the most capable actors
+
+- basis: assumption
+- source: [@nevo2024securing], 2024
+- note: Summary: 'may take significant time (e.g., five years)'; an example, not an estimate with an interval. SL5 'is currently not possible'
+- defined in: `data/inputs/020-pathways.toml#L49`
+
+<a id="path-distill-exchanges"></a>
+### path-distill-exchanges
+
+**16 million exchanges**: exchanges with one provider's model that three labs' distillation campaigns generated, as the provider reports ('over')
+
+- basis: vendor
+- source: [@anthropic2026distillation], 2026-02-23
+- note: 'These labs generated over 16 million exchanges with Claude through approximately 24,000 fraudulent accounts'; detected and attributed by the provider, one campaign 'while it was still active'; no detection delay given
+- defined in: `data/inputs/020-pathways.toml#L59`
+
+<a id="path-distill-accounts"></a>
+### path-distill-accounts
+
+**24,000 accounts**: fraudulent accounts the same campaigns ran through, as the provider reports ('approximately')
+
+- basis: vendor
+- source: [@anthropic2026distillation], 2026-02-23
+- note: same sentence; one proxy network 'managed more than 20,000 fraudulent accounts simultaneously, mixing distillation traffic with unrelated customer requests to make detection harder'
+- defined in: `data/inputs/020-pathways.toml#L69`
+
+<a id="path-grade-effect-rsi"></a>
+### path-grade-effect-rsi
+
+**3**: pathway grade, recursive self-improvement: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+
+- basis: assumption
+- note: unchanged from claim-c12-effect-rsi, the grade the blind graders did not see; all three gave 3, on the tail
+- defined in: `data/inputs/020-pathways.toml#L84`
+
+<a id="path-grade-hidden-rsi"></a>
+### path-grade-hidden-rsi
+
+**2**: pathway grade, recursive self-improvement: how hard it is to see, 0 to 3
+
+- basis: assumption
+- note: was 3 (claim-c12-hidden-rsi); all three blind graders gave 2. The chapter lists declarations, staged evaluations, chip accounting for research compute and insiders as each seeing part of it, more channels than see undeclared compute; no physical channel sees the labour
+- defined in: `data/inputs/020-pathways.toml#L91`
+
+<a id="path-grade-effect-uc"></a>
+### path-grade-effect-uc
+
+**3**: pathway grade, undeclared compute: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+
+- basis: assumption
+- note: unchanged; the graders gave 3, 2 and 2. The two who gave 2 judged the smuggled stock small beside the declared frontier, an effect on T_b; this grade rests on its effect on T_r (E5), so it is held, and the tie at the top rests on it
+- defined in: `data/inputs/020-pathways.toml#L98`
+
+<a id="path-grade-hidden-uc"></a>
+### path-grade-hidden-uc
+
+**3**: pathway grade, undeclared compute: how hard it is to see, 0 to 3
+
+- basis: assumption
+- note: unchanged; all three blind graders gave 3
+- defined in: `data/inputs/020-pathways.toml#L105`
+
+<a id="path-grade-effect-ds"></a>
+### path-grade-effect-ds
+
+**3**: pathway grade, scaling of declared compute: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+
+- basis: assumption
+- note: unchanged; all three blind graders gave 3, with high confidence
+- defined in: `data/inputs/020-pathways.toml#L112`
+
+<a id="path-grade-hidden-ds"></a>
+### path-grade-hidden-ds
+
+**0**: pathway grade, scaling of declared compute: how hard it is to see, 0 to 3
+
+- basis: assumption
+- note: was 1 (claim-c12-hidden-ds); all three blind graders gave 0: chip accounting and power see it well, as the chapter says in calling it the best-seen pathway
+- defined in: `data/inputs/020-pathways.toml#L119`
+
+<a id="path-grade-effect-theft"></a>
+### path-grade-effect-theft
+
+**2**: pathway grade, theft of weights: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+
+- basis: assumption
+- note: first graded after the blind grades were read, from the chapter's section written before them; all three graders gave 2: a theft carries the thief to its victim's holding, not past it
+- defined in: `data/inputs/020-pathways.toml#L126`
+
+<a id="path-grade-hidden-theft"></a>
+### path-grade-hidden-theft
+
+**3**: pathway grade, theft of weights: how hard it is to see, 0 to 3
+
+- basis: assumption
+- note: first graded after the blind grades were read, from the chapter's section written before them; all three graders gave 3: no compute channel sees it, only the victim's own monitoring and intelligence, and intrusions persist for years
+- defined in: `data/inputs/020-pathways.toml#L133`
+
+<a id="path-grade-effect-dist"></a>
+### path-grade-effect-dist
+
+**2**: pathway grade, distillation from a stronger model: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+
+- basis: assumption
+- note: unchanged; the graders gave 1, 2 and 1. Held: the measured gain is large and a student can exceed its teacher, the chapter's evidence, though two graders put it a grade below theft, which transfers the whole model
+- defined in: `data/inputs/020-pathways.toml#L140`
+
+<a id="path-grade-hidden-dist"></a>
+### path-grade-hidden-dist
+
+**2**: pathway grade, distillation from a stronger model: how hard it is to see, 0 to 3
+
+- basis: assumption
+- note: was 3 (claim-c12-hidden-dist), given there only because the table did not separate it from the top; the graders gave 1, 3 and 2, and one provider reports detecting and attributing three campaigns, one while it was active (anthropic2026distillation): a channel sees it, though not reliably
+- defined in: `data/inputs/020-pathways.toml#L147`
+
+<a id="path-grade-effect-repl"></a>
+### path-grade-effect-repl
+
+**1**: pathway grade, self-replication and resource acquisition: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+
+- basis: assumption
+- note: unchanged; all three blind graders gave 1
+- defined in: `data/inputs/020-pathways.toml#L154`
+
+<a id="path-grade-hidden-repl"></a>
+### path-grade-hidden-repl
+
+**2**: pathway grade, self-replication and resource acquisition: how hard it is to see, 0 to 3
+
+- basis: assumption
+- note: unchanged; all three blind graders gave 2
+- defined in: `data/inputs/020-pathways.toml#L161`
+
+<a id="path-grade-effect-cl"></a>
+### path-grade-effect-cl
+
+**1**: pathway grade, continual learning: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+
+- basis: assumption
+- note: unchanged; all three blind graders gave 1
+- defined in: `data/inputs/020-pathways.toml#L168`
+
+<a id="path-grade-hidden-cl"></a>
+### path-grade-hidden-cl
+
+**2**: pathway grade, continual learning: how hard it is to see, 0 to 3
+
+- basis: assumption
+- note: unchanged; the graders gave 2, 2 and 3
+- defined in: `data/inputs/020-pathways.toml#L175`
+
+<a id="path-grade-effect-lha"></a>
+### path-grade-effect-lha
+
+**1**: pathway grade, long-horizon autonomy: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+
+- basis: assumption
+- note: was 0 (claim-c12-effect-lha); the graders gave 1, 1 and 2: its effect runs through the loops it lets close, and long-horizon competence is part of D1, as L6 also said (M8)
+- defined in: `data/inputs/020-pathways.toml#L182`
+
+<a id="path-grade-hidden-lha"></a>
+### path-grade-hidden-lha
+
+**1**: pathway grade, long-horizon autonomy: how hard it is to see, 0 to 3
+
+- basis: assumption
+- note: was 0 (claim-c12-hidden-lha); all three blind graders gave 1: evaluations see it in public, but the long end is thin and an internal model is seen only when its developer allows, so it is seen less well than declared compute
+- defined in: `data/inputs/020-pathways.toml#L189`
+
+<a id="path-rank-rsi"></a>
+### path-rank-rsi
+
+**1**: place of recursive self-improvement in the chapter's ranking (ties share a number)
+
+- basis: assumption
+- note: the ranking table after the blind grades were folded in
+- defined in: `data/inputs/020-pathways.toml#L198`
+
+<a id="path-rank-uc"></a>
+### path-rank-uc
+
+**1**: place of undeclared compute in the chapter's ranking (ties share a number)
+
+- basis: assumption
+- note: the ranking table after the blind grades were folded in
+- defined in: `data/inputs/020-pathways.toml#L205`
+
+<a id="path-rank-ds"></a>
+### path-rank-ds
+
+**3**: place of scaling of declared compute in the chapter's ranking (ties share a number)
+
+- basis: assumption
+- note: the ranking table after the blind grades were folded in
+- defined in: `data/inputs/020-pathways.toml#L212`
+
+<a id="path-rank-theft"></a>
+### path-rank-theft
+
+**4**: place of theft of weights in the chapter's ranking (ties share a number)
+
+- basis: assumption
+- note: the ranking table after the blind grades were folded in
+- defined in: `data/inputs/020-pathways.toml#L219`
+
+<a id="path-rank-dist"></a>
+### path-rank-dist
+
+**5**: place of distillation from a stronger model in the chapter's ranking (ties share a number)
+
+- basis: assumption
+- note: the ranking table after the blind grades were folded in
+- defined in: `data/inputs/020-pathways.toml#L226`
+
+<a id="path-rank-repl"></a>
+### path-rank-repl
+
+**6**: place of self-replication and resource acquisition in the chapter's ranking (ties share a number)
+
+- basis: assumption
+- note: the ranking table after the blind grades were folded in
+- defined in: `data/inputs/020-pathways.toml#L233`
+
+<a id="path-rank-cl"></a>
+### path-rank-cl
+
+**6**: place of continual learning in the chapter's ranking (ties share a number)
+
+- basis: assumption
+- note: the ranking table after the blind grades were folded in
+- defined in: `data/inputs/020-pathways.toml#L240`
+
+<a id="path-rank-lha"></a>
+### path-rank-lha
+
+**8**: place of long-horizon autonomy in the chapter's ranking (ties share a number)
+
+- basis: assumption
+- note: the ranking table after the blind grades were folded in
+- defined in: `data/inputs/020-pathways.toml#L247`
+
+<a id="path-pre-rank-rsi"></a>
+### path-pre-rank-rsi
+
+**1**: place of recursive self-improvement in the chapter's ranking before the blind grades were read (ties share a number)
+
+- basis: assumption
+- note: the ranking table the blind graders did not see, with theft of weights unranked
+- defined in: `data/inputs/020-pathways.toml#L254`
+
+<a id="path-pre-rank-uc"></a>
+### path-pre-rank-uc
+
+**1**: place of undeclared compute in the chapter's ranking before the blind grades were read (ties share a number)
+
+- basis: assumption
+- note: the ranking table the blind graders did not see, with theft of weights unranked
+- defined in: `data/inputs/020-pathways.toml#L261`
+
+<a id="path-pre-rank-ds"></a>
+### path-pre-rank-ds
+
+**3**: place of scaling of declared compute in the chapter's ranking before the blind grades were read (ties share a number)
+
+- basis: assumption
+- note: the ranking table the blind graders did not see, with theft of weights unranked
+- defined in: `data/inputs/020-pathways.toml#L268`
+
+<a id="path-pre-rank-dist"></a>
+### path-pre-rank-dist
+
+**4**: place of distillation from a stronger model in the chapter's ranking before the blind grades were read (ties share a number)
+
+- basis: assumption
+- note: the ranking table the blind graders did not see, with theft of weights unranked
+- defined in: `data/inputs/020-pathways.toml#L275`
+
+<a id="path-pre-rank-repl"></a>
+### path-pre-rank-repl
+
+**5**: place of self-replication and resource acquisition in the chapter's ranking before the blind grades were read (ties share a number)
+
+- basis: assumption
+- note: the ranking table the blind graders did not see, with theft of weights unranked
+- defined in: `data/inputs/020-pathways.toml#L282`
+
+<a id="path-pre-rank-cl"></a>
+### path-pre-rank-cl
+
+**6**: place of continual learning in the chapter's ranking before the blind grades were read (ties share a number)
+
+- basis: assumption
+- note: the ranking table the blind graders did not see, with theft of weights unranked
+- defined in: `data/inputs/020-pathways.toml#L289`
+
+<a id="path-pre-rank-lha"></a>
+### path-pre-rank-lha
+
+**7**: place of long-horizon autonomy in the chapter's ranking before the blind grades were read (ties share a number)
+
+- basis: assumption
+- note: the ranking table the blind graders did not see, with theft of weights unranked
+- defined in: `data/inputs/020-pathways.toml#L296`
+
+<a id="path-g1-effect-rsi"></a>
+### path-g1-effect-rsi
+
+**3**: blind grader 1's grade, recursive self-improvement: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-1.md, grades table, row 5; confidence medium
+- defined in: `data/inputs/020-pathways.toml#L305`
+
+<a id="path-g1-hidden-rsi"></a>
+### path-g1-hidden-rsi
+
+**2**: blind grader 1's grade, recursive self-improvement: how hard it is to see, 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-1.md, grades table, row 5; confidence low
+- defined in: `data/inputs/020-pathways.toml#L312`
+
+<a id="path-g1-effect-uc"></a>
+### path-g1-effect-uc
+
+**3**: blind grader 1's grade, undeclared compute: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-1.md, grades table, row 8; confidence high
+- defined in: `data/inputs/020-pathways.toml#L319`
+
+<a id="path-g1-hidden-uc"></a>
+### path-g1-hidden-uc
+
+**3**: blind grader 1's grade, undeclared compute: how hard it is to see, 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-1.md, grades table, row 8; confidence medium
+- defined in: `data/inputs/020-pathways.toml#L326`
+
+<a id="path-g1-effect-ds"></a>
+### path-g1-effect-ds
+
+**3**: blind grader 1's grade, scaling of declared compute: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-1.md, grades table, row 3; confidence high
+- defined in: `data/inputs/020-pathways.toml#L333`
+
+<a id="path-g1-hidden-ds"></a>
+### path-g1-hidden-ds
+
+**0**: blind grader 1's grade, scaling of declared compute: how hard it is to see, 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-1.md, grades table, row 3; confidence high
+- defined in: `data/inputs/020-pathways.toml#L340`
+
+<a id="path-g1-effect-theft"></a>
+### path-g1-effect-theft
+
+**2**: blind grader 1's grade, theft of weights: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-1.md, grades table, row 2; confidence medium
+- defined in: `data/inputs/020-pathways.toml#L347`
+
+<a id="path-g1-hidden-theft"></a>
+### path-g1-hidden-theft
+
+**3**: blind grader 1's grade, theft of weights: how hard it is to see, 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-1.md, grades table, row 2; confidence medium
+- defined in: `data/inputs/020-pathways.toml#L354`
+
+<a id="path-g1-effect-dist"></a>
+### path-g1-effect-dist
+
+**1**: blind grader 1's grade, distillation from a stronger model: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-1.md, grades table, row 7; confidence medium
+- defined in: `data/inputs/020-pathways.toml#L361`
+
+<a id="path-g1-hidden-dist"></a>
+### path-g1-hidden-dist
+
+**1**: blind grader 1's grade, distillation from a stronger model: how hard it is to see, 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-1.md, grades table, row 7; confidence low
+- defined in: `data/inputs/020-pathways.toml#L368`
+
+<a id="path-g1-effect-repl"></a>
+### path-g1-effect-repl
+
+**1**: blind grader 1's grade, self-replication and resource acquisition: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-1.md, grades table, row 4; confidence medium
+- defined in: `data/inputs/020-pathways.toml#L375`
+
+<a id="path-g1-hidden-repl"></a>
+### path-g1-hidden-repl
+
+**2**: blind grader 1's grade, self-replication and resource acquisition: how hard it is to see, 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-1.md, grades table, row 4; confidence low
+- defined in: `data/inputs/020-pathways.toml#L382`
+
+<a id="path-g1-effect-cl"></a>
+### path-g1-effect-cl
+
+**1**: blind grader 1's grade, continual learning: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-1.md, grades table, row 1; confidence low
+- defined in: `data/inputs/020-pathways.toml#L389`
+
+<a id="path-g1-hidden-cl"></a>
+### path-g1-hidden-cl
+
+**2**: blind grader 1's grade, continual learning: how hard it is to see, 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-1.md, grades table, row 1; confidence medium
+- defined in: `data/inputs/020-pathways.toml#L396`
+
+<a id="path-g1-effect-lha"></a>
+### path-g1-effect-lha
+
+**1**: blind grader 1's grade, long-horizon autonomy: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-1.md, grades table, row 6; confidence medium
+- defined in: `data/inputs/020-pathways.toml#L403`
+
+<a id="path-g1-hidden-lha"></a>
+### path-g1-hidden-lha
+
+**1**: blind grader 1's grade, long-horizon autonomy: how hard it is to see, 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-1.md, grades table, row 6; confidence medium
+- defined in: `data/inputs/020-pathways.toml#L410`
+
+<a id="path-g1-rank-rsi"></a>
+### path-g1-rank-rsi
+
+**2**: place of recursive self-improvement in blind grader 1's overall order, as numbered there (ties share a number)
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-1.md, overall order (effect first, hiddenness breaking ties)
+- defined in: `data/inputs/020-pathways.toml#L417`
+
+<a id="path-g1-rank-uc"></a>
+### path-g1-rank-uc
+
+**1**: place of undeclared compute in blind grader 1's overall order, as numbered there (ties share a number)
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-1.md, overall order (effect first, hiddenness breaking ties)
+- defined in: `data/inputs/020-pathways.toml#L424`
+
+<a id="path-g1-rank-ds"></a>
+### path-g1-rank-ds
+
+**3**: place of scaling of declared compute in blind grader 1's overall order, as numbered there (ties share a number)
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-1.md, overall order (effect first, hiddenness breaking ties)
+- defined in: `data/inputs/020-pathways.toml#L431`
+
+<a id="path-g1-rank-theft"></a>
+### path-g1-rank-theft
+
+**4**: place of theft of weights in blind grader 1's overall order, as numbered there (ties share a number)
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-1.md, overall order (effect first, hiddenness breaking ties)
+- defined in: `data/inputs/020-pathways.toml#L438`
+
+<a id="path-g1-rank-dist"></a>
+### path-g1-rank-dist
+
+**7**: place of distillation from a stronger model in blind grader 1's overall order, as numbered there (ties share a number)
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-1.md, overall order (effect first, hiddenness breaking ties)
+- defined in: `data/inputs/020-pathways.toml#L445`
+
+<a id="path-g1-rank-repl"></a>
+### path-g1-rank-repl
+
+**5**: place of self-replication and resource acquisition in blind grader 1's overall order, as numbered there (ties share a number)
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-1.md, overall order (effect first, hiddenness breaking ties)
+- defined in: `data/inputs/020-pathways.toml#L452`
+
+<a id="path-g1-rank-cl"></a>
+### path-g1-rank-cl
+
+**5**: place of continual learning in blind grader 1's overall order, as numbered there (ties share a number)
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-1.md, overall order (effect first, hiddenness breaking ties)
+- defined in: `data/inputs/020-pathways.toml#L459`
+
+<a id="path-g1-rank-lha"></a>
+### path-g1-rank-lha
+
+**7**: place of long-horizon autonomy in blind grader 1's overall order, as numbered there (ties share a number)
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-1.md, overall order (effect first, hiddenness breaking ties)
+- defined in: `data/inputs/020-pathways.toml#L466`
+
+<a id="path-g2-effect-rsi"></a>
+### path-g2-effect-rsi
+
+**3**: blind grader 2's grade, recursive self-improvement: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-2.md, grades table, row 6; confidence low
+- defined in: `data/inputs/020-pathways.toml#L475`
+
+<a id="path-g2-hidden-rsi"></a>
+### path-g2-hidden-rsi
+
+**2**: blind grader 2's grade, recursive self-improvement: how hard it is to see, 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-2.md, grades table, row 6; confidence low
+- defined in: `data/inputs/020-pathways.toml#L482`
+
+<a id="path-g2-effect-uc"></a>
+### path-g2-effect-uc
+
+**2**: blind grader 2's grade, undeclared compute: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-2.md, grades table, row 3; confidence medium
+- defined in: `data/inputs/020-pathways.toml#L489`
+
+<a id="path-g2-hidden-uc"></a>
+### path-g2-hidden-uc
+
+**3**: blind grader 2's grade, undeclared compute: how hard it is to see, 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-2.md, grades table, row 3; confidence medium
+- defined in: `data/inputs/020-pathways.toml#L496`
+
+<a id="path-g2-effect-ds"></a>
+### path-g2-effect-ds
+
+**3**: blind grader 2's grade, scaling of declared compute: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-2.md, grades table, row 8; confidence high
+- defined in: `data/inputs/020-pathways.toml#L503`
+
+<a id="path-g2-hidden-ds"></a>
+### path-g2-hidden-ds
+
+**0**: blind grader 2's grade, scaling of declared compute: how hard it is to see, 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-2.md, grades table, row 8; confidence high
+- defined in: `data/inputs/020-pathways.toml#L510`
+
+<a id="path-g2-effect-theft"></a>
+### path-g2-effect-theft
+
+**2**: blind grader 2's grade, theft of weights: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-2.md, grades table, row 5; confidence medium
+- defined in: `data/inputs/020-pathways.toml#L517`
+
+<a id="path-g2-hidden-theft"></a>
+### path-g2-hidden-theft
+
+**3**: blind grader 2's grade, theft of weights: how hard it is to see, 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-2.md, grades table, row 5; confidence medium
+- defined in: `data/inputs/020-pathways.toml#L524`
+
+<a id="path-g2-effect-dist"></a>
+### path-g2-effect-dist
+
+**2**: blind grader 2's grade, distillation from a stronger model: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-2.md, grades table, row 1; confidence medium
+- defined in: `data/inputs/020-pathways.toml#L531`
+
+<a id="path-g2-hidden-dist"></a>
+### path-g2-hidden-dist
+
+**3**: blind grader 2's grade, distillation from a stronger model: how hard it is to see, 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-2.md, grades table, row 1; confidence medium
+- defined in: `data/inputs/020-pathways.toml#L538`
+
+<a id="path-g2-effect-repl"></a>
+### path-g2-effect-repl
+
+**1**: blind grader 2's grade, self-replication and resource acquisition: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-2.md, grades table, row 7; confidence medium
+- defined in: `data/inputs/020-pathways.toml#L545`
+
+<a id="path-g2-hidden-repl"></a>
+### path-g2-hidden-repl
+
+**2**: blind grader 2's grade, self-replication and resource acquisition: how hard it is to see, 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-2.md, grades table, row 7; confidence medium
+- defined in: `data/inputs/020-pathways.toml#L552`
+
+<a id="path-g2-effect-cl"></a>
+### path-g2-effect-cl
+
+**1**: blind grader 2's grade, continual learning: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-2.md, grades table, row 4; confidence low
+- defined in: `data/inputs/020-pathways.toml#L559`
+
+<a id="path-g2-hidden-cl"></a>
+### path-g2-hidden-cl
+
+**2**: blind grader 2's grade, continual learning: how hard it is to see, 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-2.md, grades table, row 4; confidence low
+- defined in: `data/inputs/020-pathways.toml#L566`
+
+<a id="path-g2-effect-lha"></a>
+### path-g2-effect-lha
+
+**1**: blind grader 2's grade, long-horizon autonomy: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-2.md, grades table, row 2; confidence medium
+- defined in: `data/inputs/020-pathways.toml#L573`
+
+<a id="path-g2-hidden-lha"></a>
+### path-g2-hidden-lha
+
+**1**: blind grader 2's grade, long-horizon autonomy: how hard it is to see, 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-2.md, grades table, row 2; confidence medium
+- defined in: `data/inputs/020-pathways.toml#L580`
+
+<a id="path-g2-rank-rsi"></a>
+### path-g2-rank-rsi
+
+**1**: place of recursive self-improvement in blind grader 2's overall order, as numbered there (ties share a number)
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-2.md, overall order (the sum of the two grades, ties kept)
+- defined in: `data/inputs/020-pathways.toml#L587`
+
+<a id="path-g2-rank-uc"></a>
+### path-g2-rank-uc
+
+**1**: place of undeclared compute in blind grader 2's overall order, as numbered there (ties share a number)
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-2.md, overall order (the sum of the two grades, ties kept)
+- defined in: `data/inputs/020-pathways.toml#L594`
+
+<a id="path-g2-rank-ds"></a>
+### path-g2-rank-ds
+
+**2**: place of scaling of declared compute in blind grader 2's overall order, as numbered there (ties share a number)
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-2.md, overall order (the sum of the two grades, ties kept)
+- defined in: `data/inputs/020-pathways.toml#L601`
+
+<a id="path-g2-rank-theft"></a>
+### path-g2-rank-theft
+
+**1**: place of theft of weights in blind grader 2's overall order, as numbered there (ties share a number)
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-2.md, overall order (the sum of the two grades, ties kept)
+- defined in: `data/inputs/020-pathways.toml#L608`
+
+<a id="path-g2-rank-dist"></a>
+### path-g2-rank-dist
+
+**1**: place of distillation from a stronger model in blind grader 2's overall order, as numbered there (ties share a number)
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-2.md, overall order (the sum of the two grades, ties kept)
+- defined in: `data/inputs/020-pathways.toml#L615`
+
+<a id="path-g2-rank-repl"></a>
+### path-g2-rank-repl
+
+**2**: place of self-replication and resource acquisition in blind grader 2's overall order, as numbered there (ties share a number)
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-2.md, overall order (the sum of the two grades, ties kept)
+- defined in: `data/inputs/020-pathways.toml#L622`
+
+<a id="path-g2-rank-cl"></a>
+### path-g2-rank-cl
+
+**2**: place of continual learning in blind grader 2's overall order, as numbered there (ties share a number)
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-2.md, overall order (the sum of the two grades, ties kept)
+- defined in: `data/inputs/020-pathways.toml#L629`
+
+<a id="path-g2-rank-lha"></a>
+### path-g2-rank-lha
+
+**3**: place of long-horizon autonomy in blind grader 2's overall order, as numbered there (ties share a number)
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-2.md, overall order (the sum of the two grades, ties kept)
+- defined in: `data/inputs/020-pathways.toml#L636`
+
+<a id="path-g3-effect-rsi"></a>
+### path-g3-effect-rsi
+
+**3**: blind grader 3's grade, recursive self-improvement: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-3.md, grades table, row 4; confidence low
+- defined in: `data/inputs/020-pathways.toml#L645`
+
+<a id="path-g3-hidden-rsi"></a>
+### path-g3-hidden-rsi
+
+**2**: blind grader 3's grade, recursive self-improvement: how hard it is to see, 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-3.md, grades table, row 4; confidence medium
+- defined in: `data/inputs/020-pathways.toml#L652`
+
+<a id="path-g3-effect-uc"></a>
+### path-g3-effect-uc
+
+**2**: blind grader 3's grade, undeclared compute: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-3.md, grades table, row 2; confidence medium
+- defined in: `data/inputs/020-pathways.toml#L659`
+
+<a id="path-g3-hidden-uc"></a>
+### path-g3-hidden-uc
+
+**3**: blind grader 3's grade, undeclared compute: how hard it is to see, 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-3.md, grades table, row 2; confidence medium
+- defined in: `data/inputs/020-pathways.toml#L666`
+
+<a id="path-g3-effect-ds"></a>
+### path-g3-effect-ds
+
+**3**: blind grader 3's grade, scaling of declared compute: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-3.md, grades table, row 5; confidence high
+- defined in: `data/inputs/020-pathways.toml#L673`
+
+<a id="path-g3-hidden-ds"></a>
+### path-g3-hidden-ds
+
+**0**: blind grader 3's grade, scaling of declared compute: how hard it is to see, 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-3.md, grades table, row 5; confidence high
+- defined in: `data/inputs/020-pathways.toml#L680`
+
+<a id="path-g3-effect-theft"></a>
+### path-g3-effect-theft
+
+**2**: blind grader 3's grade, theft of weights: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-3.md, grades table, row 7; confidence medium
+- defined in: `data/inputs/020-pathways.toml#L687`
+
+<a id="path-g3-hidden-theft"></a>
+### path-g3-hidden-theft
+
+**3**: blind grader 3's grade, theft of weights: how hard it is to see, 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-3.md, grades table, row 7; confidence low
+- defined in: `data/inputs/020-pathways.toml#L694`
+
+<a id="path-g3-effect-dist"></a>
+### path-g3-effect-dist
+
+**1**: blind grader 3's grade, distillation from a stronger model: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-3.md, grades table, row 8; confidence medium
+- defined in: `data/inputs/020-pathways.toml#L701`
+
+<a id="path-g3-hidden-dist"></a>
+### path-g3-hidden-dist
+
+**2**: blind grader 3's grade, distillation from a stronger model: how hard it is to see, 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-3.md, grades table, row 8; confidence medium
+- defined in: `data/inputs/020-pathways.toml#L708`
+
+<a id="path-g3-effect-repl"></a>
+### path-g3-effect-repl
+
+**1**: blind grader 3's grade, self-replication and resource acquisition: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-3.md, grades table, row 1; confidence medium
+- defined in: `data/inputs/020-pathways.toml#L715`
+
+<a id="path-g3-hidden-repl"></a>
+### path-g3-hidden-repl
+
+**2**: blind grader 3's grade, self-replication and resource acquisition: how hard it is to see, 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-3.md, grades table, row 1; confidence low
+- defined in: `data/inputs/020-pathways.toml#L722`
+
+<a id="path-g3-effect-cl"></a>
+### path-g3-effect-cl
+
+**1**: blind grader 3's grade, continual learning: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-3.md, grades table, row 6; confidence low
+- defined in: `data/inputs/020-pathways.toml#L729`
+
+<a id="path-g3-hidden-cl"></a>
+### path-g3-hidden-cl
+
+**3**: blind grader 3's grade, continual learning: how hard it is to see, 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-3.md, grades table, row 6; confidence low
+- defined in: `data/inputs/020-pathways.toml#L736`
+
+<a id="path-g3-effect-lha"></a>
+### path-g3-effect-lha
+
+**2**: blind grader 3's grade, long-horizon autonomy: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-3.md, grades table, row 3; confidence medium
+- defined in: `data/inputs/020-pathways.toml#L743`
+
+<a id="path-g3-hidden-lha"></a>
+### path-g3-hidden-lha
+
+**1**: blind grader 3's grade, long-horizon autonomy: how hard it is to see, 0 to 3
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-3.md, grades table, row 3; confidence medium
+- defined in: `data/inputs/020-pathways.toml#L750`
+
+<a id="path-g3-rank-rsi"></a>
+### path-g3-rank-rsi
+
+**1**: place of recursive self-improvement in blind grader 3's overall order, as numbered there (ties share a number)
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-3.md, overall order (the sum of the two grades, effect breaking some ties)
+- defined in: `data/inputs/020-pathways.toml#L757`
+
+<a id="path-g3-rank-uc"></a>
+### path-g3-rank-uc
+
+**1**: place of undeclared compute in blind grader 3's overall order, as numbered there (ties share a number)
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-3.md, overall order (the sum of the two grades, effect breaking some ties)
+- defined in: `data/inputs/020-pathways.toml#L764`
+
+<a id="path-g3-rank-ds"></a>
+### path-g3-rank-ds
+
+**3**: place of scaling of declared compute in blind grader 3's overall order, as numbered there (ties share a number)
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-3.md, overall order (the sum of the two grades, effect breaking some ties)
+- defined in: `data/inputs/020-pathways.toml#L771`
+
+<a id="path-g3-rank-theft"></a>
+### path-g3-rank-theft
+
+**1**: place of theft of weights in blind grader 3's overall order, as numbered there (ties share a number)
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-3.md, overall order (the sum of the two grades, effect breaking some ties)
+- defined in: `data/inputs/020-pathways.toml#L778`
+
+<a id="path-g3-rank-dist"></a>
+### path-g3-rank-dist
+
+**4**: place of distillation from a stronger model in blind grader 3's overall order, as numbered there (ties share a number)
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-3.md, overall order (the sum of the two grades, effect breaking some ties)
+- defined in: `data/inputs/020-pathways.toml#L785`
+
+<a id="path-g3-rank-repl"></a>
+### path-g3-rank-repl
+
+**4**: place of self-replication and resource acquisition in blind grader 3's overall order, as numbered there (ties share a number)
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-3.md, overall order (the sum of the two grades, effect breaking some ties)
+- defined in: `data/inputs/020-pathways.toml#L792`
+
+<a id="path-g3-rank-cl"></a>
+### path-g3-rank-cl
+
+**2**: place of continual learning in blind grader 3's overall order, as numbered there (ties share a number)
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-3.md, overall order (the sum of the two grades, effect breaking some ties)
+- defined in: `data/inputs/020-pathways.toml#L799`
+
+<a id="path-g3-rank-lha"></a>
+### path-g3-rank-lha
+
+**3**: place of long-horizon autonomy in blind grader 3's overall order, as numbered there (ties share a number)
+
+- basis: assumption
+- note: source: research/verification/c12-blind-grade-3.md, overall order (the sum of the two grades, effect breaking some ties)
+- defined in: `data/inputs/020-pathways.toml#L806`
+
 <a id="claim-confidence"></a>
 ### claim-confidence
 
@@ -9625,7 +10622,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 <a id="claim-c12-effect-rsi"></a>
 ### claim-c12-effect-rsi
 
-**3**: pathway grade, recursive self-improvement: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+**3**: pathway grade before the blind grades, recursive self-improvement: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
 
 - basis: assumption
 - note: the table and chapter: its effect on T_b ranges from a modest multiplier to a runaway; the largest tail effect of any pathway
@@ -9634,7 +10631,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 <a id="claim-c12-effect-uc"></a>
 ### claim-c12-effect-uc
 
-**3**: pathway grade, undeclared compute: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+**3**: pathway grade before the blind grades, undeclared compute: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
 
 - basis: assumption
 - note: the table and chapter: exists now: a moderate effect on T_b and an extreme one on T_r. The grade equals the top T_b effects because a T_r effect and a T_b effect share no scale (C12.3), so neither orders the other
@@ -9643,7 +10640,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 <a id="claim-c12-effect-ds"></a>
 ### claim-c12-effect-ds
 
-**3**: pathway grade, scaling of declared compute: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+**3**: pathway grade before the blind grades, scaling of declared compute: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
 
 - basis: assumption
 - note: the table and chapter: moves T_b most of any measured pathway. Equal to self-improvement's grade because the order between them turns on whether the criterion means today or the tail
@@ -9652,7 +10649,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 <a id="claim-c12-effect-dist"></a>
 ### claim-c12-effect-dist
 
-**2**: pathway grade, distillation from a stronger model: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+**2**: pathway grade before the blind grades, distillation from a stronger model: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
 
 - basis: assumption
 - note: the table and chapter: moves capability at nil compute and across parties, bounded by its teacher plus an uplift; sufficient only for a follower near the line
@@ -9661,7 +10658,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 <a id="claim-c12-effect-repl"></a>
 ### claim-c12-effect-repl
 
-**1**: pathway grade, self-replication and resource acquisition: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+**1**: pathway grade before the blind grades, self-replication and resource acquisition: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
 
 - basis: assumption
 - note: the table and chapter: not sufficient while identity gates hold; its components are rising
@@ -9670,7 +10667,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 <a id="claim-c12-effect-cl"></a>
 ### claim-c12-effect-cl
 
-**1**: pathway grade, continual learning: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+**1**: pathway grade before the blind grades, continual learning: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
 
 - basis: assumption
 - note: the table and chapter: no evidence that it is sufficient, and forgetting damps it. Equal to self-replication's grade because both gains are unmeasured
@@ -9679,7 +10676,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 <a id="claim-c12-effect-lha"></a>
 ### claim-c12-effect-lha
 
-**0**: pathway grade, long-horizon autonomy: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
+**0**: pathway grade before the blind grades, long-horizon autonomy: how much it moves the line (shortens T_b or lengthens T_r), 0 to 3
 
 - basis: assumption
 - note: the table and chapter: adds nothing to the line by itself; it sets how long a loop runs between gates
@@ -9688,7 +10685,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 <a id="claim-c12-hidden-rsi"></a>
 ### claim-c12-hidden-rsi
 
-**3**: pathway grade, recursive self-improvement: how hard it is to see, 0 to 3
+**3**: pathway grade before the blind grades, recursive self-improvement: how hard it is to see, 0 to 3
 
 - basis: assumption
 - note: the table and chapter: its research labour is invisible to every physical channel; declarations and staged evaluations see it, chip accounting only its research compute
@@ -9697,7 +10694,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 <a id="claim-c12-hidden-uc"></a>
 ### claim-c12-hidden-uc
 
-**3**: pathway grade, undeclared compute: how hard it is to see, 0 to 3
+**3**: pathway grade before the blind grades, undeclared compute: how hard it is to see, 0 to 3
 
 - basis: assumption
 - note: the table and chapter: seen only by chip accounting at birth, intelligence and insiders
@@ -9706,7 +10703,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 <a id="claim-c12-hidden-ds"></a>
 ### claim-c12-hidden-ds
 
-**1**: pathway grade, scaling of declared compute: how hard it is to see, 0 to 3
+**1**: pathway grade before the blind grades, scaling of declared compute: how hard it is to see, 0 to 3
 
 - basis: assumption
 - note: the table and chapter: the best seen of the routes that use compute: chip accounting and power
@@ -9715,7 +10712,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 <a id="claim-c12-hidden-dist"></a>
 ### claim-c12-hidden-dist
 
-**3**: pathway grade, distillation from a stronger model: how hard it is to see, 0 to 3
+**3**: pathway grade before the blind grades, distillation from a stronger model: how hard it is to see, 0 to 3
 
 - basis: assumption
 - note: the table and chapter: invisible to compute channels; seen by provider declarations and by evaluations at checkpoints. Equal to the top grade because the table does not say which of these is harder to see
@@ -9724,7 +10721,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 <a id="claim-c12-hidden-repl"></a>
 ### claim-c12-hidden-repl
 
-**2**: pathway grade, self-replication and resource acquisition: how hard it is to see, 0 to 3
+**2**: pathway grade before the blind grades, self-replication and resource acquisition: how hard it is to see, 0 to 3
 
 - basis: assumption
 - note: the table and chapter: seen by evaluations and by identity checks on compute and payment
@@ -9733,7 +10730,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 <a id="claim-c12-hidden-cl"></a>
 ### claim-c12-hidden-cl
 
-**2**: pathway grade, continual learning: how hard it is to see, 0 to 3
+**2**: pathway grade before the blind grades, continual learning: how hard it is to see, 0 to 3
 
 - basis: assumption
 - note: the table and chapter: seen by compute metering and re-evaluation, while context-based adaptation escapes weight accounting
@@ -9742,7 +10739,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 <a id="claim-c12-hidden-lha"></a>
 ### claim-c12-hidden-lha
 
-**0**: pathway grade, long-horizon autonomy: how hard it is to see, 0 to 3
+**0**: pathway grade before the blind grades, long-horizon autonomy: how hard it is to see, 0 to 3
 
 - basis: assumption
 - note: the table and chapter: measured in public by time horizons
@@ -11474,6 +12471,60 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 ### e5-cases
 
 **16 cases**: covert programmes and undeclared experiments in the case table
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e05_detection.py
+- defined in: `data/results/e05_detection.json`
+
+<a id="e5-disc-defector"></a>
+### e5-disc-defector
+
+**1**: of the outside discoveries, those first made by a defector
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e05_detection.py
+- defined in: `data/results/e05_detection.json`
+
+<a id="e5-disc-inspectorate"></a>
+### e5-disc-inspectorate
+
+**3**: of the outside discoveries, those first made by inspectors
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e05_detection.py
+- defined in: `data/results/e05_detection.json`
+
+<a id="e5-disc-intelligence"></a>
+### e5-disc-intelligence
+
+**7**: of the outside discoveries, those first made by states' intelligence, a satellite or embassy reporting
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e05_detection.py
+- defined in: `data/results/e05_detection.json`
+
+<a id="e5-disc-interdiction"></a>
+### e5-disc-interdiction
+
+**1**: of the outside discoveries, those first made by an interdicted shipment
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e05_detection.py
+- defined in: `data/results/e05_detection.json`
+
+<a id="e5-disc-media"></a>
+### e5-disc-media
+
+**1**: of the outside discoveries, those first made by media reports
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e05_detection.py
+- defined in: `data/results/e05_detection.json`
+
+<a id="e5-disc-police"></a>
+### e5-disc-police
+
+**1**: of the outside discoveries, those first made by the police
 
 - basis: experiment
 - note: rerun: python3 tools/exp/e05_detection.py
@@ -13228,7 +14279,16 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 <a id="e9-openai-gk"></a>
 ### e9-openai-gk
 
-**1.43 per year**: growth of OpenAI's estimated compute, 2022 to 2025, refitted from Ho and Whitfill's files (natural log a year)
+**1.43 per year**: growth of OpenAI's estimated compute, 2022 to 2025, from Ho and Whitfill's revised compute file (natural log a year)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e09_returns.py
+- defined in: `data/results/e09_returns.json`
+
+<a id="e9-openai-gk-first"></a>
+### e9-openai-gk-first
+
+**1.31 per year**: growth of OpenAI's estimated compute, 2022 to 2025, from Ho and Whitfill's first-day compute file, the one the essay's 1.3 comes from (natural log a year)
 
 - basis: experiment
 - note: rerun: python3 tools/exp/e09_returns.py
@@ -13237,7 +14297,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 <a id="e9-openai-gl"></a>
 ### e9-openai-gl
 
-**0.84 per year**: growth of OpenAI's staff, 2022 to 2025, refitted from Ho and Whitfill's files (natural log a year)
+**0.84 per year**: growth of OpenAI's staff, 2022 to 2025, refitted from Ho and Whitfill's files (natural log a year; the staff file is the same in both versions)
 
 - basis: experiment
 - note: rerun: python3 tools/exp/e09_returns.py
@@ -13256,6 +14316,15 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 ### e9-openai-k-fixed-above1
 
 **0.0**: share of the OpenAI draws with the fixed-compute loop gain above 1
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e09_returns.py
+- defined in: `data/results/e09_returns.json`
+
+<a id="e9-openai-k-fixed-first"></a>
+### e9-openai-k-fixed-first
+
+**0.31**: loop gain at fixed compute at OpenAI, (1 - a) r at a = 0.67, on Ho and Whitfill's first-day compute file
 
 - basis: experiment
 - note: rerun: python3 tools/exp/e09_returns.py
@@ -13292,6 +14361,15 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 ### e9-openai-r-compute
 
 **0.77**: r at OpenAI with compute as the only input (a = 1)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e09_returns.py
+- defined in: `data/results/e09_returns.json`
+
+<a id="e9-openai-r-first"></a>
+### e9-openai-r-first
+
+**0.95**: r at OpenAI at the compute share 0.67, on Ho and Whitfill's first-day compute file
 
 - basis: experiment
 - note: rerun: python3 tools/exp/e09_returns.py
@@ -13354,7 +14432,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 <a id="e9-reproduced"></a>
 ### e9-reproduced
 
-**11**: of those, reproduced within 5% (10% for a value published to one digit)
+**12**: of those, reproduced within 5% (10% for a value published to one digit)
 
 - basis: experiment
 - note: rerun: python3 tools/exp/e09_returns.py
@@ -15663,6 +16741,1230 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: experiment
 - note: rerun: python3 tools/exp/e25_licence_log.py
 - defined in: `data/results/e25_licence_log.json`
+
+<a id="e26-cases"></a>
+### e26-cases
+
+**16 cases**: E5's covert programmes given a footprint (sites named or counted by the sources)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e26_footprint_hazard.py
+- defined in: `data/results/e26_footprint_hazard.json`
+
+<a id="e26-cox-hr-decade"></a>
+### e26-cox-hr-decade
+
+**0.27**: Cox hazard ratio of discovery per tenfold more sites, every site in place from the start (g = 0); above 1, larger programmes found sooner
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e26_footprint_hazard.py
+- defined in: `data/results/e26_footprint_hazard.json`
+
+<a id="e26-cox-hr-decade-g05"></a>
+### e26-cox-hr-decade-g05
+
+**0.85**: Cox hazard ratio of discovery per tenfold more sites, sites growing as the square root of time (g = 0.5); above 1, larger programmes found sooner
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e26_footprint_hazard.py
+- defined in: `data/results/e26_footprint_hazard.json`
+
+<a id="e26-cox-hr-decade-g05-hi"></a>
+### e26-cox-hr-decade-g05-hi
+
+**3.4**: the same ratio (sites growing as the square root of time (g = 0.5)), upper end of the 90% profile-likelihood interval
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e26_footprint_hazard.py
+- defined in: `data/results/e26_footprint_hazard.json`
+
+<a id="e26-cox-hr-decade-g05-lo"></a>
+### e26-cox-hr-decade-g05-lo
+
+**0.20**: the same ratio (sites growing as the square root of time (g = 0.5)), lower end of the 90% profile-likelihood interval
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e26_footprint_hazard.py
+- defined in: `data/results/e26_footprint_hazard.json`
+
+<a id="e26-cox-hr-decade-g1"></a>
+### e26-cox-hr-decade-g1
+
+**3.3**: Cox hazard ratio of discovery per tenfold more sites, sites added at a steady rate (g = 1); above 1, larger programmes found sooner
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e26_footprint_hazard.py
+- defined in: `data/results/e26_footprint_hazard.json`
+
+<a id="e26-cox-hr-decade-g1-hi"></a>
+### e26-cox-hr-decade-g1-hi
+
+**15**: the same ratio (sites added at a steady rate (g = 1)), upper end of the 90% profile-likelihood interval
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e26_footprint_hazard.py
+- defined in: `data/results/e26_footprint_hazard.json`
+
+<a id="e26-cox-hr-decade-g1-lo"></a>
+### e26-cox-hr-decade-g1-lo
+
+**0.79**: the same ratio (sites added at a steady rate (g = 1)), lower end of the 90% profile-likelihood interval
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e26_footprint_hazard.py
+- defined in: `data/results/e26_footprint_hazard.json`
+
+<a id="e26-cox-hr-decade-hi"></a>
+### e26-cox-hr-decade-hi
+
+**1.0**: the same ratio (every site in place from the start (g = 0)), upper end of the 90% profile-likelihood interval
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e26_footprint_hazard.py
+- defined in: `data/results/e26_footprint_hazard.json`
+
+<a id="e26-cox-hr-decade-lo"></a>
+### e26-cox-hr-decade-lo
+
+**0.061**: the same ratio (every site in place from the start (g = 0)), lower end of the 90% profile-likelihood interval
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e26_footprint_hazard.py
+- defined in: `data/results/e26_footprint_hazard.json`
+
+<a id="e26-cox-lr-p"></a>
+### e26-cox-lr-p
+
+**0.11**: p-value of the likelihood-ratio test of no change in hazard with sites, every site in place from the start (g = 0)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e26_footprint_hazard.py
+- defined in: `data/results/e26_footprint_hazard.json`
+
+<a id="e26-cox-lr-p-g05"></a>
+### e26-cox-lr-p-g05
+
+**0.85**: p-value of the likelihood-ratio test of no change in hazard with sites, sites growing as the square root of time (g = 0.5)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e26_footprint_hazard.py
+- defined in: `data/results/e26_footprint_hazard.json`
+
+<a id="e26-cox-lr-p-g1"></a>
+### e26-cox-lr-p-g1
+
+**0.17**: p-value of the likelihood-ratio test of no change in hazard with sites, sites added at a steady rate (g = 1)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e26_footprint_hazard.py
+- defined in: `data/results/e26_footprint_hazard.json`
+
+<a id="e26-events"></a>
+### e26-events
+
+**14 discoveries**: of those, discovered from outside (the rest censored at self-disclosure)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e26_footprint_hazard.py
+- defined in: `data/results/e26_footprint_hazard.json`
+
+<a id="e26-hr-decade-max"></a>
+### e26-hr-decade-max
+
+**15**: highest end of any 90% interval of the hazard ratio per tenfold sites, over the growth assumptions
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e26_footprint_hazard.py
+- defined in: `data/results/e26_footprint_hazard.json`
+
+<a id="e26-hr-decade-min"></a>
+### e26-hr-decade-min
+
+**0.061**: lowest end of any 90% interval of the hazard ratio per tenfold sites, over the growth assumptions
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e26_footprint_hazard.py
+- defined in: `data/results/e26_footprint_hazard.json`
+
+<a id="e26-loo-hr-max"></a>
+### e26-loo-hr-max
+
+**7.5**: highest Cox ratio per tenfold sites leaving out one case at a time, over the growth assumptions
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e26_footprint_hazard.py
+- defined in: `data/results/e26_footprint_hazard.json`
+
+<a id="e26-loo-hr-min"></a>
+### e26-loo-hr-min
+
+**0.17**: lowest Cox ratio per tenfold sites leaving out one case at a time, over the growth assumptions
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e26_footprint_hazard.py
+- defined in: `data/results/e26_footprint_hazard.json`
+
+<a id="e26-power-ratio"></a>
+### e26-power-ratio
+
+**5.3**: facility power of a 1e26 FLOP run over today's longest sensible run over a pause's (E8 medians)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e26_footprint_hazard.py
+- defined in: `data/results/e26_footprint_hazard.json`
+
+<a id="e26-sens-hr-max"></a>
+### e26-sens-hr-max
+
+**7.5**: highest Cox ratio per tenfold sites across codings, subsets and growth assumptions
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e26_footprint_hazard.py
+- defined in: `data/results/e26_footprint_hazard.json`
+
+<a id="e26-sens-hr-min"></a>
+### e26-sens-hr-min
+
+**0.089**: lowest Cox ratio per tenfold sites across codings, subsets and growth assumptions
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e26_footprint_hazard.py
+- defined in: `data/results/e26_footprint_hazard.json`
+
+<a id="e26-sites-decades"></a>
+### e26-sites-decades
+
+**1.4**: orders of magnitude the site counts span
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e26_footprint_hazard.py
+- defined in: `data/results/e26_footprint_hazard.json`
+
+<a id="e26-sites-max"></a>
+### e26-sites-max
+
+**24 sites**: most sites of any programme in the table (main coding)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e26_footprint_hazard.py
+- defined in: `data/results/e26_footprint_hazard.json`
+
+<a id="e26-sites-min"></a>
+### e26-sites-min
+
+**1 sites**: fewest sites of any programme in the table
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e26_footprint_hazard.py
+- defined in: `data/results/e26_footprint_hazard.json`
+
+<a id="e26-slope-identified"></a>
+### e26-slope-identified
+
+**0**: 1 if every growth assumption's 90% interval excludes no change on the same side, 0 if the slope is not identified
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e26_footprint_hazard.py
+- defined in: `data/results/e26_footprint_hazard.json`
+
+<a id="e26-staff-cases"></a>
+### e26-staff-cases
+
+**3 cases**: programmes whose sources state a staff count: too few to fit staff as a footprint
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e26_footprint_hazard.py
+- defined in: `data/results/e26_footprint_hazard.json`
+
+<a id="e26-td-fast-over-slow-max"></a>
+### e26-td-fast-over-slow-max
+
+**7.7**: the same, highest over the 90% intervals and growth assumptions
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e26_footprint_hazard.py
+- defined in: `data/results/e26_footprint_hazard.json`
+
+<a id="e26-td-fast-over-slow-min"></a>
+### e26-td-fast-over-slow-min
+
+**0.14**: a fast run's detection time over a slow run's, lowest over the 90% intervals and growth assumptions, if the ratio per tenfold sites held per tenfold power (an assumption)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e26_footprint_hazard.py
+- defined in: `data/results/e26_footprint_hazard.json`
+
+<a id="e27-cases"></a>
+### e27-cases
+
+**32 cases**: cases in the pool-closure table, every class
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-cfc-decline-years"></a>
+### e27-cfc-decline-years
+
+**1.1 years**: years from that publication to global CFC-11 emissions back near their earlier level (the 2019 annual value)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-cfc-detect-years"></a>
+### e27-cfc-detect-years
+
+**5.9 years**: years from the start of undeclared CFC-11 production to its publication from atmospheric measurement
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-cfc-undeclared-share"></a>
+### e27-cfc-undeclared-share
+
+**25%**: the unexpected rise as a share of global CFC-11 emissions (one standard deviation about 13 points)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-fleet-after-median-over-floor-bound"></a>
+### e27-fleet-after-median-over-floor-bound
+
+**299**: the same at the median records residual
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-fleet-after-over-floor-bound"></a>
+### e27-fleet-after-over-floor-bound
+
+**87**: chips sold in 2024 and 2025 left unaccounted for at the best records residual in the table, over the bound floor
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-fleet-need-residual"></a>
+### e27-fleet-need-residual
+
+**0.0043%**: share of the chips sold in 2024 and 2025 that registration at birth may leave unaccounted for, for chip accounting to resolve the bound floor of a 1e26 FLOP run at a pause's run length
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-need-residual-1e24-bound"></a>
+### e27-need-residual-1e24-bound
+
+**0.0008%**: the same share against the bound floor of a 1e24 FLOP run at a pause's run length
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-need-residual-bound"></a>
+### e27-need-residual-bound
+
+**0.08%**: share of the untraced pool a window may leave out for chip accounting to resolve the bound floor of a 1e26 FLOP run at a pause's run length (the floor over the pool)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-need-residual-p50"></a>
+### e27-need-residual-p50
+
+**0.29%**: the same share against the floor's median estimate (BF16, utilisation drawn) instead of the bound
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-norecords-residual-min"></a>
+### e27-norecords-residual-min
+
+**36%**: smallest share unaccounted for among items issued without full item records (af-gao-2009)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-pool-after-below-floor-p50"></a>
+### e27-pool-after-below-floor-p50
+
+**0%**: share of draws in which the chips left after a window at the pooled share fall below the floor's median estimate
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-pool-after-best-over-floor-bound"></a>
+### e27-pool-after-best-over-floor-bound
+
+**1.4**: untraced chips left at the most favourable reading of the best resolved case (ca-1995 at its lowest stock estimate), over the bound floor
+
+- basis: experiment
+- note: ca-1995's lowest stock estimate is below the count of distinct firearms its registry held by the end of 2003 (cfc2003report), a count that includes guns acquired in 2003 (rerun: python3 tools/exp/e27_pool_closure.py)
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-pool-after-best-over-floor-p50"></a>
+### e27-pool-after-best-over-floor-p50
+
+**0.39**: the same, over the floor's median estimate: below 1, so this one reading would resolve the median floor
+
+- basis: experiment
+- note: ca-1995's lowest stock estimate is below the count of distinct firearms its registry held by the end of 2003 (cfc2003report), a count that includes guns acquired in 2003 (rerun: python3 tools/exp/e27_pool_closure.py)
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-pool-after-hi"></a>
+### e27-pool-after-hi
+
+**914,202 chips**: the same, 95th percentile
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-pool-after-lo"></a>
+### e27-pool-after-lo
+
+**486,133 chips**: the same, 5th percentile
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-pool-after-median"></a>
+### e27-pool-after-median
+
+**767,499 chips**: untraced chips left after a window at the pooled recovery share; the pool is an assumed order of magnitude
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-pool-after-over-floor-1e24-bound"></a>
+### e27-pool-after-over-floor-1e24-bound
+
+**95,864**: the same chips left over the bound floor of a 1e24 FLOP run at a pause's run length
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-pool-after-over-floor-bound"></a>
+### e27-pool-after-over-floor-bound
+
+**959**: untraced chips left after a window at the pooled share, over the bound floor of a 1e26 FLOP run at a pause's run length (below 1 would mean chip accounting resolves it)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-pool-after-over-floor-bound-hi"></a>
+### e27-pool-after-over-floor-bound-hi
+
+**1,142**: the same ratio, 95th percentile of the pooled share
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-pool-after-over-floor-bound-lo"></a>
+### e27-pool-after-over-floor-bound-lo
+
+**607**: the same ratio, 5th percentile of the pooled share
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-pool-after-over-floor-p50"></a>
+### e27-pool-after-over-floor-p50
+
+**269**: the same chips left over the floor's median estimate instead of the bound
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-reach-bound-cases"></a>
+### e27-reach-bound-cases
+
+**1 cases**: recovery cases whose sourced range reaches the share the bound floor needs (only where the stock estimate is at or below the count)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-reach-p50-cases"></a>
+### e27-reach-p50-cases
+
+**2 cases**: recovery cases whose sourced range reaches the share the floor's median estimate needs
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-records-best-over-need"></a>
+### e27-records-best-over-need
+
+**87**: best records residual in the table over the share registration at birth may leave out (chips sold in 2024 and 2025, bound floor)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-records-bulk-min"></a>
+### e27-records-bulk-min
+
+**0.37%**: smallest share unaccounted for in a national fissile-material balance (us-heu-1996)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-records-cases"></a>
+### e27-records-cases
+
+**10 cases**: records cases: a stock recorded from the start, and what its records leave unaccounted for
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-records-discrete-min"></a>
+### e27-records-discrete-min
+
+**0.41%**: smallest share unaccounted for among discrete items recorded from issue (af-nvd-2008, night vision devices)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-records-discrete-min-hi"></a>
+### e27-records-discrete-min-hi
+
+**0.70%**: the same share, Clopper-Pearson 90% interval, high end
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-records-discrete-min-lo"></a>
+### e27-records-discrete-min-lo
+
+**0.23%**: the same share, Clopper-Pearson 90% interval, low end
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-records-residual-median"></a>
+### e27-records-residual-median
+
+**1.3%**: median share left unaccounted for, stocks recorded from the start (discrete items and bulk material)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-records-residual-min"></a>
+### e27-records-residual-min
+
+**0.37%**: smallest share left unaccounted for by records kept from the start (us-heu-1996)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-recovery-best-hi"></a>
+### e27-recovery-best-hi
+
+**99.89%**: the highest share any reading allows in a recovery case whose stock is resolved: ca-1995 at its lowest stock estimate
+
+- basis: experiment
+- note: ca-1995's lowest stock estimate is below the count of distinct firearms its registry held by the end of 2003 (cfc2003report), a count that includes guns acquired in 2003 (rerun: python3 tools/exp/e27_pool_closure.py)
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-recovery-case-max"></a>
+### e27-recovery-case-max
+
+**86%**: highest recovery case's share (geometric middle of its sourced range)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-recovery-case-min"></a>
+### e27-recovery-case-min
+
+**3%**: lowest recovery case's share (geometric middle of its sourced range)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-recovery-cases"></a>
+### e27-recovery-cases
+
+**13 cases**: recovery cases: a stock held by many, largely off any register, brought under accounting by surrender or registration
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-recovery-closest-hi"></a>
+### e27-recovery-closest-hi
+
+**62%**: the highest share any reading allows in the recovery cases flagged closest to chips (small, valuable, dual-use)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-recovery-median"></a>
+### e27-recovery-median
+
+**23%**: median share of the stock brought under accounting across the recovery cases, each case drawn across its sourced stock estimates, cases resampled
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-recovery-median-hi"></a>
+### e27-recovery-median-hi
+
+**51%**: the same pooled share, 95th percentile
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-recovery-median-lo"></a>
+### e27-recovery-median-lo
+
+**9%**: the same pooled share, 5th percentile
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-recovery-strong-median"></a>
+### e27-recovery-strong-median
+
+**46%**: the same pooled share, the cases flagged weak left out
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-recovery-strong-median-hi"></a>
+### e27-recovery-strong-median-hi
+
+**81%**: the same, 95th percentile
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-recovery-strong-median-lo"></a>
+### e27-recovery-strong-median-lo
+
+**4%**: the same, 5th percentile
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-recovery-unresolved"></a>
+### e27-recovery-unresolved
+
+**1 cases**: recovery cases whose lowest stock estimate is at or below the count, so the sources cannot tell a closed stock from an open one
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-recovery-untraced-median"></a>
+### e27-recovery-untraced-median
+
+**19%**: the same pooled share over the recovery cases whose stock was off any register, or only partly on one, beforehand: the untraced pool's analogue
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-recovery-untraced-median-hi"></a>
+### e27-recovery-untraced-median-hi
+
+**41%**: the same, 95th percentile
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-recovery-untraced-median-lo"></a>
+### e27-recovery-untraced-median-lo
+
+**8%**: the same, 5th percentile
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-residual-af-gao-2009"></a>
+### e27-residual-af-gao-2009
+
+**35.95%**: af-gao-2009: share left unaccounted for by its records
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-residual-af-nvd-2008"></a>
+### e27-residual-af-nvd-2008
+
+**0.41%**: af-nvd-2008: share left unaccounted for by its records
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-residual-au-act-1997"></a>
+### e27-residual-au-act-1997
+
+**3.79%**: au-act-1997: share left unaccounted for by its records
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-residual-iq-gao-2007"></a>
+### e27-residual-iq-gao-2007
+
+**53.52%**: iq-gao-2007: share left unaccounted for by its records
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-residual-jp-tokai-2003"></a>
+### e27-residual-jp-tokai-2003
+
+**0.83%**: jp-tokai-2003: share left unaccounted for by its records
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-residual-nz-e-2019"></a>
+### e27-residual-nz-e-2019
+
+**5.43%**: nz-e-2019: share left unaccounted for by its records
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-residual-uk-heu-2002"></a>
+### e27-residual-uk-heu-2002
+
+**0.83%**: uk-heu-2002: share left unaccounted for by its records
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-residual-uk-pu-1999"></a>
+### e27-residual-uk-pu-1999
+
+**1.72%**: uk-pu-1999: share left unaccounted for by its records
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-residual-us-heu-1996"></a>
+### e27-residual-us-heu-1996
+
+**0.37%**: us-heu-1996: share left unaccounted for by its records
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-residual-us-pu-2009"></a>
+### e27-residual-us-pu-2009
+
+**2.15%**: us-pu-2009: share left unaccounted for by its records
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-share-af-stinger-1990-hi"></a>
+### e27-share-af-stinger-1990-hi
+
+**16.7%**: af-stinger-1990: share brought under accounting, highest the sourced readings allow
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-share-af-stinger-1990-lo"></a>
+### e27-share-af-stinger-1990-lo
+
+**9.1%**: af-stinger-1990: share brought under accounting, lowest the sourced readings allow
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-share-ar-2007-hi"></a>
+### e27-share-ar-2007-hi
+
+**7.0%**: ar-2007: share brought under accounting, highest the sourced readings allow
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-share-ar-2007-lo"></a>
+### e27-share-ar-2007-lo
+
+**2.7%**: ar-2007: share brought under accounting, lowest the sourced readings allow
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-share-au-1996-hi"></a>
+### e27-share-au-1996-hi
+
+**90.0%**: au-1996: share brought under accounting, highest the sourced readings allow
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-share-au-1996-lo"></a>
+### e27-share-au-1996-lo
+
+**42.7%**: au-1996: share brought under accounting, lowest the sourced readings allow
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-share-br-2004-hi"></a>
+### e27-share-br-2004-hi
+
+**3.2%**: br-2004: share brought under accounting, highest the sourced readings allow
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-share-br-2004-lo"></a>
+### e27-share-br-2004-lo
+
+**3.2%**: br-2004: share brought under accounting, lowest the sourced readings allow
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-share-ca-1995-hi"></a>
+### e27-share-ca-1995-hi
+
+**99.9%**: ca-1995: share brought under accounting, highest the sourced readings allow
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-share-ca-1995-lo"></a>
+### e27-share-ca-1995-lo
+
+**74.6%**: ca-1995: share brought under accounting, lowest the sourced readings allow
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-share-ca-2020-hi"></a>
+### e27-share-ca-2020-hi
+
+**45.3%**: ca-2020: share brought under accounting, highest the sourced readings allow
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-share-ca-2020-lo"></a>
+### e27-share-ca-2020-lo
+
+**13.1%**: ca-2020: share brought under accounting, lowest the sourced readings allow
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-share-id-tax-2016-hi"></a>
+### e27-share-id-tax-2016-hi
+
+**31.0%**: id-tax-2016: share brought under accounting, highest the sourced readings allow
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-share-id-tax-2016-lo"></a>
+### e27-share-id-tax-2016-lo
+
+**31.0%**: id-tax-2016: share brought under accounting, lowest the sourced readings allow
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-share-iq-1991-biological-hi"></a>
+### e27-share-iq-1991-biological-hi
+
+**50.0%**: iq-1991-biological: share declared, highest the sourced readings allow
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-share-iq-1991-biological-lo"></a>
+### e27-share-iq-1991-biological-lo
+
+**6.7%**: iq-1991-biological: share declared, lowest the sourced readings allow
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-share-iq-1991-chemical-hi"></a>
+### e27-share-iq-1991-chemical-hi
+
+**69.3%**: iq-1991-chemical: share declared, highest the sourced readings allow
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-share-iq-1991-chemical-lo"></a>
+### e27-share-iq-1991-chemical-lo
+
+**69.3%**: iq-1991-chemical: share declared, lowest the sourced readings allow
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-share-kp-2008-hi"></a>
+### e27-share-kp-2008-hi
+
+**100.0%**: kp-2008: share declared, highest the sourced readings allow (a stock estimate at or below the count)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-share-kp-2008-lo"></a>
+### e27-share-kp-2008-lo
+
+**51.3%**: kp-2008: share declared, lowest the sourced readings allow
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-share-ly-2004-hi"></a>
+### e27-share-ly-2004-hi
+
+**93.5%**: ly-2004: share declared, highest the sourced readings allow
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-share-ly-2004-lo"></a>
+### e27-share-ly-2004-lo
+
+**93.5%**: ly-2004: share declared, lowest the sourced readings allow
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-share-ly-manpads-2011-hi"></a>
+### e27-share-ly-manpads-2011-hi
+
+**62.5%**: ly-manpads-2011: share brought under accounting, highest the sourced readings allow
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-share-ly-manpads-2011-lo"></a>
+### e27-share-ly-manpads-2011-lo
+
+**25.0%**: ly-manpads-2011: share brought under accounting, lowest the sourced readings allow
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-share-nz-2019-hi"></a>
+### e27-share-nz-2019-hi
+
+**100.0%**: nz-2019: share brought under accounting, highest the sourced readings allow (a stock estimate at or below the count)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-share-nz-2019-lo"></a>
+### e27-share-nz-2019-lo
+
+**25.6%**: nz-2019: share brought under accounting, lowest the sourced readings allow
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-share-sy-2013-hi"></a>
+### e27-share-sy-2013-hi
+
+**86.7%**: sy-2013: share declared, highest the sourced readings allow
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-share-sy-2013-lo"></a>
+### e27-share-sy-2013-lo
+
+**20.6%**: sy-2013: share declared, lowest the sourced readings allow
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-share-uk-1997-hi"></a>
+### e27-share-uk-1997-hi
+
+**81.1%**: uk-1997: share brought under accounting, highest the sourced readings allow
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-share-uk-1997-lo"></a>
+### e27-share-uk-1997-lo
+
+**81.1%**: uk-1997: share brought under accounting, lowest the sourced readings allow
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-share-us-ca-1989-hi"></a>
+### e27-share-us-ca-1989-hi
+
+**10.0%**: us-ca-1989: share brought under accounting, highest the sourced readings allow
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-share-us-ca-1989-lo"></a>
+### e27-share-us-ca-1989-lo
+
+**6.7%**: us-ca-1989: share brought under accounting, lowest the sourced readings allow
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-share-us-ct-2013-hi"></a>
+### e27-share-us-ct-2013-hi
+
+**15.0%**: us-ct-2013: share brought under accounting, highest the sourced readings allow
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-share-us-ct-2013-lo"></a>
+### e27-share-us-ct-2013-lo
+
+**15.0%**: us-ct-2013: share brought under accounting, lowest the sourced readings allow
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-share-us-ny-2013-hi"></a>
+### e27-share-us-ny-2013-hi
+
+**5.6%**: us-ny-2013: share brought under accounting, highest the sourced readings allow
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-share-us-ny-2013-lo"></a>
+### e27-share-us-ny-2013-lo
+
+**4.4%**: us-ny-2013: share brought under accounting, lowest the sourced readings allow
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-share-za-1991-hi"></a>
+### e27-share-za-1991-hi
+
+**89.1%**: za-1991: share declared, highest the sourced readings allow
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-share-za-1991-lo"></a>
+### e27-share-za-1991-lo
+
+**85.2%**: za-1991: share declared, lowest the sourced readings allow
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-state-cases"></a>
+### e27-state-cases
+
+**8 cases**: state cases: one party declaring its own stock
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-state-gap-after-regime-change"></a>
+### e27-state-gap-after-regime-change
+
+**2 cases**: of those, found only after the government that made the declaration had fallen
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-state-gap-found"></a>
+### e27-state-gap-found
+
+**6 cases**: state declarations later found incomplete
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-state-gap-years-median"></a>
+### e27-state-gap-years-median
+
+**7.2 years**: median years from a state's declaration to the finding that it was incomplete, among those found
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-state-share-max"></a>
+### e27-state-share-max
+
+**93.5%**: highest share declared in a state case whose stock is resolved (ly-2004)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-state-share-median"></a>
+### e27-state-share-median
+
+**70%**: median share declared across the state cases with a share (geometric middle of each range)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-state-smuggled-after-over-floor-bound"></a>
+### e27-state-smuggled-after-over-floor-bound
+
+**54**: compute smuggled into one country, declared at the best state share in the table, the undeclared part over the bound floor
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-stock-spread-max"></a>
+### e27-stock-spread-max
+
+**3.9**: the largest such ratio
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-stock-spread-median"></a>
+### e27-stock-spread-median
+
+**2.1**: median, over the recovery cases with a range, of the highest share the sources allow over the lowest: how roughly the stock was known
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-weak-cases"></a>
+### e27-weak-cases
+
+**6 cases**: recovery cases flagged weak (the stock only from industry, advocacy or press, or the count and the stock in different units)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-window-months-max"></a>
+### e27-window-months-max
+
+**49 months**: longest such window
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-window-months-median"></a>
+### e27-window-months-median
+
+**10 months**: median length of the declaration or surrender window, recovery cases with both dates
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
+
+<a id="e27-window-months-min"></a>
+### e27-window-months-min
+
+**2.3 months**: shortest such window
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e27_pool_closure.py
+- defined in: `data/results/e27_pool_closure.json`
 
 <a id="miss-prob-one-channel"></a>
 ### miss-prob-one-channel
@@ -18602,7 +20904,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: derived
 - formula: `1 / (1 - dyn-r-lm-corrected)`
 - inputs: [dyn-r-lm-corrected](#dyn-r-lm-corrected)
-- defined in: `model/parts/020_pathways.py#L27`
+- defined in: `model/parts/020_pathways.py#L92`
 
 <a id="path-rsi-multiplier-illustration"></a>
 ### path-rsi-multiplier-illustration
@@ -18612,7 +20914,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: derived
 - formula: `1 / (1 - dyn-loop-gain-illustration)`
 - inputs: [dyn-loop-gain-illustration](#dyn-loop-gain-illustration)
-- defined in: `model/parts/020_pathways.py#L35`
+- defined in: `model/parts/020_pathways.py#L100`
 
 <a id="path-covert-days-1e26"></a>
 ### path-covert-days-1e26
@@ -18622,7 +20924,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: derived
 - formula: `phys-rahman-1e26-local / (phys-chips-unaccounted * phys-miri-h100e * phys-util-ref) / 86,400 s`
 - inputs: [phys-rahman-1e26-local](#phys-rahman-1e26-local), [phys-chips-unaccounted](#phys-chips-unaccounted), [phys-miri-h100e](#phys-miri-h100e), [phys-util-ref](#phys-util-ref)
-- defined in: `model/parts/020_pathways.py#L52`
+- defined in: `model/parts/020_pathways.py#L117`
 
 <a id="path-covert-mean-years"></a>
 ### path-covert-mean-years
@@ -18632,7 +20934,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: derived
 - formula: `1 / org-covert-hazard`
 - inputs: [org-covert-hazard](#org-covert-hazard)
-- defined in: `model/parts/020_pathways.py#L66`
+- defined in: `model/parts/020_pathways.py#L131`
 
 <a id="path-covert-td-prevent"></a>
 ### path-covert-td-prevent
@@ -18642,7 +20944,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: derived
 - formula: `ln(1 / def-prevent-beta) / org-covert-hazard`
 - inputs: [def-prevent-beta](#def-prevent-beta), [org-covert-hazard](#org-covert-hazard)
-- defined in: `model/parts/020_pathways.py#L75`
+- defined in: `model/parts/020_pathways.py#L140`
 
 <a id="path-horizon-p80-next-year"></a>
 ### path-horizon-p80-next-year
@@ -18652,7 +20954,198 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: derived
 - formula: `dyn-horizon-p80 * dyn-horizon-annual / 60`
 - inputs: [dyn-horizon-p80](#dyn-horizon-p80), [dyn-horizon-annual](#dyn-horizon-annual)
-- defined in: `model/parts/020_pathways.py#L90`
+- defined in: `model/parts/020_pathways.py#L155`
+
+<a id="path-pairs"></a>
+### path-pairs
+
+**28**: pairs of pathways in the ranking, theft of weights included
+
+- basis: derived
+- formula: `n * (n - 1) / 2 for the ranking's n = 8 pathways`
+- inputs: 
+- defined in: `model/parts/020_pathways.py#L172`
+
+<a id="path-pareto-ours"></a>
+### path-pareto-ours
+
+**9**: pairs of the eight pathways Pareto-ordered under our grades after the fold: one pathway graded higher on both criteria
+
+- basis: derived
+- formula: `pairs (a, b) with path-grade-effect-a > path-grade-effect-b and path-grade-hidden-a > path-grade-hidden-b`
+- inputs: [path-grade-effect-rsi](#path-grade-effect-rsi), [path-grade-effect-uc](#path-grade-effect-uc), [path-grade-effect-ds](#path-grade-effect-ds), [path-grade-effect-theft](#path-grade-effect-theft), [path-grade-effect-dist](#path-grade-effect-dist), [path-grade-effect-repl](#path-grade-effect-repl), [path-grade-effect-cl](#path-grade-effect-cl), [path-grade-effect-lha](#path-grade-effect-lha), [path-grade-hidden-rsi](#path-grade-hidden-rsi), [path-grade-hidden-uc](#path-grade-hidden-uc), [path-grade-hidden-ds](#path-grade-hidden-ds), [path-grade-hidden-theft](#path-grade-hidden-theft), [path-grade-hidden-dist](#path-grade-hidden-dist), [path-grade-hidden-repl](#path-grade-hidden-repl), [path-grade-hidden-cl](#path-grade-hidden-cl), [path-grade-hidden-lha](#path-grade-hidden-lha)
+- note: our grades are judgements, so the count is one too
+- defined in: `model/parts/020_pathways.py#L181`
+
+<a id="path-pareto-ours-seven"></a>
+### path-pareto-ours-seven
+
+**6**: pairs of the seven earlier routes Pareto-ordered under our grades after the fold, against claim-c12-pareto-two before it
+
+- basis: derived
+- formula: `the same count over the seven routes graded before the blind grades`
+- inputs: [path-grade-effect-rsi](#path-grade-effect-rsi), [path-grade-effect-uc](#path-grade-effect-uc), [path-grade-effect-ds](#path-grade-effect-ds), [path-grade-effect-dist](#path-grade-effect-dist), [path-grade-effect-repl](#path-grade-effect-repl), [path-grade-effect-cl](#path-grade-effect-cl), [path-grade-effect-lha](#path-grade-effect-lha), [path-grade-hidden-rsi](#path-grade-hidden-rsi), [path-grade-hidden-uc](#path-grade-hidden-uc), [path-grade-hidden-ds](#path-grade-hidden-ds), [path-grade-hidden-dist](#path-grade-hidden-dist), [path-grade-hidden-repl](#path-grade-hidden-repl), [path-grade-hidden-cl](#path-grade-hidden-cl), [path-grade-hidden-lha](#path-grade-hidden-lha)
+- defined in: `model/parts/020_pathways.py#L189`
+
+<a id="path-pareto-over-lha"></a>
+### path-pareto-over-lha
+
+**4**: of our Pareto-ordered pairs after the fold, those over long-horizon autonomy
+
+- basis: derived
+- formula: `pairs (a, lha) among path-pareto-ours`
+- inputs: [path-grade-effect-rsi](#path-grade-effect-rsi), [path-grade-effect-uc](#path-grade-effect-uc), [path-grade-effect-ds](#path-grade-effect-ds), [path-grade-effect-theft](#path-grade-effect-theft), [path-grade-effect-dist](#path-grade-effect-dist), [path-grade-effect-repl](#path-grade-effect-repl), [path-grade-effect-cl](#path-grade-effect-cl), [path-grade-effect-lha](#path-grade-effect-lha), [path-grade-hidden-rsi](#path-grade-hidden-rsi), [path-grade-hidden-uc](#path-grade-hidden-uc), [path-grade-hidden-ds](#path-grade-hidden-ds), [path-grade-hidden-theft](#path-grade-hidden-theft), [path-grade-hidden-dist](#path-grade-hidden-dist), [path-grade-hidden-repl](#path-grade-hidden-repl), [path-grade-hidden-cl](#path-grade-hidden-cl), [path-grade-hidden-lha](#path-grade-hidden-lha)
+- defined in: `model/parts/020_pathways.py#L197`
+
+<a id="path-pareto-g1"></a>
+### path-pareto-g1
+
+**10**: pairs of the eight pathways Pareto-ordered under blind grader 1's grades
+
+- basis: derived
+- formula: `pairs (a, b) with path-g1-effect-a > path-g1-effect-b and path-g1-hidden-a > path-g1-hidden-b`
+- inputs: [path-g1-effect-rsi](#path-g1-effect-rsi), [path-g1-effect-uc](#path-g1-effect-uc), [path-g1-effect-ds](#path-g1-effect-ds), [path-g1-effect-theft](#path-g1-effect-theft), [path-g1-effect-dist](#path-g1-effect-dist), [path-g1-effect-repl](#path-g1-effect-repl), [path-g1-effect-cl](#path-g1-effect-cl), [path-g1-effect-lha](#path-g1-effect-lha), [path-g1-hidden-rsi](#path-g1-hidden-rsi), [path-g1-hidden-uc](#path-g1-hidden-uc), [path-g1-hidden-ds](#path-g1-hidden-ds), [path-g1-hidden-theft](#path-g1-hidden-theft), [path-g1-hidden-dist](#path-g1-hidden-dist), [path-g1-hidden-repl](#path-g1-hidden-repl), [path-g1-hidden-cl](#path-g1-hidden-cl), [path-g1-hidden-lha](#path-g1-hidden-lha)
+- defined in: `model/parts/020_pathways.py#L206`
+
+<a id="path-pareto-g2"></a>
+### path-pareto-g2
+
+**10**: pairs of the eight pathways Pareto-ordered under blind grader 2's grades
+
+- basis: derived
+- formula: `pairs (a, b) with path-g2-effect-a > path-g2-effect-b and path-g2-hidden-a > path-g2-hidden-b`
+- inputs: [path-g2-effect-rsi](#path-g2-effect-rsi), [path-g2-effect-uc](#path-g2-effect-uc), [path-g2-effect-ds](#path-g2-effect-ds), [path-g2-effect-theft](#path-g2-effect-theft), [path-g2-effect-dist](#path-g2-effect-dist), [path-g2-effect-repl](#path-g2-effect-repl), [path-g2-effect-cl](#path-g2-effect-cl), [path-g2-effect-lha](#path-g2-effect-lha), [path-g2-hidden-rsi](#path-g2-hidden-rsi), [path-g2-hidden-uc](#path-g2-hidden-uc), [path-g2-hidden-ds](#path-g2-hidden-ds), [path-g2-hidden-theft](#path-g2-hidden-theft), [path-g2-hidden-dist](#path-g2-hidden-dist), [path-g2-hidden-repl](#path-g2-hidden-repl), [path-g2-hidden-cl](#path-g2-hidden-cl), [path-g2-hidden-lha](#path-g2-hidden-lha)
+- defined in: `model/parts/020_pathways.py#L206`
+
+<a id="path-pareto-g3"></a>
+### path-pareto-g3
+
+**5**: pairs of the eight pathways Pareto-ordered under blind grader 3's grades
+
+- basis: derived
+- formula: `pairs (a, b) with path-g3-effect-a > path-g3-effect-b and path-g3-hidden-a > path-g3-hidden-b`
+- inputs: [path-g3-effect-rsi](#path-g3-effect-rsi), [path-g3-effect-uc](#path-g3-effect-uc), [path-g3-effect-ds](#path-g3-effect-ds), [path-g3-effect-theft](#path-g3-effect-theft), [path-g3-effect-dist](#path-g3-effect-dist), [path-g3-effect-repl](#path-g3-effect-repl), [path-g3-effect-cl](#path-g3-effect-cl), [path-g3-effect-lha](#path-g3-effect-lha), [path-g3-hidden-rsi](#path-g3-hidden-rsi), [path-g3-hidden-uc](#path-g3-hidden-uc), [path-g3-hidden-ds](#path-g3-hidden-ds), [path-g3-hidden-theft](#path-g3-hidden-theft), [path-g3-hidden-dist](#path-g3-hidden-dist), [path-g3-hidden-repl](#path-g3-hidden-repl), [path-g3-hidden-cl](#path-g3-hidden-cl), [path-g3-hidden-lha](#path-g3-hidden-lha)
+- defined in: `model/parts/020_pathways.py#L206`
+
+<a id="path-pareto-consensus"></a>
+### path-pareto-consensus
+
+**3**: pairs of the eight pathways that every blind grader's grades order, and order the same way
+
+- basis: derived
+- formula: `pairs ordered the same way under all three blind graders' grades`
+- inputs: [path-g1-effect-rsi](#path-g1-effect-rsi), [path-g1-effect-uc](#path-g1-effect-uc), [path-g1-effect-ds](#path-g1-effect-ds), [path-g1-effect-theft](#path-g1-effect-theft), [path-g1-effect-dist](#path-g1-effect-dist), [path-g1-effect-repl](#path-g1-effect-repl), [path-g1-effect-cl](#path-g1-effect-cl), [path-g1-effect-lha](#path-g1-effect-lha), [path-g1-hidden-rsi](#path-g1-hidden-rsi), [path-g1-hidden-uc](#path-g1-hidden-uc), [path-g1-hidden-ds](#path-g1-hidden-ds), [path-g1-hidden-theft](#path-g1-hidden-theft), [path-g1-hidden-dist](#path-g1-hidden-dist), [path-g1-hidden-repl](#path-g1-hidden-repl), [path-g1-hidden-cl](#path-g1-hidden-cl), [path-g1-hidden-lha](#path-g1-hidden-lha), [path-g2-effect-rsi](#path-g2-effect-rsi), [path-g2-effect-uc](#path-g2-effect-uc), [path-g2-effect-ds](#path-g2-effect-ds), [path-g2-effect-theft](#path-g2-effect-theft), [path-g2-effect-dist](#path-g2-effect-dist), [path-g2-effect-repl](#path-g2-effect-repl), [path-g2-effect-cl](#path-g2-effect-cl), [path-g2-effect-lha](#path-g2-effect-lha), [path-g2-hidden-rsi](#path-g2-hidden-rsi), [path-g2-hidden-uc](#path-g2-hidden-uc), [path-g2-hidden-ds](#path-g2-hidden-ds), [path-g2-hidden-theft](#path-g2-hidden-theft), [path-g2-hidden-dist](#path-g2-hidden-dist), [path-g2-hidden-repl](#path-g2-hidden-repl), [path-g2-hidden-cl](#path-g2-hidden-cl), [path-g2-hidden-lha](#path-g2-hidden-lha), [path-g3-effect-rsi](#path-g3-effect-rsi), [path-g3-effect-uc](#path-g3-effect-uc), [path-g3-effect-ds](#path-g3-effect-ds), [path-g3-effect-theft](#path-g3-effect-theft), [path-g3-effect-dist](#path-g3-effect-dist), [path-g3-effect-repl](#path-g3-effect-repl), [path-g3-effect-cl](#path-g3-effect-cl), [path-g3-effect-lha](#path-g3-effect-lha), [path-g3-hidden-rsi](#path-g3-hidden-rsi), [path-g3-hidden-uc](#path-g3-hidden-uc), [path-g3-hidden-ds](#path-g3-hidden-ds), [path-g3-hidden-theft](#path-g3-hidden-theft), [path-g3-hidden-dist](#path-g3-hidden-dist), [path-g3-hidden-repl](#path-g3-hidden-repl), [path-g3-hidden-cl](#path-g3-hidden-cl), [path-g3-hidden-lha](#path-g3-hidden-lha)
+- defined in: `model/parts/020_pathways.py#L218`
+
+<a id="path-pareto-consensus-ours"></a>
+### path-pareto-consensus-ours
+
+**3**: of the pairs every blind grader orders, those our grades after the fold order the same way
+
+- basis: derived
+- formula: `path-pareto-consensus pairs that path-pareto-ours orders the same way`
+- inputs: [path-g1-effect-rsi](#path-g1-effect-rsi), [path-g1-effect-uc](#path-g1-effect-uc), [path-g1-effect-ds](#path-g1-effect-ds), [path-g1-effect-theft](#path-g1-effect-theft), [path-g1-effect-dist](#path-g1-effect-dist), [path-g1-effect-repl](#path-g1-effect-repl), [path-g1-effect-cl](#path-g1-effect-cl), [path-g1-effect-lha](#path-g1-effect-lha), [path-g1-hidden-rsi](#path-g1-hidden-rsi), [path-g1-hidden-uc](#path-g1-hidden-uc), [path-g1-hidden-ds](#path-g1-hidden-ds), [path-g1-hidden-theft](#path-g1-hidden-theft), [path-g1-hidden-dist](#path-g1-hidden-dist), [path-g1-hidden-repl](#path-g1-hidden-repl), [path-g1-hidden-cl](#path-g1-hidden-cl), [path-g1-hidden-lha](#path-g1-hidden-lha), [path-g2-effect-rsi](#path-g2-effect-rsi), [path-g2-effect-uc](#path-g2-effect-uc), [path-g2-effect-ds](#path-g2-effect-ds), [path-g2-effect-theft](#path-g2-effect-theft), [path-g2-effect-dist](#path-g2-effect-dist), [path-g2-effect-repl](#path-g2-effect-repl), [path-g2-effect-cl](#path-g2-effect-cl), [path-g2-effect-lha](#path-g2-effect-lha), [path-g2-hidden-rsi](#path-g2-hidden-rsi), [path-g2-hidden-uc](#path-g2-hidden-uc), [path-g2-hidden-ds](#path-g2-hidden-ds), [path-g2-hidden-theft](#path-g2-hidden-theft), [path-g2-hidden-dist](#path-g2-hidden-dist), [path-g2-hidden-repl](#path-g2-hidden-repl), [path-g2-hidden-cl](#path-g2-hidden-cl), [path-g2-hidden-lha](#path-g2-hidden-lha), [path-g3-effect-rsi](#path-g3-effect-rsi), [path-g3-effect-uc](#path-g3-effect-uc), [path-g3-effect-ds](#path-g3-effect-ds), [path-g3-effect-theft](#path-g3-effect-theft), [path-g3-effect-dist](#path-g3-effect-dist), [path-g3-effect-repl](#path-g3-effect-repl), [path-g3-effect-cl](#path-g3-effect-cl), [path-g3-effect-lha](#path-g3-effect-lha), [path-g3-hidden-rsi](#path-g3-hidden-rsi), [path-g3-hidden-uc](#path-g3-hidden-uc), [path-g3-hidden-ds](#path-g3-hidden-ds), [path-g3-hidden-theft](#path-g3-hidden-theft), [path-g3-hidden-dist](#path-g3-hidden-dist), [path-g3-hidden-repl](#path-g3-hidden-repl), [path-g3-hidden-cl](#path-g3-hidden-cl), [path-g3-hidden-lha](#path-g3-hidden-lha), [path-grade-effect-rsi](#path-grade-effect-rsi), [path-grade-effect-uc](#path-grade-effect-uc), [path-grade-effect-ds](#path-grade-effect-ds), [path-grade-effect-theft](#path-grade-effect-theft), [path-grade-effect-dist](#path-grade-effect-dist), [path-grade-effect-repl](#path-grade-effect-repl), [path-grade-effect-cl](#path-grade-effect-cl), [path-grade-effect-lha](#path-grade-effect-lha), [path-grade-hidden-rsi](#path-grade-hidden-rsi), [path-grade-hidden-uc](#path-grade-hidden-uc), [path-grade-hidden-ds](#path-grade-hidden-ds), [path-grade-hidden-theft](#path-grade-hidden-theft), [path-grade-hidden-dist](#path-grade-hidden-dist), [path-grade-hidden-repl](#path-grade-hidden-repl), [path-grade-hidden-cl](#path-grade-hidden-cl), [path-grade-hidden-lha](#path-grade-hidden-lha)
+- defined in: `model/parts/020_pathways.py#L226`
+
+<a id="path-pareto-reversed"></a>
+### path-pareto-reversed
+
+**0**: pairs of pathways that one reader orders and another reverses
+
+- basis: derived
+- formula: `pairs one reader's grades order one way and another reader's the other, over our grades before and after the fold and the three graders'`
+- inputs: [claim-c12-effect-rsi](#claim-c12-effect-rsi), [claim-c12-effect-uc](#claim-c12-effect-uc), [claim-c12-effect-ds](#claim-c12-effect-ds), [claim-c12-effect-dist](#claim-c12-effect-dist), [claim-c12-effect-repl](#claim-c12-effect-repl), [claim-c12-effect-cl](#claim-c12-effect-cl), [claim-c12-effect-lha](#claim-c12-effect-lha), [claim-c12-hidden-rsi](#claim-c12-hidden-rsi), [claim-c12-hidden-uc](#claim-c12-hidden-uc), [claim-c12-hidden-ds](#claim-c12-hidden-ds), [claim-c12-hidden-dist](#claim-c12-hidden-dist), [claim-c12-hidden-repl](#claim-c12-hidden-repl), [claim-c12-hidden-cl](#claim-c12-hidden-cl), [claim-c12-hidden-lha](#claim-c12-hidden-lha), [path-grade-effect-rsi](#path-grade-effect-rsi), [path-grade-effect-uc](#path-grade-effect-uc), [path-grade-effect-ds](#path-grade-effect-ds), [path-grade-effect-theft](#path-grade-effect-theft), [path-grade-effect-dist](#path-grade-effect-dist), [path-grade-effect-repl](#path-grade-effect-repl), [path-grade-effect-cl](#path-grade-effect-cl), [path-grade-effect-lha](#path-grade-effect-lha), [path-grade-hidden-rsi](#path-grade-hidden-rsi), [path-grade-hidden-uc](#path-grade-hidden-uc), [path-grade-hidden-ds](#path-grade-hidden-ds), [path-grade-hidden-theft](#path-grade-hidden-theft), [path-grade-hidden-dist](#path-grade-hidden-dist), [path-grade-hidden-repl](#path-grade-hidden-repl), [path-grade-hidden-cl](#path-grade-hidden-cl), [path-grade-hidden-lha](#path-grade-hidden-lha), [path-g1-effect-rsi](#path-g1-effect-rsi), [path-g1-effect-uc](#path-g1-effect-uc), [path-g1-effect-ds](#path-g1-effect-ds), [path-g1-effect-theft](#path-g1-effect-theft), [path-g1-effect-dist](#path-g1-effect-dist), [path-g1-effect-repl](#path-g1-effect-repl), [path-g1-effect-cl](#path-g1-effect-cl), [path-g1-effect-lha](#path-g1-effect-lha), [path-g1-hidden-rsi](#path-g1-hidden-rsi), [path-g1-hidden-uc](#path-g1-hidden-uc), [path-g1-hidden-ds](#path-g1-hidden-ds), [path-g1-hidden-theft](#path-g1-hidden-theft), [path-g1-hidden-dist](#path-g1-hidden-dist), [path-g1-hidden-repl](#path-g1-hidden-repl), [path-g1-hidden-cl](#path-g1-hidden-cl), [path-g1-hidden-lha](#path-g1-hidden-lha), [path-g2-effect-rsi](#path-g2-effect-rsi), [path-g2-effect-uc](#path-g2-effect-uc), [path-g2-effect-ds](#path-g2-effect-ds), [path-g2-effect-theft](#path-g2-effect-theft), [path-g2-effect-dist](#path-g2-effect-dist), [path-g2-effect-repl](#path-g2-effect-repl), [path-g2-effect-cl](#path-g2-effect-cl), [path-g2-effect-lha](#path-g2-effect-lha), [path-g2-hidden-rsi](#path-g2-hidden-rsi), [path-g2-hidden-uc](#path-g2-hidden-uc), [path-g2-hidden-ds](#path-g2-hidden-ds), [path-g2-hidden-theft](#path-g2-hidden-theft), [path-g2-hidden-dist](#path-g2-hidden-dist), [path-g2-hidden-repl](#path-g2-hidden-repl), [path-g2-hidden-cl](#path-g2-hidden-cl), [path-g2-hidden-lha](#path-g2-hidden-lha), [path-g3-effect-rsi](#path-g3-effect-rsi), [path-g3-effect-uc](#path-g3-effect-uc), [path-g3-effect-ds](#path-g3-effect-ds), [path-g3-effect-theft](#path-g3-effect-theft), [path-g3-effect-dist](#path-g3-effect-dist), [path-g3-effect-repl](#path-g3-effect-repl), [path-g3-effect-cl](#path-g3-effect-cl), [path-g3-effect-lha](#path-g3-effect-lha), [path-g3-hidden-rsi](#path-g3-hidden-rsi), [path-g3-hidden-uc](#path-g3-hidden-uc), [path-g3-hidden-ds](#path-g3-hidden-ds), [path-g3-hidden-theft](#path-g3-hidden-theft), [path-g3-hidden-dist](#path-g3-hidden-dist), [path-g3-hidden-repl](#path-g3-hidden-repl), [path-g3-hidden-cl](#path-g3-hidden-cl), [path-g3-hidden-lha](#path-g3-hidden-lha)
+- defined in: `model/parts/020_pathways.py#L241`
+
+<a id="path-blind-confirm-g1"></a>
+### path-blind-confirm-g1
+
+**4**: of our Pareto-ordered pairs before the fold, those blind grader 1 orders the same way
+
+- basis: derived
+- formula: `claim-c12-pareto-two pairs that blind grader 1's grades order the same way`
+- inputs: [claim-c12-effect-rsi](#claim-c12-effect-rsi), [claim-c12-effect-uc](#claim-c12-effect-uc), [claim-c12-effect-ds](#claim-c12-effect-ds), [claim-c12-effect-dist](#claim-c12-effect-dist), [claim-c12-effect-repl](#claim-c12-effect-repl), [claim-c12-effect-cl](#claim-c12-effect-cl), [claim-c12-effect-lha](#claim-c12-effect-lha), [claim-c12-hidden-rsi](#claim-c12-hidden-rsi), [claim-c12-hidden-uc](#claim-c12-hidden-uc), [claim-c12-hidden-ds](#claim-c12-hidden-ds), [claim-c12-hidden-dist](#claim-c12-hidden-dist), [claim-c12-hidden-repl](#claim-c12-hidden-repl), [claim-c12-hidden-cl](#claim-c12-hidden-cl), [claim-c12-hidden-lha](#claim-c12-hidden-lha), [path-g1-effect-rsi](#path-g1-effect-rsi), [path-g1-effect-uc](#path-g1-effect-uc), [path-g1-effect-ds](#path-g1-effect-ds), [path-g1-effect-dist](#path-g1-effect-dist), [path-g1-effect-repl](#path-g1-effect-repl), [path-g1-effect-cl](#path-g1-effect-cl), [path-g1-effect-lha](#path-g1-effect-lha), [path-g1-hidden-rsi](#path-g1-hidden-rsi), [path-g1-hidden-uc](#path-g1-hidden-uc), [path-g1-hidden-ds](#path-g1-hidden-ds), [path-g1-hidden-dist](#path-g1-hidden-dist), [path-g1-hidden-repl](#path-g1-hidden-repl), [path-g1-hidden-cl](#path-g1-hidden-cl), [path-g1-hidden-lha](#path-g1-hidden-lha)
+- defined in: `model/parts/020_pathways.py#L252`
+
+<a id="path-blind-confirm-g2"></a>
+### path-blind-confirm-g2
+
+**7**: of our Pareto-ordered pairs before the fold, those blind grader 2 orders the same way
+
+- basis: derived
+- formula: `claim-c12-pareto-two pairs that blind grader 2's grades order the same way`
+- inputs: [claim-c12-effect-rsi](#claim-c12-effect-rsi), [claim-c12-effect-uc](#claim-c12-effect-uc), [claim-c12-effect-ds](#claim-c12-effect-ds), [claim-c12-effect-dist](#claim-c12-effect-dist), [claim-c12-effect-repl](#claim-c12-effect-repl), [claim-c12-effect-cl](#claim-c12-effect-cl), [claim-c12-effect-lha](#claim-c12-effect-lha), [claim-c12-hidden-rsi](#claim-c12-hidden-rsi), [claim-c12-hidden-uc](#claim-c12-hidden-uc), [claim-c12-hidden-ds](#claim-c12-hidden-ds), [claim-c12-hidden-dist](#claim-c12-hidden-dist), [claim-c12-hidden-repl](#claim-c12-hidden-repl), [claim-c12-hidden-cl](#claim-c12-hidden-cl), [claim-c12-hidden-lha](#claim-c12-hidden-lha), [path-g2-effect-rsi](#path-g2-effect-rsi), [path-g2-effect-uc](#path-g2-effect-uc), [path-g2-effect-ds](#path-g2-effect-ds), [path-g2-effect-dist](#path-g2-effect-dist), [path-g2-effect-repl](#path-g2-effect-repl), [path-g2-effect-cl](#path-g2-effect-cl), [path-g2-effect-lha](#path-g2-effect-lha), [path-g2-hidden-rsi](#path-g2-hidden-rsi), [path-g2-hidden-uc](#path-g2-hidden-uc), [path-g2-hidden-ds](#path-g2-hidden-ds), [path-g2-hidden-dist](#path-g2-hidden-dist), [path-g2-hidden-repl](#path-g2-hidden-repl), [path-g2-hidden-cl](#path-g2-hidden-cl), [path-g2-hidden-lha](#path-g2-hidden-lha)
+- defined in: `model/parts/020_pathways.py#L252`
+
+<a id="path-blind-confirm-g3"></a>
+### path-blind-confirm-g3
+
+**2**: of our Pareto-ordered pairs before the fold, those blind grader 3 orders the same way
+
+- basis: derived
+- formula: `claim-c12-pareto-two pairs that blind grader 3's grades order the same way`
+- inputs: [claim-c12-effect-rsi](#claim-c12-effect-rsi), [claim-c12-effect-uc](#claim-c12-effect-uc), [claim-c12-effect-ds](#claim-c12-effect-ds), [claim-c12-effect-dist](#claim-c12-effect-dist), [claim-c12-effect-repl](#claim-c12-effect-repl), [claim-c12-effect-cl](#claim-c12-effect-cl), [claim-c12-effect-lha](#claim-c12-effect-lha), [claim-c12-hidden-rsi](#claim-c12-hidden-rsi), [claim-c12-hidden-uc](#claim-c12-hidden-uc), [claim-c12-hidden-ds](#claim-c12-hidden-ds), [claim-c12-hidden-dist](#claim-c12-hidden-dist), [claim-c12-hidden-repl](#claim-c12-hidden-repl), [claim-c12-hidden-cl](#claim-c12-hidden-cl), [claim-c12-hidden-lha](#claim-c12-hidden-lha), [path-g3-effect-rsi](#path-g3-effect-rsi), [path-g3-effect-uc](#path-g3-effect-uc), [path-g3-effect-ds](#path-g3-effect-ds), [path-g3-effect-dist](#path-g3-effect-dist), [path-g3-effect-repl](#path-g3-effect-repl), [path-g3-effect-cl](#path-g3-effect-cl), [path-g3-effect-lha](#path-g3-effect-lha), [path-g3-hidden-rsi](#path-g3-hidden-rsi), [path-g3-hidden-uc](#path-g3-hidden-uc), [path-g3-hidden-ds](#path-g3-hidden-ds), [path-g3-hidden-dist](#path-g3-hidden-dist), [path-g3-hidden-repl](#path-g3-hidden-repl), [path-g3-hidden-cl](#path-g3-hidden-cl), [path-g3-hidden-lha](#path-g3-hidden-lha)
+- defined in: `model/parts/020_pathways.py#L252`
+
+<a id="path-blind-agree-ours"></a>
+### path-blind-agree-ours
+
+**0.34**: agreement of the blind graders with our Pareto-ordered pairs before the fold: of the pairs either orders, the share both order the same way, averaged over the graders
+
+- basis: derived
+- formula: `mean over the graders of |ours and theirs| / |ours or theirs|, Pareto pairs over the seven routes, our grades before the fold`
+- inputs: [claim-c12-effect-rsi](#claim-c12-effect-rsi), [claim-c12-effect-uc](#claim-c12-effect-uc), [claim-c12-effect-ds](#claim-c12-effect-ds), [claim-c12-effect-dist](#claim-c12-effect-dist), [claim-c12-effect-repl](#claim-c12-effect-repl), [claim-c12-effect-cl](#claim-c12-effect-cl), [claim-c12-effect-lha](#claim-c12-effect-lha), [claim-c12-hidden-rsi](#claim-c12-hidden-rsi), [claim-c12-hidden-uc](#claim-c12-hidden-uc), [claim-c12-hidden-ds](#claim-c12-hidden-ds), [claim-c12-hidden-dist](#claim-c12-hidden-dist), [claim-c12-hidden-repl](#claim-c12-hidden-repl), [claim-c12-hidden-cl](#claim-c12-hidden-cl), [claim-c12-hidden-lha](#claim-c12-hidden-lha), [path-g1-effect-rsi](#path-g1-effect-rsi), [path-g1-effect-uc](#path-g1-effect-uc), [path-g1-effect-ds](#path-g1-effect-ds), [path-g1-effect-dist](#path-g1-effect-dist), [path-g1-effect-repl](#path-g1-effect-repl), [path-g1-effect-cl](#path-g1-effect-cl), [path-g1-effect-lha](#path-g1-effect-lha), [path-g1-hidden-rsi](#path-g1-hidden-rsi), [path-g1-hidden-uc](#path-g1-hidden-uc), [path-g1-hidden-ds](#path-g1-hidden-ds), [path-g1-hidden-dist](#path-g1-hidden-dist), [path-g1-hidden-repl](#path-g1-hidden-repl), [path-g1-hidden-cl](#path-g1-hidden-cl), [path-g1-hidden-lha](#path-g1-hidden-lha), [path-g2-effect-rsi](#path-g2-effect-rsi), [path-g2-effect-uc](#path-g2-effect-uc), [path-g2-effect-ds](#path-g2-effect-ds), [path-g2-effect-dist](#path-g2-effect-dist), [path-g2-effect-repl](#path-g2-effect-repl), [path-g2-effect-cl](#path-g2-effect-cl), [path-g2-effect-lha](#path-g2-effect-lha), [path-g2-hidden-rsi](#path-g2-hidden-rsi), [path-g2-hidden-uc](#path-g2-hidden-uc), [path-g2-hidden-ds](#path-g2-hidden-ds), [path-g2-hidden-dist](#path-g2-hidden-dist), [path-g2-hidden-repl](#path-g2-hidden-repl), [path-g2-hidden-cl](#path-g2-hidden-cl), [path-g2-hidden-lha](#path-g2-hidden-lha), [path-g3-effect-rsi](#path-g3-effect-rsi), [path-g3-effect-uc](#path-g3-effect-uc), [path-g3-effect-ds](#path-g3-effect-ds), [path-g3-effect-dist](#path-g3-effect-dist), [path-g3-effect-repl](#path-g3-effect-repl), [path-g3-effect-cl](#path-g3-effect-cl), [path-g3-effect-lha](#path-g3-effect-lha), [path-g3-hidden-rsi](#path-g3-hidden-rsi), [path-g3-hidden-uc](#path-g3-hidden-uc), [path-g3-hidden-ds](#path-g3-hidden-ds), [path-g3-hidden-dist](#path-g3-hidden-dist), [path-g3-hidden-repl](#path-g3-hidden-repl), [path-g3-hidden-cl](#path-g3-hidden-cl), [path-g3-hidden-lha](#path-g3-hidden-lha)
+- defined in: `model/parts/020_pathways.py#L261`
+
+<a id="path-blind-agree-graders"></a>
+### path-blind-agree-graders
+
+**0.40**: agreement of the blind graders with each other on the same seven routes
+
+- basis: derived
+- formula: `the same share between each two graders, averaged over the three pairs of graders, over the seven routes`
+- inputs: [path-g1-effect-rsi](#path-g1-effect-rsi), [path-g1-effect-uc](#path-g1-effect-uc), [path-g1-effect-ds](#path-g1-effect-ds), [path-g1-effect-dist](#path-g1-effect-dist), [path-g1-effect-repl](#path-g1-effect-repl), [path-g1-effect-cl](#path-g1-effect-cl), [path-g1-effect-lha](#path-g1-effect-lha), [path-g1-hidden-rsi](#path-g1-hidden-rsi), [path-g1-hidden-uc](#path-g1-hidden-uc), [path-g1-hidden-ds](#path-g1-hidden-ds), [path-g1-hidden-dist](#path-g1-hidden-dist), [path-g1-hidden-repl](#path-g1-hidden-repl), [path-g1-hidden-cl](#path-g1-hidden-cl), [path-g1-hidden-lha](#path-g1-hidden-lha), [path-g2-effect-rsi](#path-g2-effect-rsi), [path-g2-effect-uc](#path-g2-effect-uc), [path-g2-effect-ds](#path-g2-effect-ds), [path-g2-effect-dist](#path-g2-effect-dist), [path-g2-effect-repl](#path-g2-effect-repl), [path-g2-effect-cl](#path-g2-effect-cl), [path-g2-effect-lha](#path-g2-effect-lha), [path-g2-hidden-rsi](#path-g2-hidden-rsi), [path-g2-hidden-uc](#path-g2-hidden-uc), [path-g2-hidden-ds](#path-g2-hidden-ds), [path-g2-hidden-dist](#path-g2-hidden-dist), [path-g2-hidden-repl](#path-g2-hidden-repl), [path-g2-hidden-cl](#path-g2-hidden-cl), [path-g2-hidden-lha](#path-g2-hidden-lha), [path-g3-effect-rsi](#path-g3-effect-rsi), [path-g3-effect-uc](#path-g3-effect-uc), [path-g3-effect-ds](#path-g3-effect-ds), [path-g3-effect-dist](#path-g3-effect-dist), [path-g3-effect-repl](#path-g3-effect-repl), [path-g3-effect-cl](#path-g3-effect-cl), [path-g3-effect-lha](#path-g3-effect-lha), [path-g3-hidden-rsi](#path-g3-hidden-rsi), [path-g3-hidden-uc](#path-g3-hidden-uc), [path-g3-hidden-ds](#path-g3-hidden-ds), [path-g3-hidden-dist](#path-g3-hidden-dist), [path-g3-hidden-repl](#path-g3-hidden-repl), [path-g3-hidden-cl](#path-g3-hidden-cl), [path-g3-hidden-lha](#path-g3-hidden-lha)
+- defined in: `model/parts/020_pathways.py#L269`
+
+<a id="path-agree-graders"></a>
+### path-agree-graders
+
+**0.43**: agreement of the blind graders with each other on all eight pathways
+
+- basis: derived
+- formula: `the same share between each two graders, averaged over the three pairs of graders, over all eight pathways`
+- inputs: [path-g1-effect-rsi](#path-g1-effect-rsi), [path-g1-effect-uc](#path-g1-effect-uc), [path-g1-effect-ds](#path-g1-effect-ds), [path-g1-effect-theft](#path-g1-effect-theft), [path-g1-effect-dist](#path-g1-effect-dist), [path-g1-effect-repl](#path-g1-effect-repl), [path-g1-effect-cl](#path-g1-effect-cl), [path-g1-effect-lha](#path-g1-effect-lha), [path-g1-hidden-rsi](#path-g1-hidden-rsi), [path-g1-hidden-uc](#path-g1-hidden-uc), [path-g1-hidden-ds](#path-g1-hidden-ds), [path-g1-hidden-theft](#path-g1-hidden-theft), [path-g1-hidden-dist](#path-g1-hidden-dist), [path-g1-hidden-repl](#path-g1-hidden-repl), [path-g1-hidden-cl](#path-g1-hidden-cl), [path-g1-hidden-lha](#path-g1-hidden-lha), [path-g2-effect-rsi](#path-g2-effect-rsi), [path-g2-effect-uc](#path-g2-effect-uc), [path-g2-effect-ds](#path-g2-effect-ds), [path-g2-effect-theft](#path-g2-effect-theft), [path-g2-effect-dist](#path-g2-effect-dist), [path-g2-effect-repl](#path-g2-effect-repl), [path-g2-effect-cl](#path-g2-effect-cl), [path-g2-effect-lha](#path-g2-effect-lha), [path-g2-hidden-rsi](#path-g2-hidden-rsi), [path-g2-hidden-uc](#path-g2-hidden-uc), [path-g2-hidden-ds](#path-g2-hidden-ds), [path-g2-hidden-theft](#path-g2-hidden-theft), [path-g2-hidden-dist](#path-g2-hidden-dist), [path-g2-hidden-repl](#path-g2-hidden-repl), [path-g2-hidden-cl](#path-g2-hidden-cl), [path-g2-hidden-lha](#path-g2-hidden-lha), [path-g3-effect-rsi](#path-g3-effect-rsi), [path-g3-effect-uc](#path-g3-effect-uc), [path-g3-effect-ds](#path-g3-effect-ds), [path-g3-effect-theft](#path-g3-effect-theft), [path-g3-effect-dist](#path-g3-effect-dist), [path-g3-effect-repl](#path-g3-effect-repl), [path-g3-effect-cl](#path-g3-effect-cl), [path-g3-effect-lha](#path-g3-effect-lha), [path-g3-hidden-rsi](#path-g3-hidden-rsi), [path-g3-hidden-uc](#path-g3-hidden-uc), [path-g3-hidden-ds](#path-g3-hidden-ds), [path-g3-hidden-theft](#path-g3-hidden-theft), [path-g3-hidden-dist](#path-g3-hidden-dist), [path-g3-hidden-repl](#path-g3-hidden-repl), [path-g3-hidden-cl](#path-g3-hidden-cl), [path-g3-hidden-lha](#path-g3-hidden-lha)
+- defined in: `model/parts/020_pathways.py#L277`
+
+<a id="path-w-graders"></a>
+### path-w-graders
+
+**0.71**: Kendall's W of the three blind graders' orders of all eight pathways (1 is full agreement, 0 none)
+
+- basis: derived
+- formula: `Kendall's W, tie-corrected, over the three blind graders' orders of the eight pathways`
+- inputs: [path-g1-rank-rsi](#path-g1-rank-rsi), [path-g1-rank-uc](#path-g1-rank-uc), [path-g1-rank-ds](#path-g1-rank-ds), [path-g1-rank-theft](#path-g1-rank-theft), [path-g1-rank-dist](#path-g1-rank-dist), [path-g1-rank-repl](#path-g1-rank-repl), [path-g1-rank-cl](#path-g1-rank-cl), [path-g1-rank-lha](#path-g1-rank-lha), [path-g2-rank-rsi](#path-g2-rank-rsi), [path-g2-rank-uc](#path-g2-rank-uc), [path-g2-rank-ds](#path-g2-rank-ds), [path-g2-rank-theft](#path-g2-rank-theft), [path-g2-rank-dist](#path-g2-rank-dist), [path-g2-rank-repl](#path-g2-rank-repl), [path-g2-rank-cl](#path-g2-rank-cl), [path-g2-rank-lha](#path-g2-rank-lha), [path-g3-rank-rsi](#path-g3-rank-rsi), [path-g3-rank-uc](#path-g3-rank-uc), [path-g3-rank-ds](#path-g3-rank-ds), [path-g3-rank-theft](#path-g3-rank-theft), [path-g3-rank-dist](#path-g3-rank-dist), [path-g3-rank-repl](#path-g3-rank-repl), [path-g3-rank-cl](#path-g3-rank-cl), [path-g3-rank-lha](#path-g3-rank-lha)
+- defined in: `model/parts/020_pathways.py#L293`
+
+<a id="path-w-graders-seven"></a>
+### path-w-graders-seven
+
+**0.69**: Kendall's W of the three blind graders' orders of the seven earlier routes
+
+- basis: derived
+- formula: `the same over the seven routes graded before, each order restricted to them`
+- inputs: [path-g1-rank-rsi](#path-g1-rank-rsi), [path-g1-rank-uc](#path-g1-rank-uc), [path-g1-rank-ds](#path-g1-rank-ds), [path-g1-rank-dist](#path-g1-rank-dist), [path-g1-rank-repl](#path-g1-rank-repl), [path-g1-rank-cl](#path-g1-rank-cl), [path-g1-rank-lha](#path-g1-rank-lha), [path-g2-rank-rsi](#path-g2-rank-rsi), [path-g2-rank-uc](#path-g2-rank-uc), [path-g2-rank-ds](#path-g2-rank-ds), [path-g2-rank-dist](#path-g2-rank-dist), [path-g2-rank-repl](#path-g2-rank-repl), [path-g2-rank-cl](#path-g2-rank-cl), [path-g2-rank-lha](#path-g2-rank-lha), [path-g3-rank-rsi](#path-g3-rank-rsi), [path-g3-rank-uc](#path-g3-rank-uc), [path-g3-rank-ds](#path-g3-rank-ds), [path-g3-rank-dist](#path-g3-rank-dist), [path-g3-rank-repl](#path-g3-rank-repl), [path-g3-rank-cl](#path-g3-rank-cl), [path-g3-rank-lha](#path-g3-rank-lha)
+- defined in: `model/parts/020_pathways.py#L301`
+
+<a id="path-w-blind"></a>
+### path-w-blind
+
+**0.72**: Kendall's W of the three blind graders' orders and ours before the fold, over the seven earlier routes
+
+- basis: derived
+- formula: `the same with our order before the fold added as a fourth`
+- inputs: [path-pre-rank-rsi](#path-pre-rank-rsi), [path-pre-rank-uc](#path-pre-rank-uc), [path-pre-rank-ds](#path-pre-rank-ds), [path-pre-rank-dist](#path-pre-rank-dist), [path-pre-rank-repl](#path-pre-rank-repl), [path-pre-rank-cl](#path-pre-rank-cl), [path-pre-rank-lha](#path-pre-rank-lha), [path-g1-rank-rsi](#path-g1-rank-rsi), [path-g1-rank-uc](#path-g1-rank-uc), [path-g1-rank-ds](#path-g1-rank-ds), [path-g1-rank-dist](#path-g1-rank-dist), [path-g1-rank-repl](#path-g1-rank-repl), [path-g1-rank-cl](#path-g1-rank-cl), [path-g1-rank-lha](#path-g1-rank-lha), [path-g2-rank-rsi](#path-g2-rank-rsi), [path-g2-rank-uc](#path-g2-rank-uc), [path-g2-rank-ds](#path-g2-rank-ds), [path-g2-rank-dist](#path-g2-rank-dist), [path-g2-rank-repl](#path-g2-rank-repl), [path-g2-rank-cl](#path-g2-rank-cl), [path-g2-rank-lha](#path-g2-rank-lha), [path-g3-rank-rsi](#path-g3-rank-rsi), [path-g3-rank-uc](#path-g3-rank-uc), [path-g3-rank-ds](#path-g3-rank-ds), [path-g3-rank-dist](#path-g3-rank-dist), [path-g3-rank-repl](#path-g3-rank-repl), [path-g3-rank-cl](#path-g3-rank-cl), [path-g3-rank-lha](#path-g3-rank-lha)
+- defined in: `model/parts/020_pathways.py#L311`
 
 <a id="claim-whole-fleet-horizon"></a>
 ### claim-whole-fleet-horizon
@@ -18751,10 +21244,10 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 <a id="claim-c12-pairs"></a>
 ### claim-c12-pairs
 
-**21**: pairs of pathways in the pathways chapter's ranking
+**21**: pairs of pathways among the seven routes ranked before theft of weights joined the ranking (the earlier grades; path-pairs counts the eight now ranked)
 
 - basis: derived
-- formula: `n * (n - 1) / 2 for the pathways chapter's n pathways`
+- formula: `n * (n - 1) / 2 for the n = 7 routes ranked before theft of weights joined the ranking`
 - inputs: 
 - defined in: `model/parts/040_claims.py#L149`
 
@@ -18788,7 +21281,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: derived
 - formula: `smallest n with P(Bin(n, claim-d5-miss-target) <= 1) <= 1 - claim-confidence`
 - inputs: [claim-d5-miss-target](#claim-d5-miss-target), [claim-confidence](#claim-confidence)
-- defined in: `model/parts/050_formal.py#L39`
+- defined in: `model/parts/050_formal.py#L40`
 
 <a id="formal-d5-organisms-two-miss"></a>
 ### formal-d5-organisms-two-miss
@@ -18798,7 +21291,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: derived
 - formula: `smallest n with P(Bin(n, claim-d5-miss-target) <= 2) <= 1 - claim-confidence`
 - inputs: [claim-d5-miss-target](#claim-d5-miss-target), [claim-confidence](#claim-confidence)
-- defined in: `model/parts/050_formal.py#L48`
+- defined in: `model/parts/050_formal.py#L49`
 
 <a id="formal-floor-bound-1e26-pause"></a>
 ### formal-floor-bound-1e26-pause
@@ -18808,7 +21301,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: derived
 - formula: `phys-floor-chips-1e26-pause * phys-util-ref / phys-fp8-over-bf16 (full utilisation, FP8 peak)`
 - inputs: [phys-floor-chips-1e26-pause](#phys-floor-chips-1e26-pause), [phys-util-ref](#phys-util-ref), [phys-fp8-over-bf16](#phys-fp8-over-bf16)
-- defined in: `model/parts/050_formal.py#L63`
+- defined in: `model/parts/050_formal.py#L64`
 
 <a id="formal-floor-bound-1e26-pause-bf16"></a>
 ### formal-floor-bound-1e26-pause-bf16
@@ -18818,7 +21311,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: derived
 - formula: `phys-floor-chips-1e26-pause * phys-util-ref (full utilisation, BF16 peak)`
 - inputs: [phys-floor-chips-1e26-pause](#phys-floor-chips-1e26-pause), [phys-util-ref](#phys-util-ref)
-- defined in: `model/parts/050_formal.py#L72`
+- defined in: `model/parts/050_formal.py#L73`
 
 <a id="formal-floor-ref-over-bound"></a>
 ### formal-floor-ref-over-bound
@@ -18828,7 +21321,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: derived
 - formula: `phys-fp8-over-bf16 / phys-util-ref`
 - inputs: [phys-fp8-over-bf16](#phys-fp8-over-bf16), [phys-util-ref](#phys-util-ref)
-- defined in: `model/parts/050_formal.py#L80`
+- defined in: `model/parts/050_formal.py#L81`
 
 <a id="formal-pool-over-floor-bound"></a>
 ### formal-pool-over-floor-bound
@@ -18838,7 +21331,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: derived
 - formula: `org-smuggled-cum / formal-floor-bound-1e26-pause`
 - inputs: [org-smuggled-cum](#org-smuggled-cum), [formal-floor-bound-1e26-pause](#formal-floor-bound-1e26-pause)
-- defined in: `model/parts/050_formal.py#L88`
+- defined in: `model/parts/050_formal.py#L89`
 
 <a id="formal-inrun-line-factor"></a>
 ### formal-inrun-line-factor
@@ -18848,7 +21341,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: derived
 - formula: `(e^(a x) - 1) / (a x), a = ln(phys-algo-growth), x = prot-margin * (org-dprk-months + prot-licence-months) / 12`
 - inputs: [phys-algo-growth](#phys-algo-growth), [prot-margin](#prot-margin), [org-dprk-months](#org-dprk-months), [prot-licence-months](#prot-licence-months)
-- defined in: `model/parts/050_formal.py#L107`
+- defined in: `model/parts/050_formal.py#L108`
 
 <a id="formal-inrun-line-factor-high"></a>
 ### formal-inrun-line-factor-high
@@ -18858,7 +21351,17 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: derived
 - formula: `(e^(a x) - 1) / (a x), a = ln(phys-algo-growth-high), x = prot-margin * (org-dprk-months + prot-licence-months) / 12`
 - inputs: [phys-algo-growth-high](#phys-algo-growth-high), [prot-margin](#prot-margin), [org-dprk-months](#org-dprk-months), [prot-licence-months](#prot-licence-months)
-- defined in: `model/parts/050_formal.py#L115`
+- defined in: `model/parts/050_formal.py#L116`
+
+<a id="formal-attempts-progress-kept"></a>
+### formal-attempts-progress-kept
+
+**8 attempts**: attempts by which a party on the margin-2 line succeeds with certainty if halts leave its progress intact and each halt takes one licence period (Proposition 1.11(a))
+
+- basis: derived
+- formula: `ceil(prot-margin * (org-dprk-months + prot-licence-months) / prot-licence-months)`
+- inputs: [prot-margin](#prot-margin), [org-dprk-months](#org-dprk-months), [prot-licence-months](#prot-licence-months)
+- defined in: `model/parts/050_formal.py#L131`
 
 <a id="formal-software-closure-max"></a>
 ### formal-software-closure-max
@@ -18868,7 +21371,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: derived
 - formula: `1 / dyn-r-lm-hi-corrected`
 - inputs: [dyn-r-lm-hi-corrected](#dyn-r-lm-hi-corrected)
-- defined in: `model/parts/050_formal.py#L127`
+- defined in: `model/parts/050_formal.py#L143`
 
 <a id="prot-tr-declared"></a>
 ### prot-tr-declared

@@ -507,6 +507,48 @@
       "unit": "cases",
       "value": 16.0
     },
+    "e5-disc-defector": {
+      "fmt": ",.0f",
+      "label": "of the outside discoveries, those first made by a defector",
+      "note": "",
+      "unit": "",
+      "value": 1.0
+    },
+    "e5-disc-inspectorate": {
+      "fmt": ",.0f",
+      "label": "of the outside discoveries, those first made by inspectors",
+      "note": "",
+      "unit": "",
+      "value": 3.0
+    },
+    "e5-disc-intelligence": {
+      "fmt": ",.0f",
+      "label": "of the outside discoveries, those first made by states' intelligence, a satellite or embassy reporting",
+      "note": "",
+      "unit": "",
+      "value": 7.0
+    },
+    "e5-disc-interdiction": {
+      "fmt": ",.0f",
+      "label": "of the outside discoveries, those first made by an interdicted shipment",
+      "note": "",
+      "unit": "",
+      "value": 1.0
+    },
+    "e5-disc-media": {
+      "fmt": ",.0f",
+      "label": "of the outside discoveries, those first made by media reports",
+      "note": "",
+      "unit": "",
+      "value": 1.0
+    },
+    "e5-disc-police": {
+      "fmt": ",.0f",
+      "label": "of the outside discoveries, those first made by the police",
+      "note": "",
+      "unit": "",
+      "value": 1.0
+    },
     "e5-events": {
       "fmt": ",.0f",
       "label": "cases discovered from outside (the rest disclosed by the party, so censored)",

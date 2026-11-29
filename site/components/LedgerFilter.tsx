@@ -92,8 +92,12 @@ export function LedgerFilter({
         autoComplete="off"
         spellCheck={false}
       />
+      <p className="lbases-key" aria-hidden="true">
+        Where a number comes from. Tap a kind to hide it; a dashed purple rule marks assumptions and
+        design choices.
+      </p>
       <fieldset className="lbases">
-        <legend className="visually-hidden">Show numbers of these bases</legend>
+        <legend className="visually-hidden">Show numbers of these kinds</legend>
         {bases.map((b) => (
           <button
             key={b.basis}
@@ -109,7 +113,7 @@ export function LedgerFilter({
       </fieldset>
       <p className="lshown" aria-live="polite">
         {shown === total
-          ? `${total.toLocaleString("en-US")} numbers from ${files} files`
+          ? `${total.toLocaleString("en-US")} numbers in ${files} groups`
           : `${shown.toLocaleString("en-US")} of ${total.toLocaleString("en-US")} numbers match`}
       </p>
     </div>

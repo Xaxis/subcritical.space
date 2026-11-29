@@ -540,12 +540,43 @@ advance with an interval is cut
 ([C2](04-claims.md#c2-breakout-time-from-verified-holdings-and-the-cap-leak-as-its-fixed-compute-case)).
 Every T_b is reported conditional on the agreed C*, whose error has no bound, and on the declared
 path also on an allowance for efficiency gains a party has not declared, which no source sizes.
-The definition also assumes, without evidence, that effective compute is one scalar across
-training, inference, post-training and distillation, so that one C* serves every path. Nothing
-measured here shows that compute spent on these routes converts to capability at one exchange rate,
-and the exchange rates the computational chapter gives vary by technique and by whether a cheap
-verifier exists ([A2](012-computational.md#a2-the-exchange-rate-between-training-and-inference-compute)). If the
-routes are not interchangeable, C* has to be stated per path.
+The definition rests on an assumption it cannot support: that effective compute is one scalar
+across training, inference, post-training and distillation, so that an OOM gained on any route is
+worth an OOM of training and one C* serves every path. Part I's own evidence runs against it
+([A2](012-computational.md#a2-the-exchange-rate-between-training-and-inference-compute)). The measured exchange rates differ by technique: one OOM of training is
+replaced by [1.18 OOM](numbers.md#comp-hex-exchange-oom) of inference on Hex,
+[1.45 OOM](numbers.md#comp-exchange-expver) with an expensive verifier and
+[2.0 OOM](numbers.md#comp-exchange-cheapver) with a cheap one, scaling the policy saves no training
+at all, and each trade holds only over a bounded span. Inference and training are "not 1-to-1
+exchangeable", and on hard questions pretraining is likely the more effective
+[@snell2024testtime], so inference buys what a base model nearly has, not what it lacks.
+Post-training enhancements are worth more than [5](numbers.md#comp-davidson-ceg-typ)x training
+compute, some more than [20](numbers.md#comp-davidson-ceg-high)x, for under
+[1%](numbers.md#comp-davidson-finetune-share) of the training cost (abstract)
+[@davidson2023enhancements]. Distillation pays only with an existing teacher: a 32B student
+distilled from DeepSeek-R1 reaches [72.6%](numbers.md#comp-r1-distill-32b) on AIME 2024, against
+[47.0%](numbers.md#comp-r1-rl-32b) from large-scale RL on the same base [@deepseek2025r1], so what its
+compute is worth depends on the teacher, not on its FLOP. On this evidence one scalar is at best a
+convention. If it fails, C* is not one number. It becomes either a threshold per path, C*_p, each
+a separate convention, or a vector (training, post-training, inference per task, access to a
+teacher) with D1 reached anywhere on a frontier of combinations; T_b on a path is then the time to
+reach that frontier, and the minimum over paths still applies. Either form multiplies what the
+parties must agree (below), and the exchange rates that would draw the frontier are E10's, which has
+not run.
+
+The regime also assumes that the parties agree on C* and on the tables, and nothing in Part I shows
+they would. C* cannot be measured before someone reaches D1, one OOM of it moves T_b by
+[2.3 years](numbers.md#comp-years-per-oom-ho) at Ho et al.'s central rate, more than Part II's
+illustrative line of [2.0 years](numbers.md#prot-line-declared), and each party's view of its
+rivals' distance to D1 is what it would bargain over. What Part I found is that a disputed threshold
+collapses cooperation: in Barrett and Dannenberg's experiment, with the threshold's location
+uncertain, catastrophe was certain in [9 groups](numbers.md#def-bd-uncertain-catastrophe) of
+[10 groups](numbers.md#def-bd-groups) and struck in all of them [@barrett2012climate], and a C* the
+parties dispute behaves like an uncertain one
+([above](#why-a-protocol-needs-operational-definitions-and-what-makes-one-a-usable-trigger)).
+Whether compliance survives a T_b the parties compute differently is E6's Barrett and Dannenberg
+treatment with T_b drawn from an interval, which has not run. Agreement is an assumption of the
+design, not a finding.
 
 ### How it is measured
 
@@ -758,7 +789,17 @@ Weibull fit, whose shape Part III says must be estimated rather than assumed (Co
 [24 years](numbers.md#e5-td-weibull-years) (shape [1.49](numbers.md#e5-weibull-shape)). Both are central estimates under a
 transfer, not measurements of AI detection and not bounds. Within the record the rate overstates a
 careful evader's, since only programmes found or disclosed in the end are in it, but nothing
-measures how programme-years of nuclear and biological work carry over to an AI breakout.
+measures how programme-years of nuclear and biological work carry over to an AI breakout. D4 also
+takes each path's hazard as given, independent of how fast or how intensely a party breaks out, as
+the formal file's assumption (A1.1) does ([C1](05-formal.md#c1-the-line-per-path)). That is a
+second assumption, stated nowhere before. T_b on a covert path can be days of compute, while E5's
+rate is per calendar year, fitted to programmes that ran for years at low intensity. A breakout's
+footprint (power, procurement, staff, traffic) grows with its speed, so its hazard plausibly grows
+too, by an amount nothing here measures. Every T_d below for a covert path, and every verdict built
+on one, holds only where the hazard does not rise with intensity. Part II finds that the verdict on
+unregistered chips survives on the response time alone, since they hold no licence to lapse and the
+record's response quantile is not reached within follow-up
+([Part II](06-protocol.md#response-time)); the T_d figures for a fast covert run do not.
 
 ### Evidence for and against
 
@@ -784,8 +825,9 @@ Against it, for undeclared work: Iraq's programme went undetected for about [10 
 [@albright-2002], Iran's centrifuge work for [17 years](numbers.md#def-iran-centrifuge-years) [@iaea-gov-2003-75], and Syria's reactor for
 about [6 years](numbers.md#def-syria-years) [@iaea-gov-2011-30], each found by intelligence or disclosure rather than by the
 inspectorate's own channels. Regimes also switch off: the DPRK gave notice of withdrawal from the
-NPT [31 days](numbers.md#def-dprk-withdrawal-days) after a special inspection request [@iaea-gc37-1084]. For undeclared AI work, the
-realistic T_r today is decades. E5 puts T_d alone in decades on undeclared paths, against
+NPT [31 days](numbers.md#def-dprk-withdrawal-days) after a special inspection request [@iaea-gc37-1084]. For undeclared AI work, at
+the historical rate and with detection independent of a breakout's intensity (above), T_r today is
+decades. E5 puts T_d alone in decades on undeclared paths, against
 [39.0 days](numbers.md#e5-td-declared-days) on the declared path. For the untraced pool the median is
 [32 years](numbers.md#e5-td-pool-years) at the constant historical rate
 ([23 years](numbers.md#e5-td-pool-years-lo) to [43 years](numbers.md#e5-td-pool-years-hi)), or
@@ -833,10 +875,14 @@ gain from cooperating. Coe and Vaynman show that, absent a trade-off between tra
 security, monitoring for deterrence "never need be perfect" [@coe2020arms]. A deterrence line is
 cheaper; a prevention line is what an irreversible endpoint calls for.
 
-The uncertain threshold. If the parties disagree about T_b, the line becomes uncertain, and in
-Barrett and Dannenberg's experiment that collapsed cooperation [@barrett2012climate]. D4 is only as
-strong as the agreement on how T_b is computed. That is why Part II agrees in advance how T_b is
-computed. It cannot also agree an interval that holds, since E1 cannot identify the drift rate, so
+The uncertain threshold. D4 assumes that the parties agree on how T_b is computed, on C* and on
+the tables, and that is an assumption, not a finding ([D3](#d3-breakout-time)). If the parties
+disagree about T_b, the line becomes uncertain, and in Barrett and Dannenberg's experiment an
+uncertain threshold collapsed cooperation: it was crossed in all
+[10 groups](numbers.md#def-bd-groups) [@barrett2012climate]. D4 is only as strong as the agreement
+on how T_b is computed. That is why Part II's design agrees in advance how T_b is computed; whether
+rivals would accept such tables is untested, and E6's treatment with T_b drawn from an interval,
+which would test whether compliance survives disagreement, has not run. It cannot also agree an interval that holds, since E1 cannot identify the drift rate, so
 each T_b is stated conditional on the agreed C* and conventions (D3).
 
 ### What the survey changed, and the prior work it must credit

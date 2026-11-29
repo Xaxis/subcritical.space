@@ -1,7 +1,7 @@
 // The research documents as pages: every research/*.md except the ledger (which is /numbers), and
 // the survey notes in research/notes/. Server only.
 import "server-only";
-import { type Phase, parseExperiments } from "./experiments";
+import { type Findings, type Phase, parseExperiments, parseFindings } from "./experiments";
 import { parseMemo } from "./memo";
 import { parseRanking, type Ranking } from "./pathways";
 import { markdownIn, readRepoFile, repoFileExists } from "./repo";
@@ -36,7 +36,8 @@ function load(file: string): Doc {
   }
   const headings = [...body.matchAll(/^## (.+)$/gm)].map((m) => ({
     id: slugify(m[1] as string),
-    text: (m[1] as string).replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[*_`]/g, ""),
+    // Links keep their text; emphasis and code marks go. Underscores stay: they are subscripts.
+    text: (m[1] as string).replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[*`]/g, ""),
   }));
   return { file, slug: docSlug(file), title, lead, body, headings };
 }
@@ -78,6 +79,12 @@ export function ranking(): Ranking | null {
 export function experimentPlan(): Phase[] | null {
   const file = "research/04-claims.md";
   return repoFileExists(file) ? parseExperiments(readRepoFile(file)) : null;
+}
+
+/** What the tests found, in reader words, from the claims file, once it has the section. */
+export function findings(): Findings | null {
+  const file = "research/04-claims.md";
+  return repoFileExists(file) ? parseFindings(readRepoFile(file)) : null;
 }
 
 /** What an experiment wrote to data/results/<script>.json (tools/exp/lib.py's Results). */

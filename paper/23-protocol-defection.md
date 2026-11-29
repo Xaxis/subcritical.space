@@ -4,9 +4,8 @@
 
 The protocol binds the states that join and, through them, every firm in the chain. But a chokepoint's
 holder can sell: the controlling state rescinded its diffusion rule four months after publishing it
-[@bis2025diffusion; @bis2025rescission] and later approved H200 sales to China for a
-[25%](../research/numbers.md#org-h200-fee) duty [@james2025h200]. The log makes reversal visible, not
-impossible.
+[@bis2025diffusion; @bis2025rescission] and later approved H200 sales to China for a duty
+[@james2025h200]. The log makes reversal visible, not impossible.
 
 ## The coalition share
 
@@ -32,9 +31,8 @@ beta V <= (1 - beta) P, fails once a decisive advantage is worth more than
 
 Without sanctions on outsiders only coalitions with minimal abatement are stable [@nordhaus2015climate;
 @rahman2025nonparty]. The penalty is denial of licensed chips, cloud compute and models above the
-teacher threshold, which costs a party about [2.5](../research/numbers.md#org-denial-power-multiplier)
-times the power per unit of compute [@cottier2026horinger] but builds substitutes [@washenko2025euv;
-@patel2025ascend].
+teacher threshold, which raises a party's power per unit of compute [@cottier2026horinger] but builds
+substitutes [@washenko2025euv; @patel2025ascend].
 
 Leaving with every path outside the line needs no notice. Otherwise, with response from notice and
 assets frozen, N >= m * T_r - T_b(exiting), at most (m - 1) * T_r:
@@ -43,24 +41,25 @@ assets frozen, N >= m * T_r - T_b(exiting), at most (m - 1) * T_r:
 licences give the freeze [@eu2005nptwithdrawal], though exit that costs too much endangers regimes
 [@rosendorff2001optimal].
 
-## Undeclared compute and secret programmes
+## Secret programmes
 
 On the published budget the smuggled stock would need
 [555 years](../research/numbers.md#prot-pool-years-fixed) at fixed algorithms but
 [3.9 years](../research/numbers.md#prot-pool-years-rosetta) at the Rosetta rate (our arithmetic, every
 gain reaching the holder). E5's central estimate of its detection time, not a bound, is
 [32 years](../research/numbers.md#e5-td-pool-years) before any response, under a transfer from past
-weapons programmes that assumes a breakout as hard to see as theirs. A fast run's footprint grows with
-its speed, so that figure may not hold for one; the verdict on unregistered chips survives on response
-alone, since they have no licence to lapse, though in E24's record the slowest responses are not
-bounded within follow-up.
+weapons programmes. E26 cannot tell whether a fast run is found sooner or later than a slow one,
+so that figure does not hold for one; the verdict on unregistered chips survives on response alone,
+since they have no licence to lapse and E24 bounds no halt.
 
-So for covert paths the line reduces to "hold no covert reserve", and nothing closes the pool today.
-Until it does, every party is inside the line through it, as through cloud compute and distillation,
-and compliance cannot be rewarded through the line. As an interim rule, no prevention guarantee,
-parties are classified on declared paths, with the pool, cloud and distillation reported as unmet
-conditions common to all. The protocol shrinks the pool (registration at birth, an amnesty checked
-against makers' records, then contraband status), slows the drift it can use by restricting
-frontier-scale scaling research, which only buys time, and weights the channels that worked:
-intelligence shared among rival blocs, and rewarded insiders. Against a large state with its own chip
-chain it offers detection and deterrence, not prevention.
+So for covert paths the line reduces to "hold no covert reserve", and nothing closes the pool today,
+nor would any rate in E27's historical record. Until it does, every party is inside the line through
+it, as through cloud compute and distillation, and compliance cannot be rewarded through the line. As
+an interim rule, no prevention guarantee, parties are classified on declared paths, with the pool,
+cloud and distillation reported as unmet conditions common to all. The protocol shrinks the pool
+(registration, an amnesty and a price per chip checked against makers' records, contraband status),
+though a price may raise the value of chips held back, as Afghanistan's Stinger buyback bid up the
+black-market price [@kuperman1999stinger]; it slows the drift it can use by restricting frontier-scale
+scaling research, which only buys time, and weights the channels that worked: intelligence shared
+among rival blocs, and rewarded insiders. Against a large state with its own chip chain it offers
+detection and deterrence, not prevention.

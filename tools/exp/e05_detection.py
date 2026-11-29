@@ -373,6 +373,18 @@ def main() -> int:
                label="covert programmes and undeclared experiments in the case table")
     res.number("e5-events", fit["events"], unit="discoveries", fmt=",.0f",
                label="cases discovered from outside (the rest disclosed by the party, so censored)")
+    found_by = {}
+    for r in rows:
+        if r["outcome"] == "found":
+            found_by[r["channel"]] = found_by.get(r["channel"], 0) + 1
+    channel_ids = {"intelligence": "states' intelligence, a satellite or embassy reporting", "inspectorate": "inspectors",
+                   "defector": "a defector", "interdiction": "an interdicted shipment",
+                   "media": "media reports", "police": "the police"}
+    if set(found_by) - set(channel_ids) or sum(found_by.values()) != fit["events"]:
+        raise SystemExit(f"discovery channels changed: {found_by}; give each one a ledger id")
+    for ch, who in channel_ids.items():
+        res.number(f"e5-disc-{ch}", found_by.get(ch, 0), fmt=",.0f",
+                   label=f"of the outside discoveries, those first made by {who}")
     res.number("e5-exposure-years", fit["exposure_years"], unit="programme-years", fmt=",.0f",
                label="programme-years from start to discovery or disclosure, summed over the cases")
     res.number("e5-hazard", lam_hat, unit="/yr", fmt=".3f",

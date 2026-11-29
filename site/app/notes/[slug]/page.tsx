@@ -26,14 +26,24 @@ export async function generateMetadata({ params }: PageProps<"/notes/[slug]">): 
 
 export default async function Note({ params }: PageProps<"/notes/[slug]">) {
   const { slug } = await params;
-  const doc = surveyNotes().find((d) => d.slug === slug);
+  const notes = surveyNotes();
+  const doc = notes.find((d) => d.slug === slug);
   if (!doc) notFound();
+  const at = notes.indexOf(doc);
+  const link = (d: (typeof notes)[number] | undefined) =>
+    d && { href: `/notes/${d.slug}`, title: d.title, where: "survey notes" };
   return (
     <Page
       current="/research"
-      eyebrow="Survey notes, raw"
+      search={{ section: "Survey notes", weight: 0.3 }}
+      crumbs={[
+        { href: "/research", label: "Research" },
+        { href: "/research#survey", label: "Survey notes, raw" },
+      ]}
+      prev={link(notes[at - 1])}
+      next={link(notes[at + 1])}
       title={doc.title}
-      lead={doc.lead ? <Markdown md={doc.lead} /> : undefined}
+      lead={doc.lead ? <Markdown md={doc.lead} terms={false} /> : undefined}
       toc={doc.headings}
     >
       <p className="callout">
@@ -41,7 +51,7 @@ export default async function Note({ params }: PageProps<"/notes/[slug]">) {
         sources through the source list, not through these notes.
       </p>
       <article className="prose">
-        <Markdown md={doc.body} />
+        <Markdown md={doc.body} terms={false} />
       </article>
       <p className="file">
         Source:{" "}

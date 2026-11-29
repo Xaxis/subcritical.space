@@ -12,9 +12,11 @@ the queries listed under each idea, and nothing more. Where two tracks disagree,
 more cautious label. Level 1, a second search by helpers that did not propose the ideas, has now
 run for the twelve claims built on them, in two reports,
 [C1 to C6](verification/l1-prior-art-c1-c6.md#summary) and
-[C7 to C12](verification/l1-prior-art-c7-c12.md#summary). Where it found closer work, the label
-below has moved down and its works are credited. A reviewer may still move any label down. Nothing
-here moves up without a new search.
+[C7 to C12](verification/l1-prior-art-c7-c12.md#summary). A second pass,
+[the searches no one had run](verification/l1-searches-2.md#summary), opened works the first had
+named but not read, and searched six pieces of the protocol that no track had searched. Where either
+found closer work, the label below has moved down and its works are credited. A reviewer may still
+move any label down. Nothing here moves up without a new search.
 
 The labels:
 
@@ -65,20 +67,25 @@ claim that carries it.
 | D4 Weapons-grade line | new | prior work | [@snell2007itc20]; [@hafemeister2008ctbt]; [@gan2026clock]; [@fithian2026hardwired] | applied to AI holdings (C1); the margin as an error budget is the partial-factor format of structural design |
 | D5 Elicited capability | extends | extends prior work | [@fda2007diagnostic]; [@greenblatt2024password]; [@abubaker2026fuzzing]; [@taylor2025auditinggames] | rates per named budget over a defined organism population, as a multi-party rule, against non-adaptive hiding: an untested design (C5) |
 | D6 Closure | may be new, or only framing | extends prior work, narrowly; framing until tested | [@aghion2017ai]; [@burtsev2026criticality]; [@miotti2025narrowpath] | closure input by input against verifiable gates, the gain predicted from one gate at a time (C11) |
-| The pathway ranking | none stated | prior work | [@clarke2022mtair]; [@barrett2016asipath]; [@fithian2026hardwired]; [@remler2026distillation] | applied: the ranking itself, a judgement, with [12](numbers.md#claim-c12-pareto-two) pairs Pareto-ordered under our grades; theft of weights not ranked (C12) |
+| The pathway ranking | none stated | prior work | [@clarke2022mtair]; [@barrett2016asipath]; [@fithian2026hardwired]; [@remler2026distillation] | applied: the ranking itself, a judgement, with [9](numbers.md#path-pareto-ours) of [28](numbers.md#path-pairs) pairs Pareto-ordered under our grades, none reversed by three blind graders (C12) |
 | The organising idea (safeguards timeliness) | none stated | prior work, and the memo misstates the nuclear record | [@openai2023governance]; [@sastry2024compute]; [@iaea-glossary-2001] | nothing |
 | Registered chips under expiring licences | none stated | prior work | [@petrie2025flexheg1]; [@petrie2025flexheg2]; [@kulp2024hem]; [@aarne2024securechips] | nothing |
 | Renewal by k of n licensors from rival blocs | none stated | prior work | [@petrie2025flexheg2]; [@aarne2025flexheg3]; [@petrie2024offline] | nothing; the deadlock and double-signing problems flexHEG names remain open |
+| Lapse unless renewed on logged evidence, with periods set per holding | not in the memo | prior work, assembled | [@kulp2024hem]; [@iaea-glossary-2022]; [@petrie2025flexheg2]; [@aarne2025flexheg3] | nothing: the evidence list and the period read off the line are applications of C1 |
 | Bitcoin block height as licence clock and freshness | none stated | prior work | [@bentov2016beacon]; [@mouallem2026alerting]; [@bentov2019tesseract]; [@lightning-bolt2] | the assembly for chip licences, as engineering (C9) |
 | Sealed declarations | none stated | prior work | [@tomescu2017catena]; [@laurie2013ct]; [@apple2024pcc]; [@burford2020trustmachine] | the assembly with chip licences in one log, as engineering (C9) |
+| Log replicas under rival operators, a licence valid with t signatures | not in the memo | prior work | [@starkex-dac]; [@syta2016cosi]; [@chrome-ct-policy] | nothing: choosing the operators from rival blocs is an application |
 | Evaluations on elicited capability against the line | none stated | prior work | [@anthropic2023rsp]; [@openai2025preparedness]; [@eu2025gpaicode] | only what D4 and D5 add |
-| Continual-learning updates counted toward compute, re-evaluation on drift | none stated | prior work (provisional, not searched) | [@fpf-sb53-2025]; [@ec-gpai-guidelines-faq-2025]; [@anthropic2026rsp] | a drift trigger on elicited capability for fleets that update after deployment |
+| Distillation keyed to the teacher | not in the memo | extends prior work, narrowly | [@gemma-terms-2026]; [@llama31-license]; [@ec2025gpaiguidelines]; [@bearman2026distillation] | a design choice, not a result: a regulatory threshold on the teacher's elicited capability, set below the line, above which bulk output generation is a licensed, logged use |
+| Continual-learning updates counted toward compute, re-evaluation on drift | none stated | prior work | [@fpf-sb53-2025]; [@anthropic2023rsp]; [@gdm-fsf-v3-1-2026]; [@fda2025pccp] | nothing: the triggers applied to update compute on any hardware in a deployed lineage, an application |
 | Bans on closed loops above a loop-gain threshold | none stated | prior work | [@miotti2025narrowpath]; [@redlines-2025]; [@scher2025agreement] | only the trigger, which is D2's, cut with its estimator (C4) |
-| Multi-channel detection guarantee over breakout time | none stated | prior work | [@snell2007itc20]; [@washburn1995interdiction]; [@gif2011prppem]; [@baker2025verifying] | applied to AI paths (C3); the merging rule is the textbook bound on a union |
+| The two-stage rule on the loop gain (upper bound gates, lower bound escalates) | not in the memo | prior work; withdrawn with the trigger | [@bcbs1996backtesting]; [@nureg2001cr6698]; [@gdm-fsf-v3-1-2026] | nothing |
+| Multi-channel detection guarantee over breakout time | none stated | prior work | [@snell2007itc20]; [@washburn1995interdiction]; [@gif2011prppem]; [@baker2025verifying] | applied to AI paths (C3); the merging rule is Fréchet's sharp bound on a union [@frechet1935bounds] |
 | Random challenge inspections | none stated | prior work | [@scher2025agreement]; [@opcw-ec109-dg22]; [@infcirc-540] | nothing |
 | Rewarded whistleblowing | none stated | prior work | [@scher2025agreement]; [@baker2025verifying]; [@dyck2007whistle] | a transferred detection rate, with caveats |
 | Power and heat signatures | none stated | prior work | [@wasil2024verification]; [@kimpson2026dcpower]; [@jing2026] | nothing |
 | Inspection games for compliance | none stated | prior work | [@avenhaus2002inspection]; [@vonstengel2016recursive]; [@gan2026clock] | an AI treatment with announced random inspections, evasion across channels and renewal end effects |
+| Mixing rival blocs into the inspection beacon | not in the memo | prior work, in the source already cited | [@bonneau2015bitcoinbeacon]; [@nist2019beacon] | nothing; its cost, a withheld reveal stalling the draw, is the source's |
 | Coalition compute threshold | none stated | prior work | [@fithian2026hardwired]; [@whitehouse2015jcpoaparameters]; [@aubert2006leniency] | applied: nothing independent of D4 (C7) |
 | Withdrawal notice longer than the response time | none stated | prior work | [@scher2025agreement]; [@eu2005nptwithdrawal]; [@helfer2005exiting] | the derived inequality, with an asset freeze |
 
@@ -535,7 +542,11 @@ cut: compliance-only disclosure was riskier than no information in
 ([O2](015-organisational.md#o2-race-dynamics)).
 
 **Design consequence.** The models disagree on whether information about capabilities helps
-[@armstrong2016racing; @emeryxu2024uncertainty; @fudenberg2026cooperating], and restricting resources
+[@armstrong2016racing; @emeryxu2024uncertainty; @fudenberg2026cooperating], though Emery-Xu et al.'s
+side rests on their Proposition 2, which E6 and an independent check find is not an equilibrium at
+any finite decisiveness at which it prescribes less than full safety, and holds only in the limit
+([the check](verification/check-reproductions.md#1-emery-xu-park-and-trager-proposition-2)), so
+their comparison of public with private information is unsupported; and restricting resources
 "may backfire" in some regimes [@buenodemesquita2026agirace]. Sealed declarations raise information,
 so their effect on stability has to be modelled, not assumed.
 
@@ -929,7 +940,8 @@ nearest work declines to give a number: the auditing game "does not provide quan
 team then limited it: rates measured on organisms blind to the procedure bound only non-adaptive
 hiding inside the sampled population, not a developer who sees the procedure. Level 6 judged it an
 untested design, not a candidate: E3 has not run, the statistics are textbook, and the population
-gap applies at every capability level, not only near D1.
+gap applies at every capability level, not only near D1. A model that games the evaluation it faces
+is the case it excludes, so every gate keyed to elicited capability stays open to adaptive hiding.
 
 **Design consequence.**
 - A budget fixed only as a share of compute ages badly; it has to name methods and be revised as
@@ -969,12 +981,16 @@ gap applies at every capability level, not only near D1.
 
 **Closest prior work.** [@burtsev2026criticality] defines operational closure as the fraction of
 potential recursive gain that survives the development pipeline, "a property of the development
-process, not simply of model autonomy". [@chen2026rsisurvey] classifies self-improvement loops by how
-closed they are, from human in the loop to fully closed. [@miotti2025narrowpath] forbids software
-produced by optimisation from building or improving such software. [@scher2026research] argues that
-every input (compute, algorithms, data) must be held so that progress in one does not undo limits on
-another. [@redlines-2025] gives, as an example red line, systems that replicate or significantly
-improve themselves without explicit human authorisation. Level 1
+process, not simply of model autonomy". [@chen2026rsisurvey] classifies self-improvement loops by
+how closed they are, from human in the loop to fully closed. [@miotti2025narrowpath] forbids
+software produced by optimisation from building or improving such software. [@scher2026research]
+argues that every input (compute, algorithms, data) must be held so that progress in one does not
+undo limits on another. [@redlines-2025] gives, as an example red line, systems that replicate or
+significantly improve themselves without explicit human authorisation. A second level 1 search
+opened the two 2026 works the first had named: Burtsev's workshop paper carries one closure fraction
+to interacting research actors, indexed by organisation [@burtsev2026ecosystems], and Benson's essay
+models research by compute and labour only [@benson2026constantcompute]; neither decomposes closure
+by input, nor does Jones's task-based model [@jones2026aird]. Level 1
 ([C11](verification/l1-prior-art-c7-c12.md#c11)) found the rule for combining closures, with its
 complements and substitutes cases, in the task-based automation model of [@aghion2017ai], applied
 here to the inputs of AI research, and the narrow-optimiser rule in A Narrow Path's ban, recast as a
@@ -1008,23 +1024,34 @@ self-improvement without authorisation are named candidate red lines [@redlines-
 recursive improvement) that overlap the memo's five. The loops behind them are in
 [@davidson2025three], and the frontier frameworks already track AI research and autonomy as
 categories [@anthropic2026rsp; @openai2025preparedness]. Level 1
-([C12](verification/l1-prior-art-c7-c12.md#c12)) found the method older in AI too: comparing paths to
-advanced AI by arrival time [@clarke2022mtair] and modelling pathways to superintelligence with fault
-trees and interventions [@barrett2016asipath]. Undeclared compute counts as breakout capacity in
-[@fithian2026hardwired], distillation and smuggling are named routes [@remler2026distillation], and
-[@delaney2026strategicvisions] compares strategic visions. Bostrom's 2014 chapter on paths to
-superintelligence was not opened, and a reader should check it.
+([C12](verification/l1-prior-art-c7-c12.md#c12)) found the method older in AI too: comparing paths
+to advanced AI by arrival time [@clarke2022mtair] and modelling pathways to superintelligence with
+fault trees and interventions [@barrett2016asipath]. Undeclared compute counts as breakout capacity
+in [@fithian2026hardwired], distillation and smuggling are named routes [@remler2026distillation],
+and [@delaney2026strategicvisions] compares strategic visions. Bostrom's 2014 book was not opened; a
+second level 1 search read the author's summary [@bostrom2014fiveways] and a summary of chapters 2
+and 14 [@grace2014srg3; @grace2014srg4; @grace2015srg27]. Chapter 2 compares technological routes by
+feasibility and declines an order of arrival, not a ranking of loops and supply routes by effect on
+a breakout line; chapter 14 judges enablers, more hardware among them, by their effect on risk, an
+older judgement-based comparison of pathways at the level of technologies, credited here. Confidence
+is moderate, since the chapter's own text was not read.
 
-**What remains.** The ranking itself: these seven routes, loops and supply and transfer routes
+**What remains.** The ranking itself: these eight routes, loops and supply and transfer routes
 together, each tied to a side of the line, a channel and a cost, with ties. Level 1 calls it a
 judgement applied with a known method, acquisition path analysis. On the ranking's three criteria
 the red team found only [9](numbers.md#claim-c12-pareto-three) of [21](numbers.md#claim-c12-pairs)
-pairs Pareto-ordered on its reading, none at the top. With the cost of a limit moved from the rank to
-the response, the same reading of the table orders [12](numbers.md#claim-c12-pareto-two), still none
-among the first three places. Level 6 found that these grades are our judgements, entered in the
-ledger as assumptions, so no pair is fixed by evidence; and the ranking omits theft of weights,
-which the pathways chapter leaves unassessed and which state-level actors could carry out
-[@nevo2024securing] (C12).
+pairs Pareto-ordered on its reading of the seven routes then ranked, none at the top. With the cost
+of a limit moved from the rank to the response, the same reading ordered
+[12](numbers.md#claim-c12-pareto-two), still none among the first three places. Level 6 found that
+these grades are our judgements, entered in the ledger as assumptions, so no pair is fixed by
+evidence, and that the ranking omitted theft of weights, which state-level actors could carry out
+[@nevo2024securing]; theft now ranks fourth. Three graders blind to our grades then graded all eight
+pathways: their grades order [5](numbers.md#path-pareto-g3) to [10](numbers.md#path-pareto-g1) of
+the [28](numbers.md#path-pairs) pairs, ours [9](numbers.md#path-pareto-ours) once the grades two of
+them contested in one direction were revised, all three agree on
+[3](numbers.md#path-pareto-consensus), and no reader reverses another's pair
+([0](numbers.md#path-pareto-reversed)). They are AI helpers of the model family that wrote our
+grades, so their agreement overstates what independent graders would show (C12).
 
 **Design consequence.** The tracks' evidence moves the ranking even where it does not touch novelty.
 "Unbounded scaling: not necessary, algorithms substitute" is weakened: most language-model gains
@@ -1121,24 +1148,68 @@ flexHEG leaves as "a topic for further research" [@aarne2025flexheg3].
 
 **Label: prior work.**
 
+### Lapse unless renewed on logged evidence, with periods set per holding
+
+This piece is not in the memo. Part II adopted it after the red team found that renewal unless k of n
+licensors found a violation made every lapse wait on a political finding
+([P1](verification/l4-red-team.md#the-protocol)): a licence lapses unless
+renewed on evidence in the log (the holder's declarations, each chip's attested powered time and
+location, the inspections granted, no unreconciled discrepancy), each licensor signs by a published
+rule that checks that evidence, and periods are set per holding from the line, short near it and long
+far from it.
+
+**Closest prior work.** The second level 1 pass
+([renewal](verification/l1-searches-2.md#part-ii-the-renewal-evidence-list-with-periods-set-per-holding))
+found each part. RAND's hardware-enabled governance paper has a licensing authority that inspects
+facilities and renews licences, with "reporting requirements for renewing the license", and shortens
+the period where concern is higher: "If concerns are high", licences for smaller quantities are
+renewed more often [@kulp2024hem]. Safeguards set timeliness by conversion time, the time needed to
+turn a material into a weapon's components: of the order of days for plutonium or highly enriched
+uranium metal, of months for low enriched uranium [@iaea-glossary-2022] (entry 3.20 and Table 2). flexHEG weighs a short renewal period, which limits how long a device can
+ignore an update, against the burden on operators [@petrie2025flexheg2], and makes location a
+condition of operation [@aarne2025flexheg3]. The offline-licensing report ties a licence to clock
+cycles, not to evidence [@petrie2024offline].
+
+**What remains.** Not found as a list: this particular evidence, with a published signing rule for
+each licensor, and a period read off this program's own line. Both are applications of the line
+([C1](04-claims.md#c1-the-line-tb-m-td-tresp-with-tr-computed-not-chosen)), not contributions.
+
+**Design consequence.** The rule brings back the hold-up that the earlier rule was built to avoid: a
+blocking set of licensors can stop a holding by withholding signatures. Periods set from the line
+make a withheld signature bite late where the line has room, and a published signing rule makes a
+licensor that withholds against it visibly in breach. Neither removes the veto.
+
+**Searches tried.** Direct reads, for "renew", "inspect", "report" and "location": the RAND paper,
+flexHEG Parts II and III and the offline-licensing report, in full text; the IAEA glossary for
+"timeliness" and "conversion time".
+
+**Label: prior work, assembled.**
+
 ### Bitcoin block height as the licence clock and freshness
 
-**Closest prior work.** A chip nonce in a signed usage request already stops licences being signed in
-advance, in an online setting [@petrie2024offline]. flexHEG Part II uses the presence of a hash in a
-public blockchain's history as proof of a delay before a restart, in passing
+**Closest prior work.** A chip nonce in a signed usage request already stops licences being signed
+in advance, in an online setting [@petrie2024offline]. flexHEG Part II uses the presence of a hash
+in a public blockchain's history as proof of a delay before a restart, in passing
 [@petrie2025flexheg2]. Bitcoin timestamping is established [@gipp2015timestamping;
 @todd2016opentimestamps]. Level 1 ([C9](verification/l1-prior-art-c7-c12.md#c9)) found each part
-outside compute governance: block hashes as unpredictable public values [@bentov2016beacon]; a height
-clock in trusted hardware with a monotone checkpoint [@mouallem2026alerting]; a rate floor on headers
-per unit of trusted local time, with its false-positive trade-off, in Tesseract (2019)
+outside compute governance: block hashes as unpredictable public values [@bentov2016beacon]; a
+height clock in trusted hardware with a monotone checkpoint [@mouallem2026alerting]; a rate floor on
+headers per unit of trusted local time, with its false-positive trade-off, in Tesseract (2019)
 [@bentov2019tesseract]; block-height expiry as standard practice [@lightning-bolt2]; and trustless
-time from a blockchain for small devices [@regnath2020blockchaintime].
+time from a blockchain for small devices [@regnath2020blockchaintime]. A second level 1 search found
+the offline header check on constrained hardware too: an open-source offline signer verifies the
+header chain from a checkpoint on a microcontroller and uses its height for deadlines, with a
+block-rate alarm against a fed minority chain [@vls2026signer], and its project measured that
+alarm's false alarms on Bitcoin's real record [@vls2021blockgap]; BlockQuick gives offline
+constrained devices time from headers [@letz2019blockquick].
 
-**What remains.** Track 07 did not find, in compute governance, a licence whose freshness comes from a
-recent block hash and whose period ends at a block height. Level 1 found every part elsewhere, so
-only the assembly for chip licences remains, as engineering. The red team found the compute-budget
-bound is the powered-time counter's property, not the height clock's: the height clock adds a
-calendar expiry only for chips fed honest headers, and forged headers may stop chips early.
+**What remains.** Track 07 did not find, in compute governance, a licence whose freshness comes from
+a recent block hash and whose period ends at a block height. Level 1 found every part elsewhere, so
+only the assembly for chip licences remains, as engineering, with what E25 measured beyond a rate
+floor's false alarms; a check on a certified secure element was not found, so the planned prototype
+would port a known check, not do it first. The red team found the compute-budget bound is the
+powered-time counter's property, not the height clock's: the height clock adds a calendar expiry
+only for chips fed honest headers, and forged headers may stop chips early.
 
 **Design consequence.** The memo lets the chip's own counter end the licence period. flexHEG names the
 weakness: with a cycle counter, an operator can leave a chip idle "to save up usage time"
@@ -1185,6 +1256,33 @@ append-only and timestamp.
 
 **Label: prior work**, an assembly of known parts, to be claimed as engineering or not at all.
 
+### Log replicas under rival operators, a licence valid with t signatures
+
+Part II answers the red team's point on availability this way: the log runs as replicas under rival
+operators, each signing that it holds an entry after publishing it, and a chip accepts a licence only
+with t such signatures. Hiding an accepted licence then needs t replicas to collude, while more than
+n minus t refusing stalls issuance. The piece is not in the memo, and Part II's own guess at its
+prior work was a data availability committee.
+
+**Closest prior work.** The second level 1 pass
+([log replicas](verification/l1-searches-2.md#part-ii-log-replicas-under-rival-operators)) confirmed
+the guess. In StarkEx's validium mode a state update is "valid and accepted onchain only if at least
+a quorum of the committee members sign" that they hold the new data, at the cost the documentation
+states: "Using a DAC requires trust in the committee members" [@starkex-dac]. Witness cosigning has
+each authoritative statement validated and publicly logged by a diverse group of witnesses before any
+client accepts it [@syta2016cosi]; only its abstract was read. Chrome's certificate transparency
+policy asks for signed timestamps from distinct log operators [@chrome-ct-policy].
+
+**What remains.** Nothing. Choosing the holders from rival blocs is an application, and the trade-off
+between t, which sets how many must collude to hide, and n minus t, which sets how many can stall, is
+the committee's usual one.
+
+**Searches tried.** Direct reads of Chrome's policy, of the cosigning paper's abstract (arXiv API and
+Crossref) and of StarkEx's data availability page, chosen from the transparency-log and rollup
+literature that Part II's guess named. No open search was needed to find a match.
+
+**Label: prior work.**
+
 ### Evaluations on elicited capability against the line
 
 **Closest prior work.** Evaluations at checkpoints and before deployment, on elicited capability,
@@ -1204,18 +1302,76 @@ which supports judging the line on elicited capability.
 
 **Label: prior work.**
 
+### Distillation keyed to the teacher
+
+Part II's fourth limit (L4) makes bulk generation of training data from a model whose elicited
+capability is above a teacher threshold, set below the line, a licensed and logged use, counts the
+student in the teacher's lineage, and evaluates the student as if it could reach the teacher or pass
+it. The threshold is keyed to the teacher, not to the student's compute, because distillation's own
+compute is small or nil
+([A2](#a2-the-exchange-rate-between-training-and-inference-compute-and-the-cap-leak)). The piece is
+not in the memo.
+
+**Closest prior work.** The second level 1 pass
+([distillation](verification/l1-searches-2.md#part-ii-distillation-keyed-to-the-teacher)) found the
+lineage rule in model licences. Gemma's terms count as a "Model Derivative" any model made to perform
+like Gemma by distillation or by training on Gemma's synthetic outputs, so the teacher's use
+restrictions bind the student [@gemma-terms-2026] (section 1.1(e)). Llama 3.1's licence makes a model trained on its outputs and distributed begin its
+name with "Llama" [@llama31-license] (section 1.b.i). The
+EU keys distillation the other way: the Commission's guidelines say compute used to train parent
+models in distillation need not be counted in the student's cumulative training compute
+[@ec2025gpaiguidelines] (annex, paragraph 119), and the Commission's FAQ does not mention
+distillation [@ec-gpai-guidelines-faq-2025]. An IAPS memo keys its proposal to the distiller, adding
+companies that distil without authorisation to the US Entity List [@bearman2026distillation]. Found and
+not opened: a Foreign Affairs article that, by the search's summary, proposes licensing models that
+incorporate capabilities extracted from American frontier systems; a reader should check it.
+
+**What remains.** Not found: a regulatory threshold on the teacher's elicited capability, set below
+the line, above which bulk output generation becomes a licensed and logged use and the student is
+evaluated as able to reach the teacher. That is the increment, and it is a design choice, not a
+result.
+
+**Design consequence.** The threshold binds only until an open-weight model reaches the teacher's
+level, and provider logs do not see distillation through networks of fraudulent accounts, which
+Part II records as the channel's blind spot.
+
+**Searches tried.**
+- Web, extended: "policy proposal regulate distillation of frontier models teacher model capability
+  threshold student inherits obligations export control model outputs 2025 2026".
+- Web: "European Commission guidelines general-purpose AI models July 2025 distillation downstream
+  modifier "distillation" one third training compute" (law-firm summaries; the Commission's own
+  document then opened and searched for "distil").
+- Direct reads: the Gemma terms, the Llama 3.1 licence, the Commission's FAQ and guidelines, the IAPS
+  memo.
+
+**Label: extends prior work, narrowly.** The increment is a design choice, to be argued as one and
+not claimed as a finding.
+
 ### Continual-learning updates counted toward compute, with re-evaluation on drift
 
-**Closest prior work.** No track ran a prior-art search for this idea; what follows comes from sources
-the tracks opened for other reasons. California's frontier AI law counts later fine-tuning and
-modifications in cumulative compute [@fpf-sb53-2025]. The EU counts cumulative training compute for
-its presumption [@eu-ai-act-2024] and makes a downstream modifier a provider above a share of the
-original training compute [@ec-gpai-guidelines-faq-2025]. One lab's policy changelog records a
-re-evaluation cadence set by growth in effective compute or a period of accumulated post-training
-enhancements [@anthropic2026rsp].
+**Closest prior work.** No survey track searched this idea; the counting rules come from sources the
+tracks opened for other reasons, and the second level 1 pass
+([drift trigger](verification/l1-searches-2.md#part-ii-the-drift-trigger-for-continual-learning))
+searched the trigger. California's frontier AI law counts later fine-tuning and modifications in
+cumulative compute [@fpf-sb53-2025]. The EU counts cumulative training compute for its presumption
+[@eu-ai-act-2024] and makes a downstream modifier a provider above a share of the original training
+compute [@ec-gpai-guidelines-faq-2025]. The trigger is in three places:
+- Re-evaluation at each step of effective compute, including mid-training, and at a fixed interval to
+  catch fine-tuning and tooling improvements, is in one lab's first scaling policy
+  [@anthropic2023rsp]; its later change log records a cadence of the same form, a step of effective
+  compute or a longer period of accumulated post-training enhancements [@anthropic2026rsp].
+- Re-evaluation on a measured capability change: Google DeepMind's material capability change
+  assessments ask, after new post-training runs, whether an updated model has material capability
+  increases over the last checkpoint assessed [@gdm-fsf-v3-1-2026].
+- Drift as a trigger for systems that keep learning: the FDA's guidance on predetermined change
+  control plans asks for the triggers for re-training, among them "when a drift is observed", and for
+  the triggers for evaluating a re-trained model's performance [@fda2025pccp] (Appendix A). The AI Act
+  covers systems that continue to learn after being placed on the market, whose changes
+  pre-determined by the provider at the initial conformity assessment are not a substantial
+  modification [@eu-ai-act-2024] (Article 43(4)).
 
-**What remains.** Re-evaluation triggered by measured drift in elicited capability, for a fleet that
-keeps updating its weights after deployment. Not searched.
+**What remains.** Nothing. Applying these triggers to update compute on any hardware in a deployed
+lineage is an application; counting that compute was already prior work.
 
 **Design consequence.** Continual learning "is not one capability" [@harrington2026continual]:
 weight updates and scaffolding or context methods need different accounting, and only the first
@@ -1225,11 +1381,16 @@ Reinforcement learning puts most of its compute into rollouts that can run on un
 [@primeintellect2025intellect2], so counting update compute at the trainer misses part of it.
 Forgetting is a natural brake on a cheap experiential loop [@luo2023forgetting; @zweiger2025seal].
 
-**Searches tried.** None aimed at this idea. Track 04 ran "2026 continual learning"; tracks 01 and 03
-opened the compute-counting rules while searching thresholds.
+**Searches tried.**
+- Survey tracks: none aimed at this idea. Track 04 ran "2026 continual learning"; tracks 01 and 03
+  opened the compute-counting rules while searching thresholds.
+- Second level 1 pass: direct reads of the three frontier frameworks in the registry for "effective
+  compute", "months", "post-training" and "alert threshold"; of the FDA guidance for "trigger" and
+  "drift"; and of Article 43 of the AI Act. No open search was needed: each framework already in the
+  registry had the trigger.
 
-**Label: prior work, provisionally.** Counting updates and re-evaluating on accumulation both exist
-in law or lab policy. The drift trigger needs its own search before anything is claimed.
+**Label: prior work.** Counting updates, re-evaluating on accumulation and re-evaluating on drift all
+exist in law, lab policy or medical-device guidance.
 
 ### Bans on closed loops above a loop-gain threshold
 
@@ -1249,6 +1410,39 @@ cannot tell a loop below one from one above, so nothing here is ours unless C4 r
 **Searches tried.** Track 01's D6 queries ("closed loop" AI governance inputs; operational closure AI
 R&D); track 04's "Anthropic RSP AI R&D threshold", "OpenAI Preparedness \"AI Self-improvement\"" and
 "AISI self-replication trends".
+
+**Label: prior work.**
+
+### The two-stage rule on the loop gain
+
+The rule built on D2's estimator gated a loop while the upper confidence bound on the loop gain K
+exceeded a threshold K*, and escalated once the lower bound exceeded 1. It is not in the memo, and it
+is withdrawn with the trigger (C4): Part II now counts a lower bound above 1 as evidence, not as a
+stage of a rule. It was searched in case E4(b) revives it.
+
+**Closest prior work.** The second level 1 pass
+([two-stage rule](verification/l1-searches-2.md#part-ii-the-two-stage-loop-gain-rule)) found both
+halves. The Basle Committee's backtesting framework sorts results into green, yellow and red zones
+because no single threshold yields both a low chance of rejecting an accurate model and a low chance
+of accepting an inaccurate one, so one bound controls misses and the other false alarms
+[@bcbs1996backtesting]. Criticality safety accepts a system as subcritical only if its calculated
+result, after allowing for bias and its uncertainty, sits below an upper safety limit set with an
+added subcritical margin [@nureg2001cr6698]. Google DeepMind sets alert thresholds a little before
+its critical capability levels [@gdm-fsf-v3-1-2026], which differ in being thresholds on capability,
+not bounds on one estimate. The duality of tests and confidence intervals behind each half is
+textbook, as the formal file's Proposition 4.4 already says. Found and not opened: a medRxiv preprint
+that, by the search's summary, tests whether the upper confidence limit of a reproduction number
+stays below 1 (the server refused the request).
+
+**What remains.** Nothing. If E4(b) revives the rule, Part II must credit both works, not "none".
+
+**Searches tried.**
+- Web: "NUREG/CR-6698 guide for validation of nuclear criticality safety calculational methodology
+  upper subcritical limit k_eff plus 2 sigma pdf".
+- Web: "decision rule upper confidence bound below threshold allow lower confidence bound above
+  threshold escalate reproduction number R policy "upper bound" "lower bound" above 1 intervention".
+- Direct reads: the Basle Committee's backtesting framework, NUREG/CR-6698 and the Frontier Safety
+  Framework 3.1.
 
 **Label: prior work.**
 
@@ -1283,10 +1477,11 @@ detection rate, (ii) combines redundant channels with an explicit correlation te
 evader's best path, and (iv) evaluates the miss over the breakout time. Level 1 found (iii) and (iv)
 in physical protection and (i) as an application. One elementary rule seemed to remain: channels
 that share a cause are merged at the larger rate, safe under any dependence, while the sum holds
-only under independence. Level 6 judged it the textbook bound on the probability of a union, which
-level 1 had named as Fréchet's bounds of 1935 (not opened by us, so not cited), and treating
-channels with a shared cause as one event is the common-cause practice of probabilistic risk
-assessment [@mosleh1998nureg5485]. Nothing of it remains ours but the application (C3).
+only under independence. Level 6 judged it the textbook bound on the probability of a union, and a
+second level 1 search opened its source: Fréchet's sharp lower bound on a union, which no rule
+knowing only the separate rates can beat [@frechet1935bounds]. Treating channels with a shared cause
+as one event is the common-cause practice of probabilistic risk assessment [@mosleh1998nureg5485].
+Nothing of it remains ours but the application (C3).
 
 **Design consequence.** Channel miss rates cannot be multiplied. The memo's product holds only when
 every channel watches the same path and fails independently. An evader picks the path that beats the
@@ -1385,7 +1580,8 @@ whole item prior work.
 - Commitment needs a verifiable randomiser [@avenhaus2002inspection]. Track 09 suggests publishing
   the inspection probability and drawing from a public random beacon. Bitcoin's block hashes have
   been analysed as one, with a bound on their entropy and a cost to bias them
-  [@bonneau2015bitcoinbeacon; @bentov2016beacon].
+  [@bonneau2015bitcoinbeacon; @bentov2016beacon]; mixing in committed contributions from rival blocs
+  is in the same paper (the next idea).
 - The inspection budget must have no known last period. Once inspections run out the inspectee
   violates, so a licence regime with a known final period unravels from the end
   [@avenhaus2002inspection; @vonstengel2016recursive]. The hardwired-pause paper's unknown end date
@@ -1407,6 +1603,42 @@ papers found.
 
 **Label: prior work.** The tracks disagree and the cautious label is taken. The extension track 09
 describes may still be built and claimed, but it is an application of a mature theory.
+
+### Mixing rival blocs into the inspection beacon
+
+With block hashes alone, a miner can discard a block whose hash would select an inspection it wants
+to avoid, at the cost of the block's reward. Part II answers this by mixing contributions from rival
+blocs into the beacon. The piece is not in the memo; level 6 asked for the beacon's prior work
+([m9](verification/l6-fresh-review.md#minor)).
+
+**Closest prior work.** The second level 1 pass
+([beacon mixing](verification/l1-searches-2.md#part-ii-l6-m9-mixing-rival-blocs-into-the-inspection-beacon))
+found it in the paper Part II already cites. Section 6.2 of Bonneau, Clark and Goldfeder supplements
+the Bitcoin beacon with random inputs from semi-trusted delegates, each committed when the beacon's
+parameters are published and mixed with the block, so that once one delegate keeps its nonce private
+until the block is in the chain it is too late for miners to manipulate the result; in an election,
+the delegates "might include the election authorities and representatives from each candidate". Its
+cost is stated too: every delegate must reveal, and a failure to do so is a denial of service on the
+beacon [@bonneau2015bitcoinbeacon]. NIST's draft reference for randomness beacons has several beacons
+coexist, across countries, combined so that a user gets a good random value if a single beacon is
+honest and all the others malicious [@nist2019beacon]. Found and not opened: arms-control work on the
+random selection of items for inspection (a RAND memorandum and a Los Alamos paper), which, by the
+search's summary, uses no jointly generated or committed randomness.
+
+**What remains.** Nothing.
+
+**Design consequence.** A bloc that withholds its reveal stalls the draw. Part II answers the denial
+of service by counting a withheld reveal as a missed inspection, which is a design choice inside the
+paper's own scheme.
+
+**Searches tried.**
+- Direct read of [@bonneau2015bitcoinbeacon] for "combin", "commit", "delegate" and "multi-party".
+- Direct read of NIST's draft for "combin", "interoperab" and "countr".
+- Web: "arms control verification random selection inspection jointly generated randomness both
+  parties commit reveal coin toss treaty inspection selection" (no cryptographic joint selection found
+  in arms control).
+
+**Label: prior work, in the source already cited.**
 
 ### The coalition compute threshold
 
@@ -1475,7 +1707,10 @@ level 1, D4 is an application of nuclear physical protection, D3 a combination o
 level 3 then left an accounting frame, and D2 an estimator that the red team failed as a trigger and
 E4 failed as a measurement at calibrated noise, leaving a measurement design. Of the protocol parts
 the memo called strongest, the compute chokepoint, expiring licences, the height clock and sealed
-declarations are prior work, assembled here. Y3, the treaty rule built on it, and the criticality
+declarations are prior work, assembled here. The pieces the protocol added after the memo fared no
+better: the second level 1 pass found the renewal evidence and its periods, the log's replicas, the
+drift trigger, the beacon's mixing and the withdrawn two-stage rule prior work, and left distillation
+keyed to the teacher a design choice. Y3, the treaty rule built on it, and the criticality
 metaphor behind the project's name are prior work. Level 6, a fresh referee, then found the margin
 lemma and the merging rule textbook, the floor's results calculations, the elicitation rates an
 untested design and the ranking's ordered pairs our own judgements. That is the finding.
@@ -1502,7 +1737,8 @@ judgement, and each must still pass L5.
    organisms, as the rule of a trigger rival parties run. It bounds only non-adaptive hiding, and it
    is an untested design until E3 runs (level 6).
 5. **The merging rule** (C3): channels that share a cause merged at the larger rate. Prior work:
-   the textbook bound on a union, with common-cause practice in risk assessment (level 6).
+   Fréchet's sharp bound on a union [@frechet1935bounds], with common-cause practice in risk
+   assessment (level 6).
 6. **P4's floor as a bound** (C8): at the lowest precision and full utilisation, with each channel's
    margin and the year it crosses one. An application with calculations: the bound cannot fail and
    the pool is assumed (level 6).
@@ -1511,13 +1747,18 @@ judgement, and each must still pass L5.
    battery's ceiling.
 8. **D6 by input** (C11): closure measured one gate at a time, predicting the gain under any set of
    gates. Framing until an experiment shows it.
-9. **The pathway order** (C12), downgraded to a judgement: [12](numbers.md#claim-c12-pareto-two)
-   pairs Pareto-ordered under our grades, which are judgements too, and none among the first three
-   places; theft of weights is not ranked.
+9. **The pathway order** (C12), downgraded to a judgement: [9](numbers.md#path-pareto-ours) of
+   [28](numbers.md#path-pairs) pairs Pareto-ordered under our grades, which are judgements too, none
+   among the first three places or theft against them, and none reversed by three blind graders of
+   one model family.
 10. **Applications, not contributions:** the coupled-gain certificate as a treaty test (C6), the
-    coalition threshold (C7), and the height-clocked licence valid only once logged (C9).
-11. **Cut or not searched:** F1's copies from held compute, F3's line as generality joined to
+    coalition threshold (C7), and the height-clocked licence valid only once logged (C9). In the
+    protocol, the renewal evidence with periods read off the line, rival operators for the log's
+    replicas and the drift trigger applied to update compute are applications too.
+11. **A design choice, not a result:** distillation keyed to the teacher, a regulatory threshold on
+    the teacher's elicited capability above which bulk output generation is a licensed, logged use.
+    The second level 1 pass did not find it; the lineage rule under it is in model licences.
+12. **Cut or not searched:** F1's copies from held compute, F3's line as generality joined to
     closure (merged into C10 and C11) and a race model with T_r inside it were cut, merged or
-    deferred in the claims file. The drift trigger for continually learning fleets, and the
-    experiential and acquisitive loops written as growth laws, were never searched; nothing about
-    them may be claimed until a track searches for them.
+    deferred in the claims file. The experiential and acquisitive loops written as growth laws were
+    never searched; nothing about them may be claimed until a track searches for them.

@@ -2,21 +2,28 @@
 // D2, the loop gain, as something to move. Each bar is the capability gained so far after n rounds
 // of AI-driven research with the human-held inputs fixed, in units of the first round's gain. Below
 // g = 1 the bars level off under a ceiling; at 1 and above they run off the top.
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { loopGains, loopLimit } from "@/lib/detection";
+import { useWidth } from "./useWidth";
 
 const ROUNDS = 16;
 const YMAX = 12;
-const W = 640;
-const H = 260;
 const PAD = { l: 40, r: 12, t: 14, b: 30 };
 
 const fmt = (x: number) =>
   x >= 100 ? Math.round(x).toLocaleString("en-US") : x.toFixed(x >= 10 ? 1 : 2);
 
-export function LoopGain({ initial = 0.8 }: { initial?: number }) {
+/**
+ * `tested` says whether E4, the experiment on the estimator of g, has results: the page reads it
+ * from the experiment plan and the results, so the caption never states a status by hand.
+ */
+export function LoopGain({ initial = 0.8, tested }: { initial?: number; tested: boolean }) {
   const [g, setG] = useState(initial);
   const id = useId();
+  const box = useRef<SVGSVGElement>(null);
+  const W = useWidth(box, 640);
+  const narrow = W < 480;
+  const H = narrow ? 220 : 260;
   const series = loopGains(g, ROUNDS);
   const limit = loopLimit(g);
   const last = series[series.length - 1]?.total ?? 0;
@@ -51,7 +58,7 @@ export function LoopGain({ initial = 0.8 }: { initial?: number }) {
           {g.toFixed(2)}
         </output>
       </div>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={state}>
+      <svg ref={box} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={state}>
         {[0, 4, 8, 12].map((t) => (
           <g key={t}>
             <line className="grid" x1={PAD.l} x2={W - PAD.r} y1={y(t)} y2={y(t)} />
@@ -79,9 +86,11 @@ export function LoopGain({ initial = 0.8 }: { initial?: number }) {
               {over && (
                 <path className="bar-over" d={`M${x} ${PAD.t + 6} l${w / 2} -6 l${w / 2} 6`} />
               )}
-              <text className="tick" x={x + w / 2} y={H - PAD.b + 16} textAnchor="middle">
-                {n + 1}
-              </text>
+              {(!narrow || n % 3 === 0 || n === ROUNDS - 1) && (
+                <text className="tick" x={x + w / 2} y={H - PAD.b + 16} textAnchor="middle">
+                  {n + 1}
+                </text>
+              )}
             </g>
           );
         })}
@@ -100,8 +109,14 @@ export function LoopGain({ initial = 0.8 }: { initial?: number }) {
       <figcaption>
         <strong className="state">{head}</strong> {body}{" "}
         <span className="muted">
-          An illustration of definition D2, not a measurement: the experiment that estimates g (E4)
-          has not run yet.
+          An illustration of definition D2, not a measurement.{" "}
+          {tested ? (
+            <>
+              E4 put the estimator of g to the test: <a href="/experiments#e4">what it found</a>.
+            </>
+          ) : (
+            "The experiment that would estimate g, E4, is planned."
+          )}
         </span>
       </figcaption>
     </figure>

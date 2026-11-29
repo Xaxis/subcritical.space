@@ -25,7 +25,7 @@
   --shadow: 0 1px 2px rgba(16, 18, 22, 0.04), 0 10px 30px -18px rgba(16, 18, 22, 0.25);
   --radius: 12px;
   --radius-sm: 8px;
-  --measure: 42rem;
+  --measure: 38rem;
   --wide: 76rem;
   --gutter: clamp(1.1rem, 4vw, 2.5rem);
   --font-serif: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
@@ -38,7 +38,7 @@
     color-scheme: dark;
     --bg: #07090c;
     --bg-raised: #0f1319;
-    --bg-sunk: #0b0e12;
+    --bg-sunk: #0e1218;
     --line: rgba(236, 235, 230, 0.1);
     --line-strong: rgba(236, 235, 230, 0.22);
     --text: #ecebe6;
@@ -58,7 +58,7 @@
   color-scheme: dark;
   --bg: #07090c;
   --bg-raised: #0f1319;
-  --bg-sunk: #0b0e12;
+  --bg-sunk: #0e1218;
   --line: rgba(236, 235, 230, 0.1);
   --line-strong: rgba(236, 235, 230, 0.22);
   --text: #ecebe6;
@@ -306,7 +306,26 @@ em {
     overflow-x: auto;
   }
   .site-header nav a {
-    padding: 0.4rem 0.7rem;
+    padding: 0.4rem 0.55rem;
+  }
+  /* The last links fade at the edge, so a link cut off by the screen reads as more to scroll to. */
+  .site-header nav {
+    mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
+    scrollbar-width: none;
+    /* Room past the last link, so scrolled to the end nothing sits under the fade. */
+    padding-right: 2rem;
+  }
+  .site-header {
+    transition: transform 0.25s ease;
+  }
+  .site-header[data-away] {
+    transform: translateY(-100%);
+  }
+}
+
+@media (max-width: 34rem) and (prefers-reduced-motion: reduce) {
+  .site-header {
+    transition: none;
   }
 }
 
@@ -475,10 +494,13 @@ em {
   --bg: #030406;
   position: relative;
   overflow: hidden;
+  /* In the dark theme the page is nearly as dark as the hero; the rule keeps it a band. */
+  border-bottom: 1px solid rgba(108, 176, 255, 0.18);
   background:
     radial-gradient(44rem 26rem at 18% -10%, rgba(56, 132, 255, 0.13), transparent 70%), var(--bg);
   color: var(--text);
-  padding-top: clamp(2.5rem, 6vw, 4.5rem);
+  /* Tight enough that the stats band starts above the fold on a 900 px screen. */
+  padding-top: clamp(1.75rem, 3.6vw, 3rem);
 }
 
 .hero-grid {
@@ -875,42 +897,7 @@ em {
   margin-right: 0.3rem;
 }
 
-/* Where the work stands: a card per step. */
-.step-cards {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-  font-family: var(--font-sans);
-}
-
-.step-inner {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  height: 100%;
-  padding: 1rem 1.15rem;
-  background: var(--bg-raised);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  text-decoration: none;
-  transition:
-    border-color 0.15s,
-    transform 0.15s;
-}
-
-a.step-inner:hover {
-  border-color: var(--line-strong);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  a.step-inner:hover {
-    transform: translateY(-1px);
-  }
-}
-
+/* Where the work stands: a mark per state (full: done; half: written or begun; ring: not begun). */
 .step-state {
   display: inline-flex;
   align-items: center;
@@ -974,10 +961,88 @@ a.step-inner:hover {
   }
 }
 
-/* The coupled loops on the home page span the page; a stage that tall would only add dark. */
+/* The coupled loops on the home page: the controls and the combined gain beside a stage short
+   enough to see whole with them. */
 .chapter-wide .stage-loops {
   aspect-ratio: auto;
-  height: clamp(18rem, 48vw, 34rem);
+  height: clamp(18rem, 34vw, 24rem);
+  margin: 0;
+}
+
+.loops3d-grid {
+  display: grid;
+  gap: 1rem;
+  align-items: center;
+}
+
+@media (min-width: 62rem) {
+  .loops3d-grid {
+    grid-template-columns: 18rem minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+}
+
+.loops3d-side .figure-controls {
+  grid-template-columns: 1fr auto;
+  gap: 0.1rem 0.75rem;
+}
+
+.loops3d-side .figure-controls input[type="range"] {
+  grid-column: 1 / -1;
+}
+
+.loops3d-sum {
+  display: grid;
+  gap: 0.1rem;
+  margin: 1rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-sans);
+}
+
+.loops3d-sum-label {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.loops3d-sum-value {
+  font-size: 2.6rem;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--sub);
+}
+
+.loops3d-sum-state {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--sub);
+}
+
+.loops3d.is-critical .loops3d-sum-value,
+.loops3d.is-critical .loops3d-sum-state {
+  color: var(--super);
+}
+
+/* A loop's name, placed by the scene at its ring's near edge each frame (kit.ts, anchors). */
+.stage-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  translate: -50% 0.35rem;
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.02em;
+  color: #c9d6e6;
+  white-space: nowrap;
+  text-shadow:
+    0 0 6px #07090c,
+    0 0 2px #07090c;
+}
+
+.stage:not([data-status="ready"]) .stage-label {
+  visibility: hidden;
 }
 
 .stage-hero .stage-pause {
@@ -1078,8 +1143,11 @@ a.step-inner:hover {
   color: var(--super);
 }
 
+/* The running total carries the message, so it needs 3:1 against the card, in either theme. */
 .loop .bar-base {
-  fill: var(--sub-soft);
+  fill: color-mix(in srgb, var(--sub) 38%, transparent);
+  stroke: var(--sub);
+  stroke-width: 1;
 }
 
 .loop .bar-gain {
@@ -1087,7 +1155,8 @@ a.step-inner:hover {
 }
 
 .loop.is-critical .bar-base {
-  fill: var(--super-soft);
+  fill: color-mix(in srgb, var(--super) 38%, transparent);
+  stroke: var(--super);
 }
 
 .loop.is-critical .bar-gain {
@@ -1112,21 +1181,39 @@ a.step-inner:hover {
   font-size: 11.5px;
 }
 
-.line .window {
-  fill: var(--sub-soft);
-  stroke: var(--sub);
-  stroke-width: 1;
-}
-
-.line.is-critical .window {
+/* The line: breakouts shorter than the window are weapons-grade, longer ones useful AI. The zone the
+   breakout falls in is the stronger one. */
+.line .zone-weapons {
   fill: var(--super-soft);
-  stroke: var(--super);
 }
 
-.line .window-label {
+.line .zone-useful {
+  fill: var(--sub-soft);
+}
+
+.line.is-sub .zone-weapons,
+.line.is-critical .zone-useful {
+  opacity: 0.6;
+}
+
+.line .zone-label {
   fill: var(--text-soft);
   font-family: var(--font-mono);
   font-size: 12px;
+}
+
+.line .zone-label-useful {
+  fill: var(--sub);
+}
+
+.line .breakout-dot {
+  fill: var(--sub);
+  stroke: var(--bg-raised);
+  stroke-width: 2;
+}
+
+.line.is-critical .breakout-dot {
+  fill: var(--super);
 }
 
 .line .breakout {
@@ -1161,8 +1248,11 @@ a.step-inner:hover {
   padding-bottom: 0.75rem;
 }
 
+/* An inner page's title is a name, not a poster: smaller than the home page's, so the first
+   screen reaches the text. */
 .page-head h1 {
-  max-width: 24ch;
+  max-width: 26ch;
+  font-size: clamp(2rem, 3.6vw, 3rem);
 }
 
 .page-head .lead {
@@ -1196,16 +1286,231 @@ a.step-inner:hover {
   }
 }
 
+/* On a narrow screen the contents fold above the text, and a button brings them back mid-read. */
 @media (max-width: 69.99rem) {
   .toc {
-    padding: 0.9rem 1.1rem;
-    background: var(--bg-raised);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
+    display: none;
   }
-  .toc ol {
-    max-height: 16rem;
-    overflow: auto;
+}
+
+@media (min-width: 70rem) {
+  .toc-narrow,
+  .toc-fab {
+    display: none;
+  }
+}
+
+.toc-narrow {
+  margin-bottom: 1.5rem;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+}
+
+.toc-narrow summary {
+  padding: 0.75rem 1rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.toc-narrow summary .count {
+  margin-left: 0.4rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.toc-narrow ol,
+.toc-sheet ol {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0.5rem;
+}
+
+.toc-narrow a,
+.toc-sheet a {
+  display: block;
+  padding: 0.5rem 1rem;
+  color: var(--text-soft);
+  text-decoration: none;
+  line-height: 1.35;
+  border-left: 2px solid transparent;
+}
+
+.toc-narrow a[aria-current="location"],
+.toc-sheet a[aria-current="location"] {
+  color: var(--text);
+  font-weight: 500;
+  border-left-color: var(--sub);
+}
+
+.toc-fab {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: min(18rem, calc(100vw - 2rem));
+  min-height: 2.75rem;
+  padding: 0.45rem 0.9rem;
+  background: var(--bg-raised);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: 1.4rem;
+  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.4);
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(0.5rem);
+  pointer-events: none;
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+
+.toc-fab[data-shown] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.toc-fab-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.toc-fab-now {
+  max-width: 100%;
+  font-size: 0.86rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toc-sheet {
+  width: 100%;
+  max-width: 34rem;
+  max-height: 72vh;
+  margin: auto auto 0;
+  padding: 0;
+  background: var(--bg-raised);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-bottom: 0;
+  border-radius: 14px 14px 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+}
+
+.toc-sheet::backdrop {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.toc-sheet-body {
+  padding: 1rem 0 0.75rem;
+}
+
+.toc-sheet .toc-title {
+  padding: 0 1rem;
+}
+
+.toc-sheet-close {
+  display: block;
+  width: calc(100% - 2rem);
+  margin: 0.5rem 1rem 0;
+  min-height: 2.75rem;
+  background: var(--bg-sunk);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* The way back up from a chapter, in place of the eyebrow. */
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0 0 0.9rem;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.crumbs li + li::before {
+  content: "/";
+  margin: 0 0.55rem;
+  color: var(--line-strong);
+}
+
+.crumbs a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.crumbs a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+/* A chapter's previous and next, so a reader is never left at a dead end. */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  max-width: var(--measure);
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-sans);
+}
+
+.pager a {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg-raised);
+  text-decoration: none;
+  color: var(--text);
+}
+
+.pager a:hover {
+  border-color: var(--line-strong);
+}
+
+.pager-next {
+  text-align: right;
+}
+
+.pager-dir {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pager-title {
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+@media (max-width: 34rem) {
+  .pager {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -1247,6 +1552,25 @@ a.step-inner:hover {
   border-left-color: var(--line-strong);
 }
 
+/* The section in view, marked by ReadingAid as the reader scrolls. */
+.toc a[aria-current="location"] {
+  color: var(--text);
+  font-weight: 500;
+  border-left-color: var(--sub);
+}
+
+/* How far through a long page the reader is: a hairline along the top edge, above the header. */
+.reading-bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  z-index: 60;
+  background: var(--sub);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
 /* The reading column holds prose at a readable measure; tables and wide figures take the whole
    column, measured by the container rather than the viewport. */
 .page-main {
@@ -1277,8 +1601,9 @@ a.step-inner:hover {
 }
 
 .prose h3 {
-  font-size: 1.2rem;
-  margin-top: 1.9em;
+  font-size: 1.32rem;
+  margin-top: 2.1em;
+  margin-bottom: 0.55em;
 }
 
 .prose h4 {
@@ -1377,6 +1702,112 @@ a.step-inner:hover {
   background: var(--bg-raised);
 }
 
+/* A table's frame and, outside the scroller, the fade that says a wide table has more to the
+   right (components/TableCues.tsx sets data-more while it does). */
+.table-scroll {
+  position: relative;
+  margin: 1rem 0;
+}
+
+.table-scroll > .table-wrap {
+  margin: 0;
+}
+
+.table-scroll::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  bottom: 1px;
+  width: 3rem;
+  pointer-events: none;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: linear-gradient(to right, transparent, var(--bg-raised) 85%);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.table-scroll[data-more]::after {
+  opacity: 1;
+}
+
+/* On a wide screen a scrolled table keeps its first column, the row's name, in view. */
+@media (min-width: 40rem) {
+  .table-wrap tbody th:first-child,
+  .table-wrap tbody td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--bg-raised);
+    box-shadow: inset -1px 0 0 var(--line);
+  }
+  .table-wrap thead th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    box-shadow: inset -1px 0 0 var(--line);
+  }
+}
+
+/* On a phone a prose table becomes one card per row, each cell under its column's name
+   (data-label, from lib/remark-set.ts), so nothing scrolls sideways inside the page's scroll. */
+@media (max-width: 39.99rem) {
+  .prose .table-wrap {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+  }
+  .prose .table-scroll::after {
+    display: none;
+  }
+  .prose .table-wrap > table {
+    background: transparent;
+  }
+  .prose table,
+  .prose tbody,
+  .prose tr,
+  .prose td,
+  .prose tbody th {
+    display: block;
+    width: auto;
+  }
+  .prose thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .prose tbody tr {
+    padding: 0.55rem 0.85rem 0.65rem;
+    margin-bottom: 0.6rem;
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+  }
+  .prose td,
+  .prose tbody th,
+  .prose td:first-child,
+  .prose tbody th:first-child {
+    min-width: 0;
+    padding: 0.3rem 0;
+    border: 0;
+  }
+  .prose td:first-child {
+    font-weight: 600;
+  }
+  .prose td[data-label]:not(:first-child)::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+}
+
 table {
   border-collapse: collapse;
   width: 100%;
@@ -1437,6 +1868,89 @@ tbody th {
 /* An organisation's full name is too long to keep on one line on a phone. */
 .cite.cite-long {
   white-space: normal;
+}
+
+/* In running prose a number and a citation read as part of the sentence: the body's own face,
+   lining figures, a quiet dotted rule for a number. A number's basis shows only in its rule
+   (dashed for an assumption or a design choice) and in full in its preview (NumTip). */
+.prose .num,
+.takeaways .num,
+.exp-finding .num,
+.found-text .num {
+  font-family: inherit;
+  font-size: 1em;
+  font-variant-numeric: lining-nums;
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, var(--sub) 70%, transparent);
+}
+
+.prose .num.basis-assumption,
+.prose .num.basis-design,
+.takeaways .num.basis-assumption,
+.takeaways .num.basis-design,
+.exp-finding .num.basis-assumption,
+.exp-finding .num.basis-design,
+.found-text .num.basis-assumption,
+.found-text .num.basis-design {
+  color: inherit;
+  text-decoration-style: dashed;
+  text-decoration-color: color-mix(in srgb, var(--assumption) 75%, transparent);
+}
+
+.prose .cite,
+.takeaways .cite,
+.exp-finding .cite,
+.found-text .cite {
+  font-family: inherit;
+  font-size: 1em;
+  color: var(--text-soft);
+  text-decoration-color: var(--line-strong);
+}
+
+/* Notation set from the research's plain text (lib/math.ts): a symbol keeps its subscript on its
+   line, and neither a subscript nor a power of ten opens up the line spacing. */
+.sym {
+  white-space: nowrap;
+}
+
+.sym sub,
+.num sup,
+.prose sup {
+  position: relative;
+  font-size: 0.72em;
+  line-height: 0;
+  vertical-align: baseline;
+}
+
+.sym sub {
+  bottom: -0.22em;
+}
+
+.num sup,
+.prose sup {
+  bottom: 0.5em;
+}
+
+/* A table with its caption, from Pandoc's "Table: ... {#tab:id}" in the paper. */
+.table-figure {
+  margin: 1.75rem 0;
+  scroll-margin-top: 5rem;
+}
+
+.table-figure figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--text-soft);
+  margin-bottom: 0.5rem;
+}
+
+.table-figure .table-wrap {
+  margin: 0;
 }
 
 /* A bare URL, path or identifier in the text breaks where it must rather than widening the page.
@@ -1500,55 +2014,79 @@ tbody th {
   max-width: var(--measure);
 }
 
-.doc-cards {
+/* The research index: one row per document, numbered in reading order within its part, with what
+   it gives a reader and how long it takes. */
+.doc-rows {
   list-style: none;
   margin: 1.1rem 0 0;
   padding: 0;
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-}
-
-.doc-card-inner {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  height: 100%;
-  padding: 1.1rem 1.2rem 1rem;
-  background: var(--bg-raised);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  text-decoration: none;
+  max-width: 52rem;
+  border-top: 1px solid var(--line);
   font-family: var(--font-sans);
-  transition: border-color 0.15s;
 }
 
-.doc-card-inner:hover {
-  border-color: var(--sub);
+.doc-row a {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  grid-template-areas:
+    "at title meta"
+    "at summary summary";
+  gap: 0.25rem 1rem;
+  padding: 1rem 0.5rem 1.05rem 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  text-decoration: none;
+  transition: background 0.15s;
 }
 
-.doc-card-title {
-  font-weight: 600;
-  font-size: 1.05rem;
-  line-height: 1.3;
+.doc-row a:hover {
+  background: color-mix(in srgb, var(--sub) 5%, transparent);
 }
 
-.doc-card-lead {
-  font-size: 0.9rem;
-  line-height: 1.5;
-  color: var(--text-soft);
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+.doc-row a:hover .doc-row-title {
+  color: var(--sub);
 }
 
-.doc-card-meta {
-  margin-top: auto;
-  padding-top: 0.5rem;
+.doc-row-at {
+  grid-area: at;
+  padding-top: 0.2rem;
+  font-family: var(--font-mono);
   font-size: 0.8rem;
   color: var(--muted);
-  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.doc-row-title {
+  grid-area: title;
+  font-weight: 600;
+  font-size: 1.06rem;
+  line-height: 1.35;
+}
+
+.doc-row-summary {
+  grid-area: summary;
+  font-size: 0.93rem;
+  line-height: 1.5;
+  color: var(--text-soft);
+  max-width: 44rem;
+}
+
+.doc-row-meta {
+  grid-area: meta;
+  padding-top: 0.2rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 34rem) {
+  .doc-row a {
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    grid-template-areas:
+      "at title"
+      "at summary"
+      "at meta";
+  }
 }
 
 /* The paper: its contents by part, then each section with its part named where a part begins. */
@@ -1722,7 +2260,7 @@ tbody th {
   content: "";
   position: absolute;
   left: 1.1rem;
-  top: 1.3rem;
+  top: 1.5rem;
   width: 0.5rem;
   height: 0.5rem;
   border-right: 1.5px solid var(--muted);
@@ -1879,9 +2417,54 @@ tbody th {
   white-space: normal;
 }
 
-.source .muted {
+.source {
   font-family: var(--font-sans);
-  font-size: 0.86rem;
+}
+
+.source .title {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.source .title a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.source .title a:hover {
+  color: var(--sub);
+  text-decoration: underline;
+}
+
+.source-by {
+  font-size: 0.88rem;
+  color: var(--text-soft);
+}
+
+.source-type {
+  margin-left: 0.6rem;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.source-cited {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.source-cited a {
+  color: var(--muted);
+}
+
+.source[hidden] {
+  display: none;
+}
+
+.source-key {
+  font-size: 0.72rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
 }
 
 /* --- 3D stages ------------------------------------------------------------------------------- */
@@ -1969,12 +2552,6 @@ tbody th {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
-}
-
-.loop-names {
-  font-size: 0.82rem;
-  color: var(--muted);
-  margin: 0.2rem 0 0;
 }
 
 .revised {
@@ -2294,4 +2871,637 @@ a.exp-chip:hover {
 
 .v-open {
   color: var(--muted);
+}
+
+/* Credited prior work: a hollow diamond in the text's own colour, never a failure's cross. */
+.v-prior {
+  color: var(--text-soft);
+}
+
+.v-prior::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  margin: 0 0.075rem;
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+
+.vgrid-standing {
+  font-weight: 600;
+}
+
+/* The key to the marks and the levels, above every place they appear. */
+.legend {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0.75rem 0 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  color: var(--text-soft);
+}
+
+.legend ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.legend-levels {
+  color: var(--muted);
+}
+
+.legend-levels b {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--text-soft);
+}
+
+/* The preview of a ledger number or a citation (components/Tips.tsx). */
+.tip {
+  position: fixed;
+  z-index: 70;
+  width: min(22rem, calc(100vw - 1.5rem));
+  padding: 0.8rem 0.95rem 0.75rem;
+  background: var(--bg-raised);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.35);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.tip[hidden] {
+  display: none;
+}
+
+.tip p {
+  margin: 0;
+}
+
+.tip-head {
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+.tip-num .tip-head {
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+.tip .tip-body {
+  margin-top: 0.3rem;
+  color: var(--text-soft);
+}
+
+.tip .tip-basis {
+  margin-top: 0.5rem;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.tip-basis.basis-assumption,
+.tip-basis.basis-design {
+  color: var(--assumption);
+}
+
+.tip .tip-meta {
+  margin-top: 0.2rem;
+  font-size: 0.76rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.tip .tip-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+}
+
+.tip-links a {
+  color: var(--sub);
+}
+
+/* An experiment's finding, in reader words, first under its title. */
+.exp-finding {
+  margin: 0.35rem 0 0.6rem;
+  max-width: var(--measure);
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+/* Home: what the work has found, in sentences a reader could repeat, numbered large. */
+.takeaways {
+  list-style: none;
+  counter-reset: takeaway;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1.1rem;
+  max-width: 50rem;
+}
+
+.takeaways li {
+  counter-increment: takeaway;
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  gap: 0.75rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+  line-height: 1.45;
+}
+
+.takeaways li::before {
+  content: counter(takeaway, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  line-height: 2;
+  color: var(--sub);
+}
+
+/* The ledger's headline: the numbers the paper opens and closes on, each linked to its row. */
+.headline {
+  margin: 0 0 2rem;
+}
+
+.headline h2 {
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.headline-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  font-family: var(--font-sans);
+}
+
+.headline-list li {
+  display: grid;
+  gap: 0.3rem;
+  align-content: start;
+  padding: 0.9rem 1rem;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.headline-value {
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.headline-value:hover {
+  color: var(--sub);
+}
+
+.headline-label {
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--text-soft);
+}
+
+.headline-basis {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.headline-basis.basis-assumption,
+.headline-basis.basis-design {
+  color: var(--assumption);
+}
+
+.lbases-key {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* On a phone the filters do not pin: the header already returns on scrolling up, and pinned
+   filters held a third of the screen. The chips scroll sideways in one row. */
+@media (max-width: 40rem) {
+  .lfilter {
+    position: static;
+  }
+  .lbases {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 0.15rem;
+  }
+  .lbasis {
+    flex: none;
+  }
+}
+
+/* The paper's citation: which version a reader read. */
+.cite-box {
+  max-width: var(--measure);
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+}
+
+.cite-box h2 {
+  font-size: 1.15rem;
+}
+
+.cite-box pre {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+}
+
+.cite-box pre code {
+  display: block;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 100%;
+  padding: 0.8rem 1rem;
+  background: var(--bg-sunk);
+}
+
+/* A short page still puts the footer at the bottom of the screen. */
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+body > main {
+  flex: 1 0 auto;
+}
+
+/* Printed, a page is its text: no header, contents, previews or controls, and a link to a source
+   prints where it goes. */
+@media print {
+  .site-header,
+  .site-footer,
+  .toc,
+  .toc-narrow,
+  .toc-fab,
+  .toc-sheet,
+  .reading-bar,
+  .tip,
+  .pager,
+  .skip,
+  .stage-pause,
+  .lfilter {
+    /* biome-ignore lint/complexity/noImportantStyles: print hides chrome whatever a screen rule shows */
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+    display: block;
+  }
+  .page-body.with-toc {
+    display: block;
+  }
+  .prose {
+    max-width: none;
+    font-size: 11pt;
+  }
+  .prose a.cite[data-out]::after {
+    content: " <" attr(data-out) ">";
+    font-size: 0.8em;
+    overflow-wrap: anywhere;
+  }
+  @page {
+    margin: 2cm;
+  }
+}
+
+/* The findings page: three sections, each with a heading a reader can jump to. */
+.section-title {
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+  margin: 3.5rem 0 1rem;
+  scroll-margin-top: 5rem;
+}
+
+.page-main > section:first-child .section-title {
+  margin-top: 0;
+}
+
+.found-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  max-width: 50rem;
+}
+
+.found-list > li {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.found-code {
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.9;
+  text-decoration: none;
+}
+
+.found-title {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.found-text {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.58;
+}
+
+/* A code (D4, C12, E5, L3) linked to its definition: quiet in the text, a dotted rule on hover and
+   focus, and its name in the preview. */
+a.term {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--line-strong);
+}
+
+a.term:hover,
+a.term:focus-visible {
+  color: var(--sub);
+  text-decoration-color: currentColor;
+}
+
+.tip-term .tip-head {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.tip-term .tip-body {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  color: var(--text);
+}
+
+/* Home: where the work stands, as a list of rows rather than boxes of uneven height. */
+.step-list {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0 2.5rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-sans);
+}
+
+@media (min-width: 62rem) {
+  .step-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.step-row {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 0.1rem 0.9rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.step-row .step-state {
+  grid-row: span 2;
+  align-self: start;
+  line-height: 1.9;
+}
+
+.step-row .step-name {
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+
+.step-row .step-name a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.step-row .step-name a:hover {
+  color: var(--sub);
+  text-decoration: underline;
+}
+
+.step-row .step-detail {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+
+/* --- Search ---------------------------------------------------------------------------------- */
+.header-tools {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.search-sheet {
+  width: min(44rem, calc(100vw - 2rem));
+  max-height: min(42rem, calc(100dvh - 4rem));
+  margin: 4rem auto auto;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--bg-raised);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.search-sheet::backdrop {
+  background: rgba(7, 9, 12, 0.45);
+}
+
+.search-body {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  max-height: inherit;
+  font-family: var(--font-sans);
+}
+
+.search-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.search-field form {
+  margin: 0;
+}
+
+.search-close {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-soft);
+  cursor: pointer;
+}
+
+.search-results {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.4rem 0.9rem 1rem;
+}
+
+.search-note {
+  margin: 0.8rem 0.2rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.search-defs {
+  margin: 0.5rem 0 0.4rem;
+  padding: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg-sunk);
+}
+
+.search-defs-title {
+  margin: 0 0 0.3rem 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.search-defs ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.search-def {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  gap: 0.6rem;
+  align-items: baseline;
+  padding: 0.4rem 0.3rem;
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.search-def:hover,
+.search-def:focus-visible {
+  background: var(--bg-raised);
+}
+
+.search-def-code {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--sub);
+}
+
+.search-def-name {
+  font-weight: 600;
+}
+
+.search-def-kind {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.search-hits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.search-hits > li {
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.search-hit,
+.search-subs a {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.search-hit:hover,
+.search-hit:focus-visible,
+.search-subs a:hover,
+.search-subs a:focus-visible {
+  background: var(--bg-sunk);
+}
+
+.search-section {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.search-title {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.search-sub-title {
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.search-excerpt {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+
+.search-excerpt mark {
+  background: var(--sub-soft);
+  color: var(--text);
+  border-radius: 2px;
+  padding: 0 0.1em;
+}
+
+.search-subs {
+  list-style: none;
+  margin: 0.1rem 0 0 0.9rem;
+  padding: 0 0 0 0.6rem;
+  border-left: 2px solid var(--line);
 }

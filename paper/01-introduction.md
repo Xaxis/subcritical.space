@@ -29,18 +29,12 @@ test instead of being assumed.
 
 The idea is old: timely detection in nuclear physical protection [@snell2007itc20] and Nitze's 1988
 standard for effective verification [@hafemeister2008ctbt], stated for AI in words and as a formula
-[@barnett2025governance; @gan2026clock]. Its difficulty lies in what it needs. Experiment E5 puts
-detection of a covert programme, to a [5%](../research/numbers.md#def-prevent-beta) miss chance at the historical
-discovery rate, at a central
-[32 years](../research/numbers.md#e5-td-hist-years), or [24 years](../research/numbers.md#e5-td-weibull-years) under a
-Weibull fit, both transfers from weapons programmes rather than measurements, against
-[39.0 days](../research/numbers.md#e5-td-declared-days), a design figure, on the declared path. In past
-treaties [25%](../research/numbers.md#e24-halt-share-never) of findings made while the party was in its
-treaty were not followed by a halt within what the sources cover, and the fastest halt took
-[64 days](../research/numbers.md#e24-halt-min-days) against a violator's fastest exit of
-[31 days](../research/numbers.md#e24-exit-min-days). On today's inputs the line can be evaluated only on the
-declared path, and every party fails it through the untraced chip pool, cloud compute and
-distillation.
+[@barnett2025governance; @gan2026clock]. Its difficulty lies in what it needs: an agreed C*, a
+detection rate on every path an evader could take, and a response time that no regime has measured.
+Carried over from covert weapons programmes, detection on covert paths takes decades, and the
+arms-control record gives no bounded response time (D4). On today's inputs the line can be evaluated
+only on the declared path, and every party fails it through the untraced chip pool, cloud compute
+and distillation.
 
 ## The approach
 
@@ -48,7 +42,7 @@ The work defines superintelligence and its mechanisms first, and derives the pro
 Part I gives six operational definitions, among them the endpoint, breakout time and the line, then
 explains the mechanisms that form superintelligence from five perspectives (physical and energetic,
 computational and algorithmic, dynamical, cognitive and functional, organisational and economic),
-and ranks seven pathways by how much each moves the line and how hard it is to see. Part II derives
+and ranks eight pathways by how much each moves the line and how hard it is to see. Part II derives
 the protocol: a limit for each mechanism, the channel that verifies it, what that channel cannot see,
 and its cost to useful AI. Part III gives what can be proved, the experiments, the verification
 record and the limitations. An H100-equivalent (H100e) counts compute in units of one H100's

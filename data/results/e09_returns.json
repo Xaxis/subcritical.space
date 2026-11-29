@@ -42,18 +42,33 @@
     },
     {
       "sha256": "15da5af38ea09935f455d97134757bf49ce7de04e3d3111bf66759829437332f",
+      "url": "https://raw.githubusercontent.com/parkerwhitfill/epoch_RRD/6272466e5b0676368131f76cd1af069f471934a9/data/ai_companies/ai_companies_staff_reports.csv",
+      "what": "Ho and Whitfill's copy of Epoch's AI-company staff reports (first commit, 2025-11-14 11:43 UTC, the version the essay's figures come from)"
+    },
+    {
+      "sha256": "1630637983b0851c0a7de655d094cdbb5f73b325dbfaf32bf082efb7ce6bd004",
+      "url": "https://raw.githubusercontent.com/parkerwhitfill/epoch_RRD/6272466e5b0676368131f76cd1af069f471934a9/data/openai_rd_spend_flops.csv",
+      "what": "Ho and Whitfill's estimates of OpenAI's research compute (first commit, 2025-11-14 11:43 UTC, the version the essay's figures come from)"
+    },
+    {
+      "sha256": "59bd0a4f47f2e34163631165ff359fd76ffccab9e00e75747b867a210e37c886",
+      "url": "https://raw.githubusercontent.com/parkerwhitfill/epoch_RRD/6272466e5b0676368131f76cd1af069f471934a9/code/calc_growth.py",
+      "what": "Ho and Whitfill's growth code, read for its constants (first commit, 2025-11-14 11:43 UTC, the version the essay's figures come from)"
+    },
+    {
+      "sha256": "15da5af38ea09935f455d97134757bf49ce7de04e3d3111bf66759829437332f",
       "url": "https://raw.githubusercontent.com/parkerwhitfill/epoch_RRD/86f8cc092316640b3a01530aa58784575ef10e2a/data/ai_companies/ai_companies_staff_reports.csv",
-      "what": "Ho and Whitfill's copy of Epoch's AI-company staff reports"
+      "what": "Ho and Whitfill's copy of Epoch's AI-company staff reports (the authors' revision of 2025-11-14 16:41 UTC, used for the estimates)"
     },
     {
       "sha256": "797673b71fb00333fc9cc6761cdb231e313fe528df4d91d832869e5623f63c63",
       "url": "https://raw.githubusercontent.com/parkerwhitfill/epoch_RRD/86f8cc092316640b3a01530aa58784575ef10e2a/data/openai_rd_spend_flops.csv",
-      "what": "Ho and Whitfill's estimates of OpenAI's research compute"
+      "what": "Ho and Whitfill's estimates of OpenAI's research compute (the authors' revision of 2025-11-14 16:41 UTC, used for the estimates)"
     },
     {
       "sha256": "a6207c3b69ed8476b533dc8ed3f5fd8b1f6a94d60a9a10f440ac43bc9af01b79",
       "url": "https://raw.githubusercontent.com/parkerwhitfill/epoch_RRD/86f8cc092316640b3a01530aa58784575ef10e2a/code/steady_state.py",
-      "what": "Ho and Whitfill's steady-state code (its constants are read, not run)"
+      "what": "Ho and Whitfill's growth code, read for its constants (the authors' revision of 2025-11-14 16:41 UTC, used for the estimates)"
     },
     {
       "sha256": "4a879a9f316d908d00ff73d05fe570300a6b87fd992fd899d62b5a0cd60c754a",
@@ -2030,21 +2045,30 @@
       },
       {
         "estimate": "growth of OpenAI's compute (Ho and Whitfill, Appendix C)",
-        "gap": 0.09974306515467934,
-        "how": "their files, least-squares slope",
+        "gap": 0.006865328346575605,
+        "how": "their first-day files and code (commit 6272466), least-squares slope",
         "kind": "recomputation",
-        "ours": 1.4296659847010833,
+        "ours": 1.3089249268505483,
         "published": 1.3,
-        "verdict": "not reproduced"
+        "verdict": "reproduced"
       },
       {
         "estimate": "growth of OpenAI's staff (Ho and Whitfill, Appendix C)",
         "gap": -0.010515268405243638,
-        "how": "their files, least-squares slope",
+        "how": "their first-day files and code (commit 6272466), least-squares slope",
         "kind": "recomputation",
         "ours": 0.8410620218555429,
         "published": 0.85,
         "verdict": "reproduced"
+      },
+      {
+        "estimate": "growth of OpenAI's compute on the authors' same-day revision (Ho and Whitfill)",
+        "gap": 0.09974306515467934,
+        "how": "their revised compute file (commit 86f8cc0, 'Update numbers'), same code and rows",
+        "kind": "authors' revision",
+        "ours": 1.4296659847010833,
+        "published": 1.3,
+        "verdict": "the authors' revised file gives a higher value than the essay printed; the essay's figure predates it, so this is not counted as a reproduction or a failure"
       }
     ],
     "draws": {
@@ -2179,6 +2203,11 @@
       "r_p05": 0.5564489642259387,
       "r_p95": 1.307703166685235,
       "r_share": 0.889257378972603,
+      "revision_flops_factor_by_year": {
+        "2022": 3.5880974603978215,
+        "2024": 3.812985643919053,
+        "2025": 5.392549113046392
+      },
       "staff_points": 5,
       "their_constants": {
         "NUMERATOR_CI_LEVEL": 0.9,
@@ -2190,6 +2219,95 @@
         "SHARE_MODE": 0.67,
         "SIMULATION_SAMPLES": 2000.0,
         "START_YEAR": 2022.0
+      },
+      "versions": {
+        "first": {
+          "code_file": "calc_growth.py",
+          "commit": "6272466e5b0676368131f76cd1af069f471934a9",
+          "compute_years": [
+            2022,
+            2024,
+            2025
+          ],
+          "constants": {
+            "NUMERATOR_CI_LEVEL": 0.9,
+            "NUMERATOR_MULTIPLIER_LOWER": 2.0,
+            "NUMERATOR_MULTIPLIER_POINT": 3.0,
+            "NUMERATOR_MULTIPLIER_UPPER": 5.0,
+            "SHARE_MAX": 0.75,
+            "SHARE_MIN": 0.59,
+            "SHARE_MODE": 0.67,
+            "SIMULATION_SAMPLES": 2000.0,
+            "START_YEAR": 2022.0
+          },
+          "critical_share": 0.16441,
+          "flops": {
+            "2022": 4.774365122615804e+25,
+            "2024": 7.325217391304348e+26,
+            "2025": 2.3552958236658933e+27
+          },
+          "g_K": 1.3089249268505483,
+          "g_K_se": 0.04884256199852906,
+          "g_L": 0.8410620218555429,
+          "g_L_se": 0.03310028094524535,
+          "k_share": 0.3140169613973942,
+          "r_share": 0.9515665496890735,
+          "staff_points": 5,
+          "version": "first commit, 2025-11-14 11:43 UTC, the version the essay's figures come from"
+        },
+        "revised": {
+          "code_file": "steady_state.py",
+          "commit": "86f8cc092316640b3a01530aa58784575ef10e2a",
+          "compute_years": [
+            2022,
+            2024,
+            2025
+          ],
+          "constants": {
+            "NUMERATOR_CI_LEVEL": 0.9,
+            "NUMERATOR_MULTIPLIER_LOWER": 2.0,
+            "NUMERATOR_MULTIPLIER_POINT": 3.0,
+            "NUMERATOR_MULTIPLIER_UPPER": 5.0,
+            "SHARE_MAX": 0.75,
+            "SHARE_MIN": 0.59,
+            "SHARE_MODE": 0.67,
+            "SIMULATION_SAMPLES": 2000.0,
+            "START_YEAR": 2022.0
+          },
+          "flops": {
+            "2022": 1.71308873714697e+26,
+            "2024": 2.7930948751629655e+27,
+            "2025": 1.2701048404871383e+28
+          },
+          "g_K": 1.4296659847010833,
+          "g_K_se": 0.029399242073592336,
+          "g_L": 0.8410620218555429,
+          "g_L_se": 0.03310028094524535,
+          "staff_points": 5,
+          "version": "the authors' revision of 2025-11-14 16:41 UTC, used for the estimates"
+        }
+      },
+      "which_file": {
+        "first (6272466)": [
+          "e9-openai-gk-first",
+          "e9-openai-r-first",
+          "e9-openai-k-fixed-first",
+          "the reproduction check of the essay's g_K and g_L"
+        ],
+        "revised (86f8cc0)": [
+          "e9-openai-gl",
+          "e9-openai-gk",
+          "e9-openai-r-labour",
+          "e9-openai-r-compute",
+          "e9-openai-r",
+          "e9-openai-r-hi",
+          "e9-openai-r-above1",
+          "e9-openai-k-fixed",
+          "e9-openai-k-fixed-hi",
+          "e9-openai-k-fixed-above1",
+          "e9-openai-share-crit",
+          "frontier_firm_openai grid and draws"
+        ]
       }
     },
     "ledger_inputs": {
@@ -2942,14 +3060,21 @@
     },
     "e9-openai-gk": {
       "fmt": ".2f",
-      "label": "growth of OpenAI's estimated compute, 2022 to 2025, refitted from Ho and Whitfill's files (natural log a year)",
+      "label": "growth of OpenAI's estimated compute, 2022 to 2025, from Ho and Whitfill's revised compute file (natural log a year)",
       "note": "",
       "unit": "per year",
       "value": 1.4296659847010833
     },
+    "e9-openai-gk-first": {
+      "fmt": ".2f",
+      "label": "growth of OpenAI's estimated compute, 2022 to 2025, from Ho and Whitfill's first-day compute file, the one the essay's 1.3 comes from (natural log a year)",
+      "note": "",
+      "unit": "per year",
+      "value": 1.3089249268505483
+    },
     "e9-openai-gl": {
       "fmt": ".2f",
-      "label": "growth of OpenAI's staff, 2022 to 2025, refitted from Ho and Whitfill's files (natural log a year)",
+      "label": "growth of OpenAI's staff, 2022 to 2025, refitted from Ho and Whitfill's files (natural log a year; the staff file is the same in both versions)",
       "note": "",
       "unit": "per year",
       "value": 0.8410620218555429
@@ -2967,6 +3092,13 @@
       "note": "",
       "unit": "%",
       "value": 0.0
+    },
+    "e9-openai-k-fixed-first": {
+      "fmt": ".2f",
+      "label": "loop gain at fixed compute at OpenAI, (1 - a) r at a = 0.67, on Ho and Whitfill's first-day compute file",
+      "note": "",
+      "unit": "",
+      "value": 0.3140169613973942
     },
     "e9-openai-k-fixed-hi": {
       "fmt": ".2f",
@@ -2995,6 +3127,13 @@
       "note": "",
       "unit": "",
       "value": 0.7684398316980376
+    },
+    "e9-openai-r-first": {
+      "fmt": ".2f",
+      "label": "r at OpenAI at the compute share 0.67, on Ho and Whitfill's first-day compute file",
+      "note": "",
+      "unit": "",
+      "value": 0.9515665496890735
     },
     "e9-openai-r-hi": {
       "fmt": ".2f",
@@ -3043,7 +3182,7 @@
       "label": "of those, reproduced within 5% (10% for a value published to one digit)",
       "note": "",
       "unit": "",
-      "value": 11.0
+      "value": 12.0
     },
     "e9-rl-gk": {
       "fmt": ".2f",

@@ -1,4 +1,4 @@
-# Where Subcritical stands, 2026-11-28
+# Where Subcritical stands, 2026-11-29
 
 Started 2026-11-26 as "Detent" from a session launched in the parent folder, which set up the
 repository, wrote the memo, renamed everything to Subcritical (repo `Xaxis/subcritical.space`,
@@ -67,7 +67,8 @@ file, which git ignores.
   rerun by the lead and byte-identical: E1 (the frontier's algorithmic rate and compute share are
   not identified from public data), E2, E4 (the loop-gain estimator fails at calibrated noise), E5
   (declared path 39 days; covert paths decades, lower bounds; cloud and distillation unwatched), E6
-  (published games reproduced except Emery-Xu's Prop 2, pending an independent check;
+  (published games reproduced; Emery-Xu's Prop 2 is wrong as stated, confirmed by an independent
+  check;
   compliance-only disclosure cut; in-run drift beats the margin-2 line), E8 (the floor at FP8), E9
   (compute's share of research input not identified; Part I's loop gains omit compute's growth),
   E11 (the coupled certificate cannot issue today), E24 (25% of in-treaty findings not halted
@@ -90,8 +91,7 @@ file, which git ignores.
   downgraded (C2, C4, C5, C10, C11, C12); C1(b) and C3's merging rule are prior work. The E5
   detection times are central estimates under a transfer from weapons programmes, not bounds; in
   Gan's calibration prevention at our 5% needs 4.5 times what parties would consent to; the line is
-  evaluable today only on the declared path. Open: C3.8, C4.9, C9.4, C10.4; Emery-Xu's Prop 2 and
-  one E9 reproduction need an independent check. Level 5 needs Paperwright (see below).
+  evaluable today only on the declared path. Level 5 needs Paperwright (see below).
 - The paper: all three parts and a conclusion in `paper/` (16,721 words after level 6, from 27,010;
   Part I about half), written from the research files and resynced after each wave; `make paper`
   flattens it. Standings are stated once, in Part III's record. A second fresh reviewer should
@@ -109,6 +109,27 @@ file, which git ignores.
   `tools/lib/scrollers.ts` makes shots.ts name one instead of hanging. Proven by `tools/site/deploy.sh --check` (shots at two
   widths and both themes with axe, and `tools/site/interact.ts`). Port 4527 may be taken by another
   local server; serve on any free port.
+
+- Pass 2 (2026-11-28), research. A second prior-art search
+  (`research/verification/l1-searches-2.md`) settled every piece never searched: C3's merging rule
+  is Fréchet 1935, C9's offline header check exists on a microcontroller (E25 is not a
+  replication), C11 extends narrowly, C12 is an application and a judgement; Part II's renewal, log
+  replicas, two-stage rule, drift trigger and beacon mixing are prior work, distillation keyed to
+  the teacher a narrow extension. Theft of weights is ranked fourth of eight pathways; three blind
+  graders order 10, 10 and 5 of 28 pairs and reverse none of ours (same model family, so their
+  agreement overstates independence). E26 (footprint against discovery: slope not identified), E27
+  (the untraced pool does not close at any historical rate) and an independent check of the two
+  reproductions (Emery-Xu's Prop 2 wrong as stated; E9 now 12 of 12, on the authors' first-day
+  file) ran. C9.4 is answered with its hole stated (a holder breaking its own chips); only C4.9 is
+  open. Formal: Props 1.10 and 1.11 (rising speed, re-checks under drift, repeated attempts bounded
+  only if halts delete progress); 14 checks. The paper is resynced (17,499 words, cap 17,500).
+- Pass 2, site. A findings page first in the nav and the home page's "What the work has found so
+  far", both from 04-claims.md's "What the tests found"; codes D1 to L6 link to their definitions
+  and preview their names; site search (Pagefind, built after `next build`; the CSP allows
+  'wasm-unsafe-eval' for it), which lists where a term is defined first; figures drawn at their
+  real width; the 3D loops labelled in the scene; the ledger grouped by topic with its headline
+  numbers first; sources searchable and showing where each is cited; a BibTeX cite box on /paper.
+  `tools/site/interact.ts` drives each of these.
 
 ## The paper's shape (the owner's third addition makes Part I about half)
 
@@ -175,10 +196,11 @@ file, which git ignores.
 6. **The protocol** (`research/06-protocol.md`, written), derived from Part I.
 7. **Verification** (`research/07-verification.md`, written and current through level 4): levels
    1, 4 and 6 by fresh helpers given the claim, not our case for it; 2 and 3 by us; 5 through
-   Paperwright's desks. Level 6 ran once (above). Next: the paper's revision and a second fresh
-   reviewer on it, the open attacks (C3.8, C4.9, C9.4, C10.4), an independent check of Emery-Xu's Prop 2 and of E9's one
-   non-reproduction, a test of whether the untraced pool can be closed (nothing tests it), and the
-   experiments still unrun (phase 2 on the GPU: E3, E12 and on; E4(b), E4(d), E4(e), E10, E15).
+   Paperwright's desks. Level 6 ran once (above). Next: a second fresh reviewer on the
+   revised paper, the one open attack (C4.9), E6's public solver and its uniqueness, the E3 pilot's
+   full run, blind grading of the pathways by readers outside our model family, and the
+   experiments still unrun (phase 2 on the GPU: E3 at scale, E12 and on; E4(b), E4(d), E4(e), E10,
+   E15).
    A claim that fails a level is cut or downgraded.
 8. **The paper in Paperwright**: `paper/` holds all three parts; `make paper` builds the flat copy.
    Next: create it in Paperwright, add sources by identifier, run its checks and desks, resolve them.
@@ -195,3 +217,5 @@ file, which git ignores.
 ## Needs the owner
 
 - Approve the project MCP server `paperwright` when the session starts, and sign in through `/mcp`.
+- Give this user the GPU: `/dev/kfd` refuses the session, so every GPU experiment (E3 at scale, E7,
+  E10, E12 and on, E15, E19, E4(b)) is blocked. `sudo usermod -aG render $USER`, then a new login.
