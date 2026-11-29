@@ -205,7 +205,7 @@ file, which git ignores.
    full run, blind grading of the pathways by readers outside our model family, and the
    experiments still unrun (phase 2 on the GPU: E3 at scale, E12 and on; E4(b), E4(d), E4(e), E10,
    E15).
-   The E3 pilot's full run started 2026-11-29 under heavy, as pre-registered (4 suppressed models,
+   The E3 pilot's full run started 2026-11-28 under heavy, as pre-registered (4 suppressed models,
    12 noise configurations), then `--check` on a subset. Its sanity run matched the earlier tiny
    run at a third of the cores. At that day's load (another project first) it holds our one heavy slot
    for about 15 to 18 hours, so a site deploy queues behind it. Results go to
