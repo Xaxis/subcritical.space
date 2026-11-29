@@ -2222,6 +2222,24 @@ tbody th {
   color: var(--assumption);
 }
 
+/* The sources' chips choose one type to show, where the ledger's hide a kind each: at rest a chip
+   there is an ordinary chip, not a struck-out one, and the chosen one is filled. */
+.sfilter .lbasis[aria-pressed="false"] {
+  background: var(--bg-raised);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.sfilter .lbasis[aria-pressed="true"] {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+
+.sfilter .lbasis[aria-pressed="true"] .mono {
+  color: inherit;
+}
+
 .lshown {
   font-size: 0.85rem;
   color: var(--muted);

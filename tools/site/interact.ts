@@ -252,6 +252,26 @@ try {
   await page.waitForTimeout(200);
   const hits = await page.locator(".source:visible").count();
   expect(hits > 0 && hits < all, `searching the sources narrows the list (${hits} of ${all})`);
+
+  // A type chip there picks one type; at rest it must not look struck out, as the ledger's do
+  // when they hide a kind.
+  await page.locator("main .lsearch").fill("");
+  const chip = page.locator("main .sfilter .lbasis").first();
+  const struck = await chip.evaluate((el) => getComputedStyle(el).textDecorationLine);
+  const want = (await chip.textContent())?.trim().split(/\s+/)[0] ?? "";
+  await chip.click();
+  await page.waitForTimeout(200);
+  const kept = await page
+    .locator(".source:visible")
+    .evaluateAll((els) => els.map((el) => (el as HTMLElement).dataset.type));
+  expect(
+    !struck.includes("line-through") &&
+      (await chip.getAttribute("aria-pressed")) === "true" &&
+      kept.length > 0 &&
+      kept.length < all &&
+      kept.every((t) => t === want),
+    `a source type chip reads as a choice and shows only its type (${kept.length} ${want})`,
+  );
   await context.close();
 
   // On a phone: the header steps aside on the way down, and a long page's contents open as a sheet.

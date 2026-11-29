@@ -87,7 +87,8 @@ rendered at build time from `research/` and `data/`, deployed by `tools/site/dep
   Without script every group still opens by hand. Values in e-notation are set as powers of ten.
   `/sources`: `research/sources.toml`, each entry with where it is cited (the paper's sections and
   the research files), searchable by author, title, year or key and filterable by type
-  (`SourceFilter.tsx`).
+  (`SourceFilter.tsx`): a type chip picks that type alone and fills when chosen, unlike the ledger's
+  chips, which hide a kind and strike it out; they share `.lbasis`, so `.sfilter` restyles them.
 - Search (`Search.tsx`, in the header; "/" or Ctrl+K): `pnpm build` runs
   `site/scripts/search-index.mjs` after `next build`, which indexes every prerendered page with
   Pagefind's Node API under the site's own address, from either layout Next leaves them in
