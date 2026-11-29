@@ -112,9 +112,13 @@ export function Tips() {
       if (e.pointerType === "touch") return;
       if (target(e) || inTip(e)) hide(260);
     };
+    // Escape puts a focused link's preview away until a link is focused again.
+    let dismissed = false;
     const focus = (e: FocusEvent) => {
       const a = target(e);
-      if (a) show(a, 0);
+      if (!a) return;
+      dismissed = false;
+      show(a, 0);
     };
     const blur = (e: FocusEvent) => {
       if (target(e)) hide(120);
@@ -136,15 +140,19 @@ export function Tips() {
       }
     };
     const key = (e: KeyboardEvent) => {
-      if (e.key === "Escape") hide(0);
+      if (e.key !== "Escape") return;
+      dismissed = true;
+      hide(0);
     };
     // Focusing a link below the fold scrolls it into view, so a scroll must not take a focused
     // link's preview away: it is placed again while the link is on screen, and hidden otherwise.
+    // Not after Escape, and not on touch, where a tap focuses the link and a scroll means "away".
     const away = () => {
       const f = document.activeElement;
       const a = f instanceof Element ? (f.closest(SELECTOR) as HTMLAnchorElement | null) : null;
       const r = a?.getBoundingClientRect();
-      if (a && r && r.bottom > 0 && r.top < window.innerHeight) show(a, 0);
+      if (a && r && !touched && !dismissed && r.bottom > 0 && r.top < window.innerHeight)
+        show(a, 0);
       else hide(0);
     };
     document.addEventListener("pointerover", over);

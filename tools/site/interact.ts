@@ -204,7 +204,11 @@ try {
   );
   await page.keyboard.press("Escape");
   await tip.waitFor({ state: "hidden", timeout: 2000 }).catch(() => {});
-  expect(!(await tip.isVisible()), "Escape hides the preview");
+  // The link keeps focus, and a scroll re-places a focused link's preview: not once put away.
+  await page.mouse.move(640, 300);
+  await page.mouse.wheel(0, 120);
+  await page.waitForTimeout(600);
+  expect(!(await tip.isVisible()), "Escape hides the preview, and a scroll does not bring it back");
 
   // The findings page says what was found, claim by claim and experiment by experiment.
   await page.goto(`${base}/findings`, { waitUntil: "networkidle" });

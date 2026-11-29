@@ -36,8 +36,9 @@ rendered at build time from `research/` and `data/`, deployed by `tools/site/dep
   carries its column's name, so below 40rem a table reads as cards; a wide table shows a fade
   while more lies to the right (`TableCues.tsx`); ledger values in e-notation are set as powers of
   ten. Numbers and citations preview on hover or focus (`Tips.tsx`, one `#tip` element: value,
-  basis, source or formula; title, authors, year), Escape hides it, and on touch the first tap
-  previews and the second follows. Long pages: a reading bar, the contents marking the section in
+  basis, source or formula; title, authors, year). A focused link keeps its preview through the
+  scroll that focusing it starts; Escape hides it until a link is focused again, and on touch the
+  first tap previews, the second follows and a scroll puts it away. Long pages: a reading bar, the contents marking the section in
   view, and on a phone a folded contents list plus a button that opens it as a sheet
   (`ReadingAid.tsx`); the phone header steps aside while reading down (`HeaderScroll.tsx`).
   Chapters carry crumbs and a previous/next pager in reading order (`site/lib/outline.ts`, which

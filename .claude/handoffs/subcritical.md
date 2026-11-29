@@ -125,11 +125,15 @@ file, which git ignores.
   only if halts delete progress); 14 checks. The paper is resynced (17,499 words, cap 17,500).
 - Pass 2, site. A findings page first in the nav and the home page's "What the work has found so
   far", both from 04-claims.md's "What the tests found"; codes D1 to L6 link to their definitions
-  and preview their names; site search (Pagefind, built after `next build`; the CSP allows
+  and preview their names; site search (Pagefind, indexed after `next build` by
+  `site/scripts/search-index.mjs`, which reads either layout Next leaves: Vercel's build runs Next
+  through an adapter that puts prerendered pages in a route cache and copies `public/` early, which
+  a local `vercel build` does not reproduce, so the first deploy found 0 pages; the CSP allows
   'wasm-unsafe-eval' for it), which lists where a term is defined first; figures drawn at their
   real width; the 3D loops labelled in the scene; the ledger grouped by topic with its headline
   numbers first; sources searchable and showing where each is cited; a BibTeX cite box on /paper.
-  `tools/site/interact.ts` drives each of these.
+  `tools/site/interact.ts` drives each of these. A failed live proof with a good site is re-run,
+  checks from the working tree, with `heavy tools/site/deploy.sh --check SHA`.
 
 ## The paper's shape (the owner's third addition makes Part I about half)
 
