@@ -1,4 +1,4 @@
-# Where Subcritical stands, 2026-11-29
+# Where Subcritical stands, 2026-11-30
 
 Started 2026-11-26 as "Detent" from a session launched in the parent folder, which set up the
 repository, wrote the memo, renamed everything to Subcritical (repo `Xaxis/subcritical.space`,
@@ -135,6 +135,36 @@ file, which git ignores.
   `tools/site/interact.ts` drives each of these. A failed live proof with a good site is re-run,
   checks from the working tree, with `heavy tools/site/deploy.sh --check SHA`.
 
+- Pass 3 (2026-11-30), level 5. The paper went into Paperwright (draft built by `python3
+  tools/paper.py --draft --keys tools/paperwright-keys.json`, which renames our citation keys to
+  the ones Paperwright gave the same works; the paper's id is in the private handoff). Its integrity, reviewer and editor desks left 330
+  notes; every one is resolved in the repo (175 accepted as written, 145 fixed another way, 7
+  dismissed with a reason, 3 paper-wide answered), recorded in
+  `research/verification/l5-paperwright.md` and per claim in 07 and 04. No standing moved; several
+  statements narrowed (E1's fit unstable, not unidentified; Emery-Xu fails as stated at their
+  parameters and holds in the limit; the pathway order partial, 9 fixed pairs; attempts bounded only
+  by halts that delete progress, the fifth footing; no verdict on E5's covert rate holds either way;
+  closure written chi). The paper gained an abstract and three appendices (methods with each key
+  input's status, proofs, labels and symbols), from model parts 091 to 097. Main text about 21,400
+  words, up from 17,000 (the resolutions added text; the cap of 17,500 no longer holds), plus about
+  12,900 in appendices.
+  Paperwright's copy matches the repo except sections 3, 7, 8, 13 and the methods appendix: it
+  accepts a key outside its library only in a section that already cited it, and those sections
+  cite reports and datasets with no DOI, arXiv ID or ISBN, so they keep the pre-resolution text and
+  37 open notes. Its checks list 118 such keys, no authors, and no funding or competing-interests
+  statement. `tools/paper.py` puts each paragraph and list item on one line, since Paperwright's
+  normaliser ends a list item at an indented continuation line (its bug, reported to the owner).
+- Pass 3, E3. The CPU pilot ran in full (2026-11-28 to 29, script sha256 81efd6d6...): too few
+  organisms to test C5 (none missed at the largest fine-tune; 22 are needed for the 10% target).
+  Routed into the documents and the ledger. Its `--check` (policies, locked-1, benign-1 rerun and
+  compared) started 2026-11-30 02:43 local; at that day's load it holds our heavy slot about ten
+  hours. Log in the session scratchpad; when it ends, record the match or mismatch in 07's E3 entry.
+- Pass 3, site. Tables numbered across the paper with "@tab:" references linked; L1 to L6 preview
+  both the limit and the level; the abstract and appendices are parts of /paper. Visits are counted
+  by Overlook (overlook.technology, the owner's analytics; slug `subcritical`, public key in
+  `site/lib/site.ts`, seeded in Overlook's repo); its uptime probe looks for the home page's h2
+  "Useful AI or weapons-grade, decided by time".
+
 ## The paper's shape (the owner's third addition makes Part I about half)
 
 - **Part I. What superintelligence is and how it forms.** Definitions, then one chapter for each
@@ -198,21 +228,17 @@ file, which git ignores.
    channels; when compliance is an equilibrium; the coalition threshold; the runaway condition for
    coupled loops; the failure conditions; the lease bound (Escapement's, credited).
 6. **The protocol** (`research/06-protocol.md`, written), derived from Part I.
-7. **Verification** (`research/07-verification.md`, written and current through level 4): levels
-   1, 4 and 6 by fresh helpers given the claim, not our case for it; 2 and 3 by us; 5 through
-   Paperwright's desks. Level 6 ran once (above). Next: a second fresh reviewer on the
-   revised paper, the one open attack (C4.9), E6's public solver and its uniqueness, the E3 pilot's
-   full run, blind grading of the pathways by readers outside our model family, and the
-   experiments still unrun (phase 2 on the GPU: E3 at scale, E12 and on; E4(b), E4(d), E4(e), E10,
-   E15).
-   The E3 pilot's full run started 2026-11-28 under heavy, as pre-registered (4 suppressed models,
-   12 noise configurations), then `--check` on a subset. Its sanity run matched the earlier tiny
-   run at a third of the cores. At that day's load (another project first) it holds our one heavy slot
-   for about 15 to 18 hours, so a site deploy queues behind it. Results go to
-   `data/results/e03_hidden_capability.json`; nothing from it is in the ledger or the documents yet.
-   A claim that fails a level is cut or downgraded.
-8. **The paper in Paperwright**: `paper/` holds all three parts; `make paper` builds the flat copy.
-   Next: create it in Paperwright, add sources by identifier, run its checks and desks, resolve them.
+7. **Verification** (`research/07-verification.md`, current through level 5 and the first level 6):
+   levels 1, 4 and 6 by fresh helpers given the claim, not our case for it; 2 and 3 by us; 5 through
+   Paperwright's desks (Pass 3, above). Every level ran on Claude models. Next: a second fresh
+   reviewer on the revised paper (see Pass 3 for where it stands), the one open attack (C4.9), E6's
+   public solver and its uniqueness, blind grading of the pathways by readers outside our model
+   family, and the experiments still unrun (phase 2 on the GPU: E3 at scale, E12 and on; E4(b),
+   E4(d), E4(e), E10, E15). A claim that fails a level is cut or downgraded.
+8. **The paper in Paperwright**: done for level 5 (Pass 3). After a change to `paper/`, rebuild the
+   draft and resend each changed section with write_section (a written section becomes a proposal
+   to approve); sections citing keys outside Paperwright's library are refused, so give those
+   sources an identifier or leave the section.
 9. **The site**, begun once the memo and definitions settle, built alongside the research. Stack and
    deploy as on corerope.space and phosphoros.space (read their CLAUDE.md, `web/` or `site/`, and
    `tools/site/deploy.sh`); the Vercel token and other keys come from those projects' `.env`; no new
@@ -226,5 +252,12 @@ file, which git ignores.
 ## Needs the owner
 
 - Approve the project MCP server `paperwright` when the session starts, and sign in through `/mcp`.
+- The paper's title and authors (Paperwright's copy is titled "Subcritical" with no author), its
+  funding and competing-interests statements, and whether to archive a release for a DOI (Zenodo).
+- Whether to split the paper, which the desks found dense: about 21,400 words of main text.
+- Whether to write to Emery-Xu et al. about their Proposition 2 (wrong as stated, per E6 and an
+  independent check).
+- Paperwright: its normaliser ends a list item at an indented continuation line, and it refuses a
+  section citing a key outside the library unless that section already cited it.
 - Give this user the GPU: `/dev/kfd` refuses the session, so every GPU experiment (E3 at scale, E7,
   E10, E12 and on, E15, E19, E4(b)) is blocked. `sudo usermod -aG render $USER`, then a new login.
