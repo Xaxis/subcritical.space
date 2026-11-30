@@ -26,8 +26,8 @@ used to estimate the loop gain in a staged run, with a budget ladder, extends pr
 is a measurement whose power to decide anything is not yet shown, and as a trigger it is cut on
 current evidence. The coupled-gain certificate applied as a treaty test, each edge cut and verified
 separately, is an application of prior work: the certificate is control theory's small-gain theorem
-[@dashkovskiy2007smallgain], and on today's evidence it cannot issue. Both are candidates, not
-findings, and "not found" below is always a claim about our search.
+[@dashkovskiy2007smallgain], and on today's evidence it cannot issue. Neither is a finding or a
+candidate contribution, and "not found" below is always a claim about our search.
 
 The chapter states one common form, then the five loops (Y1a to Y1e), then runaway against
 saturation (Y2) and coupling (Y3), and closes with the quantities the protocol should measure or
@@ -48,14 +48,14 @@ says ideas get harder to find as X grows. lambda says how much a doubling of inp
 when parallel effort duplicates). r is the number of doublings of X per doubling of cumulative
 input.
 
-The loop closes when the input is itself supplied by the stock, E = c * X^e, with e the closure (how
-fully the stock supplies its own input). Then
+The loop closes when the input is itself supplied by the stock, E = c * X^chi, with chi the closure
+(how fully the stock supplies its own input, Burtsev's symbol for it [@burtsev2026criticality]). Then
 
 ```
-(1/X) dX/dt = g0 * (X/X0)^(b * (K - 1)),        K = e * r
+(1/X) dX/dt = g0 * (X/X0)^(b * (K - 1)),        K = chi * r
 ```
 
-K is the loop's own gain. With full closure (e = 1) it equals r. Three regimes follow. Writing u =
+K is the loop's own gain. With full closure (chi = 1) it equals r. Three regimes follow. Writing u =
 ln(X/X0) and k = b * (K - 1), the law is du/dt = g0 * exp(k u), so (1 - exp(-k u)) / k = g0 t.
 
 - **K < 1:** the growth rate falls as X rises, and each doubling of X takes longer than the last by
@@ -85,12 +85,13 @@ Three consequences for measurement recur in every section.
    (driven by growing inputs) and early supercritical progress can look ordinary. Diagnosing the
    regime takes per-cycle estimates of gain and of how fast the next gain gets harder.
 
-For several loops, write K_ij = lambda_i * e_ij / b_i, where e_ij says how strongly stock j
+For several loops, write K_ij = lambda_i * chi_ij / b_i, where chi_ij says how strongly stock j
 supplies loop i's input. The diagonal holds each loop's own gain and the off-diagonal terms are
 cross-feeds. In their innovation-network model, Davidson et al. prove that growth is explosive if
 and only if the spectral radius of the corresponding matrix exceeds 1 (their Proposition 1)
-[@davidson2026feedback]. In the normalisation used here the condition is rho(K) > 1 (Y3). None of
-this frame is ours. We use it so that every loop is stated the same way and its parameters can enter
+[@davidson2026feedback]. In the normalisation used here, coupled loops with nonnegative couplings
+run away when rho(K) > 1, as Burtsev also finds across actors [@burtsev2026criticality]; with
+negative couplings rho(K) > 1 no longer shows runaway (Y3). None of this frame is ours. We use it so that every loop is stated the same way and its parameters can enter
 one matrix.
 
 ## Y1a. The software loop
@@ -118,7 +119,8 @@ This is the memo's D2, restated. The loop gain of the software loop is K_S over 
 cycle, on a log compute-equivalent axis, with input growth divided out. It is the same quantity as
 the product in Cunningham et al.'s core condition, (return to R&D) x epsilon_R,C x epsilon_C,A > 1
 [@cunningham2026rsi], and as Burtsev's R_AI = chi * a / sigma, whose factor chi, the "operational
-closure", is close to the memo's D6 [@burtsev2026criticality].
+closure", is close to the memo's D6 and is the closure of the common form above
+[@burtsev2026criticality].
 
 ### Measurement
 
@@ -215,9 +217,10 @@ estimate the elasticity of substitution between research compute and labour at t
 (substitutes), from only four firm clusters, and they call the results "divergent"
 [@whitfill2025bottlenecks]. Training compute explains [80%](numbers.md#dyn-frontier-explained-lo) to
 [90%](numbers.md#dyn-frontier-explained-hi) of frontier performance differences among models
-released from 2022 to 2025 [@mertens2026secretsauce], and
+released from 2022 to 2025 [@mertens2026secretsauce], and compute gave
 [60%](numbers.md#dyn-algo-compute-share-lo) to [95%](numbers.md#dyn-algo-compute-share-hi) of
-language-model gains from 2012 to 2023 came from compute [@ho2024algorithmic].
+pre-training performance gains on two language-modelling benchmarks from 2012 to 2023
+[@ho2024algorithmic].
 
 Measured AI contributions to frontier-relevant research are still shallow. Of
 [77](numbers.md#dyn-nanogpt-records) speedrun records set from May 2024 to March 2026, which cut
@@ -380,7 +383,7 @@ A candidate, not a finding:
   which costs nothing since b is fitted anyway. The slope of that regression estimates b; repeating at 1, 2 and 4 times the
   agent budget per round estimates lambda from how the gain scales. Report r = lambda / b with a
   bootstrap 90% interval, and repeat at two model scales to test transfer. The test settles the side
-  of 1 only if both bounds fall on the same side. Closure e (Burtsev's chi) has to come from
+  of 1 only if both bounds fall on the same side. Closure chi has to come from
   declarations of how much of the pipeline AI runs. Not yet run, it is also the only measurement of
   a real round's noise, which decides whether a trigger on the gain can return.
 - **E9, done.** It refitted r across domains with compute's share of research input free. No data
@@ -407,7 +410,7 @@ which supplies more AI.
 
 ```
 (1/H) dH/dt = theta_H * H^(-b_H) * E_H^lambda_H,        r_H = lambda_H / b_H
-K_H = e_H * r_H        (e_H: how far AI supplies hardware research, and how that scales with H)
+K_H = chi_H * r_H        (chi_H: how far AI supplies hardware research, and how that scales with H)
 ```
 
 This is Davidson, Hadshar and MacAskill's "chip technology" loop [@davidson2025three].
@@ -415,7 +418,7 @@ This is Davidson, Hadshar and MacAskill's "chip technology" loop [@davidson2025t
 ### Measurement
 
 H is measured from public specifications and sales of chips; research input from R&D spending and
-headcount, as in Bloom et al. [@bloom2020ideas]. The closure e_H, the share of hardware research
+headcount, as in Bloom et al. [@bloom2020ideas]. The closure chi_H, the share of hardware research
 that AI does, was not measured in any source we found. H is hard to fake because chips are made in
 few plants; AI's role in design is internal to firms and easy to hide.
 
@@ -472,7 +475,7 @@ and must be declared there.
 
 E9 recomputed Bloom et al.'s b for Moore's Law from their files, [0.20](numbers.md#e9-moore-beta),
 an r of [5.1](numbers.md#e9-moore-r) at lambda = 1, from [2.5](numbers.md#e9-moore-r-min) to
-[7.3](numbers.md#e9-moore-r-max) across their six R&D series. The closure e_H has no data source in
+[7.3](numbers.md#e9-moore-r-max) across their six R&D series. The closure chi_H has no data source in
 our survey, and a measurement of AI's share of chip design advances is an open item, not a planned
 experiment. E11 shows what that gap costs. With research closure gated, the economic gain at zero
 and the software loop at its corrected 95th percentile, the coupled certificate's rho(U)
@@ -577,8 +580,8 @@ into weight updates. The loop: a better model is deployed more widely, gathers m
 improves. The boundary is one model lineage across its deployment.
 
 ```
-(1/A) dA/dt = theta_X * A^(-b_X) * (N v)^lambda_X - f,     N proportional to A^e_X
-K_X = lambda_X * e_X / b_X
+(1/A) dA/dt = theta_X * A^(-b_X) * (N v)^lambda_X - f,     N proportional to A^chi_X
+K_X = lambda_X * chi_X / b_X
 ```
 
 f is the rate of forgetting, which acts as a brake.
@@ -592,15 +595,15 @@ weights at all.
 
 ### Evidence for and against
 
-**For.** Weight self-editing works in small models. SEAL raised knowledge incorporation in a 7B
+**For.** Weight self-editing works in the small models tested. SEAL raised knowledge incorporation in a 7B
 model from [33.5%](numbers.md#dyn-seal-squad-base) to [47.0%](numbers.md#dyn-seal-squad), a gain of
 [13.5 points](numbers.md#dyn-seal-gain-points), beating training on GPT-4.1 synthetic data
 ([46.3%](numbers.md#dyn-seal-squad-gpt41)), and each self-edit takes
 [30 s](numbers.md#dyn-seal-edit-s-lo) to [45 s](numbers.md#dyn-seal-edit-s-hi) to evaluate
 [@zweiger2025seal]: the fastest clock of the five loops. Test-time training brought an 8B model to
-[53.0%](numbers.md#dyn-ttt-arc) on ARC [@akyurek2024ttt]. The capacity to self-improve is governed
-by the generation-verification gap, which grows with pretraining compute [@song2024gap], so this
-loop's gain rises with the compute loop's output.
+[53.0%](numbers.md#dyn-ttt-arc) on ARC [@akyurek2024ttt]. Song et al. tie the capacity to
+self-improve to the generation-verification gap, a variant of which grows with pretraining compute
+[@song2024gap], so this loop's gain may, on our reading, rise with the compute loop's output.
 
 **Against.** SEAL's own limitation: "performance on earlier tasks gradually declines as the number
 of edits increases" [@zweiger2025seal]. Forgetting is general in 1B to 7B models and worsens with
@@ -673,7 +676,8 @@ of about [100](numbers.md#dyn-ara-scaleup) times without intermediate evaluation
 [@kinniment2023ara].
 
 **Against.** The evaluations are "simplified versions", and models are "currently unlikely to
-succeed in real-world conditions" [@aisi2025trends]. Models struggle with know-your-customer checks
+succeed in real-world conditions" [@aisi2025trends]. The frontier models evaluated in early 2025
+struggled with know-your-customer checks
 and robust persistent deployment, and "do not currently pose a credible threat of self-replication"
 [@black2025replibench]. The binding stages are human-held gates, which is evidence for the memo's
 D6.
@@ -714,9 +718,9 @@ gate open and closed, and report which stage dominates the product.
 ### Definition
 
 Each loop's regime is set by its own gain K_i in the common form: saturation of the rate when K_i <
-1, runaway when K_i > 1. Its timescale is its cycle time tau_i. Once above 1, Burtsev's limit for
-the amplification rate is ln(R) / tau [@burtsev2026criticality], so danger depends on both gain and
-clock. The fastest loop is the one with the largest ln(K) / tau, or, while all are below 1, the one
+1, runaway when K_i > 1. Its timescale is its cycle time tau_i. Once above 1, the amplification
+rate approaches ln(K) / tau, in the limit Burtsev derives for his reproduction number
+[@burtsev2026criticality], so danger depends on both gain and clock. The fastest loop is the one with the largest ln(K) / tau, or, while all are below 1, the one
 approaching 1 fastest.
 
 ### Measurement
@@ -842,16 +846,16 @@ time on horizon-length tasks, which no experiment here measures.
 ### Definition
 
 The combined gain is the spectral radius rho(K) of the gain matrix over loops, and over parties,
-with K_ij = lambda_i * e_ij / b_i as in the common form. The system is supercritical when rho(K)
-> 1. For two loops with each own gain below 1 this is
+with K_ij = lambda_i * chi_ij / b_i as in the common form. With nonnegative couplings the system is
+supercritical when rho(K) > 1. For two loops with each own gain below 1 this is
 
 ```
 (1 - K_SS) * (1 - K_HH) < K_SH * K_HS
 ```
 
 Multiplying out by b_S * b_H turns it into net diminishing returns against cross-feeds,
-b_net_S * b_net_H < phi_S * phi_H, with b_net_i = b_i (1 - K_ii), phi_S = lambda_S e_SH
-and phi_H = lambda_H e_HS. That is the form of Davidson et al.'s condition [@davidson2026feedback]:
+b_net_S * b_net_H < phi_S * phi_H, with b_net_i = b_i (1 - K_ii), phi_S = lambda_S chi_SH
+and phi_H = lambda_H chi_HS. That is the form of Davidson et al.'s condition [@davidson2026feedback]:
 either loop explodes alone when its net diminishing returns turn negative, and otherwise they
 explode together when the product of cross-feeds beats the product of net diminishing returns.
 Across actors, Burtsev writes K_ij = g_ij / sigma_i and R_net = rho(K), and shows that "Kii < 1 for
@@ -876,7 +880,8 @@ this usable:
 The diagonal comes from Y1. The off-diagonal edges, and what is known about each:
 
 - **Compute to software:** experiment compute and research inference; complements or substitutes
-  (above). Self-improvement capacity rises with pretraining compute [@song2024gap].
+  (above). A variant of the generation-verification gap, which Song et al. tie to self-improvement
+  capacity, rises with pretraining compute [@song2024gap].
 - **Software to hardware:** AI in chip design; small, vendor-reported [@novikov2025alphaevolve].
 - **Software to economic:** revenue's elasticity to capability; unmeasured here.
 - **Economic to compute:** capital to chips; capital spending and chip sales, the best measured

@@ -240,9 +240,10 @@ made the controlling state relent.
 ### What would test it
 
 E1 has run, on the algorithmic side of breakout time rather than this chapter's hardware side, and
-found the drift rate not identified on public data: across six samples of the same models it runs
-from [2.6](numbers.md#e1-algo-annual-subset-min) to [1,512](numbers.md#e1-algo-annual-subset-max) a
-year ([C2](04-claims.md#c2-breakout-time-from-verified-holdings-and-the-cap-leak-as-its-fixed-compute-case)).
+could not pin down the drift rate on public data: across six samples of the same models its point
+estimate runs from [2.6](numbers.md#e1-algo-annual-subset-min) to
+[1,512](numbers.md#e1-algo-annual-subset-max) a year, an unstable fit rather than one shown to be
+unidentified ([C2](04-claims.md#c2-breakout-time-from-verified-holdings-and-the-cap-leak-as-its-fixed-compute-case)).
 The claims file therefore rests the declared path's line on the compute a chip count sees, not on the
 drift term, which makes the supply this chapter measures carry more weight. The hardware side is
 **E22, the supply envelope backtest**, which has run. From sourced capacities (CoWoS wafers, logic,
@@ -347,8 +348,11 @@ The models agree that racing erodes safety, and disagree on what helps.
   less risky than private "except under high decisiveness", because states learn either that they are
   far apart and compete less, or that they are close and "drastically reduce safety to win"
   [@emeryxu2024uncertainty]. The comparison of public with private information rests on their
-  Proposition 2, which our independent check finds is not an equilibrium
-  ([the check](verification/check-reproductions.md)), so it cannot be relied on as stated.
+  Proposition 2, which fails as stated at their own Figure 2 parameters, a capability range mu of
+  [1.44](numbers.md#rec-ex-mu) and enmity of [0.9](numbers.md#rec-ex-eta): at every finite
+  decisiveness tested some capability type gains by deviating, and the gain vanishes only as
+  decisiveness grows without bound ([the check](verification/check-reproductions.md)). It holds in
+  that limit, not as stated.
 - **Hidden capabilities make pacing harder.** Fudenberg and Koh model two firms choosing speed while a
   safety threshold advances: at low thresholds only racing is an equilibrium, at intermediate ones
   racing and pacing coexist, at high ones only pacing survives; and "if internal capabilities are
@@ -419,10 +423,13 @@ reveal compliance: that each party's holdings are below the line. And the protoc
 prize, not only the information. If no party can reach a decisive advantage within the regime's
 detection and response time (D4), decisiveness falls, and low decisiveness is exactly the condition
 under which Emery-Xu et al. find public information safer than private. That comparison rests on
-their Proposition 2, which our reimplementation in E6 does not find to be an equilibrium (a
-deviation gains up to [0.017](numbers.md#e6-ex-prop2-br-gain-max)). An independent solver written
-from the paper alone confirms this at Figure 2's values and at the other parameter sets it tried, and
-its equilibrium risks match E6's ([the check](verification/check-reproductions.md)). Corollary 2.1,
+their Proposition 2, which fails as stated at their Figure 2 parameters (mu
+[1.44](numbers.md#rec-ex-mu), enmity [0.9](numbers.md#rec-ex-eta)): in E6 a deviation gains up to
+[0.017](numbers.md#e6-ex-prop2-br-gain-max), where winning safely is worth 1, at every finite
+decisiveness tested, and the proposition holds only in the limit of unbounded decisiveness. An
+independent solver written from the paper alone confirms this at Figure 2's values and at the other
+parameter sets it tried, and its equilibrium risks match E6's
+([the check](verification/check-reproductions.md)). Corollary 2.1,
 Figure 2's private curve and the crossing near m = 6 therefore cannot be relied on, and nothing here
 rests on them. Fudenberg and Koh's
 result and Barrett and Dannenberg's experiment both favour a known, verified line. The compliance
@@ -453,8 +460,9 @@ Candidates for how the protocol changes the payoffs:
    breakout estimate behaves like an uncertain threshold and restores the dilemma
    [@barrett2012climate].
 4. **Disclose compliance, not rank: cut by E6.** Declarations that show rivals only that holdings
-   are below the line gave a higher disaster risk than no information in every calibrated cell and
-   than private information alone in every cell; they were safer than public capability in most. In
+   are below the line gave a higher disaster risk than no information and than private information
+   alone in every cell of an illustrative grid of our own; they were safer than public capability in
+   most. In
    these models, on our reading, a public verdict of compliance still tells rivals enough about rank
    to sharpen the race. What Part II discloses, and to whom, has to be weighed against that;
    capability goes only to the evaluators who need it.
@@ -477,13 +485,20 @@ compliance only). The test reports equilibrium safety across decisiveness and en
 "compliance-only declarations do not raise risk" was to survive only if risk under compliance-only
 disclosure was no higher than under no information in every calibrated regime.
 
-E6 has run, and the candidate is cut. Over [72 cells](numbers.md#e6-o2-cells) of capability range,
-enmity, decisiveness and line position, compliance-only disclosure gave a higher disaster risk than
+E6 has run, and the candidate is cut. Over [72 cells](numbers.md#e6-o2-cells) of an illustrative
+grid of our own around Emery-Xu et al.'s figures (capability range mu from
+[1](numbers.md#l5-e6-grid-mu-lo) to [3](numbers.md#l5-e6-grid-mu-hi), enmity
+[0.5](numbers.md#l5-e6-grid-enmity-lo) or [0.9](numbers.md#l5-e6-grid-enmity-hi), decisiveness from
+[3](numbers.md#l5-e6-grid-m-lo) to [20](numbers.md#l5-e6-grid-m-hi), and the line at
+[25%](numbers.md#l5-e6-grid-line-lo) to [75%](numbers.md#l5-e6-grid-line-hi) of mu),
+compliance-only disclosure gave a higher disaster risk than
 no information in [100%](numbers.md#e6-o2-compliance-over-none) of cells and than private
 information alone in [100%](numbers.md#e6-o2-compliance-over-private); it was riskier than public
 capability in [12%](numbers.md#e6-o2-compliance-over-public), and public capability was riskier than
-private information in [96%](numbers.md#e6-o2-public-over-private). The models and the calibrations
-are the published ones, so this is a finding inside those models, not about real parties. E6 also
+private information in [96%](numbers.md#e6-o2-public-over-private). The grid is ours and the models
+are the published ones as we rebuilt them, Emery-Xu et al.'s race solved numerically rather than
+through the proposition found wrong, so the finding is structural to the rebuilt models, not
+evidence about real parties. E6 also
 reproduces Nordhaus's analytic case: with no sanction the stable coalitions of identical countries hold
 [2 countries](numbers.md#e6-nordhaus-stable-min) to
 [3 countries](numbers.md#e6-nordhaus-stable-max), as he gives, and a penalty on non-members of
@@ -697,10 +712,13 @@ A candidate, not a finding.
    the stock sits with five owners. The cost to useful AI is low; makers already keep unit records.
 2. **Bind the holders, not only the buyers.** The leak the protocol cannot verify its way out of is the
    holder's own decision to sell. The states that host EUV, leading-edge fabs and HBM must be bound by
-   the same k-of-n rules as everyone else, so that no single holder can reopen the gate.
+   the same k-of-n rules as everyone else, so that no single holder can reopen the gate. The price
+   is hold-up: licensors from rival blocs able to withhold signatures could stop compliant holders'
+   chips, useful AI included. Part II notes it and does not analyse it.
 3. **Start the line from the hole.** The registry will begin with unaccounted compute: the smuggled
    stock, die banks, stockpiled HBM and untraced legacy chips. The line (D4) should be computed as if
-   the worst-placed party holds all of it. For scale, against the hardwired-pause working paper's
+   the worst-placed party holds all of it. That is a convention: charged to every party, the hole
+   puts every party inside the line until it is closed. For scale, against the hardwired-pause working paper's
    covert evasion fleet threshold of [6.4 million H100e](numbers.md#org-hwp-fe) for year-end 2026
    [@fithian2026hardwired], the compute smuggled into China through 2025 is about
    [10%](numbers.md#org-smuggled-share-of-fe), and China's implied total about
@@ -734,7 +752,10 @@ the untraced pool, where no acquisition is left to catch, [32 years](numbers.md#
 [39.0 days](numbers.md#e5-td-declared-days) on the declared path. Both are central estimates under a
 transfer from nuclear and biological programmes, not bounds: within that record the rate overstates
 a careful evader's, but E5's Weibull fit gives a shorter time than the constant rate,
-[24 years](numbers.md#e5-td-weibull-years) for a path only the historical channels see. The factor of [4.1](numbers.md#org-huawei-spread) in
+[24 years](numbers.md#e5-td-weibull-years) for a path only the historical channels see, and a rate
+from slow programmes may understate a fast run's. Those biases pull opposite ways and neither can be
+signed, so no verdict that rests on these times holds in either direction. The verdicts on
+unregistered chips rest on response alone: those chips hold no licence that could lapse. The factor of [4.1](numbers.md#org-huawei-spread) in
 outside estimates is not yet in E5 as a counting error. E8 (the footprint floor against detection
 limits) has applied the denial multiplier of [2.5](numbers.md#org-denial-power-multiplier): for a fixed
 compute it delays a power channel's crossing by [3.1 years](numbers.md#e8-denial-delay-years), and a
@@ -836,8 +857,10 @@ Taking Fordow at its short end, they add up to [87 years](numbers.md#org-covert-
 a discovery rate of about [0.08/yr](numbers.md#org-covert-hazard). E5 reproduces that figure,
 [0.080/yr](numbers.md#e5-o4-hazard), and with South Africa's self-disclosure censored, as a survival fit
 requires, it falls to [0.069/yr](numbers.md#e5-o4-hazard-censored). E5 then fits a wider, sourced set of
-[16 cases](numbers.md#e5-cases), [14 discoveries](numbers.md#e5-events) over
-[149 programme-years](numbers.md#e5-exposure-years), and finds [0.094/yr](numbers.md#e5-hazard) (90%
+[16 cases](numbers.md#e5-cases), [14 discoveries](numbers.md#e5-events) from outside and
+[2 cases](numbers.md#rec-e5-disclosed) disclosed by the party, censored at disclosure, over
+[149 programme-years](numbers.md#e5-exposure-years). It counts South Africa as found, by a Soviet
+satellite in 1977 [@barletta1999sa], and runs the table's coding as a variant. It finds [0.094/yr](numbers.md#e5-hazard) (90%
 interval [0.057/yr](numbers.md#e5-hazard-lo) to [0.147/yr](numbers.md#e5-hazard-hi)); across choices of
 cases and codings it runs from [0.067/yr](numbers.md#e5-sens-min) to [0.101/yr](numbers.md#e5-sens-max),
 and the Kaplan-Meier median time to discovery is [9.6 years](numbers.md#e5-km-median-years). Several things
@@ -846,7 +869,9 @@ overstates a careful evader's rate within this record, by an amount the record c
 does not make the detection times computed from it lower bounds: the constant rate is itself an
 assumption, and E5's Weibull fit gives a shorter time, [24 years](numbers.md#e5-td-weibull-years) against
 [32 years](numbers.md#e5-td-hist-years). Nor does the record say how programme-years of nuclear and
-biological work transfer to AI. And it runs from a programme's start (the
+biological work transfer to AI, nor whether detection grows with a breakout's intensity; if it does,
+the rate understates a fast run's. That bias and the first pull opposite ways and neither can be
+signed, so no verdict that rests on the rate holds in either direction. And it runs from a programme's start (the
 decision or construction), not from a breakout, so it says nothing directly about a window that opens
 when a breakout begins. Even counted from the start, discovery is likelier later: the Weibull shape is
 [1.49](numbers.md#e5-weibull-shape) ([1.25](numbers.md#e5-weibull-shape-lo) to
@@ -926,8 +951,8 @@ A candidate, not a finding.
    see needs [32 years](numbers.md#e5-td-hist-years) at a constant rate, or [24 years](numbers.md#e5-td-weibull-years) under the
    Weibull fit, from a programme's start to reach the prevention miss chance: decades, a central
    estimate under a transfer from nuclear and biological programmes. Compute rented through cloud
-   providers or distilled from others' outputs has no measured channel at all, so a breakout on those
-   paths is missed with certainty. The protocol must instead keep the covert supply route small: the
+   providers or distilled from others' outputs has no measured channel at all, so under the
+   convention that gives those paths no detection a breakout on them is missed with certainty. The protocol must instead keep the covert supply route small: the
    unaccounted compute any party could command must stay below what it would need to break out within
    the discovery time the record supports, which is decades on the watched paths and unbounded on the
    unwatched ones.
@@ -940,7 +965,10 @@ A candidate, not a finding.
    request. The withdrawal rules must assume that detection triggers exit. MIRI's draft agreement
    already sets a withdrawal notice of [12 months](numbers.md#org-miri-withdrawal), with covered chips
    and equipment removed or disabled during it, a length chosen for its assurance tasks rather than derived
-   [@scher2025agreement].
+   [@scher2025agreement]. Detection followed by a halt need not end the attempt: attempts are bounded
+   only by halts that delete progress, which nothing yet verifies, and with progress kept a party on
+   the line wins within [8 attempts](numbers.md#formal-attempts-progress-kept) if each halt takes one
+   licence period ([Part III](05-formal.md#c1-the-line-per-path), Proposition 1.11).
 
 ### What would test it
 
@@ -973,15 +1001,16 @@ Four quantities from this chapter should enter the protocol, as limits or as inp
    reversed a rule within months.
 2. **Unaccounted compute.** The stock outside the registry (smuggled chips, die banks, stockpiled
    memory, untraced legacy chips), in H100e. The line should be computed as if the worst-placed party
-   holds all of it. *Measurement:* models such as Epoch's, giving
+   holds all of it, a convention under which every party is inside the line until the hole is closed. *Measurement:* models such as Epoch's, giving
    [660,000 H100e](numbers.md#org-smuggled-cum) smuggled into one country through 2025. *Weakest point:*
    it is estimated, never counted, with a wide interval
    ([290,000 H100e](numbers.md#org-smuggled-cum-low) to [1,600,000 H100e](numbers.md#org-smuggled-cum-high)),
    on an assumed detection rate, and outside estimates of a single maker's output differ by a factor of
    [4.1](numbers.md#org-huawei-spread). In E8 the compute smuggled into one country is already a median
    of [230](numbers.md#e8-smuggled-over-floor-1e26-pause-p50) times the chip floor of a
-   [1e+26 FLOP](numbers.md#phys-rahman-1e26-local) run under a pause, at BF16, so while that stock is
-   open its path fails the line for every party (C8).
+   [1e+26 FLOP](numbers.md#phys-rahman-1e26-local) run under a pause, at BF16, and
+   [824](numbers.md#formal-pool-over-floor-bound) times the floor taken as a bound, so while that
+   stock is open, and charged to every party, its path fails the line for every party (C8).
 3. **Supply growth and erosion horizon.** How fast new compute can be made (AI compute sold
    [2.67](numbers.md#org-sold-growth) times in a year; EUV capacity doubling in about
    [2.6 years](numbers.md#org-euv-doubling-years); packaging in
@@ -996,16 +1025,18 @@ Four quantities from this chapter should enter the protocol, as limits or as inp
    channels see needs to reach the prevention miss chance at that constant rate, or
    [24 years](numbers.md#e5-td-weibull-years) under E5's Weibull fit. It belongs in the line's detection time only
    for compute outside the registry that those channels could see: an undeclared site, smuggled chips,
-   the untraced pool. Cloud and distillation have no measured channel and so no detection time; on those
-   paths a breakout is missed with certainty until some channel for them is measured.
+   the untraced pool. Cloud and distillation have no measured channel, and by convention no detection;
+   on those paths a breakout is missed with certainty until some channel for them is measured.
    *Weakest point:* a small convenience sample from other domains, with the programmes never found
-   missing, so within the record the rate overstates a careful evader's; its use for AI is a transfer
-   nothing measures, and the detection times from it are central estimates under that transfer, not
-   bounds.
+   missing, so within the record the rate overstates a careful evader's, while a fast run may be found
+   sooner than slow programmes were; neither bias can be signed, so no verdict resting on the rate
+   holds in either direction. Its use for AI is a transfer nothing measures, and the detection times
+   from it are central estimates under that transfer, not bounds.
 
 Race pressure (O2) is not a trigger. It is a design constraint: on the published models the protocol
 should cap the prize and publish the line. The memo's answer to the transparency problem, disclosing
 compliance rather than rank, failed its test: in E6 compliance-only disclosure gave a higher disaster
 risk than no information in [100%](numbers.md#e6-o2-compliance-over-none) of
-[72 cells](numbers.md#e6-o2-cells). So what the protocol discloses, and to whom, must be weighed against
+[72 cells](numbers.md#e6-o2-cells) of an illustrative grid of our own, a finding structural to the
+models as we rebuilt them. So what the protocol discloses, and to whom, must be weighed against
 the race it may sharpen.

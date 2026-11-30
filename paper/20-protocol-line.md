@@ -7,44 +7,59 @@ spot and cost to useful AI. It is a design, deployed nowhere and tested against 
 
 The protocol must keep every path of every party outside D4's line, T_b(p) >= m * (T_d(p) +
 T_resp(p)), attempt by attempt; shorten detection and response; fix in advance how T_b is computed;
-gate every edge between loops (Y3); and leave everything else free to improve through human-held
-gates (D6).
+gate every edge between loops (Y3); and leave everything outside the line free to improve through
+human-held gates (D6). While every party is inside the line, that freedom rests on an interim rule,
+not a guarantee.
 
 ## Measuring the line
 
-T_b(p), from a party's holdings to C\*, the effective compute agreed to reach D1 (D3), is tabulated
-in advance by holding class under best-case assumptions, as the IAEA tabulates conversion times
-[@iaea-glossary-2022]. The tables take the fast end of an efficiency drift E1 cannot identify, and
-against hidden algorithms they overstate T_b.
+T_b(p), the time from a party's holdings to C\* (the effective compute agreed to reach D1, D3), is
+tabulated in advance by holding class under best-case assumptions, as the IAEA tabulates conversion
+times [@iaea-glossary-2022]. The tables take the fast end of an efficiency drift E1 cannot pin down,
+and against hidden algorithms they overstate T_b.
 
-Every table is conditional on C\*, a convention the parties must agree, and Part II assumes they do:
-a disputed threshold acts like an uncertain one (D4) [@barrett2012climate]. While blocs disagree the
-old tables stand, and a licensor that reads them differently withholds its signature, so the holding
-lapses: hold-up, and tables that fall behind algorithms. Without a first agreement there is no line,
-and one C\* for every path assumes effective compute is one scalar (D3).
+Every table is conditional on C\*, a convention the parties must agree, and Part II assumes they do;
+no procedure yields C\* with a bounded error, so no operational trigger exists yet. By the
+conjecture in D4, a disputed threshold may act like an uncertain one [@barrett2012climate]. While
+blocs disagree, the old tables stand, and a licensor that reads them differently withholds its
+signature, so the holding lapses. The costs are hold-up and tables that fall behind algorithms.
+Without a first agreement there is no line, and one C\* for every path assumes effective compute is
+one scalar (D3).
 
 Detection is computed: T_d(p, beta) = ln(1/beta) / mu at detection rate mu. Response is not, and on
-E24's record no response holds a prevention line (D4). So lapse is the default, after flexHEG
-[@petrie2025flexheg2; @aarne2025flexheg3]: licensors outside the holder's bloc renew expiring
-licences only on logged evidence, and any failure, silence or deadlock included, stops a chip within
-one budget of powered time. Chips lapsed on a violation are returned, so a second attempt starts
-from less. Its price is hold-up, and judgement where the evidence does not decide is unmeasured.
+E24's record no response holds a prevention line (D4). So lapse is the default, following flexible
+hardware-enabled guarantees (flexHEG) [@petrie2025flexheg2; @aarne2025flexheg3]: licensors outside
+the holder's bloc renew expiring licences only on logged evidence, and any failure, silence or
+deadlock included, stops a chip within one budget of powered time. Its price is hold-up, and the
+judgement it needs where the evidence does not decide is unmeasured. Chips lapsed on a violation
+stay lapsed for that party, so a second attempt starts from fewer chips but not from less progress:
+weights are files, and nothing here verifies their deletion. With progress kept, a party on the line
+wins with certainty within [8 attempts](../research/numbers.md#formal-attempts-progress-kept) if each
+halt takes one licence period (Proposition 1.11).
 
-Illustratively, the [9 months](../research/numbers.md#org-dprk-months) IAEA accountancy took to find
-the DPRK's discrepancy [@iaea-gc37-1084] plus one licence period of
-[3 months](../research/numbers.md#prot-licence-months) give a T_r of
+Illustratively, T_r is the [9 months](../research/numbers.md#org-dprk-months) IAEA accountancy took to
+find the DPRK's discrepancy [@iaea-gc37-1084], the one historical detection time on declared material,
+plus one licence period of [3 months](../research/numbers.md#prot-licence-months):
 [1.0 years](../research/numbers.md#prot-tr-declared). At a margin of
-[2](../research/numbers.md#prot-margin) a declared path must show
+[2](../research/numbers.md#prot-margin), a declared path must show a T_b of
 [2.0 years](../research/numbers.md#prot-line-declared), or
 [4.2 years](../research/numbers.md#prot-line-declared-phi-quarter) counting phi, the fall in T_b
-between renewals.
+between renewals. This T_r is a placeholder from one case. Its T_d is not E5's design figure of
+[39.0 days](../research/numbers.md#e5-td-declared-days), and its response leaves out any licensor's
+decision time. Both requirements, the coalition share s\* of the defection analysis, the
+[12 months](../research/numbers.md#prot-notice-months) of withdrawal notice and the attempts above
+scale with it; the verdicts on the pool, cloud and distillation do not.
 
-Only that declared path can be evaluated today (D4). Cloud compute and distillation have no measured
-channel, so every party able to rent compute or query a stronger model fails the line; they are
-restricted at the source (L1, L2, L4). On undeclared paths E5's detection times are transfers from
-weapons programmes, and E26 cannot tell whether a fast run's hazard is above or below the slow
-record's, so a fast covert run's T_d is unknown, and the verdicts on unregistered chips rest on
-response alone: they hold no licence to lapse.
+Only that declared path can be evaluated today (D4). Cloud chips are registered and their chip-time
+counted (L1, L2); the gap is attributing it to the renter, which rests on providers' identity checks
+and rules against splitting purchases [@egan2023kyc; @heim2024cloud], whose detection rate no one has
+measured and which providers outside the regime do not run. Distillation has no measured channel. By
+the convention that gives both no detection, every party able to rent compute or query a stronger
+model fails the line, and these paths are restricted at the source (L1, L2, L4); a measured rate for
+identity checks, at every provider, would let the cloud path be lined. On undeclared paths E5's
+detection times are transfers from weapons programmes, which E26 cannot carry to a fast covert run.
+The verdicts on unregistered chips rest on response alone: those chips hold no licence that could
+lapse.
 
 ## The margin, and prevention near the line
 
@@ -52,10 +67,11 @@ The margin m, set by negotiation, budgets error in estimating T_b and T_r as the
 format of structural design does [@jrc2008eurocodes]. It does not cover C\*, deliberate misreporting,
 phi, or the transfer of weapons-programme rates to AI.
 
-Prevention near the line is a design choice the only calibrated model does not support (D4)
-[@gan2026clock], and its monitoring exposes secrets [@coe2020arms]. So channels are
-sized for prevention only near the line, where the interval on a path's T_b overlaps m * T_r or it
-could cross within one tabulation period on the fast efficiency path; elsewhere the regime deters.
+Prevention near the line is a design choice that Gan's model, at its illustrative payoffs, does not
+support (D4) [@gan2026clock], and its monitoring exposes secrets [@coe2020arms]. So channels are
+sized for prevention only near the line, where the interval on a path's T_b overlaps m * T_r or the
+path could cross the line within one tabulation period on the fast efficiency path; elsewhere the
+regime deters.
 
 ## No loop-gain trigger, and elicited capability
 

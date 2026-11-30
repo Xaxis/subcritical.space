@@ -194,7 +194,7 @@ AI 2027 counts copies, speed and compute share [@lifland2025timelines].
 What survives, as a claim about our search: measuring copies from held compute and per-instance
 throughput, instead of assuming them, was not found as a published measurement. Label: **extends
 prior work**. The claims file does not keep it as a contribution: the formula follows from a known
-bound [@pope2022], forecasts already compute copies from compute [@lifland2025timelines], and
+model of inference cost and latency [@pope2022], forecasts already compute copies from compute [@lifland2025timelines], and
 nothing triggers on it ([Cut, and why](04-claims.md#cut-and-why)). E12 and E20 still measure it.
 
 ### What it means for the protocol
@@ -259,7 +259,7 @@ humanity in all strategically relevant activities (economic, scientific, militar
 | Function | Best evidence | Baseline | Status in the sources |
 |---|---|---|---|
 | AI research | RE-Bench, MLE-bench, PaperBench, NanoGPT records | individuals; Kaggle teams | 2024 agents ahead at short budgets, behind at long ones; the best 2026 model at the score's cap at the longest budget tested, so its t\* is censored (E21, F4); contributions shallow |
-| Cyber operations | Cybench, live CTFs | human team solve times and scoreboards | ahead of student teams on short jeopardy CTFs; no expert-organisation baseline |
+| Cyber operations | Cybench, live CTFs | human team solve times and scoreboards | ahead of contest teams (most participants undergraduates) on short jeopardy CTFs; no expert-organisation baseline |
 | Weapons-relevant science | VCT, GPQA, WMDP | individual experts; none for WMDP | ahead of individual experts on knowledge questions |
 | Persuasion and strategy | debate trials, ForecastBench, Metaculus, Cicero | individuals; forecasting teams | ahead of individuals at persuasion; near parity with forecasting teams |
 | Economic production | GDPval, Remote Labor Index | individual experts and freelancers | ahead on one-shot deliverables; far from automating whole projects |
@@ -415,8 +415,8 @@ Candidate: split the functions into two tiers.
   or institutional baselines at matched budget, on elicited capability. AI research because it
   closes the loop; cyber because superiority there defeats the regime's own verification and lets a
   system take inputs.
-- **Tier B, misuse:** weapons-relevant science and persuasion, measured against expert baselines,
-  reported to the regime, and governed by deployment rules and other instruments, not by the
+- **Tier B, misuse:** weapons-relevant science and persuasion, measured against expert baselines
+  (individual, not expert, ones for persuasion), reported to the regime, and governed by deployment rules and other instruments, not by the
   superintelligence line.
 - **Economic production** is not limited. It is measured as an input, with the organisational
   chapter.
@@ -426,6 +426,9 @@ beats the institution
 ([C10](04-claims.md#c10-superintelligence-against-an-institution-at-matched-time-and-budget-and-the-crossover-budget)).
 The protocol's trigger is the line on breakout time
 ([D4](01-anatomy.md#d4-weapons-grade-the-line-tb-m-tr)), which must act before any Tier A win.
+A system below D1 but decisive in one cluster other than AI research is outside the protocol, and
+one decisive in cyber operations is best placed to attack the verification layer itself (secure
+elements, the log, licensors' and inspectors' systems); this work does not analyse that threat.
 
 The cost to useful AI depends on what is limited. Measuring Tier A is cheap where competitions
 already supply team baselines. Limiting AI-research capability itself would be costly, because
@@ -479,7 +482,7 @@ closure (D6), where Part II puts it, not to the capability.
 
 Generality G(S) is the number of decisive clusters (F2) in which S meets the institutional bar at
 matched t and psi, or that number as a fraction alpha of the clusters. It is counted cluster by
-cluster, without averaging, so a large lead in one cluster cannot make up for a deficit in another.
+cluster, without the compensating arithmetic mean, so a large lead in one cluster cannot make up for a deficit in another.
 A system is **narrow** if G is at most one and its outputs do not enter the training data, code or
 compute allocation of a system above the line. The second clause is the closure condition: a
 system can be narrow in what it does and still sit inside a loop. The boundary of S includes its
@@ -493,7 +496,7 @@ Existing measures of generality compare with individuals. Morris et al.'s levels
 "Superhuman Narrow AI" [@morris2023levels]. Hendrycks et al. weight
 [10 domains](numbers.md#cog-agidef-domains) equally and score GPT-4 at
 [27%](numbers.md#cog-agidef-gpt4) and GPT-5 at [57%](numbers.md#cog-agidef-gpt5), with GPT-5 at zero
-on long-term memory storage [@hendrycks2025agidef]. Fourati shows why averaging misleads: it
+on long-term memory storage [@hendrycks2025agidef]. Fourati shows why the compensating arithmetic mean misleads: it
 "implicitly assumes compensability", and the arithmetic mean "rewards specialization"
 [@fourati2025coherence]. D1's count of clusters won avoids compensation, but an alpha below one
 still lets a specialist through.
@@ -530,7 +533,8 @@ of games against superhuman KataGo, and human experts can carry out the attack u
 human time limit, a vendor result graded by IMO coordinators [@deepmind2025imo]: elite, but not
 the best human.
 
-Against, steelmanned. AlphaEvolve is a general language model working against automated evaluators.
+Against, steelmanned. AlphaEvolve, an evolutionary coding agent run on general language models,
+works against automated evaluators.
 It found a way to multiply 4x4 complex matrices with
 [48 multiplications](numbers.md#cog-alphaevolve-mults), the first improvement in that setting in
 [56 yr](numbers.md#cog-strassen-years), and it "accelerated the training of the LLM underpinning
@@ -670,7 +674,7 @@ success falls by [8.1%](numbers.md#cog-messiness-drop) for each point of task me
 
 ### Contamination and refreshed held-out batteries
 
-A test set the developer has seen measures memory. Fresh grade-school problems cost some models up
+A test set the developer has seen may partly measure memory. Fresh grade-school problems cost some models up
 to [8%](numbers.md#cog-gsm1k-drop) of their accuracy, though frontier models showed little
 overfitting [@zhang2024gsm1k]. Models name the buggy file from the issue text alone
 [76%](numbers.md#cog-filepath-verified) of the time on SWE-bench Verified against
@@ -790,16 +794,17 @@ was often the bottleneck [@tang2026ctfcollab].
 Deliberate hiding is often recoverable, but not where it matters most. Anti-refusal training
 recovered [95.6%](numbers.md#cog-sandbag-recovered) of a sandbagged model's original score
 [@benton2024sabotage], and in the UK AISI auditing game one on-distribution demonstration per task
-restored full performance in every sandbagging instance [@aisi2025auditingblog]. Elicitation fails
-when no high-quality demonstrations exist [@greenblatt2024password], against models locked by
-reinforcement learning (suppression held for more than [500 steps](numbers.md#cog-xh-rl-steps) of
-GRPO [@jang2026explorationhacking]), and against tamper-resistant locks, where weak-to-strong
-fine-tuning recovered hard-task recall of [7.8%](numbers.md#cog-robust-recall-locked) against
+restored full performance in every sandbagging instance [@aisi2025auditingblog]. Elicitation works
+less reliably when no high-quality demonstrations exist [@greenblatt2024password]; against models
+locked by reinforcement learning, suppression held for more than
+[500 steps](numbers.md#cog-xh-rl-steps) of GRPO [@jang2026explorationhacking]; and elicitation
+recovers far less from tamper-resistant locks, where weak-to-strong fine-tuning recovered hard-task
+recall of [7.8%](numbers.md#cog-robust-recall-locked) against
 [71.2%](numbers.md#cog-robust-recall-base) for the base model, [11%](numbers.md#cog-robust-recall-ratio)
 of it [@finke2026robustorganisms]. Elicitation also lifts honest models by about
 [10 points](numbers.md#cog-benign-uplift), so an elicited threshold raises false alarms
-[@taylor2025auditinggames]. Detectors tuned on fixed organisms fail against adaptive ones: one audit's
-AUC fell from [0.978](numbers.md#cog-adaptive-auc-before) to
+[@taylor2025auditinggames]. The detectors tested, tuned on fixed organisms, failed against adaptively
+retrained small models: one audit's AUC fell from [0.978](numbers.md#cog-adaptive-auc-before) to
 [0.560](numbers.md#cog-adaptive-auc-after) after adaptive retraining [@soopal2026adaptive].
 Models increasingly tell tests from use: Gemini 2.5 Pro reached an AUC of
 [0.83](numbers.md#cog-evalaware-model-auc) against [0.92](numbers.md#cog-evalaware-human-auc) for
@@ -818,7 +823,7 @@ absent, and several published negative findings are underpowered (abstract only)
 
 The conclusion for the line is structural. Above human expert level there are no human
 demonstrations, so supervised elicitation has nothing to train on, and the methods that remain are
-the ones that fail against hardened locks. The guarantee D5 offers is weakest exactly where D1
+the ones that recover far less from hardened locks. The guarantee D5 offers is weakest exactly where D1
 begins. D1 cannot be measured robustly at the moment it matters, which is a second reason, beside
 saturation, why it cannot be the trigger.
 
@@ -835,7 +840,10 @@ organisation" has to be named, because human baselines vary with context (METR's
 [5](numbers.md#cog-baseliner-slowdown-low) to [18](numbers.md#cog-baseliner-slowdown-high) times as long as maintainers) [@kwa2025horizon] and because larger human groups do not always beat smaller ones
 [@aiimpacts2016coordinated]. Genewein et al.'s reference collective of tens of thousands of experts
 working [10 yr](numbers.md#cog-asi-collective-years) is hypothetical and cannot be measured
-[@genewein2026agiasi]; contest winners and real research staffs can.
+[@genewein2026agiasi]; contest winners and real research staffs can. This work fixes none of
+alpha, O_k, t_k and psi_k: like C\* and m, the parties would set them by agreement. Since C\* is
+the compute that reaches D1, they pass into the line, and how far C\* moves with each is unmeasured
+([D3](01-anatomy.md#d3-breakout-time)), so D1 is operational in form, not yet in use.
 
 What survives the search and level 1, as a claim about those searches: time and money matched
 together against a named organisation, a refreshed, regime-held battery with institutional baselines

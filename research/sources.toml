@@ -1171,6 +1171,15 @@ arxiv = "2206.09360"
 opened = "2026-11-27"
 found_in = "research/verification/l1-prior-art-c7-c12.md"
 
+[source.clopper1934binomial]
+type = "peer-reviewed"
+title = "The Use of Confidence or Fiducial Limits Illustrated in the Case of the Binomial"
+authors = "C. J. Clopper, E. S. Pearson"
+year = 1934
+doi = "10.1093/biomet/26.4.404"
+opened = "2026-11-30"
+found_in = "paper/51-proofs.md"
+
 [source.clymer2024poser]
 type = "preprint"
 title = "Poser: Unmasking Alignment Faking LLMs by Manipulating Their Internals"
@@ -1589,6 +1598,16 @@ year = 2026
 arxiv = "2611.20459"
 opened = "2026-11-27"
 found_in = "research/verification/l1-prior-art-c1-c6.md"
+
+[source.durrett2019probability]
+type = "book"
+title = "Probability: Theory and Examples (5th edition)"
+authors = "Rick Durrett"
+year = 2019
+doi = "10.1017/9781108591034"
+isbn = "9781108473682"
+opened = "2026-11-30"
+found_in = "paper/51-proofs.md"
 
 [source.dyck2007whistle]
 type = "preprint"
@@ -2702,6 +2721,16 @@ opened = "2026-11-27"
 found_in = "research/notes/03-algorithms.md, research/notes/01-definitions.md"
 aliases = ["hooker2024limits"]
 
+[source.horn2012matrix]
+type = "book"
+title = "Matrix Analysis (2nd edition)"
+authors = "Roger A. Horn, Charles R. Johnson"
+year = 2012
+doi = "10.1017/CBO9781139020411"
+isbn = "9780521839402"
+opened = "2026-11-30"
+found_in = "paper/51-proofs.md"
+
 [source.huan2026mathtransfer]
 type = "peer-reviewed"
 title = "Does Math Reasoning Improve General LLM Capabilities? Understanding Transferability of LLM Reasoning"
@@ -3541,6 +3570,16 @@ year = 2026
 arxiv = "2610.30803"
 opened = "2026-11-27"
 found_in = "research/notes/10-gameable-evals.md"
+
+[source.mailath2006repeated]
+type = "book"
+title = "Repeated Games and Reputations: Long-Run Relationships"
+authors = "George J. Mailath, Larry Samuelson"
+year = 2006
+doi = "10.1093/acprof:oso/9780195300796.001.0001"
+isbn = "9780195300796"
+opened = "2026-11-30"
+found_in = "paper/51-proofs.md"
 
 [source.marinoni2026]
 type = "preprint"
@@ -4933,6 +4972,16 @@ url = "https://epoch.ai/gradient-updates/how-far-can-decentralized-training-over
 opened = "2026-11-27"
 found_in = "research/notes/06-economics.md, research/notes/02-physics.md"
 aliases = ["sevilla2025-decentralized"]
+
+[source.shafer2011testmartingales]
+type = "peer-reviewed"
+title = "Test Martingales, Bayes Factors and p-Values"
+authors = "Glenn Shafer, Alexander Shen, Nikolai Vereshchagin, Vladimir Vovk"
+year = 2011
+doi = "10.1214/10-STS347"
+arxiv = "0912.4269"
+opened = "2026-11-30"
+found_in = "paper/51-proofs.md"
 
 [source.sharwood2025eda]
 type = "news"

@@ -15,7 +15,10 @@ is a design.
 
 Each statement with numerical content has a deterministic check, `tools/formal/<name>.py`: standard
 library only, seeded random instances with edge cases, exit 1 and the instance printed on any
-counterexample. `python3 tools/formal/run_all.py` runs them all. Every check passes. At level 2, as
+counterexample. `python3 tools/formal/run_all.py` runs all fourteen, and every one passes. Level 6
+reran thirteen; the fourteenth, `c1_drift_attempts.py`, came after it, with Propositions 1.10 and
+1.11. The paper's proofs appendix gives the complete proofs of Propositions 1.8, 1.10 and 1.11,
+Corollaries 1.6a, 1.10a and 1.10b, Theorem 6.4, Proposition 7.1 and Theorem 7.2. At level 2, as
 [the verification record](07-verification.md) states, seven claims are corrected. Three of them are
 false as stated in part: C4 (its trigger on g), C7 (part (b)) and C9 (P2). Four are sharpened: C1
 (three times: per path, then against an adaptive evader and for repeated attempts, then for in-run
@@ -72,10 +75,11 @@ it goes (Corollary 1.6a), and that re-admitting caught members raises the reward
 - c: a channel. C(p): the channels that watch p. mu_c(p): channel c's detection rate on p (a
   year). q_c(p): its miss chance over a window.
 - The common form ([the dynamical chapter](013-dynamical.md#the-common-form-a-growth-law-and-its-returns)):
-  (1/X) dX/dt = theta X^(-b) E^lambda, u = ln(X/X_0), r = lambda / b, closure e, loop gain K = e r;
-  for several loops K_ij = lambda_i e_ij / b_i. The diminishing-returns exponent is b throughout,
-  Part I included, because beta is the miss tolerance. lambda, with or without a subscript, is the
-  return to input, never a detection rate; detection rates are mu.
+  (1/X) dX/dt = theta X^(-b) E^lambda, u = ln(X/X_0), r = lambda / b, closure chi, loop gain
+  K = chi r; for several loops K_ij = lambda_i chi_ij / b_i. The diminishing-returns exponent is b
+  throughout, Part I included, because beta is the miss tolerance. lambda, with or without a
+  subscript, is the return to input, never a detection rate; detection rates are mu. e is kept for
+  energy per operation (e_min), the error factors e_b and e_r, and the exponential.
 - rho(A): spectral radius, and rho means nothing else; omega: the certificate's threshold on rho(U)
   (Corollary 6.6). U: entrywise upper bounds on K. zeta: the error probability of a test or a
   confidence statement, an inspection's false-alarm probability included. alpha is kept for D1's
@@ -99,8 +103,11 @@ out. A breakout's footprint (power, procurement, staff, traffic) grows with its 
 may rise with intensity by an amount nothing here measures. Every result that rests on (A1.1) holds
 as stated only where the hazard does not rise with intensity. Where the Phi_p used is only a lower
 bound on the hazard at the evader's intensity, the guarantees that a path is stopped still hold, as
-one-sided bounds, but a verdict that a path fails the line may not
-([Part II, response time](06-protocol.md#response-time)); E26's test of the direction is read after
+one-sided bounds, but a verdict that a path fails the line may not. A second bias pulls the other
+way: a rate fitted to a record that holds only programmes found or disclosed in the end overstates a
+careful evader's, which protects only verdicts that a path fails. E5's covert rate carries both, and
+nothing sizes the second, so no verdict that rests on it holds in either direction
+([Part II, response time](06-protocol.md#response-time)); E26's test of the first is read after
 Corollary 1.10b. (A1.2) A finding at time D halts the breakout at D + T_resp(p); the breakout
 succeeds if D + T_resp(p) >= T_b(p). (A1.3) The regime's estimates err in the unsafe direction by at
 most known factors: T_b(p) >= T_b_hat(p) / e_b and T_r(p) <= e_r T_r_hat(p), with e_b, e_r >= 1.
@@ -269,7 +276,8 @@ line: training covertly to the midpoint and finishing on the declared path succe
 every path's mu_p T_b(p) reach ln(1/beta) / x*, so that every covert path a party's progress
 could move to take at least its T_d divided by x* to finish alone. For a path only the historical
 channels see, E5 puts T_d at [32 years](numbers.md#e5-td-hist-years) from the programme's start, a
-lower bound, since its historical rate is an upper bound. When every response is short against the
+central estimate, not a bound: its rate overstates a careful evader's, and may understate a fast
+run's (A1.1). When every response is short against the
 fastest breakout, x* is near 1 and the line is close to the per-path test; when a fast path has a
 slow response, x* is small and the line tightens. The scalar test asks for the longest T_d on the
 fastest path too, which is safe and much stricter.
@@ -353,7 +361,8 @@ is [0.14](numbers.md#e26-td-fast-over-slow-min) to [7.7](numbers.md#e26-td-fast-
 slow run's. The lower end puts the rate falling with footprint, and the upper end, read the same
 way, rising faster than speed. So (A1.1) stays an assumption in both directions:
 the one-sided bounds hold only where the hazard does not fall with footprint, and Proposition 1.10
-only where it does not rise faster than speed, and nothing measured shows either.
+only where it does not rise faster than speed, and nothing measured shows either. Even a signed
+slope would not settle E5's rate, which also overstates a careful evader's (A1.1).
 
 **Proposition 1.11 (attempts).** A failed attempt ends in a halt. Let T_resp_min > 0 be the shortest
 time from a finding to a halt that holds, and let a party on holdings H progress at speed at most
@@ -580,8 +589,8 @@ red team's dependent-component instance and confirms that it breaks the unrestri
 ## C4. The loop-gain estimator
 
 **Model (A4.1).** Rounds have a fixed length tau and budget. Within round k, du/dt = theta e^(-b u)
-E_k^lambda, with the input fixed for the round at E_k = c e^(e u_k): closure e, and e = 0 for a fixed
-researcher, as in a staged run with a fixed agent. K = e lambda / b. Write x_k = b Delta_k.
+E_k^lambda, with the input fixed for the round at E_k = c e^(chi u_k): closure chi, and chi = 0 for a
+fixed researcher, as in a staged run with a fixed agent. K = chi lambda / b. Write x_k = b Delta_k.
 
 **Lemma 4.1 (the round identity).** Under (A4.1), exactly,
 ln[(e^(x_(k+1)) - 1) / (e^(x_k) - 1)] = b (K - 1) Delta_k.
@@ -640,11 +649,11 @@ Pr[U_i >= f_i] >= 1 - zeta_i, then Pr[prod_i U_i >= K] >= 1 - sum_i zeta_i. *Pro
 and the product rises in each nonnegative factor. ∎ The delta method is narrower but only
 asymptotic; at five rounds the Bonferroni product is the one with a guarantee.
 
-**Corollary 4.5a (which false-alarm rate).** The rule on K's product bound fires when U_e U_r > K*,
-each factor at its own error, zeta_e + zeta_r <= zeta. If the closure's bound satisfies U_e <= 1,
+**Corollary 4.5a (which false-alarm rate).** The rule on K's product bound fires when U_chi U_r > K*,
+each factor at its own error, zeta_chi + zeta_r <= zeta. If the closure's bound satisfies U_chi <= 1,
 the K rule fires only where the rule on r alone at the tightened error zeta_r fires, and that rule
-fires wherever the rule on r at zeta does. With U_e = 1, a loop that may be fully closed, the K
-rule fires wherever the r rule at zeta does. *Proof:* U_e U_r <= U_r(zeta_r), and
+fires wherever the rule on r at zeta does. With U_chi = 1, a loop that may be fully closed, the K
+rule fires wherever the r rule at zeta does. *Proof:* U_chi U_r <= U_r(zeta_r), and
 U_r(zeta_r) >= U_r(zeta) because a smaller error widens a bound. ∎ So a false-alarm rate measured
 for r alone, such as E4's [84%](numbers.md#e4-fa-n5) after five rounds, is not the K rule's: at a
 closure bound of 1 the K rule fires at least as often, and E4(c) must report the rate for the K rule
@@ -754,8 +763,8 @@ K+ <= U. The weighted bound reaches rho(U) itself when U is irreducible, so E11 
 rho(U), with row sums as a quick, looser check.
 
 **Corollary 6.3 (C6(c)).** Cutting or weakening off-diagonal edges cannot take rho(U) below
-max_i U_ii. The software loop's diagonal entry is its closure e times r. If the loop may be fully
-closed (e = 1) and r is bounded at its corrected 95th percentile,
+max_i U_ii. The software loop's diagonal entry is its closure chi times r. If the loop may be fully
+closed (chi = 1) and r is bounded at its corrected 95th percentile,
 [1.07](numbers.md#dyn-r-lm-hi-corrected), then rho(U) is at least that, above 1, whatever the
 cross-feeds: no set of edge cuts issues the certificate, and a gate must hold the closure below
 [0.93](numbers.md#formal-software-closure-max) before the diagonal entry falls below 1 (necessary, not
@@ -773,9 +782,9 @@ single drop first, is not enough: it needed more cuts than the smallest set in 1
 four-loop instances. With a handful of named edges, exhaustive search is cheap.
 
 **Theorem 6.4 (the runaway condition for coupled loops).** Let du_i/dt = theta_i exp(-b_i u_i +
-lambda_i sum_j e_ij u_j), u(0) = 0, with theta_i, b_i, lambda_i > 0, K_ij = lambda_i e_ij / b_i,
+lambda_i sum_j chi_ij u_j), u(0) = 0, with theta_i, b_i, lambda_i > 0, K_ij = lambda_i chi_ij / b_i,
 a_i = b_i theta_i and M = D K D^(-1), D = diag(b).
-(i) If every e_ij >= 0 and rho(K) > 1, let w >= 0, summing to 1, be a left Perron vector of M. Then
+(i) If every chi_ij >= 0 and rho(K) > 1, let w >= 0, summing to 1, be a left Perron vector of M. Then
 sum_i w_i b_i u_i(t) >= -ln(1 - a_min (rho - 1) t) / (rho - 1), a_min = min_i a_i, so some u_i
 diverges no later than 1 / (a_min (rho - 1)).
 (ii) For couplings of any sign, if rho(K+) < 1, let v > 0 be a right Perron vector of a positive
@@ -784,7 +793,7 @@ has the spectral radius of K+). Then N(t) = max_i b_i u_i(t) / v_i <= ln(1 + a c
 a = (1 - rho_tilde) min_i v_i and c = max_i a_i / v_i: every u_i grows at most logarithmically,
 every stock at most polynomially, in t.
 
-*Proof.* With z_i = b_i u_i, dz_i/dt = a_i exp(((M - I) z)_i), M_ij = lambda_i e_ij / b_j, and M is
+*Proof.* With z_i = b_i u_i, dz_i/dt = a_i exp(((M - I) z)_i), M_ij = lambda_i chi_ij / b_j, and M is
 similar to K. (i) With w'M = rho w' and V = w'z: dV/dt = sum_i w_i a_i exp(y_i), y = (M - I) z, which is
 at least a_min exp(sum_i w_i y_i) by Jensen, = a_min exp((rho - 1) V). Compare with the solution of
 V' = a_min e^((rho - 1) V) from 0. (ii) Every du_i/dt is positive, so z >= 0 and M z <= M+ z. If N > 0
@@ -792,8 +801,8 @@ then 0 <= z <= N v, so M z <= N M_tilde v = N rho_tilde v; where z_i = N v_i, y_
 -(1 - rho_tilde) N v_i <= -a N. The upper Dini derivative of a maximum is at most the largest
 derivative among the indices attaining it, so D+N <= c e^(-a N); integrate from N(0) = 0. ∎
 
-For nonnegative couplings this is Davidson et al.'s Proposition 1, explosive growth iff the spectral
-radius exceeds 1 [@davidson2026feedback], in Part I's normalisation, with explicit bounds on the
+For nonnegative couplings, (i) is Davidson et al.'s condition for explosive growth, a spectral
+radius above 1 [@davidson2026feedback], in Part I's normalisation, with explicit bounds on the
 time to blow-up and on subcritical growth; Burtsev states the cross-actor version
 [@burtsev2026criticality]. For one loop (i) is exact, the dynamical chapter's
 t* = 1 / (g_0 b (K - 1)). At rho(K) = 1 neither part applies. For signed couplings, part (i) does not
@@ -959,15 +968,18 @@ is a vendor figure for inference prefill, not training, and a floor computed at 
 Two consequences, and a cut. C8(b) is cut: a facility channel sees one node of a distributed run
 whatever the run's size, so its falsifier, that every facility channel's margin exceeds one, could not
 fail ([C8.2](verification/l4-red-team.md#c8)), and a bound in place of the estimate does not revive
-it. The untraced pool exceeds the bound by more than it exceeds the estimate,
+it. One country's smuggled compute, a modelled estimate and part of the untraced pool
+[@juniewicz2026smuggling], exceeds the bound by more than it exceeds the estimate,
 [824](numbers.md#formal-pool-over-floor-bound) times against
-[165](numbers.md#claim-pool-over-floor-pause), so C8(c) is strengthened. And **Lemma 8.2**: a pool of
+[165](numbers.md#claim-pool-over-floor-pause), so C8(c) is strengthened. Both count one untraced chip
+as one H100e, since the chip mix is unknown: older chips would lower each multiple, newer ones raise
+it. And **Lemma 8.2**: a pool of
 at least N_min chip-equivalents running at u_bar can finish C within T (*proof:* N_min r_bar u_bar T =
 C ∎). Since going straight to a path is one strategy, a covert path using the pool meets the line only
 if its own T_b exceeds m T_r on that path (Propositions 1.5 and 1.8). E5 puts the pool's T_d at
 [32 years](numbers.md#e5-td-pool-years) from the programme's start
 ([23 years](numbers.md#e5-td-pool-years-lo) to [43 years](numbers.md#e5-td-pool-years-hi), 5th to 95th
-percentile), a lower bound, since its historical discovery rate is an upper bound. At fixed
+percentile), a central estimate, not a bound (A1.1). At fixed
 algorithms that asks that N_pool r_bar u_bar m T_r fall short of C*, and with drift absorbed during
 the run that N_pool r_bar u_bar G(m T_r) do (Corollary 1.6a): a reserve unable to reach C* in
 decades. That is the formal content of C8(d).
@@ -992,7 +1004,8 @@ a counter t of its own powered time.
 **Assumptions.** (A9.1) The hash is collision resistant and acts as a random oracle for proof of work;
 the chip accepts a header only if its hash is at most a largest target Z it enforces, a minimum work
 per header. (A9.2) Observers who wait for d confirmations agree on the chain to that depth, the
-common-prefix property of a chain whose honest miners hold most of the hash power. (A9.3) The chip's
+common-prefix property of a chain whose honest miners hold most of the hash power. A state commanding
+or coercing enough miners could break it, and this work does not defend the premise. (A9.3) The chip's
 secure element is intact: keys, counter and rule as specified, the counter's rate within a known factor
 of real powered time. (A9.4) Every leaf behind every anchored root is published. Each can be wrong;
 (A9.3) fails for every chip at once if one trust anchor breaks [@chuang2026teefail].
@@ -1063,6 +1076,10 @@ one root give a collision); consistency proofs bind each anchored root to the ne
 (A9.2) gives every auditor the same anchored roots, hence the same leaves; a chip accepts only a
 licence with an inclusion proof against an anchored root, and under (A9.4) every leaf is published. ∎
 
+Anchoring adds time without a time server, so no licence predates the block it names, and one order
+of entries whatever the log's operators do. Whether that beats a log cosigned by rival operators is
+not analysed.
+
 (A9.4) makes whoever publishes the log a trusted party for availability (the red team's
 [C9.3](verification/l4-red-team.md#c9)). Without it P4 fails: a log can anchor a root over a leaf it
 never publishes, and a chip will accept that licence while no auditor can see it. The earlier remedy
@@ -1080,8 +1097,10 @@ hours [@todd2016opentimestamps], so periods of weeks or longer.
 counters and their idle-chip weakness are flexHEG's [@petrie2025flexheg2]; blockchain time and
 transparency logs are established [@gipp2015timestamping; @todd2016opentimestamps; @laurie2013ct]. P3
 and P4 answer problems flexHEG leaves open [@petrie2025flexheg1; @aarne2025flexheg3] only under
-(A9.2) and (A9.4), the latter now with its trusted party named. What may be ours is the combination,
-with calendar expiry for online chips under rule W; P2 is the counter's. *Checked* by
+(A9.2) and (A9.4), the latter now with its trusted party named. The counter is flexHEG's, and an
+enclave that checks block headers and acts only after a set number of blocks is in
+[@mouallem2026alerting], so the combination, with calendar expiry for online chips under rule W, is
+an application; P2 is the counter's. *Checked* by
 `tools/formal/c9_clock.py`: 3,000 runs against minimal, random, burst, withholding and honest
 delivery, 3,000 runs with heights that fall, 3,000 forged-fork attacks under each rule and 3,000
 random issuances to replicated logs; no counterexample. Rule G's forks ended the licence early, for
@@ -1144,15 +1163,15 @@ Cobb-Douglas, and not when one input binds or inputs substitute. But C11(a) conc
 transmits, the exponent K, and there the rule differs.
 
 **Theorem 11.2 (the loop gain).** In the common form with inputs supplied by the stock,
-E_i = c_i X^(e_i), aggregated by CES with weights summing to 1, the loop's local gain is
-(lambda / b) times d ln E / d ln X = (lambda / b) sum_i s_i(X) e_i, with s_i(X) = a_i E_i^q /
-sum_k a_k E_k^q, each input's share of the aggregate. It lies between (lambda / b) min_i e_i and
-(lambda / b) max_i e_i at every X. Under Cobb-Douglas the shares stay at a_i and K = (lambda / b)
-sum_i a_i e_i. As X grows, K tends to (lambda / b) max_i e_i for substitutes and to (lambda / b) min_i e_i
-for complements. *Proof:* differentiate ln E = (1/q) ln sum_k a_k c_k^q X^(q e_k); the shares
-concentrate on the largest q e_k. ∎
+E_i = c_i X^(chi_i), aggregated by CES with weights summing to 1, the loop's local gain is
+(lambda / b) times d ln E / d ln X = (lambda / b) sum_i s_i(X) chi_i, with s_i(X) = a_i E_i^q /
+sum_k a_k E_k^q, each input's share of the aggregate. It lies between (lambda / b) min_i chi_i and
+(lambda / b) max_i chi_i at every X. Under Cobb-Douglas the shares stay at a_i and K = (lambda / b)
+sum_i a_i chi_i. As X grows, K tends to (lambda / b) max_i chi_i for substitutes and to (lambda / b) min_i chi_i
+for complements. *Proof:* differentiate ln E = (1/q) ln sum_k a_k c_k^q X^(q chi_k); the shares
+concentrate on the largest q chi_k. ∎
 
-Three things follow. Under Cobb-Douglas, gating input i lowers K by (lambda / b) a_i e_i: closures
+Three things follow. Under Cobb-Douglas, gating input i lowers K by (lambda / b) a_i chi_i: closures
 add, they do not multiply, so a product of per-input factors is wrong for the gain even where it is
 right for output. Under complements, which is what the evidence that algorithms complement compute
 suggests [@gundlach2025origin; @whitfill2025bottlenecks], the input with the least closure comes to
@@ -1161,7 +1180,7 @@ closure comes to set it, and every highly closed input must be gated, the case f
 input together [@scher2026research]. With the production function unknown, the safe bound is (lambda / b) times the
 largest closure among ungated inputs. E4(d), gating inputs one and two at a time, decides which case
 holds; until it does, the claim should name the maximum as its combination rule. One assumption to
-flag: D6 defines e_i as the share of increments obtained without a gate, the common form as an
+flag: D6 defines chi_i as the share of increments obtained without a gate, the common form as an
 elasticity of the input to the stock, and reading one as the other is for E4(d) to check. Part (b),
 narrow optimisers inside the loop, is empirical (E4(e)). *Checked* on 20,000 CES functions
 (Cobb-Douglas, complements, substitutes, Leontief) with random gates and 10,000 local gains by finite
@@ -1187,7 +1206,9 @@ first and some put B first. *Proof:* move the weight toward either criterion. �
 Pareto-ordered pairs are fixed by the evidence; every other order is a judgement a red team can
 reverse. The pathways chapter names its three weakest order judgements (distillation against declared
 scaling, self-replication against continual learning, and the tie at the top); L4 should begin by
-listing which pairs are Pareto-ordered. **Empirical:** everything else (E4 and E5 decide the tie; E1,
+listing which pairs are Pareto-ordered. Under the pathways chapter's own grades,
+[9](numbers.md#path-pareto-ours) of its [28](numbers.md#path-pairs) pairs are, so the ranking is a
+partial order and its other places are judgement. **Empirical:** everything else (E4 and E5 decide the tie; E1,
 E15, E18, E10, E19, E7, E2). That a student gains nothing beyond its teacher, distillation's ceiling,
 is an empirical assumption, not a theorem.
 
@@ -1259,7 +1280,9 @@ outside the model.
    holding time (Corollary 1.10b); on a path nothing re-checks, with findings only while it works,
    an evader that waits for drift succeeds with certainty, and a mix of the two kinds of path is not
    proved. Proposition 1.10 also needs a finding rate that rises no faster than speed, and the
-   one-sided bounds one that does not fall with footprint; E26 identifies neither.
+   one-sided bounds one that does not fall with footprint; E26 identifies neither. E5's rate also
+   overstates a careful evader's, since its record holds only programmes found or disclosed, so no
+   verdict that rests on it holds in either direction.
 2. **Response and attempts (C1, C7).** No AI regime has measured T_resp; E24 transfers latencies from
    arms control. Against a major power no response may exist. The guarantee is per attempt, and
    attempts are bounded only under (A1.8): halts that delete the progress they act on, verified, and
@@ -1269,7 +1292,9 @@ outside the model.
    licence period.
 3. **Bounded errors (C1, C2).** Proposition 1.2 needs one-sided errors with known bounds. C* is a
    convention whose distance from D1 nobody can measure, so its error has no bound: m covers error in
-   applying the agreed tables, not in the tables' truth.
+   applying the agreed tables, not in the tables' truth. No procedure yet yields C* with a bounded
+   error, and how far it moves with D1's free parameters is unmeasured, so no operational trigger
+   exists yet.
 4. **Monotone inputs (C2).** The direction of scale dependence is assumed (E1, E15).
 5. **The round model (C4).** An input fixed within each round, the common form itself, transfer from
    a small staged run to the frontier, sandbagging and measurement noise. The interval's coverage is
@@ -1287,12 +1312,15 @@ outside the model.
    train and the adversary's longest run are assumptions; the untraced pool is modelled.
 10. **Hardware and logs (C9).** One broken trust anchor defeats every chip at once; data availability
     needs a trusted publisher or replicas that do not all collude; an honest majority of hash power is
-    assumed; offline, chips can save up their budget, as with any powered-time counter.
+    assumed, not defended, and a state commanding or coercing enough miners could break it; offline,
+    chips can save up their budget, as with any powered-time counter.
 11. **The production function (C11).** CES is a family, not a finding, and D6's share is read as the
     common form's elasticity.
 12. **The endpoint (C10, C12).** D1 cannot be observed before it happens, so necessity and sufficiency
     hold only in the model, at the agreed C*.
 
 Outside every model here: a path the regime did not list, a party that leaves and races, sabotage of
-the regime's own channels, and errors in this file's proofs that the checks, which test statements on
-random instances and not the proofs themselves, would not catch. L4 and L6 exist for those.
+the regime's own channels (by a system below D1 that is decisive in cyber operations among others),
+and errors in this file's proofs that the checks, which test statements on random instances and not
+the proofs themselves, would not catch. L4 and L6 exist for those; Propositions 1.10 and 1.11 came
+after L6.

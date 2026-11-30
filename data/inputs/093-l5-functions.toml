@@ -1,0 +1,66 @@
+# Level 5, the functions group (paper/14-cognitive.md, paper/15-organisational.md,
+# paper/16-pathways.md): inputs the resolution of Paperwright's notes needs that no other part holds.
+#
+# E6's O2 test (tools/exp/e06_games.py, information_regimes) solves Emery-Xu et al.'s race on a
+# calibration grid of its own: capability range mu, enmity, decisiveness m and the line's position as
+# a share of mu. The reviewer asked that the paper report the grid's ranges, since its share of cells
+# is a share of an illustrative grid and not evidence about real parties. Each end of each range is a
+# design choice of E6, read from the script and from data/results/e06_games.json
+# (details.information_regimes.cells). model/parts/093_l5_functions.py checks these against the
+# result file, so a change to E6's grid fails the model until they are updated.
+
+[l5-e6-grid-mu-lo]
+value = 1
+basis = "design"
+fmt = ",.0f"
+label = "E6's O2 grid: smallest capability range mu (capability uniform on [0, mu]), as in Emery-Xu et al.'s figures"
+note = "tools/exp/e06_games.py, information_regimes: mu in (1.0, 1.44, 3.0)"
+
+[l5-e6-grid-mu-hi]
+value = 3
+basis = "design"
+fmt = ",.0f"
+label = "E6's O2 grid: largest capability range mu, wider than Emery-Xu et al.'s figures"
+note = "tools/exp/e06_games.py, information_regimes: mu in (1.0, 1.44, 3.0)"
+
+[l5-e6-grid-enmity-lo]
+value = 0.5
+basis = "design"
+fmt = ".1f"
+label = "E6's O2 grid: the lower of its two enmity values, below Emery-Xu et al.'s figures"
+note = "tools/exp/e06_games.py, information_regimes: eta in (0.5, 0.9)"
+
+[l5-e6-grid-enmity-hi]
+value = 0.9
+basis = "design"
+fmt = ".1f"
+label = "E6's O2 grid: the higher of its two enmity values, Emery-Xu et al.'s"
+note = "tools/exp/e06_games.py, information_regimes: eta in (0.5, 0.9)"
+
+[l5-e6-grid-m-lo]
+value = 3
+basis = "design"
+fmt = ",.0f"
+label = "E6's O2 grid: smallest decisiveness m of the logistic contest"
+note = "tools/exp/e06_games.py, information_regimes: m in (3, 6, 10, 20)"
+
+[l5-e6-grid-m-hi]
+value = 20
+basis = "design"
+fmt = ",.0f"
+label = "E6's O2 grid: largest decisiveness m of the logistic contest"
+note = "tools/exp/e06_games.py, information_regimes: m in (3, 6, 10, 20)"
+
+[l5-e6-grid-line-lo]
+value = 0.25
+basis = "design"
+fmt = "%"
+label = "E6's O2 grid: lowest position of the line, as a share of the capability range mu"
+note = "tools/exp/e06_games.py, information_regimes: line_share in (0.25, 0.5, 0.75)"
+
+[l5-e6-grid-line-hi]
+value = 0.75
+basis = "design"
+fmt = "%"
+label = "E6's O2 grid: highest position of the line, as a share of the capability range mu"
+note = "tools/exp/e06_games.py, information_regimes: line_share in (0.25, 0.5, 0.75)"

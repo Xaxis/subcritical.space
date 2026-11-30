@@ -17,19 +17,20 @@ The survey changed the memo in four places. Each is argued below, with its sourc
 
 1. Algorithmic progress is not one settled multiplier on physical compute. Ablations find most of it
    scale-dependent, which would make a cap's leak rate depend on where the cap sits. E1 did not find
-   the predicted rise with scale, and could not identify the rate at all: across six samples of the
-   same models it ran from [2.6](numbers.md#e1-algo-annual-subset-min)x to
-   [1,512](numbers.md#e1-algo-annual-subset-max)x a year (A3).
+   the predicted rise with scale, and could not pin the rate down: across six samples of the same
+   models it ran from [2.6](numbers.md#e1-algo-annual-subset-min)x to
+   [1,512](numbers.md#e1-algo-annual-subset-max)x a year, the top a near-degenerate fit on the
+   largest models (A3). An unstable fit is not proof that the rate cannot be identified.
 2. Compute explains most of the difference between frontier models. "Unbounded scaling is not
    necessary, algorithms substitute" is weaker than the memo assumed; algorithms complement compute
    more than they replace it at the frontier (A1, A3). Compute's share of growth over time is another
    matter: in E1 it explains [36%](numbers.md#e1-compute-share) of growth on Epoch's index, and from
    [18%](numbers.md#e1-compute-share-subset-min) to [63%](numbers.md#e1-compute-share-subset-max)
-   across six samples, so that share is not identified on public data.
+   across six samples, so public data do not pin that share down.
 3. Inference leaks a training cap by roughly one order of magnitude per technique, at a price in
-   inference compute, and by more only where a cheap verifier exists (A2). The ability to improve
-   from one's own outputs also grows with pretraining compute, so a compute cap partly caps
-   self-improvement too (A4, A5).
+   inference compute, and by more only where a cheap verifier exists (A2). A variant of the ability
+   to improve from one's own outputs also grows with pretraining compute, so a compute cap may, on
+   our reading, partly cap self-improvement too (A4, A5).
 4. Distillation from a stronger model moves capability across a cap more cheaply than
    reinforcement learning (RL) on the same base. An uncapped model's outputs are therefore an input
    the protocol has to control (A2).
@@ -41,7 +42,7 @@ distillation. Joined in one expression, with each leak sorted by whether the chi
 they are a combination of prior work, C2 in
 [the claims file](04-claims.md#c2-breakout-time-from-verified-holdings-and-the-cap-leak-as-its-fixed-compute-case),
 now downgraded to an accounting frame that claims nothing. Tabulating it in advance with an
-interval is cut, since E1 cannot identify the drift rate, and E18 left neither of the predictions
+interval is cut, since E1 cannot pin down the drift rate, and E18 left neither of the predictions
 that could have added something: the stated target of its backtest, the open-closed lag, cannot be
 tested on public data, a substitute backtest on catch-ups to records bears against its constant
 rate, and its gain over one multiplier is not shown.
@@ -85,7 +86,7 @@ The measurement error that matters is forecast error. Across
 [5 OOM](numbers.md#comp-owen-oom-span) of compute, extrapolating BIG-Bench Hard one OOM ahead missed
 by [6 pp](numbers.md#comp-bbh-mae-1oom) on average, and a single task by
 [18 pp](numbers.md#comp-task-mae-1oom) (abstract) [@owen2024predictable]. Aggregate capability is
-predictable from compute. Any one task is not.
+more predictable from compute than any one task.
 
 ### Evidence for and against
 
@@ -140,7 +141,8 @@ a discontinuous metric, and the protocol cares about such thresholds.
 
 *How much is compute?* This is where the memo's pathway table is weakest. From 2012 to 2023,
 [60%](numbers.md#comp-ho-compute-share-lo) to [95%](numbers.md#comp-ho-compute-share-hi) of
-language-model gains came from compute scaling and the rest from algorithms [@ho2024algorithmic].
+pre-training performance gains on two language-modelling benchmarks came from compute scaling and the
+rest from algorithms [@ho2024algorithmic].
 Across [809 models](numbers.md#comp-mertens-models), [80%](numbers.md#comp-mertens-frontier-share-lo)
 to [90%](numbers.md#comp-mertens-frontier-share-hi) of performance differences at the frontier are
 explained by training compute, though away from the frontier shared and proprietary techniques
@@ -164,14 +166,15 @@ means.
 *What E1 found.* E1 joins Epoch's model data to its capability index [@epoch2026aimodels;
 @epoch2025eci] for the [105 models](numbers.md#e1-models) that have both. Training compute explains
 [36%](numbers.md#e1-compute-share) of growth on the index, and the rest moves with date at about
-[17](numbers.md#e1-algo-annual)x a year in compute-equivalent. Across six samples of the same models
-the share runs from [18%](numbers.md#e1-compute-share-subset-min) to
+[17](numbers.md#e1-algo-annual)x a year in compute-equivalent (resampling interval
+[8](numbers.md#e1-algo-annual-lo)x to [54](numbers.md#e1-algo-annual-hi)x). Across six samples of
+the same models the share runs from [18%](numbers.md#e1-compute-share-subset-min) to
 [63%](numbers.md#e1-compute-share-subset-max), far beyond any one sample's interval, so compute's
-share of growth is not identified on public data, which lacks a compute estimate for
+share of growth is not pinned down on public data, which lacks a compute estimate for
 [23 models](numbers.md#e1-top25-dropped) of the 25 with the highest index. One OOM beyond the fitting
 range, forecasts missed by [11.8 ECI points](numbers.md#e1-oos-mae) on average, which is
-[0.96 OOM](numbers.md#e1-oos-mae-oom) of compute-equivalent (an understatement, L4 found, since it
-divides by a slope fitted on the forecast models too), and by [17.0 pp](numbers.md#e1-oos-bench-mae-pp)
+[0.96 OOM](numbers.md#e1-oos-mae-oom) of compute-equivalent (an understatement, L4 found: the full
+sample's slope, used to convert, is steeper than the slope among the largest models), and by [17.0 pp](numbers.md#e1-oos-bench-mae-pp)
 per benchmark score, against a floor of [5.2 pp](numbers.md#e1-oos-bench-floor-pp) with the model's
 actual index. The actual index exceeded the one-sided 95% upper bound in
 [1.1%](numbers.md#e1-oos-unforecast-share) of [89 forecasts](numbers.md#e1-oos-n), one model: the
@@ -283,7 +286,8 @@ with scale. That figure is extrapolated, and its authors give it low confidence.
 [14](numbers.md#comp-snell-larger-model)x larger where its own success rate is non-trivial
 [@snell2024testtime]. But on hard questions "pretraining is likely more effective". With an
 inference-to-pretraining token ratio of [0.16](numbers.md#comp-snell-r-low) test-time compute wins;
-at [22](numbers.md#comp-snell-r-high) pretraining often wins; the two are "not 1-to-1 exchangeable".
+at [22](numbers.md#comp-snell-r-high) pretraining often wins; on the hardest questions, current
+test-time methods "may not be 1-to-1 exchangeable" with pretraining.
 Tree search let Llemma-7B beat Llemma-34B on MATH under every strategy tested (abstract)
 [@wu2024inferencescaling]. Inference buys capabilities the base model nearly has. It does not buy
 ones it lacks, which is where D1 lives.
@@ -329,7 +333,8 @@ where distillation pays. Nor does the teacher cap the student. Students distille
 teacher's architecture, "these Born-Again Networks (BANs), outperform their teachers significantly"
 (abstract) [@furlanello2018born], and strong models fine-tuned on a weaker supervisor's labels
 "consistently perform better than their weak supervisors" (abstract) [@burns2023weak]. A party with
-its own base model and a teacher's outputs can end above the teacher.
+its own base model, of equal or greater capacity than the teacher, and the teacher's outputs can end
+above the teacher.
 
 *Post-training enhancement.* Most surveyed enhancements (tool use, prompting, scaffolding, solution
 selection, data generation) are worth more than [5](numbers.md#comp-davidson-ceg-typ)x training
@@ -370,8 +375,8 @@ in Ord's technical report (written at the Oxford Martin AI Governance Initiative
 GovAI) [@ord2025govaireport]. Heim and
 Koessler and Hooker made the threshold point earlier [@heim2024thresholds; @hooker2024thresholds]. The
 memo missed two things: distillation, which is a cheaper leak than inference or RL, and the role of
-the verifier, which decides how big the span is. Both are already in prior accounting of the leak:
-fine-tuning, extra inference and distillation are added up against a training threshold in
+the verifier, which decides how big the span is. Both are already in prior work on the leak:
+fine-tuning, extra inference and distillation are treated as loopholes in a compute threshold in
 [@pistillo2025loopholes], and the span set by cheap verification is Villalobos and Atkinson's
 [@villalobos2023tradeoff].
 
@@ -390,7 +395,7 @@ domains with a cheap verifier more headroom below the line, because the span the
 cost to useful AI: (1) and (2) cost little, since they only count; (3) costs something real, because
 training small models on large models' outputs is a large part of how useful AI is made cheap, so
 the gate has to sit high, keyed to the teacher's capability, and not at all distillation. Since a
-student can exceed its teacher, it must sit below the line by the uplift E10's distillation arm is to
+student of equal or greater capacity can exceed its teacher, it must sit below the line by the uplift E10's distillation arm is to
 measure, not at the line.
 
 ### What would test it
@@ -419,7 +424,7 @@ reference algorithm. Units: a multiplier a year, or the halving time. It is spli
 pretraining architecture and optimisation, data quality and mixture, and post-training. The scale
 argument is kept because one number for all scales, the memo's assumption, may be wrong: ablations
 reproduce only a small part of the claimed gain at low compute [@gundlach2025origin]. But the
-evidence below identifies neither one multiplier nor a scale-dependent rate on public data (E1), so
+evidence below pins down neither one multiplier nor a scale-dependent rate on public data (E1), so
 the definition leaves the dependence on scale to be measured (E15), not assumed either way.
 
 ### How it is measured
@@ -489,8 +494,10 @@ time), but split into compute terciles, the highest progressed faster than the l
 [-0.16 OOM a year per OOM](numbers.md#e1-drift-per-oom-hi)), the opposite of what scale dependence
 predicts, but the sign is not robust across samples, and across six samples of the same models the
 rate itself ran from [2.6](numbers.md#e1-algo-annual-subset-min)x to
-[1,512](numbers.md#e1-algo-annual-subset-max)x a year. On public data neither one multiplier nor a
-scale-dependent rate is identified.
+[1,512](numbers.md#e1-algo-annual-subset-max)x a year, the top a near-degenerate fit on the largest
+models, whose compute slope flattens. On public data neither one multiplier nor a scale-dependent
+rate is pinned down. An unstable fit is not proof that the rate cannot be identified: a joint
+confidence region for compute and date, which would show that directly, has not been computed.
 
 *Selection bias.* If developers choose compute in response to algorithmic quality, the estimates are
 contaminated. In Whitfill's simulation with true progress of
@@ -568,7 +575,7 @@ not hold: measured efficiency depends on the reference algorithm and, in ablatio
 [@whitfill2025selection]. If the ablations are right, the leak rate of a cap depends on where the cap
 sits: a cap far below the frontier leaks more slowly than the headline rate, while
 exponent-changing innovations matter most near the cap. E1 did not confirm the scale dependence in
-Ho et al.'s data or on Epoch's index, and could not identify the rate at all, so neither the memo's
+Ho et al.'s data or on Epoch's index, and could not pin the rate down, so neither the memo's
 one efficiency term nor a scale-dependent one is settled. The memo listed "algorithmic progress at fixed compute" as a failure mode, which is
 right, but it is prior work as a failure mode: Pilz et al. separate the access effect, more actors
 reaching a given performance, from the performance effect [@pilz2023efficiency]; Heim and Koessler
@@ -584,14 +591,16 @@ treated as settled.
 ### What it means for the protocol
 
 Candidates. Thresholds must fall over time, and the schedule should be set by the rate at the cap's
-own scale, not by the headline. E1 shows that rate cannot yet be measured on public data at any
-scale, so no schedule can be tabulated in advance with an interval; the times below are
-illustrations at published rates. One OOM of leak takes
+own scale, not by the headline. E1 could not pin that rate down on public data at any scale, so
+no schedule can be tabulated in advance with an interval; the times below are illustrations at
+published rates, at fixed physical compute. One OOM of leak takes
 [2.3 years](numbers.md#comp-years-per-oom-ho) at Ho et al.'s central rate,
 [2.1 years](numbers.md#comp-years-per-oom-scher) at the treaty's assumed rate,
 [1.3 years](numbers.md#comp-years-per-oom-rosetta) at the Rosetta rate, and at least
 [5.5 years](numbers.md#comp-years-per-oom-small) at the small-compute bound. For comparison, frontier
-training compute grows one OOM every [1.4 years](numbers.md#comp-years-per-oom-frontier). A blanket
+training compute grows one OOM every [1.4 years](numbers.md#comp-years-per-oom-frontier), and a
+party whose compute grows at that rate while Ho et al.'s drift continues crosses one OOM of
+effective compute in [0.9 years](numbers.md#frame-years-per-oom-growing). A blanket
 ban on algorithmic research would put the protocol where the Biological Weapons Convention sits:
 dual-use know-how without a countable material, where the United States judged in 2001 that
 inspections "would still not provide useful, accurate, or complete information" [@mahley-2001]. It
@@ -686,9 +695,10 @@ near [2028](numbers.md#comp-data-year). It does not matter for a party under a c
 The memo's split, collapse without a verifier and self-improvement with one, is consistent with the
 evidence and is prior work [@villalobos2022data; @muennighoff2023dataconstrained;
 @shumailov2024collapse; @gerstgrasser2024accumulate; @zhao2025absolutezero]. The sharper statement
-is: collapse needs real data to be replaced; growth beyond the base needs a verifier; and the size of
-the verifier's advantage grows with pretraining compute [@song2024gap]. The last point couples A4 to
-A1 and to the loop gain D2: a compute cap also caps how far a model can teach itself.
+is: collapse needs real data to be replaced; growth beyond the base needs a verifier; and a variant
+of the verifier's advantage grows with pretraining compute [@song2024gap]. The last point couples A4
+to A1 and to the loop gain D2: a compute cap may, on our reading, also cap how far a model can teach
+itself.
 
 ### What it means for the protocol
 
@@ -696,8 +706,8 @@ Candidate. Data is neither a lever nor a channel at any cap that has been propos
 several OOM above the caps, and data cannot be counted. The protocol should not try to limit data.
 What it can watch is the verifier: in domains where answers are cheaply checkable (code, formal
 mathematics, games), the data input to the next model closes without a human gate (D6), and the
-headroom below the line should be larger there. Since the gap grows with pretraining compute, the
-compute cap does part of this work. The cost to useful AI of not limiting data is nil.
+headroom below the line should be larger there. Since a variant of the gap grows with pretraining
+compute, the compute cap may do part of this work. The cost to useful AI of not limiting data is nil.
 
 ### What would test it
 
@@ -799,8 +809,8 @@ benchmarks, and report the change in each per point of mathematics gain, with in
 repeats Huan et al.'s design on models the experiment can name. (b) The generation-verification gap
 against compute: across one open family at four or more sizes, measure accuracy at generating answers
 and at verifying its own sampled answers on a code and a maths set, and fit the gap against
-pretraining FLOP. If the gap grows with compute, as Song et al. report, a compute cap bounds the
-self-improvement loop, and E4's staged loop-gain run should be repeated at two compute levels to see
+pretraining FLOP. If the gap grows with compute, as Song et al. report for a variant of it, a
+compute cap bounds the self-improvement loop, and E4's staged loop-gain run should be repeated at two compute levels to see
 whether g rises with scale.
 
 ## The combined leak of a training cap
@@ -816,9 +826,10 @@ between the cap and the compute that would reach the line. Where the line sits i
 known; the ledger uses [3 OOM](numbers.md#comp-example-headroom-oom) for illustration only, the same
 span as Ord's example [@ord2025govaireport]. The cap leaks through four routes, which differ in kind.
 
-1. **Post-training enhancement, a one-off jump**, about [0.7 OOM](numbers.md#comp-oneoff-lo-oom) to
-   [1.3 OOM](numbers.md#comp-oneoff-hi-oom) at under [1%](numbers.md#comp-davidson-finetune-share) of
-   the training cost [@davidson2023enhancements]. It includes solution selection, so it is not added
+1. **Post-training enhancement, a one-off jump**: most surveyed enhancements are worth more than
+   [0.7 OOM](numbers.md#comp-oneoff-lo-oom) of training compute, some more than
+   [1.3 OOM](numbers.md#comp-oneoff-hi-oom), at under [1%](numbers.md#comp-davidson-finetune-share)
+   of the training cost [@davidson2023enhancements]; the model takes that span as the jump's range. It includes solution selection, so it is not added
    to an inference technique below.
 2. **Inference, a jump bounded by the span and paid in visible compute**: about
    [1 OOM](numbers.md#comp-tradeoff-typical-oom) of training per technique without a cheap verifier,
@@ -830,12 +841,13 @@ span as Ord's example [@ord2025govaireport]. The cap leaks through four routes, 
    and the headline rates of [2.7](numbers.md#comp-ho-annual)x to [6](numbers.md#comp-rosetta-algo)x
    [@gundlach2025origin; @ho2024algorithmic; @ho2025rosetta]. The small-compute bound is half
    measured: of its two factors, only the first comes from Gundlach et al.'s own ablations, and the
-   second is their estimate from a survey of other innovations. E1 could not identify g on public
+   second is their estimate from a survey of other innovations. E1 could not pin down g on public
    data, at the cap's scale or any other, so the bracket is the published range, not a measured
    interval.
 4. **Distillation, a transfer from the teacher's level**: a capped student approaches an existing
    teacher's capability at the student's own compute [@deepseek2025r1; @busbridge2025distillation],
-   and can end above it [@furlanello2018born; @burns2023weak]. So it enters at the teacher's level
+   and a student of equal or greater capacity can end above it [@furlanello2018born;
+   @burns2023weak]. So it enters at the teacher's level
    plus an uplift term, which E10 is to measure. It has no compute-equivalent figure in the survey,
    so the model does not give it one. Repeated rounds of amplification and distillation are a loop,
    which Ord names as one path to recursive self-improvement (abstract) [@ord2025inferencegov], and
@@ -859,10 +871,10 @@ the terms subtract from one headroom and one line in compute serves every path. 
 evidence runs against it. In A2 the exchange rate differs by technique, from
 [1.18 OOM](numbers.md#comp-hex-exchange-oom) of inference per OOM of training on Hex to
 [2.0 OOM](numbers.md#comp-exchange-cheapver) with a cheap verifier, scaling the policy saves no
-training, each trade stops at a span, and test-time compute and pretraining are "not 1-to-1
-exchangeable" [@snell2024testtime]. Post-training is worth a multiple of its compute
-[@davidson2023enhancements], and distillation is worth what the teacher is, not what the student's
-FLOP are [@deepseek2025r1]. If the routes are not interchangeable, the headroom is not one number:
+training, each trade stops at a span, and on the hardest questions current test-time methods "may
+not be 1-to-1 exchangeable" with pretraining [@snell2024testtime]. Post-training is worth a multiple
+of its compute [@davidson2023enhancements], and distillation passes a teacher's reasoning to smaller
+models, so its worth turns on the teacher, not on the student's FLOP [@deepseek2025r1]. If the routes are not interchangeable, the headroom is not one number:
 the cap and the line have to be stated per route, or as a region in training, post-training and
 inference per task that each route moves through at its own rate, and J and S_v no longer subtract
 from one H. D3 states the same assumption for C*
@@ -879,7 +891,7 @@ verifier, repeated sampling alone could cover the whole example headroom at once
 [6 OOM](numbers.md#comp-span-cheapver-inf) more inference per task. These times assume that no
 inference technique stacks on top of the post-training jump. If one more OOM did stack, each time
 would shorten by the time one OOM of drift takes at that rate (A3). They are illustrations at
-published rates. E1 found the drift rate not identified, so none of them can be tabulated in advance
+published rates. E1 could not pin down the drift rate, so none of them can be tabulated in advance
 with an interval; the claims file cuts that use, C2(a), for this reason.
 
 Against the placeholder response time of [1 yr](numbers.md#comp-response-years) alone, with no
@@ -912,7 +924,7 @@ The four routes divide by whether a count of chips and their use can see them.
   headroom (post-training), by controlling access to teacher outputs (distillation), and by
   evaluating capability at declared checkpoints (all three). No detection channel watches them: in
   E5, which computes the chance each path is missed, distillation from others' outputs has no
-  measured channel and is missed with certainty. Efficiency gains a party holds and has not declared
+  measured channel, so by convention it is given no detection and is missed with certainty. Efficiency gains a party holds and has not declared
   are unsized, since no source measures them, so the line on the declared path rests on the compute
   a chip count sees, not on the drift term.
 
@@ -931,8 +943,8 @@ The framing is prior work. Inference substituting for training [@villalobos2023t
 [@scher2025agreement]. So are the terms of the model. Fleet accounting from holdings, with research
 overhead, utilisation, an inference multiple and an uncertainty allowance, is the hardwired-pause
 group's [@fithian2026hardwired]; a breakout-type time with a feedback term that falls as compute grows
-is Gan's [@gan2026clock]; additive accounting of fine-tuning, extra inference and distillation
-against a training threshold is [@pistillo2025loopholes]; the span set by cheap verification is
+is Gan's [@gan2026clock]; fine-tuning, extra inference and distillation as loopholes in a compute
+threshold are [@pistillo2025loopholes]; the span set by cheap verification is
 [@villalobos2023tradeoff]; and scale dependence is [@gundlach2025origin].
 
 A leak tied to a breakout horizon is also prior work. A Narrow Path sizes cluster limits so that an
@@ -951,14 +963,14 @@ the one-off jump and the verifier-conditioned span inside one expression, distil
 transfer, and the visible-invisible split. Verification took most of them. The independent prior-art
 search (L1) found every term prior work and relabelled the whole a combination. The scale-dependent
 rate is Gundlach et al.'s, and E1 did not find it; the verifier-conditioned span and the accounting
-of distillation are rules others wrote; and the ceiling is false as a rule, since a student can
-exceed its teacher (L4). What would have remained ours: one expression evaluated per path from
+of distillation are rules others wrote; and the ceiling is false as a rule, since a student of
+equal or greater capacity can exceed its teacher (L4). What would have remained ours: one expression evaluated per path from
 verified holdings, a measured rather than assumed loop-gain term (C4), and the split between leaks a
 chip count sees and leaks it does not. It would have added something only if, for some holding class
 the protocol cares about, it differed from a single-multiplier breakout time by more than either's
 interval, or if, backtested, it predicted the open-closed lag. E18 found neither (below), so C2 is
 downgraded to an accounting frame and claims nothing. Tabulating it in advance with an interval is
-cut, since E1 cannot identify the drift rate. The combination was not
+cut, since E1 cannot pin down the drift rate. The combination was not
 found in the searches, which is a claim about those searches, not about the literature. Label: a
 combination of prior work.
 
@@ -1027,7 +1039,9 @@ placeholder. A model that cannot predict the open-closed lag should not set a tr
 
 ## What this perspective contributes to the line
 
-Four quantities from this chapter are candidates for the protocol to trigger on or limit.
+Four quantities from this chapter are candidates for the protocol to trigger on or limit. None is
+yet an operational trigger: breakout time rests on C\*, and no procedure yields C\* with a bounded
+error (D3).
 
 1. **Compute held by a party, training and inference together, with RL rollouts counted as
    training.** Measured by chip accounting, power and attestation (the physical chapter and Part II).
@@ -1037,14 +1051,14 @@ Four quantities from this chapter are candidates for the protocol to trigger on 
    rollouts.
 
 2. **The cap's leak rate at its own scale, in OOM a year, and its one-off leak, in OOM.** E1 has
-   run and could not identify the rate on public data. E15, scale dependence at fixed algorithms,
+   run and could not pin down the rate on public data. E15, scale dependence at fixed algorithms,
    would measure the rate at the cap's scale, and E10 the one-off jump and the inference span;
    neither has run. Together they set how fast thresholds must fall and how much headroom a cap
    needs: against Part II's declared-path line m T_r of [2.0 years](numbers.md#prot-line-declared),
    E18 finds [1.1 OOM](numbers.md#e18-need-part1-lo) to [2.9 OOM](numbers.md#e18-need-part1-hi) (the
    one-off jump plus two years' drift) on this chapter's bracket of published rates, and up to
    [4.6 OOM](numbers.md#e18-need-verifier-part1-hi) where a cheap verifier exists. Weakest point: E1
-   could not identify the rate on public data, which ran from
+   could not pin down the rate on public data, which ran from
    [2.6](numbers.md#e1-algo-annual-subset-min)x to [1,512](numbers.md#e1-algo-annual-subset-max)x a
    year with the choice of models; the scale dependence is measured only in small-scale ablations,
    which E1 did not confirm; whether techniques stack is unmeasured; and E18 found the leak arrives
@@ -1066,7 +1080,7 @@ Four quantities from this chapter are candidates for the protocol to trigger on 
    the Biological Weapons Convention than like nuclear safeguards.
 
 The protocol should change in three ways because of this chapter. D3 cannot rest on one tabulated
-efficiency multiplier, nor yet on a scale-dependent one: E1 finds the drift rate not identified, and
+efficiency multiplier, nor yet on a scale-dependent one: E1 could not pin down the drift rate, and
 whether it depends on scale is open until E15, so the declared path's breakout time rests on the
 compute a chip count sees. The compute limit should be on compute held, not training compute per
 run. And distillation from licensed models needs a gate of its own, keyed to the teacher, set high

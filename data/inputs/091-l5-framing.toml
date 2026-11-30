@@ -1,0 +1,18 @@
+# Inputs for the level-5 revision of the paper's framing sections (introduction, D4's beta, the
+# line, limitations, conclusion). Every id starts with frame-. Derived numbers are in
+# model/parts/091_l5_framing.py.
+
+[frame-beta-strict]
+value = 0.01
+basis = "design"
+fmt = "%"
+label = "a stricter tolerated chance that one breakout attempt succeeds, to show how T_d and the line scale with beta"
+note = "an illustration only, like def-prevent-beta: no source fixes a tolerance for an irreversible endpoint, and a regime would set it by negotiation"
+
+[frame-attempts]
+value = 10
+unit = "attempts"
+basis = "assumption"
+fmt = ",.0f"
+label = "breakout attempts over the regime's life, across parties and years, to show how a per-attempt beta compounds"
+note = "an illustration only: nothing in this work estimates or bounds how many attempts parties would make (Proposition 1.11 bounds them only with verified deletion)"

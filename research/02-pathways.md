@@ -22,23 +22,29 @@ The short version:
   effect on the response side of the line against one on the breakout side, with no common scale.
 - **Scaling of declared compute falls to third as a risk and rises as the backbone.** It is the
   largest measured driver of capability and the pathway the regime sees best. Every reader, three
-  blind graders and us, grades its effect the top; it ranks third because it is the best seen.
+  blind graders and us, grades its effect highest; it is placed third, by judgement, because it is
+  the most visible, and no reader's grades order it against any other pathway.
 - **The rest.** Theft of weights is fourth: it moves a thief to its victim's holding at once and
   almost nothing sees it, but it cannot carry anyone past what the victim held. Distillation is
   fifth; self-replication and continual learning share sixth. Long-horizon autonomy is eighth,
   recast as the clock of closure: watched, and used to space the protocol's gates, not limited.
-- **No part of the order is fixed by evidence, and readers differ.** Three graders blind to this
-  order graded all eight pathways. Of the [28](numbers.md#path-pairs) pairs, their grades
-  Pareto-order [10](numbers.md#path-pareto-g1), [10](numbers.md#path-pareto-g2) and
-  [5](numbers.md#path-pareto-g3), one pathway graded higher on both criteria; ours, revised where the
-  graders and the evidence agreed, order [9](numbers.md#path-pareto-ours). Only
-  [3](numbers.md#path-pareto-consensus) pairs are ordered the same way by every grader, and our
+- **No part of the order is fixed by evidence, and readers differ.** Without agreed weights, only
+  pairs in which one pathway is graded ahead on both criteria are ordered: a partial order of
+  [9](numbers.md#path-pareto-ours) pairs under our grades, which are judgements (undeclared compute
+  over distillation, self-replication, continual learning and long-horizon autonomy; theft of
+  weights over the last three; and self-improvement and distillation over long-horizon autonomy).
+  The ranks go further, as a judgement: below the tie at the top they read our grades by effect
+  first, then by visibility. Three graders blind to this order graded all eight pathways. Of the
+  [28](numbers.md#path-pairs) pairs, their grades Pareto-order [10](numbers.md#path-pareto-g1),
+  [10](numbers.md#path-pareto-g2) and [5](numbers.md#path-pareto-g3); ours were revised where the
+  graders and the evidence agreed. Only [3](numbers.md#path-pareto-consensus) pairs are ordered the same way by every grader, and our
   grades order [3](numbers.md#path-pareto-consensus-ours) of them so too: undeclared compute and
   theft of weights each over self-replication, and self-improvement over long-horizon autonomy. A
   pair one reader orders is reversed by another in [0](numbers.md#path-pareto-reversed) cases. No
-  reader's grades order the first three places. The graders are one AI model family and read the same notes, so they are
-  less independent than human graders. The cost of a limit sets each pathway's response (restrict,
-  meter or watch), not its rank.
+  reader's grades order the first three places. The graders are AI helpers (Claude models) of the
+  model family that wrote our grades, and read the same notes, so they are less independent than
+  human graders. The cost of a limit sets each pathway's response (restrict, meter or watch), not
+  its rank.
 
 Every judgement below rests on proxies. Nobody has reached D1, the effective compute that would
 reach it is a convention rather than a measurement ([D3 in the anatomy chapter](01-anatomy.md#d3-breakout-time)),
@@ -117,8 +123,8 @@ floor), E10 (the training-to-inference exchange rate, with its distillation arm)
 loops) and the replication reproduction-number test, all specified in the perspective chapters.
 E1, E2, E4's simulation and history, E5, E8, E9 and E11 have run; the claims file gives what they
 found for the ranking ([C12](04-claims.md#c12-the-pathways-ranked-by-their-effect-on-the-line)). In
-short: E5 keeps undeclared compute's discovery rate far below the memo's placeholder; E1 leaves the
-share of capability that compute explains unidentified; E9 leaves self-improvement's gain at fixed
+short: E5 keeps undeclared compute's discovery rate far below the memo's placeholder; E1 does not
+pin down the share of capability that compute explains; E9 leaves self-improvement's gain at fixed
 compute undecided, since no data identifies compute's share of research; and in E11 no pathway's gate, cut alone, issues the coupled-gain certificate with honest
 bounds ([0 pathways](numbers.md#e11-pathways-alone-honest) do). None of them orders the top three.
 
@@ -206,10 +212,14 @@ That leaves eight pathways. The sections below take them in the order of the ran
 AI doing the research that makes the next AI: the software loop of
 [the dynamical chapter](013-dynamical.md#y1a-the-software-loop), whose gain D2 measures.
 
-**Necessary? No, on indirect evidence.** All measured progress so far came from compute and human
-research. From 2012 to 2023, [60%](numbers.md#comp-ho-compute-share-lo) to
-[95%](numbers.md#comp-ho-compute-share-hi) of language-model gains came from compute
-[@ho2024algorithmic]. Of [77](numbers.md#dyn-nanogpt-records) NanoGPT speedrun records, AI agents are
+**Necessary? No, a judgement on indirect evidence.** All measured progress so far came from compute
+and human research. Compute gave [60%](numbers.md#comp-ho-compute-share-lo) to
+[95%](numbers.md#comp-ho-compute-share-hi) of pre-training performance gains on two
+language-modelling benchmarks from 2012 to 2023 [@ho2024algorithmic], but only
+[18%](numbers.md#e1-compute-share-subset-min) to [63%](numbers.md#e1-compute-share-subset-max) of
+a broad capability index's growth across E1's samples [@epoch2026aimodels; @epoch2025eci]; the two
+measure different outcomes, and both leave a share to algorithms. Neither shows a route to D1 that
+avoids the loop, since D1 has not been reached and past shares say nothing of the distance left. Of [77](numbers.md#dyn-nanogpt-records) NanoGPT speedrun records, AI agents are
 credited with [4](numbers.md#dyn-nanogpt-ai-records), each alongside a human, and "none reached the
 deep or breakthrough end of the scale" [@shetty2026metrnanogpt]. Nothing in Part I shows a ceiling
 that only AI research can pass. Nothing shows that scaling with human research reaches D1 either:
@@ -303,18 +313,25 @@ breakout fleet, [180 million H100e](numbers.md#def-hwp-fleet-threshold), is
 [3.9](numbers.md#def-hwp-fleet-over-global) times the global fleet it projects for the end of 2026
 [@fithian2026hardwired]. On those assumed figures, undeclared compute alone does not reach D1 within
 a two-year horizon. Against the thresholds a protocol would set, it is large. The untraced pool,
-on the order of [1,000,000 chips](numbers.md#phys-chips-unaccounted) [@koopmanschap2026gpu], is in E8
-a median [340](numbers.md#e8-pool-over-floor-1e26-pause-p50) times the aggregate chip floor of a
-[1e+26 FLOP](numbers.md#phys-rahman-1e26-local) run at a pause's run length, with the floor at BF16;
-an FP8 run doubles the ratio. That is a point at an assumed pool, not a measured range. The pool's
-size is an assumption, and the spread E8 draws around it is our reading of "order of magnitude",
-not a sourced range, so no percentiles are given for it. E8 computes on ledger inputs; it tests
-nothing. Against
-the floor taken as a bound, at FP8 and full utilisation, the pool would have to shrink
-[1,200](numbers.md#e8-pool-shrink-1e26-pause)-fold before chip accounting could resolve such a run
-([P4](011-physical.md#p4-the-footprint-and-its-floor)). The compute smuggled into one country alone,
-which has a published interval, is a median [230](numbers.md#e8-smuggled-over-floor-1e26-pause-p50)
-times the BF16 floor and [824](numbers.md#formal-pool-over-floor-bound) times the floor taken as a
+on the order of [1,000,000 chips](numbers.md#phys-chips-unaccounted) [@koopmanschap2026gpu], has an
+unknown chip mix, so every multiple of it here counts one untraced chip as one H100e; older chips
+would lower each multiple, newer ones raise it. So counted, against the aggregate chip floor of a
+[1e+26 FLOP](numbers.md#phys-rahman-1e26-local) run at a pause's run length taken as a bound, at
+FP8 and full utilisation ([800 H100e](numbers.md#e8-floor-1e26-pause-bound)), the pool would have
+to shrink [1,200](numbers.md#e8-pool-shrink-1e26-pause)-fold before chip accounting could resolve
+such a run ([P4](011-physical.md#p4-the-footprint-and-its-floor)), and no rate in E27's historical
+record of amnesties and registration windows, carried to chips by an unmeasured transfer, would
+shrink it enough: at their median recovery it stays
+[959](numbers.md#e27-pool-after-over-floor-bound) times the bound. Both are points at an assumed
+pool, not measured ranges: the pool's size is an assumption. Against E8's median floor estimate,
+[2,900 H100e](numbers.md#e8-floor-1e26-pause-p50) at BF16 and measured utilisation, not a bound,
+the pool's median multiple is [340](numbers.md#e8-pool-over-floor-1e26-pause-p50)
+([110](numbers.md#e8-pool-over-floor-1e26-pause-p05) to
+[1,000](numbers.md#e8-pool-over-floor-1e26-pause-p95) at the 5th and 95th percentiles, a spread
+mostly from our reading of "order of magnitude", not a sourced range). E8 computes on ledger
+inputs; it tests nothing. The compute smuggled into one country alone, a modelled estimate with a
+published interval, is a median [230](numbers.md#e8-smuggled-over-floor-1e26-pause-p50) times that
+median floor estimate and [824](numbers.md#formal-pool-over-floor-bound) times the floor taken as a
 bound. Read as H100e at the reference utilisation, the pool would run
 [1e+26 FLOP](numbers.md#phys-rahman-1e26-local) in about [2.9 days](numbers.md#path-covert-days-1e26)
 (our arithmetic). Distillation and algorithmic progress lower the compute it needs further.
@@ -355,28 +372,29 @@ programme's start. At that rate the mean wait for discovery is
 [5%](numbers.md#def-prevent-beta) takes [32 years](numbers.md#e5-td-hist-years) for compute only the
 historical channels see; for the untraced pool the median is
 [32 years](numbers.md#e5-td-pool-years) ([23 years](numbers.md#e5-td-pool-years-lo) to
-[43 years](numbers.md#e5-td-pool-years-hi)). The rate counts only programmes that were later found or
-disclosed, so within that record it overstates a careful evader's rate. That does not make these
-detection times lower bounds: the constant rate is an assumption, E5's Weibull fit gives
-[24 years](numbers.md#e5-td-weibull-years) for the historical channels' path, and nothing measures how nuclear and biological
-programme-years transfer to AI. They are central estimates under that transfer. They also assume
-that detection does not depend on how intensely a party breaks out. Breakout time on this path is
+[43 years](numbers.md#e5-td-pool-years-hi)). These are central estimates, not bounds: the constant
+rate is an assumption, E5's Weibull fit gives [24 years](numbers.md#e5-td-weibull-years) for the
+historical channels' path, and nothing measures how nuclear and biological programme-years transfer
+to AI. Two biases pull on them in opposite directions. The record counts only programmes that were
+later found or disclosed, so within it the rate overstates a careful evader's. And the rate assumes
+that detection does not depend on how intensely a party breaks out: breakout time on this path is
 counted in days of compute, while E5's rate is per calendar year, fitted to programmes that ran for
 years at low intensity. A breakout's footprint (power, procurement, staff, traffic) grows with its
-speed, so its chance of discovery plausibly grows too, perhaps by orders of magnitude for a run of
-days on a million chips. The size and even the direction of the error are unknown, and nothing here
-models the hazard as a function of footprint; E8's channel limits are where that would start. Every
-verdict on a covert path, and the tie at the top, turns on this assumption. Nor is the rate even over a programme's life: within a year of the start a Weibull fit finds
+speed, but E26 cannot sign the effect: carried to AI by assumption, a fast run's detection time lies
+between [0.14](numbers.md#e26-td-fast-over-slow-min) and [7.7](numbers.md#e26-td-fast-over-slow-max)
+times a slow one's. Neither bias can be signed, so no verdict that rests on E5's covert rate holds in
+either direction, and the verdicts on unregistered chips rest on response alone. Nor is the rate even
+over a programme's life: within a year of the start a Weibull fit finds
 [2.6%](numbers.md#e5-weibull-detect-1y) discovered, against [9.0%](numbers.md#e5-hazard-detect-1y) at
-the constant rate. Cloud compute and distillation have no measured channel at all, so a breakout
-through them is missed with certainty. The memo's placeholder channel needed
-[2.5 yr](numbers.md#def-placeholder-detect-time). On these figures, for compute that only the
-historical channels see, D4 is in effect unsatisfiable: any undeclared holding whose breakout time
-is shorter than decades is inside the line. That is why the protocol cannot rely on
+the constant rate. Cloud compute and distillation have no measured channel at all, and by convention
+are given no detection. The memo's placeholder channel needed
+[2.5 yr](numbers.md#def-placeholder-detect-time). On these figures and those conventions, for compute
+that only the historical channels see, any undeclared holding whose breakout time is shorter than
+decades is inside the line. That is why the protocol cannot rely on
 finding covert work after it starts and must keep the covert reserve small
 ([O4](015-organisational.md#o4-covert-supply-how-secret-programmes-were-run-and-found)). On the T_b
-side, it adds a reserve to every party's holdings: D3 should count the untraced pool as held by the
-worst-placed party.
+side, it adds a reserve to every party's holdings: by convention D3 charges the whole untraced pool
+to every party, as if each were the worst-placed.
 
 **Why it ties with self-improvement.** Self-improvement's effect on T_b is larger in the tail but
 uncertain; undeclared compute exists now, with a moderate effect on T_b and an extreme one on T_r.
@@ -384,8 +402,8 @@ Both are hard to see, undeclared compute more so. Of three blind graders, two ti
 undeclared compute first ([the ranking](#the-ranking)). On T_b alone undeclared compute is weak: the
 smuggled stock at fixed algorithms needs [555 years](numbers.md#prot-pool-years-fixed) to reach the
 one published budget. The tie sets an effect on T_r against one on T_b, which share no scale, so it
-is a judgement, not a finding, and its T_r side assumes that detection does not scale with a
-breakout's intensity (above). That both can be limited at little cost to useful AI sets their
+is a judgement, not a finding, and its T_r side rests on E5's covert rate, which, with the two
+biases above unsigned, holds in neither direction. That both can be limited at little cost to useful AI sets their
 response, restrict, not their rank.
 
 **What would change its rank.** Chip accounting with a resolution finer than the aggregate floor at
@@ -418,8 +436,9 @@ capability growth to compute, with a range of [9%](numbers.md#comp-rosetta-compu
 [50%](numbers.md#dyn-innovations-under-cap) of catalogued pretraining innovations were feasible
 under very stringent caps [@barnett2025innovation]. E1 does not settle it: the share of capability
 that compute explains across Epoch's models runs from [18%](numbers.md#e1-compute-share-subset-min)
-to [63%](numbers.md#e1-compute-share-subset-max) across samples, and most of the top models have no
-compute estimate, so the share is not identified. Mertens et al.'s figure measures differences
+to [63%](numbers.md#e1-compute-share-subset-max) across samples, and
+[23 models](numbers.md#e1-top25-dropped) among the 25 most capable have no compute estimate, so
+public data do not pin the share down. Mertens et al.'s figure measures differences
 between models at one time, a different question. A cap does leak: a capped party closes the example
 headroom in [2.2 years](numbers.md#comp-leak-years-rosetta) to
 [9.3 years](numbers.md#comp-leak-years-small)
@@ -477,10 +496,11 @@ high jump, the figures are [1.5 OOM](numbers.md#comp-headroom-needed-small) to
 [3.4 OOM](numbers.md#comp-headroom-needed-verifier) with a cheap verifier.
 
 **Why third.** It moves T_b most, but the regime sees it best, meters it continuously and computes
-the line from it. As a risk the protocol might miss, it ranks below the two that are hard to see. As
-architecture it is first: the backbone the other limits stand on. All three blind graders, like us,
-grade its effect the top, and the one who orders by effect first also places it third
-([the ranking](#the-ranking)).
+the line from it. As a risk the protocol might miss, we place it below the two that are hard to
+see. As architecture it is first: the backbone the other limits stand on. All three blind graders,
+like us, grade its effect highest, and the one who orders by effect first also places it third
+([the ranking](#the-ranking)). No reader's grades order it against any other pathway, so third is a
+judgement, not an order the grades fix.
 
 **What would change its rank.** Evidence that the Rosetta reading holds at the cap's own scale, with
 algorithms carrying most of the growth, would lower it and raise self-improvement. E1 has run and
@@ -565,8 +585,9 @@ how hard it is to see. It moves a thief to its victim's holding at once and almo
 but it cannot carry anyone past what the victim held, which the three routes above can. No reader's
 grades order it against those three, so its place among them is a judgement for every reader: the
 two graders who sum the grades tie it first, and the one who orders by effect first puts it fourth,
-as we do. It ranks above distillation, which is easier to see and transfers part of a model rather
-than all of it.
+as we do. It is placed above distillation, which has the same effect grade, because distillation
+is easier to see and transfers part of a model rather than all of it: a judgement on visibility, not
+a Pareto order.
 
 **What would change its rank.** A measured rate of thefts, or of attempts caught. Security
 against the most capable class becoming feasible and verifiable by inspection. Release of weights
@@ -580,8 +601,9 @@ Training a model on the outputs of a stronger one, across firms or across partie
 
 **Sufficient? Unknown for D1. Yes for moving a follower across the line when a teacher near the line
 is reachable.** It raises the follower's starting capability in D3 to roughly the teacher's, and can
-carry it above: a student can exceed its teacher [@furlanello2018born; @burns2023weak], so the
-teacher bounds where distillation starts, not where it ends
+carry it above: a student can exceed its teacher, when trained with the same architecture as its
+teacher [@furlanello2018born] or when it is a stronger pretrained model learning from a weaker
+supervisor [@burns2023weak], so the teacher bounds where distillation starts, not where it ends
 ([C2.5](verification/l4-red-team.md#c2)). How far above, at frontier scale, is unmeasured. A 32B model distilled from DeepSeek-R1 scores
 [72.6%](numbers.md#comp-r1-distill-32b) on AIME 2024, against
 [47.0%](numbers.md#comp-r1-rl-32b) for large-scale RL on the same base, a gap of
@@ -650,8 +672,9 @@ acquisitive loop ([Y1e](013-dynamical.md#y1e-the-acquisitive-loop)).
 **Sufficient? No, while the gates hold.** The loop is bounded by the compute it can reach. On UK
 AISI's evaluations, success rose from under [5%](numbers.md#dyn-aisi-rep-2023) in early 2023 to over
 [60%](numbers.md#dyn-aisi-rep-2025) by summer 2025, on "simplified versions" of the tasks, and models
-are "currently unlikely to succeed in real-world conditions" [@aisi2025trends]. They fail at
-know-your-customer checks and robust persistent deployment [@black2025replibench]. Open weights
+are "currently unlikely to succeed in real-world conditions" [@aisi2025trends]. In early 2025 the
+frontier models evaluated struggled to pass know-your-customer checks and robust persistent
+deployment [@black2025replibench]. Open weights
 escape that gate: Llama3.1-70B-Instruct and Qwen2.5-72B-Instruct made a live copy of themselves in
 [50%](numbers.md#dyn-fudan-llama) and [90%](numbers.md#dyn-fudan-qwen) of trials, on a shorter chain
 than RepliBench's, read in abstract only [@pan2024selfrep].
@@ -768,28 +791,30 @@ itself.
 ## The ranking
 
 The table keeps the memo's columns and adds four. "Rank now" orders the pathways by the two
-criteria stated at the start, as a judgement where the evidence does not fix the order; "cost of a
+criteria stated at the start: where the grades Pareto-order a pair it follows that partial order,
+and everywhere else it is a judgement, reading the grades by effect first, then by visibility, below
+the tie at the top; "cost of a
 limit" sets the response in the next section; "the channel that sees it" names the channel the
 protocol relies on first.
 
 | Pathway | Necessary? | Sufficient? | How measured | Cost of a limit to useful AI | Rank now | Memo's rank | What moved it | The channel that sees it |
 |---|---|---|---|---|---|---|---|---|
-| Recursive self-improvement | No, on indirect evidence | Only if the gain at fixed compute exceeds 1; the interval spans 1 | D2: staged runs at fixed compute, lab declarations, matched-budget AI-research battery | Low to moderate if aimed at closed-loop frontier training research | 1 (tied) | 1 | Weakened as the route around a compute cap (compute complements research); kept as the loop closest to closing, with its labour invisible | Declarations and staged evaluations; chip accounting for research compute only |
+| Recursive self-improvement | No, a judgement on indirect evidence | Only if the gain at fixed compute exceeds 1; the interval spans 1 | D2: staged runs at fixed compute, lab declarations, matched-budget AI-research battery | Low to moderate if aimed at closed-loop frontier training research | 1 (tied) | 1 | Weakened as the route around a compute cap (compute complements research); kept as the loop closest to closing, with its labour invisible | Declarations and staged evaluations; chip accounting for research compute only |
 | Undeclared compute | Only for a covert breakout by a metered party | Not for D1 on the published budget; yes against any cap at or below 1e26 FLOP | Estimated: smuggling models, untraced pool, outside output estimates | Low; the costs are diplomatic, and a low cap on unmonitored clusters | 1 (tied) | not ranked (a failure mode) | The registry's hole exceeds the floor of any cap; covert work went undetected for years | Chip accounting at birth; intelligence and rewarded insiders |
 | Scaling of declared compute, training and inference | Not in principle; nearly in practice at the frontier | Unknown; assumed at the agreed C* | Chip registry, power metering, declarations | Low today at a line above the frontier; rises as breakout times shrink | 3 | 2 | Stronger as the backbone (compute explains most frontier differences); lower as a risk because it is best seen; inference folded in | Chip accounting and power |
 | Theft of weights | No | Not for D1 unless the stolen weights are near it; yes for a party with compute when they are | Not measured; security audits against benchmarks like RAND's levels | Low for most AI; high for the few labs holding weights near the line; not yet achievable against the strongest attackers | 4 | not listed | Added in the second pass: moves the thief to its victim's holding at once, capped by what the victim held | The victim's own monitoring; intelligence and insiders |
 | Distillation from a stronger model | No | Unknown for D1 (starts at the teacher and can exceed it; the uplift is unmeasured); yes for a follower near the line | Output-access logs; E10 distillation arm | Moderate to high if broad; lower if keyed to the teacher | 5 | not listed | Moves capability at nil compute and across parties; a provider's detection of campaigns shows a channel that sees it | Provider declarations; evaluations at checkpoints |
-| Self-replication and resource acquisition | No | No while identity gates hold | Replication evaluations; gate audits | Very low | 6 (tied) | 3 | Components rising fast, but failing at human-held gates; open weights escape them; the grades do not separate it from continual learning | Evaluations; identity checks on compute and payment |
+| Self-replication and resource acquisition | No | No while identity gates hold | Replication evaluations; gate audits | Very low | 6 (tied) | 3 | Components rising fast, but struggling at human-held gates in early 2025; open weights escape them; the grades do not separate it from continual learning | Evaluations; identity checks on compute and payment |
 | Continual learning | No | No evidence | Update compute, attested weight differences, re-evaluation | Moderate | 6 (tied) | 4 | Not one capability; forgetting brakes it; context-based adaptation escapes weight accounting | Compute metering and re-evaluation |
 | Long-horizon autonomy | Long-horizon competence is part of D1; unattended operation only for closure | No | Time horizons at 50% and 80% | High | 8 | 5 | Recast as the clock of closure: watched and used to space gates, not limited | Evaluations, in public, thin at the long end |
 
 The reasons, briefly. The top two act on opposite sides of the line and are both hard to see:
 self-improvement's effect on T_b ranges, on the evidence, from a modest multiplier to a runaway;
-undeclared compute exists now and lengthens T_r to decades. Declared scaling moves T_b most of any
+undeclared compute exists now and, at E5's historical rate, lengthens T_r to decades. Declared scaling moves T_b most of any
 measured pathway but is the best seen. Theft of weights hands a thief its victim's holding at once,
 is seen by almost nothing, and is capped by what the victim held. Distillation needs a teacher: it
 starts from the best model a party can query, with an unmeasured uplift above it, and the teacher's
-provider can see the queries. Self-replication is blocked today by human-held gates and seen by
+provider can see the queries. Self-replication was held back by human-held gates in early 2025 evaluations and is seen by
 evaluations and identity checks; that it is cheap to forbid sets its response, not its rank.
 Continual learning is unmeasured and damped by forgetting, and the grades do not separate the two.
 Autonomy acts only through the loops it lets close and is seen in public, thinly at the long end.
@@ -867,10 +892,10 @@ Two splits are held. Undeclared compute's effect: the graders gave
 declared frontier, an effect on T_b; our grade rests on its effect on T_r, decades of detection time
 at E5's rate, which the first grader counted under visibility. Distillation's effect, on which the
 graders disagree with each other, is held as its section says. And declared scaling: every reader
-grades its effect the top, [3](numbers.md#path-grade-effect-ds), and it is the only pathway all three
+grades its effect highest, [3](numbers.md#path-grade-effect-ds), and it is the only pathway all three
 graders grade so with high confidence, where self-improvement's top grade rests on its tail. On
-effect alone it would share first place or take it. It ranks third because the ranking also weighs
-how hard a pathway is to see, and every reader now grades it the best seen. The graders' own orders
+effect alone it would share first place or take it. It is placed third, by judgement, because the
+ranking also weighs how hard a pathway is to see, and every reader now grades it the most visible. The graders' own orders
 agree: the one who orders by effect first places it third, as we do, and the two who sum the grades
 place it lower, level with continual learning and self-replication or with long-horizon autonomy.
 No reader's grades order it against any other pathway, so its place is a judgement for every
@@ -892,7 +917,7 @@ matter more than scaling's size. The tie at the top, which could break either wa
 runs. Distillation against self-replication and continual learning, which rests on an effect grade
 the graders split on. And long-horizon autonomy's last place, which one grader's order puts above
 distillation and self-replication. E5 has run and left undeclared compute's side at decades of
-detection time, and in E11 no pathway's gate, cut alone, issues the coupled-gain certificate with
+detection time, a central estimate whose two biases cannot be signed, and in E11 no pathway's gate, cut alone, issues the coupled-gain certificate with
 honest bounds: the gate sets that issue it join several pathways' gates, which fits a top the
 evidence does not order.
 
@@ -924,8 +949,8 @@ metered (counted against the line) or watched (measured, not limited).
    [@miotti2025narrowpath], and D2's staged measurement decides whether a rule on K can later
    replace it for loops shown to be subcritical.
 2. **Undeclared compute: restrict at the source.** Register chips at birth at the narrow stages;
-   bind the states that host the chokepoints by the same k-of-n rules as everyone else; compute every
-   party's breakout time as if the worst-placed party holds the untraced pool; bound hidden work on
+   bind the states that host the chokepoints by the same k-of-n rules as everyone else; charge the
+   whole untraced pool to every party's breakout time, a convention, while the pool stays open; bound hidden work on
    registered chips by re-executing declared work; weight intelligence shared among rival blocs and
    rewarded insiders. Do not rely on detection after the fact.
 3. **Scaling of declared compute: meter.** Meter compute held (training, post-training, RL rollouts,

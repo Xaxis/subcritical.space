@@ -306,9 +306,10 @@ estimates may carry selection bias [@whitfill2025selection].
 **What remains.** Nothing.
 
 **Design consequence.** No single halving time is settled, and no scale-dependent rate either: on
-public data E1 identifies neither one multiplier nor a rate that depends on scale
-([A3](012-computational.md#a3-algorithmic-progress)). D3 cannot assume either form: its drift term
-is unidentified, which is why the claims file cut its interval tabulated in advance (C2(a)), and
+public data E1 pins down neither one multiplier nor a rate that depends on scale, and its fit is
+unstable across samples, which is not proof that the rate cannot be identified
+([A3](012-computational.md#a3-algorithmic-progress)). D3 cannot assume either form: public data fix
+no interval for its drift term in advance, which is why the claims file cut its interval tabulated in advance (C2(a)), and
 whether efficiency depends on scale is left to E15. If the ablations are right, a fixed multiplier
 overstates the leak at small scale and understates it for innovations that change the exponent.
 
@@ -403,9 +404,8 @@ either regime; it has to measure.
 ### Y3 Coupling
 
 **Closest prior work.**
-- [@davidson2026feedback] proves that two loops, each with diminishing returns, explode jointly if
-  and only if the interaction matrix has an eigenvalue above one, and in general when its spectral
-  radius exceeds one. This is the memo's Y3, with proof.
+- [@davidson2026feedback] gives the condition for loops, each with diminishing returns, to explode
+  jointly: a spectral radius of the interaction matrix above one. This is the memo's Y3, with proof.
 - [@cunningham2026rsi] writes the joint condition as a sum of loop channels above one, with each
   channel below one alone.
 - [@burtsev2026criticality] proves the same across actors: "Every actor may remain individually
@@ -538,15 +538,18 @@ substance"; this file takes the cautious reading, because a compilation is not a
 asks how that time changes equilibrium safety. Not found by track 06; E6 builds it as a tool, not a
 claim. The candidate it tested, that disclosing compliance rather than rank does not raise risk, is
 cut: compliance-only disclosure was riskier than no information in
-[100%](numbers.md#e6-o2-compliance-over-none) of E6's [72 cells](numbers.md#e6-o2-cells)
-([O2](015-organisational.md#o2-race-dynamics)).
+[100%](numbers.md#e6-o2-compliance-over-none) of the [72 cells](numbers.md#e6-o2-cells) of E6's
+illustrative grid, our own, around Emery-Xu et al.'s figures
+([O2](015-organisational.md#o2-race-dynamics)). The finding is structural to the race models as
+rebuilt, not evidence about real parties.
 
 **Design consequence.** The models disagree on whether information about capabilities helps
 [@armstrong2016racing; @emeryxu2024uncertainty; @fudenberg2026cooperating], though Emery-Xu et al.'s
-side rests on their Proposition 2, which E6 and an independent check find is not an equilibrium at
-any finite decisiveness at which it prescribes less than full safety, and holds only in the limit
-([the check](verification/check-reproductions.md#1-emery-xu-park-and-trager-proposition-2)), so
-their comparison of public with private information is unsupported; and restricting resources
+side rests on their Proposition 2, which E6 and an independent check find fails as stated at their
+own Figure 2 parameters, a capability range of [1.44](numbers.md#rec-ex-mu) and enmity of
+[0.9](numbers.md#rec-ex-eta), and holds only in the limit of unbounded decisiveness
+([the check](verification/check-reproductions.md#1-emery-xu-park-and-trager-proposition-2)), so at
+those parameters their comparison of public with private information cannot be relied on; and restricting resources
 "may backfire" in some regimes [@buenodemesquita2026agirace]. Sealed declarations raise information,
 so their effect on stability has to be modelled, not assumed.
 
@@ -799,9 +802,10 @@ measured algorithmic efficiency, reported with an interval (the survey's reading
 and 3). Not found by tracks 01, 03, 04 or 08. Level 1 calls it a combination: one expression
 evaluated per path, with a two-point interval over every input but C*, a loop-gain term measured
 once C4's estimator passes level 3 (it fails today), and the split between leaks a chip count sees
-and leaks it does not. Level 3 then cut the interval tabulated in advance: E1 finds the drift rate
-not identified on public data, from [2.6](numbers.md#e1-algo-annual-subset-min) to
-[1,512](numbers.md#e1-algo-annual-subset-max) a year across samples, so the expression stays as an
+and leaks it does not. Level 3 then cut the interval tabulated in advance: E1's fit of the drift
+rate on public data is unstable, from [2.6](numbers.md#e1-algo-annual-subset-min) to
+[1,512](numbers.md#e1-algo-annual-subset-max) a year across samples, the top a near-degenerate fit
+on the largest models, so public data fix no interval in advance, and the expression stays as an
 accounting frame credited to prior work. Whether it added anything rested on two claims, that it
 differs from a single-multiplier breakout time by more than either's interval and that it backtests.
 The backtest cannot be run as stated, since its target, the open-closed lag, has no day on which
@@ -812,7 +816,7 @@ arithmetic on Part I's ranges. So C2 is downgraded to an accounting frame and cl
 ([C2](04-claims.md#c2-breakout-time-from-verified-holdings-and-the-cap-leak-as-its-fixed-compute-case)).
 
 **Design consequence.** Efficiency may depend on scale and on the reference algorithm
-[@gundlach2025origin], but public data identifies neither a single multiplier nor a scale-dependent
+[@gundlach2025origin], but public data pin down neither a single multiplier nor a scale-dependent
 rate (E1), so D3 assumes neither and leaves scale to E15. A breakout attempt needs high reliability,
 so the relevant horizon is a high-success one, which lags the median horizon [@ord2025halflife]. And
 D3, not D5, must account for what the holder could elicit from its own models with everything it
@@ -891,7 +895,8 @@ the hardwired-pause group and Gan.
   calibration, deterrence holds with well under even odds of detection inside the window
   [@gan2026clock]. D4 must say which it is.
 - A known threshold turns a dilemma into coordination, while an uncertain one does not
-  [@barrett2012climate]; a disputed breakout estimate acts like an uncertain threshold.
+  [@barrett2012climate]; by our conjecture (D4), a disputed breakout estimate may act like an
+  uncertain threshold.
 
 **Searches tried.**
 - Track 01: "breakout time" AI governance detection response time; AI governance IAEA safeguards
@@ -939,7 +944,7 @@ nearest work declines to give a number: the auditing game "does not provide quan
 [@taylor2025auditinggames], and [@clymer2025elicitationbound] proposes none. Level 1 agreed. The red
 team then limited it: rates measured on organisms blind to the procedure bound only non-adaptive
 hiding inside the sampled population, not a developer who sees the procedure. Level 6 judged it an
-untested design, not a candidate: E3 has not run, the statistics are textbook, and the population
+untested design, not a candidate: E3 had not run, the statistics are textbook, and the population
 gap applies at every capability level, not only near D1. A model that games the evaluation it faces
 is the case it excludes, so every gate keyed to elicited capability stays open to adaptive hiding.
 
@@ -1003,8 +1008,9 @@ set of gates is predicted from closures measured one gate at a time. Until an ex
 which production function holds, the safe rule gates every highly closed input together, which is
 prior work [@scher2026research], so D6 is framing until then.
 
-**Design consequence.** The supporting evidence is that agents fail replication tasks at identity
-checks and persistent deployment [@black2025replibench], which are gates a protocol can hold.
+**Design consequence.** The supporting evidence is that in replication tasks agents struggle to pass
+identity checks and to set up persistent deployments, though they can deploy cloud instances
+[@black2025replibench]; identity checks are gates a protocol can hold.
 
 **Searches tried.** Track 01: its D2 queries, plus "closed loop" AI governance inputs; operational
 closure AI R&D. Track 04: its list under Y1.
@@ -1061,8 +1067,8 @@ came from compute [@ho2024algorithmic], compute explains most frontier performan
 research labour [@whitfill2025bottlenecks]. Algorithms complement compute more than they substitute
 for it, so the compute backbone is stronger than the memo assumed. Self-improvement is the loop
 closest to closing, but measured AI contributions to frontier-relevant progress are still shallow
-[@shetty2026metrnanogpt; @starace2025paperbench]. Self-replication components are rising, with
-failures at identity checks and persistence [@black2025replibench; @aisi2025trends]. Continual
+[@shetty2026metrnanogpt; @starace2025paperbench]. Self-replication components are rising, while
+models still struggle with identity checks and persistence [@black2025replibench; @aisi2025trends]. Continual
 learning is not one capability [@harrington2026continual]. Autonomy horizons are growing faster than
 first measured [@kwa2025horizon; @metr2026thdata], but high-reliability horizons lag the median
 [@ord2025halflife].
@@ -1105,7 +1111,8 @@ periodically renewed on-chip licence and a multisignature start switch [@sastry2
 security module linking the chip to a periodically renewed licence key [@aarne2024securechips];
 renewable offline licences [@kulp2024hem]. A chip registry and compute thresholds are prior work too
 [@sastry2024compute; @shavit2023chinchilla; @scher2025agreement; @miotti2023cap; @egan2023kyc]. A
-recent survey rates multiparty control "speculative", with "No prototype" [@ansari2026taxonomy].
+feasibility taxonomy rates multiparty cryptographic control speculative, with no prototype
+[@ansari2026taxonomy].
 
 **What remains.** Nothing.
 
@@ -1177,7 +1184,10 @@ each licensor, and a period read off this program's own line. Both are applicati
 **Design consequence.** The rule brings back the hold-up that the earlier rule was built to avoid: a
 blocking set of licensors can stop a holding by withholding signatures. Periods set from the line
 make a withheld signature bite late where the line has room, and a published signing rule makes a
-licensor that withholds against it visibly in breach. Neither removes the veto.
+licensor that withholds against it visibly in breach. Neither removes the veto, and hold-up is not
+analysed: the licensors' incentives, how they are chosen, dispute resolution and how often hold-up
+would stop useful AI are not modelled
+([Part II](06-protocol.md#lapse-by-default-and-its-price)).
 
 **Searches tried.** Direct reads, for "renew", "inspect", "report" and "location": the RAND paper,
 flexHEG Parts II and III and the offline-licensing report, in full text; the IAEA glossary for
@@ -1242,12 +1252,13 @@ one log for chips and treaty declarations. It answers two problems flexHEG leave
 licence was not issued [@petrie2025flexheg1] and stopping an approver signing two conflicting
 extensions [@aarne2025flexheg3], by carrying over Catena and certificate transparency, not by anything
 new. The red team adds that the log's operators must publish every leaf, so they are trusted for
-availability.
+availability. The anchoring holds only while honest miners hold most of the hash power, which a
+state commanding or coercing enough miners could break; Part II does not defend that premise.
 
 **Design consequence.** Sealing stops backdating and equivocation, not false declarations. A sealed
-log of lies is still a log of lies. Proof of learning is broken in theory [@fang2023polbroken] and
-proofs about training data are experimental [@choi2023potd], so what is declared must be checked by
-other channels.
+log of lies is still a log of lies. Proof of learning can be spoofed [@fang2023polbroken], and proofs
+about training data are tested against known attacks, not proven [@choi2023potd], so what is
+declared must be checked by other channels.
 
 **Searches tried.** Track 07: "blockchain timestamp AI training run declarations compute governance
 verification Bitcoin anchoring model weights hash" (extended); its queries under registered chips;
@@ -1718,14 +1729,15 @@ untested design and the ranking's ordered pairs our own judgements. That is the 
 What might have been ours is listed below, each with the claim that carries it in
 [the claims file](04-claims.md#summary), where its test and its results so far are recorded. After
 level 6 none remains a candidate: each is an application, a design, a definition, framing or a
-judgement, and each must still pass L5.
+judgement. Level 5, Paperwright's desks, lowered none and narrowed several; it is resolved by us and
+has not been re-reviewed ([its record](verification/l5-paperwright.md#verdict)).
 
 1. **D4's margin as an error budget** (C1(b)): a margin m covers multiplicative errors in the
    breakout and response times whenever e_b * e_r <= m, for any continuous detection hazard. Prior
    work: the partial-factor format of structural design (level 6).
 2. **D3 as one per-path expression** (C2), downgraded to an accounting frame: breakout time from
    verified holdings, a combination credited to prior work. Tabulating it in advance is cut, since
-   E1 cannot identify the drift rate; the backtest is cut as untestable on public data (E18), and
+   E1's fit of the drift rate is unstable and public data fix no interval in advance; the backtest is cut as untestable on public data (E18), and
    its gain over one multiplier shows only where a cap already fails the line. No longer a
    candidate.
 3. **D2's estimator** (C4), downgraded to a measurement design: the exact round identity as the
@@ -1735,7 +1747,7 @@ judgement, and each must still pass L5.
    reopens only if a staged run (E4(b)) measures rounds far tighter than the calibrated ones.
 4. **D5's rates** (C5): miss and false-alarm rates per named budget over a defined population of
    organisms, as the rule of a trigger rival parties run. It bounds only non-adaptive hiding, and it
-   is an untested design until E3 runs (level 6).
+   is an untested design (level 6): E3 has run only as a CPU pilot too small to test it.
 5. **The merging rule** (C3): channels that share a cause merged at the larger rate. Prior work:
    Fréchet's sharp bound on a union [@frechet1935bounds], with common-cause practice in risk
    assessment (level 6).

@@ -1,0 +1,19 @@
+# Inputs for the level 5 resolution of Part III's record (paper/30-formal.md, paper/31-experiments.md,
+# paper/32-verification.md). Every id starts with rec-. Derived numbers are in
+# model/parts/095_l5_record.py.
+
+[rec-ex-mu]
+value = 1.44
+basis = "modelled"
+source = "emeryxu2024uncertainty"
+fmt = ".2f"
+label = "capability range mu of Emery-Xu, Park and Trager's race model at their Figure 2 parameters, at which E6 tests Proposition 2"
+note = "p. 2029, Fig. 2 caption; a parameter of the source's own model. E6 reads the same value from tools/exp/data/e06_games.csv (emeryxu, mu_fig2)"
+
+[rec-ex-eta]
+value = 0.9
+basis = "modelled"
+source = "emeryxu2024uncertainty"
+fmt = ".1f"
+label = "enmity eta of Emery-Xu, Park and Trager's race model at their Figure 2 parameters, at which E6 tests Proposition 2"
+note = "p. 2029, Fig. 2 caption; a parameter of the source's own model. E6 reads the same value from tools/exp/data/e06_games.csv (emeryxu, eta_fig2)"

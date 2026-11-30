@@ -105,7 +105,9 @@ Compute is measured as chips times peak rate times utilisation times time.
   INTELLECT-1's [36.2%](numbers.md#phys-intellect1-mfu-low) to
   [41.4%](numbers.md#phys-intellect1-mfu-high) for decentralised training
   [@jaghouar2024intellect1] to [76%](numbers.md#phys-pope-mfu-prefill) for large-batch prefill on
-  TPUs [@pope2022]. That spread, a factor of [2.1](numbers.md#phys-util-spread), carries into any conversion from chips to compute,
+  TPUs [@pope2022]. That spread, a factor of [2.1](numbers.md#phys-util-spread) between the low end
+  of a distributed training run and large-batch inference (our ratio of the two sources' figures,
+  which neither reports), carries into any conversion from chips to compute,
   and only on-site telemetry or power metering narrows it.
 - **Inference** is measured by the operator, who logs tokens served. Outsiders see neither the
   tokens nor the model size.
@@ -120,7 +122,8 @@ Utilisation and precision can be misreported without moving a single chip.
 **For compute as the main input.** Training compute for frontier language models has grown
 [5](numbers.md#phys-frontier-compute-growth) times a year since 2020 [@epoch2026trends]. Ho et al.
 attribute [60%](numbers.md#phys-compute-share-low) to [95%](numbers.md#phys-compute-share-high) of
-language-model gains from 2012 to 2023 to compute scaling [@ho2024algorithmic]. Across [809](numbers.md#phys-mertens-models) models,
+pre-training performance gains on two language-modelling benchmarks from 2012 to 2023 to compute
+scaling [@ho2024algorithmic]. Across [809](numbers.md#phys-mertens-models) models,
 Mertens et al. find that [80%](numbers.md#phys-frontier-explained-low) to
 [90%](numbers.md#phys-frontier-explained-high) of performance differences at the frontier are
 explained by training compute [@mertens2026secretsauce]. The share depends on the measure. On
@@ -155,8 +158,10 @@ the direction on public data. On its full sample the gain a year falls with scal
 and in Ho et al.'s data the highest compute tercile progressed faster than the lowest in only
 [52%](numbers.md#e1-ho-top-faster-share) of resamples [@ho2024algorithmiccode]. The rate itself runs
 from [2.6](numbers.md#e1-algo-annual-subset-min) to [1,512](numbers.md#e1-algo-annual-subset-max)
-times a year in compute-equivalent across samples of the same models: on public data, how fast a
-fixed cap leaks is not identified.
+times a year in compute-equivalent across samples of the same models, the top a near-degenerate fit
+on the largest models, whose compute slope flattens: on public data, how fast a fixed cap leaks is
+not pinned down. An unstable fit is not proof that the rate cannot be identified; a joint
+confidence region for compute and date, which would show that directly, has not been computed.
 
 **Inference substitutes too.** Ord illustrates the leak this way: a model trained with
 [1e+24 FLOP](numbers.md#phys-ord-train-small) might, with [10,000](numbers.md#phys-ord-inference-mult)
@@ -241,7 +246,7 @@ capability-index growth in E1.
 - Use training compute as a filter that triggers declaration and evaluation, not as the line. The
   line is D4, a time. Index the filter down with algorithmic progress. Whether more slowly for
   thresholds far below the frontier is open: Gundlach et al. say so, and E1 could not
-  confirm the direction or identify the rate on public data.
+  confirm the direction or pin down the rate on public data.
 - Draw C_train around the lineage: post-training, rollouts, teacher generation and synthetic data
   count, and continual-learning updates add to it.
 - Count inference capacity (copies times speed) but do not limit it. It is what makes AI useful,
@@ -252,10 +257,14 @@ capability-index growth in E1.
 
 - **E1** (compute against capability; how fast a fixed cap leaks) has run. It fitted capability on
   Epoch's model data against log compute and release date, and reran Ho et al.'s fit in compute
-  bins. The rate is not identified: beyond what compute explains, growth moves with date at about
-  [17](numbers.md#e1-algo-annual) times a year in compute-equivalent on all models, but from
+  bins. The rate is not pinned down: beyond what compute explains, growth moves with date at about
+  [17](numbers.md#e1-algo-annual) times a year in compute-equivalent on all models (resampling
+  interval [8](numbers.md#e1-algo-annual-lo) to [54](numbers.md#e1-algo-annual-hi)), but from
   [2.6](numbers.md#e1-algo-annual-subset-min) to [1,512](numbers.md#e1-algo-annual-subset-max)
-  across six samples, far beyond any one sample's interval. The scale dependence came out the other
+  across six samples, far beyond any one sample's interval. The top comes from the largest models
+  alone, where the compute slope flattens, and marks an unstable fit, not a rate; that is not proof
+  that the rate cannot be identified, since no joint confidence region for compute and date has been
+  computed. The scale dependence came out the other
   way on the full sample and is not robust across samples, so it is neither confirmed nor refuted;
   E15's ablations at three scales test it directly. On GPQA, training compute misplaces systems
   against PhD experts by up to [2.8 OOM](numbers.md#e1-gpqa-overlap-oom): the largest model that
@@ -365,7 +374,8 @@ hardware, Pilz et al. measure supercomputer efficiency improving
 overheads improving less than [5%](numbers.md#phys-pue-growth-max) a year
 [@pilz2025supercomputers]; You and Owen give [1.40](numbers.md#phys-eff-growth-gpu) a year for GPUs
 [@you2025]. At those rates the median CMOS headroom is used up in
-[16 years](numbers.md#phys-years-to-cmos-fast) to [18 years](numbers.md#phys-years-to-cmos-slow).
+[16 years](numbers.md#phys-years-to-cmos-fast) at GPUs' trend to
+[18 years](numbers.md#phys-years-to-cmos-slow) at supercomputers'.
 
 **The steelman for more headroom.** Three things cut the other way. The ceiling is uncertain by
 more than an order of magnitude either side. Reversible computing exists in silicon: the first
@@ -503,9 +513,9 @@ advantage that F1 counts is physically capped per copy by B_copy; the "copies" k
 held compute (P1). This confirms the memo's claim that memory bandwidth per copy bounds serial speed, with the
 qualification that a copy spread over more chips is faster until communication binds.
 
-**Interconnect no longer keeps training in one place.** DiLoCo matched fully synchronous training on
+**Interconnect no longer has to keep training in one place, at the scales tested.** DiLoCo matched fully synchronous training on
 eight workers while communicating [500](numbers.md#phys-diloco-comm-reduction) times less, for
-models up to a few hundred million parameters [@douillard2023diloco]. Streaming DiLoCo reaches [95%](numbers.md#phys-streaming-util) compute utilisation for models of
+models up to a few hundred million parameters [@douillard2023diloco]. In simulation, Streaming DiLoCo reaches [95%](numbers.md#phys-streaming-util) compute utilisation for models of
 [1 billion parameters](numbers.md#phys-streaming-size-low) to [100 billion parameters](numbers.md#phys-streaming-size-high) with
 [1 Gbit/s](numbers.md#phys-streaming-bw-low) to [5 Gbit/s](numbers.md#phys-streaming-bw-high) between
 sites, where data parallelism needs [100 Gbit/s](numbers.md#phys-dp-bw-low) to
@@ -725,20 +735,25 @@ et al. call the same move compute structuring [@krys2025distributed].
 **The aggregate floor is below chip accounting's resolution.** In E8, for a
 [1e+26 FLOP](numbers.md#phys-rahman-1e26-local) run at a pause's run length, with the floor at the
 BF16 peak and utilisation drawn over its measured range, the untraced pool, at its assumed size of
-[1,000,000 chips](numbers.md#phys-chips-unaccounted), is a median
-[340](numbers.md#e8-pool-over-floor-1e26-pause-p50) times the floor. That is a point at an assumed
-pool, not a range: the pool's size is an assumption (Epoch's "order of magnitude", from a source
-that expects most of the rest can be traced), and the spread E8 draws around it, within a factor
-of the square root of ten, is our reading of that phrase, not a sourced range, so its percentiles
-are not reported here. The compute smuggled into one country, which has a published interval, is
-[230](numbers.md#e8-smuggled-over-floor-1e26-pause-p50) times it
+[1,000,000 chips](numbers.md#phys-chips-unaccounted), counted as one H100e a chip, is a median
+[340](numbers.md#e8-pool-over-floor-1e26-pause-p50) times the floor (median estimate
+[2,900 H100e](numbers.md#e8-floor-1e26-pause-p50)), not a bound. The pool's chip mix is unknown:
+older chips would lower each multiple, newer ones raise it. The pool itself is a point, not a
+range: the pool's size is an assumption (Epoch's "order of magnitude", from a source that expects
+most of the rest can be traced), and the spread E8 draws around it, within a factor of the square
+root of ten, is our reading of that phrase, not a sourced range, so the multiple's 5th and 95th
+percentiles, [110](numbers.md#e8-pool-over-floor-1e26-pause-p05) and
+[1,000](numbers.md#e8-pool-over-floor-1e26-pause-p95), come mostly from that reading. The compute
+smuggled into one country, which has a published interval, is
+[230](numbers.md#e8-smuggled-over-floor-1e26-pause-p50) times the same median floor estimate
 ([94](numbers.md#e8-smuggled-over-floor-1e26-pause-p05) to
 [590](numbers.md#e8-smuggled-over-floor-1e26-pause-p95)). An FP8 run doubles each ratio. Against the
 floor taken as a bound, the smuggled median is [824](numbers.md#formal-pool-over-floor-bound) times
 it. Even at today's run length, the smuggled stock over the floor has a 5th percentile of
 [18](numbers.md#e8-smuggled-over-floor-1e26-now-p05). For chip accounting to resolve
-the pause-length run at the bound, the pool would have to shrink
-[1,200](numbers.md#e8-pool-shrink-1e26-pause)-fold, and
+the pause-length run at the bound, [800 H100e](numbers.md#e8-floor-1e26-pause-bound), the pool,
+[1,200](numbers.md#e8-pool-shrink-1e26-pause) times that bound as a point, would have to shrink as
+many times, and
 [120,000](numbers.md#e8-pool-shrink-1e24-pause)-fold for one at
 [1e+24 FLOP](numbers.md#phys-miri-strict). On these inputs, today's chip accounting could not rule
 out a hidden [1e+26 FLOP](numbers.md#phys-rahman-1e26-local) run, let alone one at
@@ -839,7 +854,7 @@ thousand chips.
 The memo said detection "works while the floor sits above what satellites, grids and supply-chain
 accounting can see". That treats three channels as seeing one floor. They do not. Satellites and
 grids see sites, and distribution drives the per-site floor down to one node, two to three orders of
-magnitude below their limits. Thermal infrared did not see a [126 MW](numbers.md#phys-jing-cluster-power) cluster. Water is optional.
+magnitude below their limits. Thermal infrared did not see a cluster drawing at least [126 MW](numbers.md#phys-jing-cluster-power). Water is optional.
 Of the channels modelled, only chip accounting sees the aggregate, and on today's inputs its
 resolution is coarser than the aggregate floor for any threshold the protocol would set. A
 distributed run's traffic and purchases are aggregate signatures too, unmodelled here.
@@ -884,9 +899,13 @@ what remains is a statement about our search and level 1's.
   a bound, at the longest run length an adversary will accept, which under a pause is
   [24 months](numbers.md#phys-rahman-run-pause) or more, not [4.5 months](numbers.md#phys-rahman-run-now).
   Today the untraced pool would have to shrink [1,200](numbers.md#e8-pool-shrink-1e26-pause)-fold
-  for it to resolve a [1e+26 FLOP](numbers.md#phys-rahman-1e26-local) run under a pause. Until the
+  for it to resolve a [1e+26 FLOP](numbers.md#phys-rahman-1e26-local) run under a pause. No rate in
+  E27's historical record of amnesties and registration windows would shrink it enough: at their
+  median recovery the pool stays [959](numbers.md#e27-pool-after-over-floor-bound) times the
+  bound. Until the
   pool is closed, D3 must count it as a covert reserve in every party's breakout time, as the
-  hardwired-pause working group does [@fithian2026hardwired]. At the historical discovery rate,
+  hardwired-pause working group does [@fithian2026hardwired]. That is a convention: charging the
+  whole pool to every party puts every party inside the line through it. At the historical discovery rate,
   transferred from nuclear and biological programmes, the pool's detection time is a median of
   [32 years](numbers.md#e5-td-pool-years), and E5's Weibull fit gives [24 years](numbers.md#e5-td-weibull-years) for a path only the
   historical channels see, as the pool's is. That is decades either way, a central estimate under
@@ -894,11 +913,14 @@ what remains is a statement about our search and level 1's.
   pool is used: the rate is per calendar year, from programmes that ran for years at low intensity,
   while a run on the pool can take days, and a faster run has a larger footprint (power,
   procurement, staff, traffic), so its hazard plausibly rises by an amount nothing here measures
-  ([the formal file's (A1.1)](05-formal.md#c1-the-line-per-path)). The case for shrinking the pool
-  rather than hoping to find what it hides does not rest on T_d alone: chip accounting, the one
+  ([the formal file's (A1.1)](05-formal.md#c1-the-line-per-path)), which would make the rate
+  understate a fast run's. The record holds only programmes found or disclosed in the end, which
+  makes it overstate a careful evader's. The two biases pull opposite ways and neither can be
+  signed, so no verdict that rests on this T_d holds in either direction. The case for shrinking
+  the pool rather than hoping to find what it hides does not rest on T_d: chip accounting, the one
   aggregate channel, cannot resolve a run inside it.
 - **Thresholds** must fall with algorithmic progress (the floor for a fixed capability falls
-  about threefold a year on MIRI's assumption, a rate E1 cannot identify on public data) and with
+  about threefold a year on MIRI's assumption, a rate E1 cannot pin down on public data) and with
   hardware efficiency, and be set for the run lengths a pause makes rational, or in chip-time,
   which holds whatever run length the adversary picks.
 - **Cost to useful AI.** Registering chips costs legitimate users little. A low cap on
@@ -918,8 +940,8 @@ what remains is a statement about our search and level 1's.
   multiple, divides an assumed pool by the floor. What E8 gives is arithmetic: chip accounting must
   resolve less than the bound, which needs the assumed pool to shrink
   [1,200](numbers.md#e8-pool-shrink-1e26-pause)-fold for a
-  [1e+26 FLOP](numbers.md#phys-rahman-1e26-local) run under a pause, and the assumed pool, and the
-  smuggled stock alone, exceed the floor hundreds of times over (the figures are under "Evidence for
+  [1e+26 FLOP](numbers.md#phys-rahman-1e26-local) run under a pause, and the assumed pool, counted
+  as one H100e a chip, and the smuggled stock alone exceed the floor hundreds of times over (the figures are under "Evidence for
   and against"). Its facility crossing years, trend extrapolations, are given there too.
 - **The falsifier this chapter first proposed is cut.** It said "only chip accounting sees the
   aggregate floor" fails if any facility channel's margin is below one for a distributed run at
@@ -939,10 +961,16 @@ what remains is a statement about our search and level 1's.
   evader's best watched path, the untraced pool, is missed with probability
   [91%](numbers.md#e5-pmiss-max-1y); cloud and distillation, which no physical channel watches, are
   missed with certainty. The fitted discovery rate of covert programmes,
-  [0.094/yr](numbers.md#e5-hazard), comes from nuclear and biological programmes all found or
-  disclosed in the end, so within that record it overstates a careful evader's rate; it is counted
-  from a programme's start, and nothing measures how it transfers to an AI breakout, nor how it
-  depends on a breakout's intensity, which E5 takes as fixed (A1.1). E5's Weibull
+  [0.094/yr](numbers.md#e5-hazard), comes from [16 cases](numbers.md#e5-cases) of nuclear and
+  biological programmes, [14 discoveries](numbers.md#e5-events) from outside and
+  [2 cases](numbers.md#rec-e5-disclosed) disclosed by the party, which enter the fit as censored at
+  disclosure. All were found or disclosed in the end, so within that record it overstates a careful
+  evader's rate; it is counted from a programme's start, and nothing measures how it transfers to an
+  AI breakout, nor how it depends on a breakout's intensity, which E5 takes as fixed (A1.1). If the
+  hazard rises with intensity, the rate understates a fast run's instead; E26 cannot sign this, since
+  carried to AI a fast run's T_d lies between [0.14](numbers.md#e26-td-fast-over-slow-min) and
+  [7.7](numbers.md#e26-td-fast-over-slow-max) times a slow one's. Neither bias can be signed, so no
+  verdict resting on the rate holds in either direction. E5's Weibull
   fit gives a shorter time than the constant rate, [24 years](numbers.md#e5-td-weibull-years) against
   [32 years](numbers.md#e5-td-hist-years), so the detection times built on it are central estimates
   under that transfer, not lower bounds. The tamper test on power traces has moved to E13, which shares its harness, and has
@@ -966,7 +994,7 @@ not among them: they corroborate, for the largest programmes, but they cannot en
 2. **Training compute of each lineage** (C_train, including post-training, rollouts, teacher
    generation and synthetic data). Declared, sealed and sampled; it triggers evaluation at
    thresholds that fall with algorithmic progress. Weakest point: inference and algorithms
-   substitute for it, and a cap leaks at a rate that E1 cannot identify on public data.
+   substitute for it, and a cap leaks at a rate that E1 cannot pin down on public data.
 3. **Workload type at declared sites**, from power traces. It verifies that declared capacity does
    what its declaration says. Weakest point: it needs a declared site and a trusted meter, and it
    bounds the amount of hidden work only weakly (up to [1.16](numbers.md#phys-beta-worst) times

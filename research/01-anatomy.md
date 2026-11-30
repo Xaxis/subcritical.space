@@ -28,8 +28,8 @@ In short:
   D4's margin as an error budget, once on this list, is the partial-factor format of structural
   design, and the rule for merging channels that share a source is a textbook bound, so both are
   prior work. Two earlier candidates are cut: a response time computed from drilled latencies,
-  since every response waits on a political decision, and breakout times tabulated in advance with an interval, since E1 cannot
-  identify the drift rate they need. The per-path breakout expression is downgraded to an accounting
+  since every response waits on a political decision, and breakout times tabulated in advance with an interval, since E1's fit of
+  the drift rate they need is unstable and public data fix no interval for it in advance. The per-path breakout expression is downgraded to an accounting
   frame that claims nothing, since its backtest's stated target cannot be tested on public data, a
   substitute backtest bears against its constant rate, and its gain over one multiplier is not
   shown. Each label is a claim about our search, not about the world.
@@ -63,7 +63,8 @@ experiment, groups facing a known catastrophe threshold avoided it in [8 groups]
 When the threshold's location was uncertain, catastrophe was certain in [9 groups](numbers.md#def-bd-uncertain-catastrophe) out of [10 groups](numbers.md#def-bd-groups),
 and the one group that left a chance of escape still crossed the threshold, so it struck in all
 [10 groups](numbers.md#def-bd-groups) [@barrett2012climate]. A known line turned a dilemma into a coordination game; an uncertain one
-turned it back. A line the parties dispute behaves like an uncertain one.
+turned it back. We conjecture that a line the parties dispute behaves like an uncertain one; the
+experiment varied uncertainty about the threshold, not disagreement over it.
 
 Three properties make a definition usable as a trigger.
 
@@ -80,8 +81,8 @@ Three properties make a definition usable as a trigger.
    Training compute passes this test: it "can be measured early in the AI lifecycle"
    [@heim2024thresholds].
 2. **Hard to game.** A trigger the measured party can move without changing what it can do is not a
-   trigger. Training compute is easy to measure but "only a very crude proxy for risk"
-   [@heim2024thresholds]. Post-training enhancements are worth [5](numbers.md#def-posttraining-low) to [20](numbers.md#def-posttraining-high) times their compute
+   trigger, and a trigger must also track risk. Training compute is measurable early but "only a
+   very crude proxy for risk" [@heim2024thresholds]. Post-training enhancements are worth [5](numbers.md#def-posttraining-low) to [20](numbers.md#def-posttraining-high) times their compute
    [@heim2024thresholds], inference-time methods give gains of the same order without training FLOP,
    and small models overtake large ones [@hooker2024thresholds]. Capability scores have the opposite
    weakness: a model can underperform on purpose (D5).
@@ -114,9 +115,9 @@ experiments so far have changed. The sections below give the reasons.
 |---|---|---|---|
 | D1 endpoint | No: true only at the endpoint | Partly: contamination inflates scores, sandbagging deflates them | Only with a regime-held battery and model access |
 | D2 loop gain | Partly: at small scale, with no decision power at the calibrated noise, an interval that under-covers and estimates that lean subcritical (E4); transfer to the frontier unproven | Weakly: a research agent withholding a small share of its gain silences the bound (E4); observational versions need the developer's data | Weakly, unless staged runs on declared systems are allowed |
-| D3 breakout time | Partly: the compute term from holdings; the drift term is not identified on public data (E1) | Weakly where inputs are disputed (algorithmic efficiency, undeclared gains, the distance to D1) | Strongly for chips; weakly for algorithms and data |
-| D4 the line | For T_b on declared compute; T_r's high quantiles are not reached within the record's follow-up for any violation that needs judging (E24) | Inherits D3 and T_r | As strongly as its weakest input; while the untraced pool is open, it separates no party |
-| D5 elicited capability | Yes, at declared checkpoints | Partly: hardened and RL-trained locks resist, and the rates bound only non-adaptive hiding | Only with weight access or a trusted enclave |
+| D3 breakout time | Partly: the compute term from holdings; the drift term is an unstable fit on public data, with no interval fixed in advance (E1) | Weakly where inputs are disputed (algorithmic efficiency, undeclared gains, the distance to D1) | Strongly for chips; weakly for algorithms and data |
+| D4 the line | For T_b on declared compute; T_r's high quantiles are not reached within the record's follow-up for any violation that needs judging (E24) | Inherits D3 and T_r | As strongly as its weakest input; while the untraced pool is open and charged to every party, it separates no party |
+| D5 elicited capability | Yes, at declared checkpoints | Partly: hardened and RL-trained locks resist elicitation better, and the rates bound only non-adaptive hiding | Only with weight access or a trusted enclave |
 | D6 closure | Yes: gates are visible before the loop runs | Partly: a gate can be a rubber stamp | Strongly for compute and money; weakly for research labour |
 
 ## D1. Superintelligence, the endpoint
@@ -153,7 +154,8 @@ leaderboards through MLE-bench [@chan2024mlebench], RE-Bench against experts at 
 prediction [@jumper2021alphafold].
 They are rare: fewer than a quarter of prominent benchmarks claim any organisational dimension of
 work [@barres2026harder]. One often-quoted team comparison does not serve D1. In a 24-hour onsite
-capture-the-flag event, the human teams were mostly undergraduates using an AI assistant, and the
+capture-the-flag event, the human teams were study participants,
+[82.9%](numbers.md#cog-ctf-undergrad-share) of them undergraduates, using an AI assistant, and the
 agent ran on a separate scoreboard [@tang2026ctfcollab]. It says nothing about expert
 organisations.
 
@@ -226,7 +228,10 @@ warn; the protocol acts on the line (D4) before it.
 ### What it means for the protocol
 
 D1 is not a trigger. It is the target that D3 measures distance to: breakout time is the time to
-reach D1. The protocol needs it for two things: to say what breakout is breakout to, and to
+reach D1. This work fixes none of alpha, the organisations O_k, the time budgets t_k and the money
+budgets psi_k: like C* and m, the parties would set them by agreement. Since C* is the compute that
+reaches D1, they pass into the line, and how far C* moves with each is unmeasured, so D1 is
+operational in form, not yet in use. The protocol needs it for two things: to say what breakout is breakout to, and to
 calibrate D3 by measuring on scaled-down batteries how far current systems sit from the bar and how
 fast the distance shrinks. Its cost to useful AI is the cost of running evaluations.
 
@@ -535,11 +540,13 @@ schedule. This mirrors the IAEA's conversion times, which are tabulated by mater
 estimated under best-case assumptions for the proliferator (facilities exist, processes tested),
 and exclude transport and assembly [@iaea-glossary-2022]. Part II tabulates breakout times the same
 way, by holding class, as a convention agreed before anyone needs them. What cannot be delivered is
-an interval that holds: E1 cannot identify the drift rate on public data, so tabulating T_b in
-advance with an interval is cut
+an interval that holds: E1's fit of the drift rate is unstable on public data, which fix no
+interval for it in advance, so tabulating T_b in advance with an interval is cut
 ([C2](04-claims.md#c2-breakout-time-from-verified-holdings-and-the-cap-leak-as-its-fixed-compute-case)).
 Every T_b is reported conditional on the agreed C*, whose error has no bound, and on the declared
-path also on an allowance for efficiency gains a party has not declared, which no source sizes.
+path also on an allowance for efficiency gains a party has not declared, which no source sizes. No
+procedure yields C* with a bounded error, so no operational trigger exists yet: what the time axis
+would buy, once the parties agree C*, is a quantity they can compute and audit from holdings.
 The definition rests on an assumption it cannot support: that effective compute is one scalar
 across training, inference, post-training and distillation, so that an OOM gained on any route is
 worth an OOM of training and one C* serves every path. Part I's own evidence runs against it
@@ -566,13 +573,15 @@ not run.
 
 The regime also assumes that the parties agree on C* and on the tables, and nothing in Part I shows
 they would. C* cannot be measured before someone reaches D1, one OOM of it moves T_b by
-[2.3 years](numbers.md#comp-years-per-oom-ho) at Ho et al.'s central rate, more than Part II's
-illustrative line of [2.0 years](numbers.md#prot-line-declared), and each party's view of its
-rivals' distance to D1 is what it would bargain over. What Part I found is that a disputed threshold
-collapses cooperation: in Barrett and Dannenberg's experiment, with the threshold's location
-uncertain, catastrophe was certain in [9 groups](numbers.md#def-bd-uncertain-catastrophe) of
-[10 groups](numbers.md#def-bd-groups) and struck in all of them [@barrett2012climate], and a C* the
-parties dispute behaves like an uncertain one
+[2.3 years](numbers.md#comp-years-per-oom-ho) at Ho et al.'s central rate and fixed physical
+compute, more than Part II's illustrative line of [2.0 years](numbers.md#prot-line-declared) (a
+party whose compute grows at the frontier's rate crosses one OOM in
+[0.9 years](numbers.md#frame-years-per-oom-growing)), and each party's view of its rivals' distance
+to D1 is what it would bargain over. What Part I found is that an uncertain threshold collapses
+cooperation: in Barrett and Dannenberg's experiment, with the threshold's location uncertain,
+catastrophe was certain in [9 groups](numbers.md#def-bd-uncertain-catastrophe) of
+[10 groups](numbers.md#def-bd-groups) and struck in all of them [@barrett2012climate]. By our
+conjecture a C* the parties dispute may behave like an uncertain one
 ([above](#why-a-protocol-needs-operational-definitions-and-what-makes-one-a-usable-trigger)).
 Whether compliance survives a T_b the parties compute differently is E6's Barrett and Dannenberg
 treatment with T_b drawn from an interval, which has not run. Agreement is an assumption of the
@@ -592,14 +601,18 @@ compute, because the largest gains (the Transformer, the Chinchilla rebalancing)
 scale-dependent efficiency [@gundlach2025origin]. Loop gain enters through D2, with
 its own interval.
 
-E1 tried to measure the drift rate on public data and could not identify it. On all
+E1 tried to measure the drift rate on public data and could not steady the fit. On all
 [105 models](numbers.md#e1-models) with a capability index and a compute estimate, training compute
 explains [36%](numbers.md#e1-compute-share) of the growth, and the rest moves with date at about
-[17](numbers.md#e1-algo-annual) times a year in compute-equivalent. Across six samples of the same
-models the share runs from [18%](numbers.md#e1-compute-share-subset-min) to
+[17](numbers.md#e1-algo-annual) times a year in compute-equivalent (resampling interval
+[8](numbers.md#e1-algo-annual-lo) to [54](numbers.md#e1-algo-annual-hi)). Across six samples of the
+same models the share runs from [18%](numbers.md#e1-compute-share-subset-min) to
 [63%](numbers.md#e1-compute-share-subset-max) and the rate from
 [2.6](numbers.md#e1-algo-annual-subset-min) to [1,512](numbers.md#e1-algo-annual-subset-max) a year,
-far beyond any one sample's interval. On the full sample drift falls with scale, by
+far beyond any one sample's interval; the top is a near-degenerate fit on the largest models alone,
+whose compute slope flattens, and marks an unstable fit, not a rate. Public data cannot steady the
+fit, which is not proof that the rate cannot be identified: a joint confidence region for compute
+and date, which would show that directly, has not been computed. On the full sample drift falls with scale, by
 [-0.34 OOM a year per OOM](numbers.md#e1-drift-per-oom), but the sign is not robust across samples,
 and in Ho et al.'s data the highest compute tercile progressed faster than the lowest in only
 [52%](numbers.md#e1-ho-top-faster-share) of resamples. Compute also misplaces systems: on GPQA
@@ -640,16 +653,18 @@ efficiency") may fail. Efficiency may depend on scale and on the reference algor
 [@gundlach2025origin], so one rate would overstate the leak of a cap set far below the frontier and
 understate it for innovations that change the scaling exponent; E1 neither confirms nor rules this
 out. Ho et al. found compute carried [60%](numbers.md#def-ho-compute-share-low) to
-[95%](numbers.md#def-ho-compute-share-high) of language-model progress [@ho2024algorithmic], which
-supports a compute backbone, but on Epoch's capability index E1 finds compute explains only
+[95%](numbers.md#def-ho-compute-share-high) of pre-training performance gains on two
+language-modelling benchmarks from 2012 to 2023 [@ho2024algorithmic], which supports a compute
+backbone, but on Epoch's capability index E1 finds compute explains only
 [36%](numbers.md#e1-compute-share) of growth, and between [18%](numbers.md#e1-compute-share-subset-min)
-and [63%](numbers.md#e1-compute-share-subset-max) with the choice of models. The residual is not
-only uncertain but unidentified. The deepest objection is C*: T_b inherits all the uncertainty in
-the distance to D1. One OOM of C* moves T_b by [2.3 years](numbers.md#comp-years-per-oom-ho) at Ho
-et al.'s central rate, more than Part II's illustrative line of
-[2.0 years](numbers.md#prot-line-declared). Barrett and Dannenberg's result says a disputed threshold
-destroys the coordination D4 relies on [@barrett2012climate], and a T_b that the parties compute
-differently is a disputed threshold.
+and [63%](numbers.md#e1-compute-share-subset-max) with the choice of models; the two measure
+different outcomes. The residual is uncertain, and E1's fit of it unstable. The deepest objection
+is C*: T_b inherits all the uncertainty in the distance to D1. One OOM of C* moves T_b by
+[2.3 years](numbers.md#comp-years-per-oom-ho) at Ho et al.'s central rate and fixed physical
+compute, more than Part II's illustrative line of [2.0 years](numbers.md#prot-line-declared).
+Barrett and Dannenberg's result says an uncertain threshold destroys the coordination D4 relies on
+[@barrett2012climate]; a T_b that the parties compute differently is a disputed threshold, which by
+our conjecture may act the same way.
 
 ### What the survey changed, and the prior work it must credit
 
@@ -669,8 +684,8 @@ fine-tuning, extra inference and distillation against a training threshold is
 dependence is [@gundlach2025origin]. The verifier-conditioned span and a distillation ceiling are
 others' accounting rules, and the ceiling is wrong as a rule, since a student can exceed its teacher.
 Label: a combination of prior work, downgraded to an accounting frame that claims nothing.
-Tabulating breakout time in advance by holding class, with an interval, is cut: E1 cannot identify
-the drift rate the interval needs. What would have remained ours: one expression evaluated per path
+Tabulating breakout time in advance by holding class, with an interval, is cut: E1's fit of the
+drift rate the interval needs is unstable, and public data fix no interval for it in advance. What would have remained ours: one expression evaluated per path
 from verified holdings, with a measured rather than assumed loop-gain term, that differs from a
 single-multiplier T_b by more than either's interval for some holding class, or that backtests
 ([C2](04-claims.md#c2-breakout-time-from-verified-holdings-and-the-cap-leak-as-its-fixed-compute-case)).
@@ -692,8 +707,8 @@ does not cover that, since m covers estimation error, not concealment.
 
 ### What would test it
 
-E1 (compute against capability, and how fast a fixed cap leaks) has run and found the drift rate
-not identified, which cut the interval tabulated in advance. E18 (the cap leak, backtested) has run
+E1 (compute against capability, and how fast a fixed cap leaks) has run and found the fit of the
+drift rate unstable across samples, which cut the interval tabulated in advance. E18 (the cap leak, backtested) has run
 both specific tests
 ([the combined leak](012-computational.md#the-combined-leak-of-a-training-cap) gives the detail).
 C2(b), whether the per-path expression differs from a single efficiency multiplier by more than
@@ -722,8 +737,9 @@ predicts.
 
 Restated after the survey. The name follows the brief's "path to weapons-grade superintelligence",
 but it marks a holding's position against the line, a race between two clocks. It is not a material
-property, as enrichment is in nuclear usage, nor a verdict on capability, and on today's inputs it
-labels every party, since the untraced pool puts each one inside the line
+property, as enrichment is in nuclear usage, nor a verdict on capability, and on today's inputs,
+under two conventions, it labels every party: the whole untraced pool is charged to every party, and
+cloud compute and distillation, which have no measured channel, are given no detection
 ([Part II](06-protocol.md#undeclared-compute-and-secret-programmes)). In running text this file says
 a holding is "inside the line". A holding H, or a system together with what it can reach, is inside
 the line, weapons-grade in the definition's name, when
@@ -748,9 +764,23 @@ The red team put three limits on this, now in the claims file
 only where progress cannot move between paths; where a checkpoint can move, a strategy that switches
 on a partial signal beat a line every path met, and the safe test is the shortest T_b against the
 longest T_r. Beta bounds one attempt, so the regime must bound attempts or state its guarantee per
-attempt. And while the untraced chip pool is open, its path fails the line for every party, so the
-line separates no one until the pool closes ([P4](011-physical.md#p4-the-footprint-and-its-floor);
+attempt. Attempts are bounded only by halts that delete progress, and nothing yet verifies deletion:
+with progress kept, a party on the line wins with certainty within
+[8 attempts](numbers.md#formal-attempts-progress-kept) if each halt takes one licence period
+([the formal file, Proposition 1.11](05-formal.md#c1-the-line-per-path)). And while the untraced
+chip pool is open and charged, whole, to every party, its path fails the line for every party, so
+the line separates no one until the pool closes ([P4](011-physical.md#p4-the-footprint-and-its-floor);
 C8).
+
+Beta, [5%](numbers.md#def-prevent-beta) here, is a design choice that no source fixes. At a fixed
+detection rate T_d scales with ln(1/beta): at [1%](numbers.md#frame-beta-strict) it is
+[1.5](numbers.md#frame-td-factor-strict) times as long, and Part II's illustrative declared line
+rises from [2.0 years](numbers.md#prot-line-declared) to
+[2.8 years](numbers.md#frame-line-declared-strict). Over [10 attempts](numbers.md#frame-attempts)
+across parties and years, an illustrative count, independent attempts at
+[5%](numbers.md#def-prevent-beta) succeed at least once with chance
+[40%](numbers.md#frame-aggregate-attempts); holding the total to beta lengthens T_d
+[1.8](numbers.md#frame-td-factor-budget) times (Proposition 1.9).
 
 The definition must say whether it is a prevention line or a deterrence line, because the survey
 shows the two differ by a large factor (below). This design chooses prevention for holdings near
@@ -795,11 +825,15 @@ the formal file's assumption (A1.1) does ([C1](05-formal.md#c1-the-line-per-path
 second assumption, stated nowhere before. T_b on a covert path can be days of compute, while E5's
 rate is per calendar year, fitted to programmes that ran for years at low intensity. A breakout's
 footprint (power, procurement, staff, traffic) grows with its speed, so its hazard plausibly grows
-too, by an amount nothing here measures. Every T_d below for a covert path, and every verdict built
-on one, holds only where the hazard does not rise with intensity. Part II finds that the verdict on
-unregistered chips survives on the response time alone, since they hold no licence to lapse and the
-record's response quantile is not reached within follow-up
-([Part II](06-protocol.md#response-time)); the T_d figures for a fast covert run do not.
+too, by an amount nothing here measures. So two biases in E5's covert rate pull opposite ways. If
+the hazard rises with footprint, a rate fitted to slow programmes understates it for a fast run,
+which would protect guarantees that a path is stopped; but the record holds only programmes found
+or disclosed in the end, so the rate overstates a careful evader's, which protects only verdicts
+that a path fails. E26 cannot sign the first and nothing sizes the second, so no verdict that rests
+on E5's covert rate holds in either direction: not a guarantee that a covert path is stopped, nor a
+verdict that its detection is too slow. The verdicts that unregistered chips fail the line rest on
+the response time alone, since they hold no licence to lapse and the record's response quantile is
+not reached within follow-up ([Part II](06-protocol.md#response-time)).
 
 ### Evidence for and against
 
@@ -867,9 +901,10 @@ the same window needs [0.25/month](numbers.md#def-gan-prevent-rate), [7.8](numbe
 the [5%](numbers.md#def-prevent-beta) is this work's choice, not Gan's calibration. Gan also bounds monitoring by consent:
 verification cannot cost either country more than its gain from cooperating, at most
 [0.056/month](numbers.md#prot-gan-consent-rate) in his calibration. Prevention at [5%](numbers.md#def-prevent-beta) over his window
-needs [4.5](numbers.md#prot-gan-prevent-over-consent) times that. So in the only calibrated model
-this design cites, no party would consent to prevention at that tolerance and window. Nothing here
-shows the consent bound fails near the line, so prevention there is unsupported by that model; what
+needs [4.5](numbers.md#prot-gan-prevent-over-consent) times that. So in Gan's model, at its
+illustrative payoffs, no party would consent to prevention at that tolerance and window. Nothing here
+shows the consent bound fails near the line, so prevention there is a design choice that model does
+not support; what
 lowers its price is a longer window T_b - T_resp, which is the argument for a margin, or a larger
 gain from cooperating. Coe and Vaynman show that, absent a trade-off between transparency and
 security, monitoring for deterrence "never need be perfect" [@coe2020arms]. A deterrence line is
@@ -877,13 +912,14 @@ cheaper; a prevention line is what an irreversible endpoint calls for.
 
 The uncertain threshold. D4 assumes that the parties agree on how T_b is computed, on C* and on
 the tables, and that is an assumption, not a finding ([D3](#d3-breakout-time)). If the parties
-disagree about T_b, the line becomes uncertain, and in Barrett and Dannenberg's experiment an
-uncertain threshold collapsed cooperation: it was crossed in all
+disagree about T_b, we conjecture that the line acts like an uncertain one, and in Barrett and
+Dannenberg's experiment an uncertain threshold collapsed cooperation: it was crossed in all
 [10 groups](numbers.md#def-bd-groups) [@barrett2012climate]. D4 is only as strong as the agreement
 on how T_b is computed. That is why Part II's design agrees in advance how T_b is computed; whether
 rivals would accept such tables is untested, and E6's treatment with T_b drawn from an interval,
-which would test whether compliance survives disagreement, has not run. It cannot also agree an interval that holds, since E1 cannot identify the drift rate, so
-each T_b is stated conditional on the agreed C* and conventions (D3).
+which would test whether compliance survives disagreement, has not run. It cannot also agree an
+interval that holds, since E1's fit of the drift rate is unstable and public data fix no interval
+for it in advance, so each T_b is stated conditional on the agreed C* and conventions (D3).
 
 ### What the survey changed, and the prior work it must credit
 
@@ -943,8 +979,11 @@ to useful AI is set by m, beta and C*: a larger m, a smaller beta and a smaller 
 holdings inside the line. The weakest points are T_resp, for which the historical
 record does not reach a 95th percentile within its follow-up (E24) and no drill yet measures the
 licensors' decision time;
-agreement on T_b; and the untraced pool, whose path fails the line for every party while it is open,
-so that today the line binds only parties that choose to declare.
+agreement on T_b; the untraced pool, whose path, charged whole to every party, fails the line for
+every party while it is open, so that today the line binds only parties that choose to declare; and
+the number of attempts, which only verified deletion of progress would bound (Proposition 1.11).
+Prevention near the line, chosen because the endpoint is irreversible, is a design choice that
+Gan's model, at its illustrative payoffs, does not support (above).
 
 ### What would test it
 
@@ -1050,7 +1089,8 @@ models: a frontier model's hiding, emergent or trained, is not drawn from that p
 capability level. The closest prior work compares elicitation methods on password-locked and
 circuit-broken organisms already [@hofstatter2025elicitationgame]. Label: extends prior work, and
 what it adds is an untested design, not a candidate, since the experiment that would measure the
-rates has not run; D6's addition stands the same way, framing until tested.
+rates has run only as a CPU pilot too small to measure them; D6's addition stands the same way,
+framing until tested.
 
 One correction of substance. The EU code and OpenAI tie the budget to an adversary's capacity to
 elicit. In Subcritical the party holding the weights is the one whose capability matters, and its
@@ -1074,7 +1114,7 @@ E3 (hidden capability on small open models). Build password-locked, RL-locked an
 organisms on small open models, plus benign controls, with the builders blind to the elicitation
 protocol. Run named budgets. Report the miss rate and the false-alarm rate with intervals, and how
 both move with the budget, using a sequential test for absence. Adaptive organisms, built by a
-separate team with E in hand, are scored apart. E3 has not run. The definition fails if no affordable
+separate team with E in hand, are scored apart. E3 has run only as a CPU pilot, too small to test it. The definition fails if no affordable
 budget brings both rates below stated targets on RL-locked organisms, since naive locks alone are
 prior work; it is expected to fail on tamper-resistant and adaptive ones, which fall outside its
 guarantee.
@@ -1125,11 +1165,12 @@ developer's self-report [@anthropic2026pace].
 
 ### Evidence for and against
 
-For: the gates that exist are holding. On the UK AISI's self-replication evaluations, success rose
-from under [5%](numbers.md#dyn-aisi-rep-2023) in early 2023 to over [60%](numbers.md#dyn-aisi-rep-2025) by summer 2025. The tasks are simplified, and AISI judges models
-"currently unlikely to succeed in real-world conditions" [@aisi2025trends]. Models struggle
-with know-your-customer checks and robust persistent deployment [@black2025replibench]. Those are
-human-held gates. The protocol can stand on them.
+For: the gates that exist have held so far. On the UK AISI's self-replication evaluations, success
+rose from under [5%](numbers.md#dyn-aisi-rep-2023) in early 2023 to over [60%](numbers.md#dyn-aisi-rep-2025) by summer 2025. The tasks are simplified, and AISI judges models
+"currently unlikely to succeed in real-world conditions" [@aisi2025trends]. In early 2025 the
+frontier models evaluated struggled to pass know-your-customer checks and to keep a robust,
+persistent deployment [@black2025replibench]. Those are human-held gates, and the protocol leans on
+them while they hold.
 
 Against, steelmanned: D6 may be framing. It adds no quantity that chi does not already name, and
 its gates are the ones compute-governance proposals already have. Its list of inputs may not be
@@ -1182,14 +1223,16 @@ with and without a narrow optimiser aimed at the training stack. Neither has run
 ## The definitions after the survey
 
 The labels are claims about our search and level 1's, not about the world. The last column is what
-survived the independent prior-art search and the red team, each piece still facing levels 5 and 6
-([the claims file](04-claims.md#summary)), not an established contribution.
+survived the independent prior-art search, the red team, level 5's desks (resolved by us, with no
+second review of the revised paper yet) and level 6's first fresh review, each piece still waiting
+on a second fresh reviewer ([the claims file](04-claims.md#summary)), not an established
+contribution.
 
 | Definition | Memo's label | Label after verification so far | Closest prior work | What remains possibly ours |
 |---|---|---|---|---|
 | D1 superintelligence, the endpoint | Extends prior work | Extends prior work, more narrowly than the memo said; a definition only | Genewein et al. 2026 [@genewein2026agiasi]; Ngo 2023 [@ngo2023tagi]; Anthropic RSP v3.4 [@anthropic2026rsp]; Aguirre 2025 [@aguirre2025ktfh]; RE-Bench [@wijk2024rebench]; Robinson 2026 [@robinson2026horizons] | As a definition, which cannot warn: time and money matched together against an organisation; a refreshed, regime-held battery with institutional baselines across decisive clusters; the alpha fraction; t* censored at the largest tested budget (C10) |
 | D2 loop gain | Condition prior work; estimator may be new | Prior work for the condition and its use as a trigger; extends prior work narrowly for the estimator; as a trigger, cut on current evidence | Cunningham et al. 2026 [@cunningham2026rsi]; Burtsev 2026 [@burtsev2026criticality]; a staged AI research loop [@srikanth2026aide2]; the upper-bound rule in epidemics [@blumberg2020supercritical]; Anthropic and OpenAI rate triggers [@anthropic2026rsp; @openai2025preparedness]; METR 2026 [@metr-anthropic-acceleration-2026] | The exact round identity as the estimator of K for a staged loop at fixed inputs, and the budget ladder: a measurement whose decision power is unshown (C4) |
-| D3 breakout time | Concept prior work; AI version may extend it | A combination of prior work, downgraded to an accounting frame | Hardwired-pause working paper [@fithian2026hardwired]; Gan 2026 [@gan2026clock]; Pistillo and Villalobos [@pistillo2025loopholes]; Villalobos and Atkinson [@villalobos2023tradeoff]; Barnett and Scher 2025 [@barnett2025governance]; A Narrow Path [@miotti2025narrowpath]; IAEA conversion time [@iaea-glossary-2022] | Nothing claimed: the per-path expression stays as accounting. Its gain over a single multiplier is not shown (C2(b)), C2(c)'s backtest cannot be run on public data and a substitute bears against its constant rate, and tabulating it in advance with an interval is cut, the drift rate being unidentified (C2(a)) |
+| D3 breakout time | Concept prior work; AI version may extend it | A combination of prior work, downgraded to an accounting frame | Hardwired-pause working paper [@fithian2026hardwired]; Gan 2026 [@gan2026clock]; Pistillo and Villalobos [@pistillo2025loopholes]; Villalobos and Atkinson [@villalobos2023tradeoff]; Barnett and Scher 2025 [@barnett2025governance]; A Narrow Path [@miotti2025narrowpath]; IAEA conversion time [@iaea-glossary-2022] | Nothing claimed: the per-path expression stays as accounting. Its gain over a single multiplier is not shown (C2(b)), C2(c)'s backtest cannot be run on public data and a substitute bears against its constant rate, and tabulating it in advance with an interval is cut, E1's fit of the drift rate being unstable (C2(a)) |
 | D4 the line, T_b < m * T_r | New as a regulatory trigger | Prior work, applied | Sandia physical protection [@snell2007itc20]; Nitze's standard [@hafemeister2008ctbt]; Gan 2026 [@gan2026clock]; hardwired-pause working paper [@fithian2026hardwired]; Barnett and Scher 2025 [@barnett2025governance]; A Narrow Path [@miotti2025narrowpath]; IAEA timeliness [@iaea-glossary-2001] | The application to AI holdings only. The margin as an error budget (C1(b)) is the partial-factor format of structural design [@jrc2008eurocodes], and the rule for merging channels that share a source (C3) is the union bound with common-cause practice [@mosleh1998nureg5485]: prior work. T_r computed from drilled latencies is cut (C1(c)) |
 | D5 elicited capability | Extends prior work | Extends prior work; an untested design | Diagnostic-test practice [@fda2007diagnostic]; Anthropic RSP v1.0 budget, later dropped [@anthropic2023rsp]; EU Code of Practice [@gpai-code-of-practice-2025]; OpenAI Preparedness v2 [@openai2025preparedness]; password-locked models [@greenblatt2024password]; AISI auditing game [@taylor2025auditinggames]; tests of absence [@bukkapatnam2026absent]; the elicitation game [@hofstatter2025elicitationgame] | Miss and false-alarm rates per named budget over a defined organism population, as the rule of a trigger rival parties run, valid against non-adaptive hiding only and on that population only; untested (C5) |
 | D6 closure | May be new; may be framing | Extends prior work, narrowly; framing until tested | Task-based automation [@aghion2017ai]; Burtsev 2026 [@burtsev2026criticality]; Chen et al. 2026 [@chen2026rsisurvey]; A Narrow Path [@miotti2025narrowpath]; Scher 2026 [@scher2026research]; Global Call for AI Red Lines [@redlines-2025] | Closure measured input by input against verifiable gates, including the cross-party transfer edge, and the gain under any set of gates predicted from one gate at a time (C11) |
@@ -1221,13 +1264,17 @@ protect. D1 is the endpoint, not a trigger.
 1. **The breakout-to-response ratio, T_b / T_r, for each holding class (D3 with D4).** Trigger when
    it falls below m. Measured from verified holdings through agreed tables, stated conditional on
    the agreed C* and with no interval E1 could support (D3), and from channel detection rates with
-   the evader on its best path plus a response time (D4). Weakest point: the effective compute that
-   reaches D1 and the path of algorithmic efficiency are unknown, E1 cannot identify the drift rate,
-   and a T_b the parties compute differently is an uncertain threshold, which in experiment
-   destroyed cooperation. Second weakest: the response time. History bounds none (E24), every
-   judged response waits on a political decision, and no drill measures it, so the line has no
-   computable right side for any violation that needs judging. Third: on undeclared paths T_d is
-   decades (E5), and while the untraced pool is open its path fails the line for every party.
+   the evader on its best path plus a response time (D4). No procedure yet yields C* with a bounded
+   error, so this is not yet an operational trigger. Weakest point: the effective compute that
+   reaches D1 and the path of algorithmic efficiency are unknown, E1's fit of the drift rate is
+   unstable, and a T_b the parties compute differently is a disputed threshold, which by our
+   conjecture may act like the uncertain one that in experiment destroyed cooperation. Second
+   weakest: the response time. History bounds none (E24), every judged response waits on a political
+   decision, and no drill measures it, so the line has no computable right side for any violation
+   that needs judging. Third: on undeclared paths T_d is decades on a transfer that holds as a
+   verdict in neither direction (E5), and while the untraced pool is open and charged to every
+   party its path fails the line for every party. Fourth: the guarantee is per attempt, and attempts
+   are bounded only by deleting progress, which nothing verifies (Proposition 1.11).
 2. **The loop's gain K at fixed inputs, measured (D2).** Estimated from consecutive round gains by
    the exact round identity and a budget ladder, in staged runs on declared checkpoints, and
    combined with a capability ladder. It is a measurement design, not a trigger: at the calibrated
@@ -1241,7 +1288,8 @@ protect. D1 is the endpoint, not a trigger.
 3. **The elicited score, with its miss rate and false-alarm rate (D5).** Use it to place each
    declared system in D3. Measured on regime-held batteries with weight access. Weakest point: the
    rates bound only non-adaptive hiding, there is no guarantee above expert level, where
-   demonstrations run out, and hardened locks defeat current methods.
+   demonstrations run out, and hardened locks resist current methods substantially better than
+   naive ones.
 4. **Closure per input (D6).** Limit by requiring a verified gate on each input and on cross-party
    transfer, with gates counted in the agent's completed horizon-length tasks. Measured by audit
    with seeded refusals that look like real requests. Weakest point: gates on research labour rest
@@ -1249,7 +1297,7 @@ protect. D1 is the endpoint, not a trigger.
 
 Four changes to the protocol follow from this chapter. D4 must be a prevention line near the
 threshold, and must budget for the monitoring that costs (several times what deterrence needs at
-Gan's calibration). T_r must include response. Physical protection times a response, against a
+Gan's illustrative calibration, a design choice his model does not support). T_r must include response. Physical protection times a response, against a
 site's guard force [@snell2007itc20], but for a treaty's response only the arms-control record
 measures one, and its 95th percentile is not reached within follow-up (E24); until a drill measures the licensors' decision
 time, a licence lapses unless renewed, so that a failed check stops a chip without a decision. The

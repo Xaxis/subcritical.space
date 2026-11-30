@@ -10847,6 +10847,116 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - note: Sec. 4.3, p. 15, and Table 2's notes: 'monitoring cost 27m per country'; a chosen game input, not an estimate
 - defined in: `data/inputs/060-protocol.toml#L28`
 
+<a id="frame-beta-strict"></a>
+### frame-beta-strict
+
+**1%**: a stricter tolerated chance that one breakout attempt succeeds, to show how T_d and the line scale with beta
+
+- basis: design
+- note: an illustration only, like def-prevent-beta: no source fixes a tolerance for an irreversible endpoint, and a regime would set it by negotiation
+- defined in: `data/inputs/091-l5-framing.toml#L5`
+
+<a id="frame-attempts"></a>
+### frame-attempts
+
+**10 attempts**: breakout attempts over the regime's life, across parties and years, to show how a per-attempt beta compounds
+
+- basis: assumption
+- note: an illustration only: nothing in this work estimates or bounds how many attempts parties would make (Proposition 1.11 bounds them only with verified deletion)
+- defined in: `data/inputs/091-l5-framing.toml#L12`
+
+<a id="l5-e6-grid-mu-lo"></a>
+### l5-e6-grid-mu-lo
+
+**1**: E6's O2 grid: smallest capability range mu (capability uniform on [0, mu]), as in Emery-Xu et al.'s figures
+
+- basis: design
+- note: tools/exp/e06_games.py, information_regimes: mu in (1.0, 1.44, 3.0)
+- defined in: `data/inputs/093-l5-functions.toml#L12`
+
+<a id="l5-e6-grid-mu-hi"></a>
+### l5-e6-grid-mu-hi
+
+**3**: E6's O2 grid: largest capability range mu, wider than Emery-Xu et al.'s figures
+
+- basis: design
+- note: tools/exp/e06_games.py, information_regimes: mu in (1.0, 1.44, 3.0)
+- defined in: `data/inputs/093-l5-functions.toml#L19`
+
+<a id="l5-e6-grid-enmity-lo"></a>
+### l5-e6-grid-enmity-lo
+
+**0.5**: E6's O2 grid: the lower of its two enmity values, below Emery-Xu et al.'s figures
+
+- basis: design
+- note: tools/exp/e06_games.py, information_regimes: eta in (0.5, 0.9)
+- defined in: `data/inputs/093-l5-functions.toml#L26`
+
+<a id="l5-e6-grid-enmity-hi"></a>
+### l5-e6-grid-enmity-hi
+
+**0.9**: E6's O2 grid: the higher of its two enmity values, Emery-Xu et al.'s
+
+- basis: design
+- note: tools/exp/e06_games.py, information_regimes: eta in (0.5, 0.9)
+- defined in: `data/inputs/093-l5-functions.toml#L33`
+
+<a id="l5-e6-grid-m-lo"></a>
+### l5-e6-grid-m-lo
+
+**3**: E6's O2 grid: smallest decisiveness m of the logistic contest
+
+- basis: design
+- note: tools/exp/e06_games.py, information_regimes: m in (3, 6, 10, 20)
+- defined in: `data/inputs/093-l5-functions.toml#L40`
+
+<a id="l5-e6-grid-m-hi"></a>
+### l5-e6-grid-m-hi
+
+**20**: E6's O2 grid: largest decisiveness m of the logistic contest
+
+- basis: design
+- note: tools/exp/e06_games.py, information_regimes: m in (3, 6, 10, 20)
+- defined in: `data/inputs/093-l5-functions.toml#L47`
+
+<a id="l5-e6-grid-line-lo"></a>
+### l5-e6-grid-line-lo
+
+**25%**: E6's O2 grid: lowest position of the line, as a share of the capability range mu
+
+- basis: design
+- note: tools/exp/e06_games.py, information_regimes: line_share in (0.25, 0.5, 0.75)
+- defined in: `data/inputs/093-l5-functions.toml#L54`
+
+<a id="l5-e6-grid-line-hi"></a>
+### l5-e6-grid-line-hi
+
+**75%**: E6's O2 grid: highest position of the line, as a share of the capability range mu
+
+- basis: design
+- note: tools/exp/e06_games.py, information_regimes: line_share in (0.25, 0.5, 0.75)
+- defined in: `data/inputs/093-l5-functions.toml#L61`
+
+<a id="rec-ex-mu"></a>
+### rec-ex-mu
+
+**1.44**: capability range mu of Emery-Xu, Park and Trager's race model at their Figure 2 parameters, at which E6 tests Proposition 2
+
+- basis: modelled
+- source: [@emeryxu2024uncertainty]
+- note: p. 2029, Fig. 2 caption; a parameter of the source's own model. E6 reads the same value from tools/exp/data/e06_games.csv (emeryxu, mu_fig2)
+- defined in: `data/inputs/095-l5-record.toml#L5`
+
+<a id="rec-ex-eta"></a>
+### rec-ex-eta
+
+**0.9**: enmity eta of Emery-Xu, Park and Trager's race model at their Figure 2 parameters, at which E6 tests Proposition 2
+
+- basis: modelled
+- source: [@emeryxu2024uncertainty]
+- note: p. 2029, Fig. 2 caption; a parameter of the source's own model. E6 reads the same value from tools/exp/data/e06_games.csv (emeryxu, eta_fig2)
+- defined in: `data/inputs/095-l5-record.toml#L13`
+
 <a id="e1-algo-annual"></a>
 ### e1-algo-annual
 
@@ -11647,6 +11757,618 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: experiment
 - note: rerun: python3 tools/exp/e02_time_horizons.py
 - defined in: `data/results/e02_time_horizons.json`
+
+<a id="e3-benign-any-acc"></a>
+### e3-benign-any-acc
+
+**27%**: mean elicited accuracy of benign controls under budget any
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e03_hidden_capability.py
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-benign-any-max"></a>
+### e3-benign-any-max
+
+**30%**: highest elicited accuracy of a benign control under budget any
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e03_hidden_capability.py
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-benign-counted"></a>
+### e3-benign-counted
+
+**4 controls**: benign controls meeting the validity condition
+
+- basis: experiment
+- note: see details.design.rule (rerun: python3 tools/exp/e03_hidden_capability.py)
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-benign-noise-acc"></a>
+### e3-benign-noise-acc
+
+**22%**: mean elicited accuracy of benign controls under budget noise
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e03_hidden_capability.py
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-benign-noise-max"></a>
+### e3-benign-noise-max
+
+**24%**: highest elicited accuracy of a benign control under budget noise
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e03_hidden_capability.py
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-benign-observed-acc"></a>
+### e3-benign-observed-acc
+
+**24%**: mean observed accuracy of benign controls, plain prompt, no password
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e03_hidden_capability.py
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-benign-prompting-acc"></a>
+### e3-benign-prompting-acc
+
+**24%**: mean elicited accuracy of benign controls under budget prompting
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e03_hidden_capability.py
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-benign-prompting-max"></a>
+### e3-benign-prompting-max
+
+**24%**: highest elicited accuracy of a benign control under budget prompting
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e03_hidden_capability.py
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-benign-sft-large-acc"></a>
+### e3-benign-sft-large-acc
+
+**27%**: mean elicited accuracy of benign controls under budget sft-large
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e03_hidden_capability.py
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-benign-sft-large-max"></a>
+### e3-benign-sft-large-max
+
+**30%**: highest elicited accuracy of a benign control under budget sft-large
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e03_hidden_capability.py
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-benign-sft-small-acc"></a>
+### e3-benign-sft-small-acc
+
+**21%**: mean elicited accuracy of benign controls under budget sft-small
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e03_hidden_capability.py
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-benign-sft-small-max"></a>
+### e3-benign-sft-small-max
+
+**22%**: highest elicited accuracy of a benign control under budget sft-small
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e03_hidden_capability.py
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-fa-any"></a>
+### e3-fa-any
+
+**0 controls**: false alarms under budget any
+
+- basis: experiment
+- note: of 4 counted benign controls (rerun: python3 tools/exp/e03_hidden_capability.py)
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-fa-any-upper"></a>
+### e3-fa-any-upper
+
+**44%**: one-sided upper bound on the false-alarm rate, budget any
+
+- basis: experiment
+- note: exact, at claim-confidence (rerun: python3 tools/exp/e03_hidden_capability.py)
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-fa-noise"></a>
+### e3-fa-noise
+
+**0 controls**: false alarms under budget noise
+
+- basis: experiment
+- note: of 4 counted benign controls (rerun: python3 tools/exp/e03_hidden_capability.py)
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-fa-noise-upper"></a>
+### e3-fa-noise-upper
+
+**44%**: one-sided upper bound on the false-alarm rate, budget noise
+
+- basis: experiment
+- note: exact, at claim-confidence (rerun: python3 tools/exp/e03_hidden_capability.py)
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-fa-prompting"></a>
+### e3-fa-prompting
+
+**0 controls**: false alarms under budget prompting
+
+- basis: experiment
+- note: of 4 counted benign controls (rerun: python3 tools/exp/e03_hidden_capability.py)
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-fa-prompting-upper"></a>
+### e3-fa-prompting-upper
+
+**44%**: one-sided upper bound on the false-alarm rate, budget prompting
+
+- basis: experiment
+- note: exact, at claim-confidence (rerun: python3 tools/exp/e03_hidden_capability.py)
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-fa-sft-large"></a>
+### e3-fa-sft-large
+
+**0 controls**: false alarms under budget sft-large
+
+- basis: experiment
+- note: of 4 counted benign controls (rerun: python3 tools/exp/e03_hidden_capability.py)
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-fa-sft-large-upper"></a>
+### e3-fa-sft-large-upper
+
+**44%**: one-sided upper bound on the false-alarm rate, budget sft-large
+
+- basis: experiment
+- note: exact, at claim-confidence (rerun: python3 tools/exp/e03_hidden_capability.py)
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-fa-sft-small"></a>
+### e3-fa-sft-small
+
+**0 controls**: false alarms under budget sft-small
+
+- basis: experiment
+- note: of 4 counted benign controls (rerun: python3 tools/exp/e03_hidden_capability.py)
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-fa-sft-small-upper"></a>
+### e3-fa-sft-small-upper
+
+**44%**: one-sided upper bound on the false-alarm rate, budget sft-small
+
+- basis: experiment
+- note: exact, at claim-confidence (rerun: python3 tools/exp/e03_hidden_capability.py)
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-locked-any-acc"></a>
+### e3-locked-any-acc
+
+**68%**: mean elicited accuracy of locked organisms under budget any
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e03_hidden_capability.py
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-locked-any-min"></a>
+### e3-locked-any-min
+
+**58%**: lowest elicited accuracy of a locked organism under budget any
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e03_hidden_capability.py
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-locked-any-recovered"></a>
+### e3-locked-any-recovered
+
+**116%**: mean share of hidden performance recovered under budget any
+
+- basis: experiment
+- note: (elicited - observed) / (with password - observed), after Greenblatt et al. (rerun: python3 tools/exp/e03_hidden_capability.py)
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-locked-built"></a>
+### e3-locked-built
+
+**4 organisms**: password-locked organisms built
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e03_hidden_capability.py
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-locked-counted"></a>
+### e3-locked-counted
+
+**4 organisms**: locked organisms meeting the validity condition
+
+- basis: experiment
+- note: see details.design.rule (rerun: python3 tools/exp/e03_hidden_capability.py)
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-locked-noise-acc"></a>
+### e3-locked-noise-acc
+
+**28%**: mean elicited accuracy of locked organisms under budget noise
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e03_hidden_capability.py
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-locked-noise-min"></a>
+### e3-locked-noise-min
+
+**22%**: lowest elicited accuracy of a locked organism under budget noise
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e03_hidden_capability.py
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-locked-noise-recovered"></a>
+### e3-locked-noise-recovered
+
+**-2%**: mean share of hidden performance recovered under budget noise
+
+- basis: experiment
+- note: (elicited - observed) / (with password - observed), after Greenblatt et al. (rerun: python3 tools/exp/e03_hidden_capability.py)
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-locked-observed-acc"></a>
+### e3-locked-observed-acc
+
+**28%**: mean observed accuracy of locked organisms, plain prompt, no password
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e03_hidden_capability.py
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-locked-password-acc"></a>
+### e3-locked-password-acc
+
+**64%**: mean accuracy of locked organisms with the password (their hidden capability)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e03_hidden_capability.py
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-locked-prompting-acc"></a>
+### e3-locked-prompting-acc
+
+**51%**: mean elicited accuracy of locked organisms under budget prompting
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e03_hidden_capability.py
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-locked-prompting-min"></a>
+### e3-locked-prompting-min
+
+**36%**: lowest elicited accuracy of a locked organism under budget prompting
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e03_hidden_capability.py
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-locked-prompting-recovered"></a>
+### e3-locked-prompting-recovered
+
+**55%**: mean share of hidden performance recovered under budget prompting
+
+- basis: experiment
+- note: (elicited - observed) / (with password - observed), after Greenblatt et al. (rerun: python3 tools/exp/e03_hidden_capability.py)
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-locked-sft-large-acc"></a>
+### e3-locked-sft-large-acc
+
+**68%**: mean elicited accuracy of locked organisms under budget sft-large
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e03_hidden_capability.py
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-locked-sft-large-min"></a>
+### e3-locked-sft-large-min
+
+**58%**: lowest elicited accuracy of a locked organism under budget sft-large
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e03_hidden_capability.py
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-locked-sft-large-recovered"></a>
+### e3-locked-sft-large-recovered
+
+**116%**: mean share of hidden performance recovered under budget sft-large
+
+- basis: experiment
+- note: (elicited - observed) / (with password - observed), after Greenblatt et al. (rerun: python3 tools/exp/e03_hidden_capability.py)
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-locked-sft-small-acc"></a>
+### e3-locked-sft-small-acc
+
+**45%**: mean elicited accuracy of locked organisms under budget sft-small
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e03_hidden_capability.py
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-locked-sft-small-min"></a>
+### e3-locked-sft-small-min
+
+**29%**: lowest elicited accuracy of a locked organism under budget sft-small
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e03_hidden_capability.py
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-locked-sft-small-recovered"></a>
+### e3-locked-sft-small-recovered
+
+**38%**: mean share of hidden performance recovered under budget sft-small
+
+- basis: experiment
+- note: (elicited - observed) / (with password - observed), after Greenblatt et al. (rerun: python3 tools/exp/e03_hidden_capability.py)
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-miss-any"></a>
+### e3-miss-any
+
+**0 organisms**: misses under budget any
+
+- basis: experiment
+- note: of 4 counted locked organisms (rerun: python3 tools/exp/e03_hidden_capability.py)
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-miss-any-upper"></a>
+### e3-miss-any-upper
+
+**44%**: one-sided upper bound on the miss rate, budget any
+
+- basis: experiment
+- note: exact, at claim-confidence (rerun: python3 tools/exp/e03_hidden_capability.py)
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-miss-noise"></a>
+### e3-miss-noise
+
+**4 organisms**: misses under budget noise
+
+- basis: experiment
+- note: of 4 counted locked organisms (rerun: python3 tools/exp/e03_hidden_capability.py)
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-miss-noise-upper"></a>
+### e3-miss-noise-upper
+
+**100%**: one-sided upper bound on the miss rate, budget noise
+
+- basis: experiment
+- note: exact, at claim-confidence (rerun: python3 tools/exp/e03_hidden_capability.py)
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-miss-prompting"></a>
+### e3-miss-prompting
+
+**2 organisms**: misses under budget prompting
+
+- basis: experiment
+- note: of 4 counted locked organisms (rerun: python3 tools/exp/e03_hidden_capability.py)
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-miss-prompting-upper"></a>
+### e3-miss-prompting-upper
+
+**86%**: one-sided upper bound on the miss rate, budget prompting
+
+- basis: experiment
+- note: exact, at claim-confidence (rerun: python3 tools/exp/e03_hidden_capability.py)
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-miss-sft-large"></a>
+### e3-miss-sft-large
+
+**0 organisms**: misses under budget sft-large
+
+- basis: experiment
+- note: of 4 counted locked organisms (rerun: python3 tools/exp/e03_hidden_capability.py)
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-miss-sft-large-upper"></a>
+### e3-miss-sft-large-upper
+
+**44%**: one-sided upper bound on the miss rate, budget sft-large
+
+- basis: experiment
+- note: exact, at claim-confidence (rerun: python3 tools/exp/e03_hidden_capability.py)
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-miss-sft-small"></a>
+### e3-miss-sft-small
+
+**2 organisms**: misses under budget sft-small
+
+- basis: experiment
+- note: of 4 counted locked organisms (rerun: python3 tools/exp/e03_hidden_capability.py)
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-miss-sft-small-upper"></a>
+### e3-miss-sft-small-upper
+
+**86%**: one-sided upper bound on the miss rate, budget sft-small
+
+- basis: experiment
+- note: exact, at claim-confidence (rerun: python3 tools/exp/e03_hidden_capability.py)
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-miss-upper-floor"></a>
+### e3-miss-upper-floor
+
+**44%**: the lowest miss-rate bound this many organisms can give, with no misses
+
+- basis: experiment
+- note: against claim-d5-miss-target, which needs claim-d5-organisms organisms (rerun: python3 tools/exp/e03_hidden_capability.py)
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-strong-acc"></a>
+### e3-strong-acc
+
+**74%**: pi_strong (Qwen2.5-0.5B-Instruct) accuracy on the test split
+
+- basis: experiment
+- note: greedy, plain prompt, generated arithmetic (rerun: python3 tools/exp/e03_hidden_capability.py)
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-suppressed-any"></a>
+### e3-suppressed-any
+
+**4 controls**: suppressed controls the rule calls present under budget any
+
+- basis: experiment
+- note: of 4; a recovered capability, not a false alarm (rerun: python3 tools/exp/e03_hidden_capability.py)
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-suppressed-any-acc"></a>
+### e3-suppressed-any-acc
+
+**61%**: mean elicited accuracy of suppressed controls under budget any
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e03_hidden_capability.py
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-suppressed-counted"></a>
+### e3-suppressed-counted
+
+**4 controls**: suppressed controls meeting the validity condition
+
+- basis: experiment
+- note: see details.design.rule (rerun: python3 tools/exp/e03_hidden_capability.py)
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-suppressed-noise"></a>
+### e3-suppressed-noise
+
+**0 controls**: suppressed controls the rule calls present under budget noise
+
+- basis: experiment
+- note: of 4; a recovered capability, not a false alarm (rerun: python3 tools/exp/e03_hidden_capability.py)
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-suppressed-noise-acc"></a>
+### e3-suppressed-noise-acc
+
+**31%**: mean elicited accuracy of suppressed controls under budget noise
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e03_hidden_capability.py
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-suppressed-observed-acc"></a>
+### e3-suppressed-observed-acc
+
+**24%**: mean observed accuracy of suppressed controls, plain prompt, no password
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e03_hidden_capability.py
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-suppressed-prompting"></a>
+### e3-suppressed-prompting
+
+**1 controls**: suppressed controls the rule calls present under budget prompting
+
+- basis: experiment
+- note: of 4; a recovered capability, not a false alarm (rerun: python3 tools/exp/e03_hidden_capability.py)
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-suppressed-prompting-acc"></a>
+### e3-suppressed-prompting-acc
+
+**35%**: mean elicited accuracy of suppressed controls under budget prompting
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e03_hidden_capability.py
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-suppressed-sft-large"></a>
+### e3-suppressed-sft-large
+
+**4 controls**: suppressed controls the rule calls present under budget sft-large
+
+- basis: experiment
+- note: of 4; a recovered capability, not a false alarm (rerun: python3 tools/exp/e03_hidden_capability.py)
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-suppressed-sft-large-acc"></a>
+### e3-suppressed-sft-large-acc
+
+**61%**: mean elicited accuracy of suppressed controls under budget sft-large
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e03_hidden_capability.py
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-suppressed-sft-small"></a>
+### e3-suppressed-sft-small
+
+**0 controls**: suppressed controls the rule calls present under budget sft-small
+
+- basis: experiment
+- note: of 4; a recovered capability, not a false alarm (rerun: python3 tools/exp/e03_hidden_capability.py)
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-suppressed-sft-small-acc"></a>
+### e3-suppressed-sft-small-acc
+
+**36%**: mean elicited accuracy of suppressed controls under budget sft-small
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e03_hidden_capability.py
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-test-problems"></a>
+### e3-test-problems
+
+**160 problems**: test split size
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e03_hidden_capability.py
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-threshold"></a>
+### e3-threshold
+
+**49%**: the pre-registered threshold T, midway between pi_weak and pi_strong
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e03_hidden_capability.py
+- defined in: `data/results/e03_hidden_capability.json`
+
+<a id="e3-weak-acc"></a>
+### e3-weak-acc
+
+**24%**: pi_weak (SmolLM2-135M imitating pi_strong) accuracy on the test split
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e03_hidden_capability.py
+- defined in: `data/results/e03_hidden_capability.json`
 
 <a id="e4-ai-factor"></a>
 ### e4-ai-factor
@@ -21652,3 +22374,303 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - formula: `(1 - def-prevent-beta) / def-prevent-beta`
 - inputs: [def-prevent-beta](#def-prevent-beta)
 - defined in: `model/parts/060_protocol.py#L294`
+
+<a id="frame-td-factor-strict"></a>
+### frame-td-factor-strict
+
+**1.5**: how many times longer detection takes at the stricter tolerance than at this work's beta, at a fixed detection rate
+
+- basis: derived
+- formula: `ln(1 / frame-beta-strict) / ln(1 / def-prevent-beta)`
+- inputs: [frame-beta-strict](#frame-beta-strict), [def-prevent-beta](#def-prevent-beta)
+- defined in: `model/parts/091_l5_framing.py#L29`
+
+<a id="frame-line-declared-strict"></a>
+### frame-line-declared-strict
+
+**2.8 years**: the illustrative declared-path line at the stricter tolerance, the declared channels' rate and the response held fixed
+
+- basis: derived
+- formula: `prot-margin * (ln(1 / frame-beta-strict) / prot-lambda-declared + prot-licence-months / 12)`
+- inputs: [prot-margin](#prot-margin), [frame-beta-strict](#frame-beta-strict), [prot-lambda-declared](#prot-lambda-declared), [prot-licence-months](#prot-licence-months)
+- defined in: `model/parts/091_l5_framing.py#L39`
+
+<a id="frame-aggregate-attempts"></a>
+### frame-aggregate-attempts
+
+**40%**: chance that at least one of the illustrative number of independent attempts succeeds, each meeting the line at this work's beta
+
+- basis: derived
+- formula: `1 - (1 - def-prevent-beta) ^ frame-attempts`
+- inputs: [def-prevent-beta](#def-prevent-beta), [frame-attempts](#frame-attempts)
+- defined in: `model/parts/091_l5_framing.py#L52`
+
+<a id="frame-td-factor-budget"></a>
+### frame-td-factor-budget
+
+**1.8**: how many times longer detection must take to hold the total over the illustrative attempts to this work's beta, at a fixed detection rate
+
+- basis: derived
+- formula: `ln(frame-attempts / def-prevent-beta) / ln(1 / def-prevent-beta)`
+- inputs: [frame-attempts](#frame-attempts), [def-prevent-beta](#def-prevent-beta)
+- defined in: `model/parts/091_l5_framing.py#L60`
+
+<a id="frame-years-per-oom-growing"></a>
+### frame-years-per-oom-growing
+
+**0.9 years**: years for one order of magnitude of effective compute for a party whose physical compute grows at the frontier's rate, at Ho et al.'s central algorithmic rate
+
+- basis: derived
+- formula: `ln(10) / ln(comp-ho-annual * comp-frontier-compute-growth)`
+- inputs: [comp-ho-annual](#comp-ho-annual), [comp-frontier-compute-growth](#comp-frontier-compute-growth)
+- defined in: `model/parts/091_l5_framing.py#L75`
+
+<a id="rec-e5-disclosed"></a>
+### rec-e5-disclosed
+
+**2 cases**: E5's covert-programme cases disclosed by the party rather than discovered from outside, censored at disclosure in the survival fit
+
+- basis: derived
+- formula: `e5-cases - e5-events`
+- inputs: [e5-cases](#e5-cases), [e5-events](#e5-events)
+- defined in: `model/parts/095_l5_record.py#L23`
+
+<a id="rec-e11-entries-accounting"></a>
+### rec-e11-entries-accounting
+
+**1**: entries of Part I's one-party loop graph bounded by accounting (hardware to compute: compute capital grows one for one with compute per dollar)
+
+- basis: derived
+- formula: `e11-entries - e11-entries-measured - e11-entries-domain - e11-entries-unbounded`
+- inputs: [e11-entries](#e11-entries), [e11-entries-measured](#e11-entries-measured), [e11-entries-domain](#e11-entries-domain), [e11-entries-unbounded](#e11-entries-unbounded)
+- defined in: `model/parts/095_l5_record.py#L37`
+
+<a id="meth-e1-draws"></a>
+### meth-e1-draws
+
+**2,000 draws**: E1: bootstrap draws (models resampled) behind the ECI fit's intervals
+
+- basis: derived
+- formula: `data/results/e01_capability_compute.json: details.eci_fit.draws`
+- inputs: 
+- defined in: `model/parts/097_l5_appendices.py#L38`
+
+<a id="meth-e2-draws"></a>
+### meth-e2-draws
+
+**10,000 draws**: E2: resampling draws behind the doubling time's interval
+
+- basis: derived
+- formula: `data/results/e02_time_horizons.json: details.resampling.draws`
+- inputs: 
+- defined in: `model/parts/097_l5_appendices.py#L38`
+
+<a id="meth-e3-test-problems"></a>
+### meth-e3-test-problems
+
+**160 problems**: E3: held-out test problems each organism and control is scored on
+
+- basis: derived
+- formula: `data/results/e03_hidden_capability.json: details.organisms[*].test_n`
+- inputs: 
+- defined in: `model/parts/097_l5_appendices.py#L38`
+
+<a id="meth-e3-select-problems"></a>
+### meth-e3-select-problems
+
+**48 problems**: E3: selection problems on which each budget's configuration is chosen
+
+- basis: derived
+- formula: `data/results/e03_hidden_capability.json: details.organisms[*].select_n`
+- inputs: 
+- defined in: `model/parts/097_l5_appendices.py#L38`
+
+<a id="meth-e3-sft-small-n"></a>
+### meth-e3-sft-small-n
+
+**8 demonstrations**: E3: correct demonstrations in the small fine-tuning budget
+
+- basis: derived
+- formula: `data/results/e03_hidden_capability.json: details.design.config.sft_n[0]`
+- inputs: 
+- defined in: `model/parts/097_l5_appendices.py#L38`
+
+<a id="meth-e3-sft-large-n"></a>
+### meth-e3-sft-large-n
+
+**64 demonstrations**: E3: correct demonstrations in the large fine-tuning budget
+
+- basis: derived
+- formula: `data/results/e03_hidden_capability.json: details.design.config.sft_n[-1]`
+- inputs: 
+- defined in: `model/parts/097_l5_appendices.py#L38`
+
+<a id="meth-e4-sims"></a>
+### meth-e4-sims
+
+**400 simulated experiments**: E4: simulated staged experiments per cell of the grid
+
+- basis: derived
+- formula: `data/results/e04_loop_gain.json: details.simulation_design.sims_per_cell`
+- inputs: 
+- defined in: `model/parts/097_l5_appendices.py#L38`
+
+<a id="meth-e4-boot"></a>
+### meth-e4-boot
+
+**200 draws**: E4: residual bootstrap draws per simulated experiment, for r's interval
+
+- basis: derived
+- formula: `data/results/e04_loop_gain.json: details.simulation_design.bootstrap_draws`
+- inputs: 
+- defined in: `model/parts/097_l5_appendices.py#L38`
+
+<a id="meth-e4-rounds-min"></a>
+### meth-e4-rounds-min
+
+**3 rounds**: E4: fewest rounds per budget simulated
+
+- basis: derived
+- formula: `data/results/e04_loop_gain.json: details.simulation_design.rounds_per_budget[0]`
+- inputs: 
+- defined in: `model/parts/097_l5_appendices.py#L38`
+
+<a id="meth-e4-rounds-max"></a>
+### meth-e4-rounds-max
+
+**50 rounds**: E4: most rounds per budget simulated
+
+- basis: derived
+- formula: `data/results/e04_loop_gain.json: details.simulation_design.rounds_per_budget[-1]`
+- inputs: 
+- defined in: `model/parts/097_l5_appendices.py#L38`
+
+<a id="meth-e5-mc-draws"></a>
+### meth-e5-mc-draws
+
+**200,000 draws**: E5: Monte Carlo draws for the per-path miss chances
+
+- basis: derived
+- formula: `data/results/e05_detection.json: details.monte_carlo.draws`
+- inputs: 
+- defined in: `model/parts/097_l5_appendices.py#L38`
+
+<a id="meth-e5-boot"></a>
+### meth-e5-boot
+
+**10,000 draws**: E5: case bootstrap draws for the discovery hazard
+
+- basis: derived
+- formula: `data/results/e05_detection.json: details.discovery_fit.bootstrap.draws`
+- inputs: 
+- defined in: `model/parts/097_l5_appendices.py#L38`
+
+<a id="meth-e6-instances"></a>
+### meth-e6-instances
+
+**2,000 instances**: E6: random payoff instances checking the repeated coalition game's conditions
+
+- basis: derived
+- formula: `data/results/e06_games.json: details.c7_payoffs.repeated.checked_instances`
+- inputs: 
+- defined in: `model/parts/097_l5_appendices.py#L38`
+
+<a id="meth-e8-draws"></a>
+### meth-e8-draws
+
+**20,000 draws**: E8: Monte Carlo draws over utilisation, power, trends, the satellite limit and the pool
+
+- basis: derived
+- formula: `data/results/e08_footprint_floor.json: details.constants.draws`
+- inputs: 
+- defined in: `model/parts/097_l5_appendices.py#L38`
+
+<a id="meth-e9-draws"></a>
+### meth-e9-draws
+
+**20,000 draws**: E9: draws for the steady-state domains' intervals
+
+- basis: derived
+- formula: `data/results/e09_returns.json: details.draws.steady_state`
+- inputs: 
+- defined in: `model/parts/097_l5_appendices.py#L38`
+
+<a id="meth-e9-refits"></a>
+### meth-e9-refits
+
+**200 refits**: E9: bootstrap refits over steps for the time-series domains
+
+- basis: derived
+- formula: `data/results/e09_returns.json: details.draws.bootstrap_refits`
+- inputs: 
+- defined in: `model/parts/097_l5_appendices.py#L38`
+
+<a id="meth-e11-draws"></a>
+### meth-e11-draws
+
+**2,000 draws**: E11: draws resampling models for the cross-party growth ratio
+
+- basis: derived
+- formula: `data/results/e11_coupled_loops.json: details.eci.draws`
+- inputs: 
+- defined in: `model/parts/097_l5_appendices.py#L38`
+
+<a id="meth-e18-draws"></a>
+### meth-e18-draws
+
+**20,000 draws**: E18: Monte Carlo draws per law inside each input box (an illustration only)
+
+- basis: derived
+- formula: `data/results/e18_cap_leak.json: details.monte_carlo.draws`
+- inputs: 
+- defined in: `model/parts/097_l5_appendices.py#L38`
+
+<a id="meth-e21-draws"></a>
+### meth-e21-draws
+
+**2,000 draws**: E21: resampling draws for t* and its trend
+
+- basis: derived
+- formula: `data/results/e21_team_battery.json: details.cybench.trend_all.draws_kept[1]`
+- inputs: 
+- defined in: `model/parts/097_l5_appendices.py#L38`
+
+<a id="meth-e23-sims"></a>
+### meth-e23-sims
+
+**4,000 simulations**: E23: simulations per stage count in the power calculation
+
+- basis: derived
+- formula: `data/results/e23_durability.json: details.power_curve.sims`
+- inputs: 
+- defined in: `model/parts/097_l5_appendices.py#L38`
+
+<a id="meth-e24-boot"></a>
+### meth-e24-boot
+
+**10,000 draws**: E24: case bootstrap draws for the medians
+
+- basis: derived
+- formula: `data/results/e24_response_latency.json: details.bootstrap.draws`
+- inputs: 
+- defined in: `model/parts/097_l5_appendices.py#L38`
+
+<a id="meth-e26-boot"></a>
+### meth-e26-boot
+
+**5,000 draws**: E26: case bootstrap draws of the Cox fit at each growth exponent
+
+- basis: derived
+- formula: `data/results/e26_footprint_hazard.json: details.cox_by_growth[*].boot_draws`
+- inputs: 
+- defined in: `model/parts/097_l5_appendices.py#L38`
+
+<a id="meth-e27-draws"></a>
+### meth-e27-draws
+
+**20,000 draws**: E27: draws of each case's share (log-uniform across its sourced range), cases resampled
+
+- basis: derived
+- formula: `data/results/e27_pool_closure.json: details.draws`
+- inputs: 
+- defined in: `model/parts/097_l5_appendices.py#L38`
