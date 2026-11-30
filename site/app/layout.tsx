@@ -76,6 +76,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {children}
         <Tips />
         <TableCues />
+        <Script
+          src="https://overlook.technology/s.js"
+          data-site={SITE.analytics}
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );

@@ -9,6 +9,9 @@ export const SITE = {
     "An open research program on a protocol that prevents the development of artificial superintelligence while useful AI stays allowed and keeps improving: measurable definitions, the mechanisms that form superintelligence, and verification that trusts no single party.",
   repo: "https://github.com/Xaxis/subcritical.space",
   started: "2026-11-26",
+  /** The site's public key for its visit counts (overlook.technology): no cookies, nothing stored
+   *  on the device but an opt-out, and the IP used only for a daily anonymous count. */
+  analytics: "ws_xvgbviburk",
 };
 
 /** The header's links, in order. */

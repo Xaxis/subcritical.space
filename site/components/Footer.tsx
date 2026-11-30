@@ -27,6 +27,12 @@ export function Footer() {
             . Every number is computed in the open repository and reruns from it. Build{" "}
             <code>{build}</code>.
           </p>
+          <p className="footer-privacy">
+            Visits are counted with privacy-friendly analytics: no cookies, nothing stored on your
+            device unless you opt out, and your IP address used only for a daily anonymous count,
+            never stored. To opt out, open any page with <a href="/?ov_ignore=1">?ov_ignore=1</a>,
+            which this browser then remembers.
+          </p>
         </div>
         <nav aria-label="Footer">
           <ul className="footer-nav">

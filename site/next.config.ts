@@ -9,14 +9,14 @@ const repoRoot = path.join(import.meta.dirname, "..");
 // load from. Next inlines its hydration data and the theme script, which a static page cannot give
 // a nonce, so scripts allow 'unsafe-inline' from this origin only. The site search (Pagefind) runs
 // its index as WebAssembly, so 'wasm-unsafe-eval' lets WebAssembly compile; it does not allow eval()
-// of JavaScript.
+// of JavaScript. Visits are counted by overlook.technology's script, which posts to its origin.
 const CSP = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://overlook.technology${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self'",
-  "connect-src 'self'",
+  "connect-src 'self' https://overlook.technology",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

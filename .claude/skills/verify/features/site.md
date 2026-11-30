@@ -44,6 +44,13 @@ rendered at build time from `research/` and `data/`, deployed by `tools/site/dep
   Chapters carry crumbs and a previous/next pager in reading order (`site/lib/outline.ts`, which
   also gives each file its reader's lede; the file's own opening follows under it). Print hides
   the chrome and prints a citation's address.
+- Visit counts: every page loads overlook.technology's `s.js` with the site's public key
+  (`SITE.analytics`, `site/app/layout.tsx`), and the policy allows that origin in `script-src` and
+  `connect-src` (`site/next.config.ts`); the footer says what is counted and how to opt out
+  (`?ov_ignore=1`). Overlook (its slug `subcritical`) probes the home page for the h2 "Useful AI or
+  weapons-grade, decided by time": renaming that heading breaks its uptime check. Check: the live
+  home page has `data-site="ws_` and a visit reads back in Overlook (its
+  `.claude/skills/verify/scripts/site-check.mjs subcritical`, run from that repo).
 - `/paper`: every `paper/*.md` in order on one page (`paperSections` in `site/lib/docs.ts`; the part
   comes from the file's number: 00 the abstract, 0x the introduction, 1x Part I, 2x Part II, 3x
   Part III, 4x the conclusion, 5x the appendices), each file's title an h2
