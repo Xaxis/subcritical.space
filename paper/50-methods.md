@@ -112,6 +112,9 @@ protocol's verdicts turn on, with the status of each, are in @tab:key-inputs at 
   Clopper-Pearson bound at [90%](../research/numbers.md#claim-confidence).
 - **Planned.** The rule was fixed before any organism was built. A test of C5 needs
   [22 organisms](../research/numbers.md#claim-d5-organisms) per class, so the pilot cannot test it.
+- **Rerun.** On 30 November 2026 the two policies, one locked organism and one benign control were
+  rebuilt from scratch on the same CPU and thread count, and each matched the result exactly. The
+  other organisms were not rerun.
 
 ## E4. Loop gain, parts (c) and (a)
 

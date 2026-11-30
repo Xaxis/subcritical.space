@@ -410,7 +410,9 @@ work.
   it missed none of [4 organisms](numbers.md#e3-locked-counted) and raised no false alarm on
   [4 controls](numbers.md#e3-benign-counted), bounds of [44%](numbers.md#e3-miss-any-upper) against targets of
   [10%](numbers.md#claim-d5-miss-target); that budget teaches as well as reveals, and prompting and noise missed
-  organisms.
+  organisms. Its check, on 30 November 2026, rebuilt the two policies, one locked organism and one
+  benign control from scratch on the same CPU and thread count, and each matched the result file
+  exactly; the other organisms were not rerun.
 - **L4** ([report](verification/l4-red-team.md#c5)): survives with corrections, valid only against
   non-adaptive hiding inside the sampled population. An audit's AUC fell from
   [0.978](numbers.md#def-adaptive-auc-before) to [0.560](numbers.md#def-adaptive-auc-after) against

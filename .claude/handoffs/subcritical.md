@@ -170,9 +170,9 @@ file, which git ignores.
   (its fits moved by up to 0.8% with the thread count; every other experiment is thread-independent).
 - Pass 3, E3. The CPU pilot ran in full (2026-11-28 to 29, script sha256 81efd6d6...): too few
   organisms to test C5 (none missed at the largest fine-tune; 22 are needed for the 10% target).
-  Routed into the documents and the ledger. Its `--check` (policies, locked-1, benign-1 rerun and
-  compared) started 2026-11-30 02:43 local; at that day's load it holds our heavy slot about ten
-  hours. Log in the session scratchpad; when it ends, record the match or mismatch in 07's E3 entry.
+  Routed into the documents and the ledger. Its `--check` (policies, locked-1, benign-1 rebuilt and
+  compared, 2026-11-30, about seven hours under `heavy`) matched: 4 of 4 items identical, recorded in
+  07's C5 L3 and the methods appendix. The other organisms were not rerun.
 - Pass 3, site. Tables numbered across the paper with "@tab:" references linked; L1 to L6 preview
   both the limit and the level; the abstract and appendices are parts of /paper. Visits are counted
   by Overlook (overlook.technology, the owner's analytics; slug `subcritical`, public key in
