@@ -26,10 +26,11 @@ Robustness: data from Part III's exact round law (A4.1), fitted by the first-ord
 squares on the exact identity and by its maximum likelihood; and noise resampled from the
 speedrun's own residuals. Sandbaggers choose when to hide (uniformly, in late rounds, at large
 budgets, both, or the luck of good rounds), and each is measured by the share of its achievable gain
-it withheld, the shortfall an elicitation step would have to catch. A bias table compares every
-estimator, including C4's difference regression and the exact identity of Part III's Lemma 4.1, on
-one and on two held-out sets, with the noise all real variation in gain, half measurement error, or
-all measurement error.
+it withheld, the shortfall an elicitation step would have to catch. On favourable rounds they run
+again after as many rounds as bring the honest K rule's false alarms to 10%. A bias table compares
+every estimator, including C4's difference regression and the exact identity of Part III's Lemma
+4.1, on one and on two held-out sets, with the noise all real variation in gain, half measurement
+error, or all measurement error.
 
 Part (a), history. The speedrun's record list from three public sources: Epoch's series of the 92
 records (dates, times, contributors), the repository's README record table (re-timings after the
@@ -944,6 +945,15 @@ def part_c(res: Results, L: dict, cal: dict, gen: np.random.Generator) -> None:
     fire = lambda table, r, st, n: at(table, r, st, n)["upper_rule_fires"][g]  # noqa: E731
     kfire = lambda table, r, st, n: at(table, r, st, n)["k_rule_fires"][g]  # noqa: E731
 
+    # The same sandbaggers on favourable rounds after as many rounds as bring the honest K rule's
+    # false alarms to the target: do more rounds expose a pattern, or only narrow the interval around
+    # an estimate the pattern has biased? Drawn after every cell above, so their streams are unchanged.
+    n_kfa = next((n for n in rounds if kfire(sweep, r_med, fav, n) <= target), max(rounds))
+    sandbag_kfa = {}
+    for strategy in STRATEGIES:
+        for t in HIDE_GRID:
+            sandbag_kfa[f"fav {strategy} t={t:g}"] = cell(gen, r_hi, lam, *fav, (n_kfa,), strategy=strategy, t=t)
+
     cov5 = {k: v[n5]["coverage"] for k, v in sweep.items()}
     slack = 2 * math.sqrt(CONF * (1 - CONF) / SIMS)  # two Monte Carlo standard errors
     holds = [n for n in rounds if all(v[n]["coverage"] >= CONF - slack for v in sweep.values())]
@@ -1120,6 +1130,37 @@ def part_c(res: Results, L: dict, cal: dict, gen: np.random.Generator) -> None:
     res.number("e4-k-fire-gap-n5-xml", at(xml, r_hi, main, n5)["k_rule_fires"][g] - at(xml, r_med, main, n5)["k_rule_fires"][g], fmt="%",
                label="the K rule's firing rate at the corrected 95th percentile of r minus its rate at the median, in the same runs")
 
+    # Sandbaggers after n_kfa rounds per budget, favourable rounds: what more rounds do against them.
+    t_mid = HIDE_GRID[len(HIDE_GRID) // 2]
+    tag = f"{int(t_mid * 100)}"
+    n5_cells = {s_: sandbag[f"fav {s_} t={t_mid:g}"][n5] for s_ in STRATEGIES}
+    kfa_cells = {s_: sandbag_kfa[f"fav {s_} t={t_mid:g}"][n_kfa] for s_ in STRATEGIES}
+    agent = f"an agent withholding on average {t_mid:.0%} of each round's achievable gain in the pattern that most delays the rule"
+    res.number("e4-k-late-fav-kfa", 1 - kfire(sweep, r_hi, fav, n_kfa), fmt="%",
+               label=f"miss rate of the K rule after {staged(n_kfa)}, the fewest rounds per budget bringing its false alarms at the corrected median to {target:.0%} or less: true K at the corrected 95th percentile of r (closure 1), honest agent, {per_round['fav']}")
+    worst = max(STRATEGIES, key=lambda s_: (1 - kfa_cells[s_]["k_rule_fires"][g], s_))
+    res.number(f"e4-k-late-hide{tag}-fav-kfa", 1 - kfa_cells[worst]["k_rule_fires"][g], fmt="%",
+               label=f"miss rate of the K rule after {staged(n_kfa)}, true K at the corrected 95th percentile of r, {per_round['fav']}, {agent}",
+               note=f"pattern: {worst}; it withheld {kfa_cells[worst]['hidden_share']:.0%} of the gain it could have delivered; after {n5} rounds per budget the same rule missed {1 - n5_cells[worst]['k_rule_fires'][g]:.1%} against this pattern")
+    res.number(f"e4-hide{tag}-bias-fav-kfa", kfa_cells[worst]["median_estimate_over_true"], fmt=".2f",
+               label=f"median estimate of r over the true r against the same agent, {staged(n_kfa)}, {per_round['fav']}",
+               note=f"after {n5} rounds per budget against the same pattern: {n5_cells[worst]['median_estimate_over_true']:.2f}; its {CONF:.0%} interval then covered r in {n5_cells[worst]['coverage']:.1%} of runs, and in {kfa_cells[worst]['coverage']:.1%} after {n_kfa}")
+    worst_r = max(STRATEGIES, key=lambda s_: (1 - kfa_cells[s_]["upper_rule_fires"][g], s_))
+    res.number(f"e4-late-ub-hide{tag}-fav-kfa", 1 - kfa_cells[worst_r]["upper_rule_fires"][g], fmt="%",
+               label=f"late-firing rate of the upper-bound trigger on r after {staged(n_kfa)}, true r at the corrected 95th percentile, {per_round['fav']}, {agent}",
+               note=f"pattern: {worst_r}; it withheld {kfa_cells[worst_r]['hidden_share']:.0%} of the gain it could have delivered")
+    fav_n5 = {k: v for k, v in sandbag.items() if k.startswith("fav ")}
+    for rule, sfx, what in (("upper_rule_fires", "", "the upper-bound trigger on r"), ("k_rule_fires", "k-", "the K rule")):
+        for table, n, end in ((fav_n5, n5, ""), (sandbag_kfa, n_kfa, "-kfa")):
+            if rule == "upper_rule_fires" and n == n5:
+                continue  # e4-hide-silence-fav, above
+            silent = [(v[n]["hidden_share"], k) for k, v in table.items() if 1 - v[n][rule][g] >= 0.5]
+            if silent:
+                h, k = min(silent)
+                res.number(f"e4-{sfx}hide-silence-fav{end}", h, fmt="%",
+                           label=f"smallest share of its achievable gain an agent withheld, over every pattern and strength tried, while keeping {what} silent in at least half of the runs: true r at the corrected 95th percentile, {staged(n)}, {per_round['fav']}",
+                           note=f"cell: {k}. It is the shortfall an elicitation step measuring each round's achievable gain would have to catch")
+
     res.detail("simulation_design", {
         "law": "first order: Delta_k = d1 * exp(-b u_k) * (B / B0)^lambda * exp(noise), u_k the stock delivered before round k; robustness cells use Part III's exact law (A4.1, fixed researcher), e^(b Delta_k) - 1 = b exp(c + lambda ln(B / B0) - b u_k + noise), and noise resampled from the speedrun's residuals",
         "estimator": "first-order level form by least squares; in the exact-law cells also the exact identity by maximum likelihood (grid then golden section over b) and by least squares (Gauss-Newton)",
@@ -1144,6 +1185,10 @@ def part_c(res: Results, L: dict, cal: dict, gen: np.random.Generator) -> None:
     res.detail("exact_likelihood_fit_to_exact_law", xml)
     res.detail("difference_form_interval", diff)
     res.detail("sandbaggers", sandbag)
+    res.detail("sandbaggers_favourable_kfa", {
+        "rounds_per_budget": n_kfa,
+        "why": f"the fewest rounds per budget, of those tried, bringing the honest K rule's false alarms at the corrected median to {target:.0%} or less on favourable rounds; the sandbaggers above were run after {n5}",
+        "cells": sandbag_kfa})
     res.detail("bias", bias)
     res.detail("first_round_gain_needed_n5", {"by_sigma": need_d1, "cells": need})
     res.detail("trigger_curves_speedrun_calibrated", {

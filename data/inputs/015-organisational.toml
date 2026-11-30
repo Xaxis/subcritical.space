@@ -116,14 +116,8 @@ label = "power required by xAI's Colossus, March 2025"
 source = "pilz2025supercomputers"
 date = "2025-03"
 
-[org-frontier-compute-growth]
-value = 5.3
-basis = "measured"
-fmt = ",.1f"
-label = "growth a year of the training compute of frontier models, 2010 to May 2024"
-source = "sevilla2024computegrowth"
-date = "2024-05"
-note = "90% CI 4.9 to 5.7"
+# Frontier training compute growth is one input, comp-frontier-compute-growth in
+# data/inputs/012-computational.toml; O2 cites it there (second fresh review, m11).
 
 # ---------------------------------------------------------------------------------------------
 # O1 and O3. Lithography

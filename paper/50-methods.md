@@ -8,8 +8,8 @@ where the source has one. No result records the date a file was fetched. A live 
 address whose content can change, is pinned only by its hash; it was fetched on or before the day its
 result was committed, which each subsection gives. Intervals are at the level each ledger entry
 states. "Planned" means the test's decision rule was written down before the run; "exploratory"
-means only the design was. The inputs the protocol's verdicts turn on, with the status of each, are
-in @tab:key-inputs at the end.
+means only the design was. After the experiments it says what the formal checks test; the inputs the
+protocol's verdicts turn on, with the status of each, are in @tab:key-inputs at the end.
 
 ## E1. Capability against compute
 
@@ -18,14 +18,19 @@ in @tab:key-inputs at the end.
 - **Data.** Epoch's models data and its Capabilities Index (ECI), both live files
   [@epoch2026aimodels; @epoch2025eci], and Ho et al.'s notebook at a pinned commit with the dataset
   sheet it reads, also live [@ho2024algorithmiccode]. The latest joined model is dated 29 October 2026; the
-  result was committed on 27 November 2026.
+  result was committed on 27 November 2026, and extended on 30 November 2026 from the same cached
+  files.
 - **Sample.** [105 models](../research/numbers.md#e1-models) with both an ECI score and a compute
   estimate, of [258 models](../research/numbers.md#e1-eci-models) with a score. Most of the
   highest-scoring models have no public compute estimate, so the sample is
   [85%](../research/numbers.md#e1-open-share) open weights. Ho et al.'s preferred sample holds
   [231 results](../research/numbers.md#e1-ho-rows).
 - **Method.** Least squares of ECI on log compute with a date term, forecast one OOM beyond each
-  fitting range, and the same fit on six samples of the models. Ho et al.'s preferred model is rerun
+  fitting range, and the same fit on six samples of the models. On each the rate is a ratio of two
+  slopes, given with Fieller's 95% interval, the slopes' covariance taken from the same resamples;
+  as checks on why the compute slope falls, confident estimates at or above
+  [1e+24 FLOP](../research/numbers.md#e1-scale-test-flop) are fitted alone, and a curvature term in
+  compute is added, each resampled from a stream of its own. Ho et al.'s preferred model is rerun
   line by line, then fitted with a year term per tercile of compute. Intervals resample models,
   [2,000 draws](../research/numbers.md#meth-e1-draws).
 - **Planned or exploratory.** Exploratory: the plan fixed the design, not a decision rule.
@@ -114,8 +119,8 @@ in @tab:key-inputs at the end.
   what does the NanoGPT speedrun's history say about returns at fixed hardware?
 - **Data.** For (a), the speedrun's records from Epoch's series [@epoch2026speedrundata], the
   repository's record table [@moddednanogpt] and METR's classification [@shetty2026metrnanogpt], all
-  live files; the latest record is dated 30 August 2026. Part (c) is a simulation calibrated on (a).
-  Result committed 27 November 2026.
+  live files; the latest record is dated 30 August 2026. Part (c) is a simulation calibrated on (a). Result committed 27 November 2026; the sandbaggers
+  after more rounds were added on 30 November 2026, every earlier number unchanged.
 - **Sample.** [92 records](../research/numbers.md#e4-records).
 - **Method.** Part (c) simulates the common growth law with rounds at one, two and four times a base
   budget, from [3 rounds](../research/numbers.md#meth-e4-rounds-min) to
@@ -125,7 +130,9 @@ in @tab:key-inputs at the end.
   to favourable values. Each cell runs
   [400 simulated experiments](../research/numbers.md#meth-e4-sims), and r's interval in each comes
   from a residual bootstrap of [200 draws](../research/numbers.md#meth-e4-boot). Exact-law data,
-  resampled residuals and sandbaggers test robustness. K\* is a placeholder,
+  resampled residuals and sandbaggers test robustness; the sandbaggers run after
+  [5 rounds](../research/numbers.md#claim-d2-rounds) per budget and, on favourable rounds, again after
+  [20 rounds per budget](../research/numbers.md#e4-k-fa-rounds-fav). K\* is a placeholder,
   [0.90](../research/numbers.md#e4-gstar). Part (a) fits the law to monthly gains by Poisson
   pseudo-maximum likelihood with a moving-block bootstrap.
 - **Planned or exploratory.** Exploratory: the plan fixed what to report, not a pass rule.
@@ -273,6 +280,25 @@ in @tab:key-inputs at the end.
   transfer multiplies the assumed pool by one minus the pooled share.
 - **Planned or exploratory.** Exploratory.
 
+## E28. Attrition of the untraced pool
+
+- **Question.** How fast do accelerators leave service, and does attrition bring the untraced pool
+  below the floor before drift lowers the floor further (C8)?
+- **Data.** Ostrouchov et al.'s one record per GPU of Titan and their analysis code, at a pinned
+  commit checked by sha256 [@ostrouchov2020titandata], fetched; fleet counts of faults and
+  replacements from Llama 3's pre-training [@grattafiori2024llama3] and NCSA's Delta
+  [@cui2025gpuresilience], entered as ledger inputs. Result committed 30 November 2026.
+- **Sample.** Every GPU in the record: [18,837 GPUs](../research/numbers.md#e28-gpus-orig) of the
+  original installation and [11,370 GPUs](../research/numbers.md#e28-gpus-repl) installed from 2016
+  on, followed to the machine's shutdown.
+- **Method.** Failures over GPU-years at risk by year of age, with exact Poisson intervals, and
+  Kaplan-Meier survival, under two readings of a removal: failures only (a double-bit memory error
+  or a GPU fallen off the bus, the authors' definition), and every removal as a loss. The comparison
+  with the floor is closed-form in the model: the pool's multiple of the floor for a fixed
+  capability moves as the share surviving times the drift since, so a constant hazard shrinks it
+  only above the logarithm of the yearly drift. Nothing is random.
+- **Planned or exploratory.** Exploratory.
+
 ## E23. The durability backtest
 
 - **Question.** Would a ranking of the supply chain's chokepoints from data public at the end of 2022
@@ -303,7 +329,7 @@ in @tab:key-inputs at the end.
 - **Sample.** None. The information regimes run on an illustrative grid of
   [72 cells](../research/numbers.md#e6-o2-cells) over capability range, enmity, decisiveness and the
   line's position. C7's share uses the illustrative T_r of
-  [1.0 years](../research/numbers.md#prot-tr-declared) and E24's median time to a halt.
+  [2.5 years](../research/numbers.md#prot-tr-declared) and E24's median time to a halt.
 - **Method.** Closed forms, or equilibria solved numerically by damped best responses with a
   golden-section search, each checked against the paper's published numbers. The regime enters
   through C1's chance that a breakout is not halted in time. [2,000 instances](../research/numbers.md#meth-e6-instances)
@@ -328,23 +354,68 @@ in @tab:key-inputs at the end.
   [@laurie2021rfc9162], with its anchoring modelled [@todd2016opentimestamps].
 - **Planned or exploratory.** Exploratory, with an out-of-sample check by year.
 
+## The formal checks
+
+Fourteen checks in `tools/formal/`, run together by `tools/formal/run_all.py`, test the statements
+of the formal results on seeded random and edge-case instances, with the standard library only, and
+stop with the instance printed on any counterexample. All pass. They test statements, not proofs,
+and a pass means more for some than for others.
+
+- **Computed another way.** These compute what a result bounds by a route its proof does not take,
+  so a false statement would show: the exact success chance of random adaptive plans against
+  Propositions 1.7, 1.8 and 1.10 and Corollaries 1.10a and 1.10b, the finish times of runs whose
+  speed rises in steps against Corollary 1.6a, and attempt sequences against Proposition 1.11(a)
+  (`c1_margin.py`, `c1_drift_attempts.py`); each round's law integrated numerically against Lemmas
+  4.1 and 4.2 and Proposition 4.3(a) (`c4_identity.py`); and coupled loops integrated numerically
+  against Theorem 6.4 and Corollary 6.5 (`c6_runaway.py`).
+- **Textbook results, recomputed.** These recompute a textbook result exactly or numerically, so a
+  pass shows that the statement carries the assumptions it needs: Theorems 3.1 to 3.3 on random
+  channel structures, latents and joint laws (`c3_evader.py`), Theorem 5.1 and Proposition 5.2 by
+  exact binomial sums and dynamic programming (`c5_binomial.py`), Lemma 6.1 and Theorem 6.2 with
+  spectral radii from Gelfand's formula (`c6_certificate.py`), and Theorem 11.2 against finite
+  differences (`c11_closure.py`).
+- **Arithmetic.** These re-evaluate a statement's own one-line inequality or formula on random
+  numbers, and could fail only if the statement were misstated or the code wrong: Lemma 1.1 and
+  Propositions 1.2 and 1.9 (`c1_margin.py`), Proposition 1.11(b) and (c) (`c1_drift_attempts.py`),
+  Theorem 2.1 and Corollary 2.3 (`c2_monotone.py`), Proposition 4.3(b) on the exact recursion and
+  Corollary 4.5a (`c4_identity.py`), Proposition 5.3 (`c5_binomial.py`), Proposition 7.1 and
+  Theorem 7.2 (`c7_coalition.py`), Theorem 8.1 (`c8_floor.py`), Proposition 9.1 (`c9_clock.py`),
+  Proposition 10.1 (`c10_crossover.py`), and Theorems E.1 and E.2, by enumerating the period of an
+  attempt, and Propositions E.3 and E.4 (`eq_inspection.py`).
+
+Much of what the checks add lies outside the statements. Each records instances that break a result
+once one of its assumptions is dropped, which shows the assumption is needed: the red team's
+switching evader and a chain of fresh attempts against the per-path test, a launch-speed line
+beaten by a run that absorbs drift, an evader that idles until drift makes its run shorter than the
+response, a latent with dependent components against Theorem 3.2, a two-corner interval missed
+when drift falls with scale, a signed coupling with rho(K) above 1 and no runaway, floors undercut
+at a typical utilisation or at a reference precision's peak, a single party under rewards whose
+breakout pays, and a licence stretched under the stop rule as first claimed. Proposition 9.4
+reduces to the hash and consensus assumptions, which no check can test.
+
 ## Key inputs
 
-The protocol's verdicts turn on the inputs below. The status is the ledger's basis for each.
+The protocol's verdicts turn on the inputs below. The status is the ledger's basis for each. A
+source marked as a preprint, a working paper or a report had not been peer reviewed in the version
+we read; several key inputs rest on such papers from 2026.
 
 Table: Key inputs and their status {#tab:key-inputs}
 
 | Input | Value | Status | Source |
 |---|---|---|---|
-| T_d in the illustrative T_r: IAEA accountancy on the DPRK | [9 months](../research/numbers.md#org-dprk-months) | measured | [@iaea-gc37-1084] |
-| T_resp in the illustrative T_r: one licence period | [3 months](../research/numbers.md#prot-licence-months) | design choice | flexHEG's example [@petrie2025flexheg2] |
-| The illustrative T_r, their sum | [1.0 years](../research/numbers.md#prot-tr-declared) | derived from a measured value and a design choice | this work |
+| The one observed declared detection time: IAEA accountancy on the DPRK | [9 months](../research/numbers.md#org-dprk-months) | measured | [@iaea-gc37-1084] |
+| T_d in the illustrative T_r: ln(1/beta) times that time, read as the mean of a constant hazard | [27 months](../research/numbers.md#prot-td-declared-months) | derived; the reading is an assumption, and reading the time as the 1 - beta quantile shortens T_d [3.0](../research/numbers.md#l6-reading-factor) times | this work |
+| T_resp in the illustrative T_r: one licence period | [3 months](../research/numbers.md#prot-licence-months) | design choice | flexHEG's example [@petrie2025flexheg2], a preprint |
+| The illustrative T_r, their sum | [2.5 years](../research/numbers.md#prot-tr-declared) | derived from a measured value and a design choice | this work |
 | Margin m | [2](../research/numbers.md#prot-margin) | design choice | this work |
-| The declared line, m * T_r | [2.0 years](../research/numbers.md#prot-line-declared) | derived | this work |
+| The declared line, m * T_r | [5.0 years](../research/numbers.md#prot-line-declared) | derived | this work |
 | Tolerance beta, per attempt | [5%](../research/numbers.md#def-prevent-beta) | design choice | this work |
 | phi, for a check at each licence renewal | [2.1](../research/numbers.md#prot-phi-quarter) | derived from E22's supply bound and the central drift | E22 [@epoch2026chipsales] |
-| Untraced chip pool | [1,000,000 chips](../research/numbers.md#phys-chips-unaccounted) | assumption, an order of magnitude | [@koopmanschap2026gpu] |
-| Breakout budget behind s\* | [2e+29 FLOP](../research/numbers.md#def-hwp-breakout-budget) | assumption, the hardwired-pause paper's | [@fithian2026hardwired] |
+| Untraced chip pool | [1,000,000 chips](../research/numbers.md#phys-chips-unaccounted) | assumption, an order of magnitude | [@koopmanschap2026gpu], a 2026 preprint |
+| Breakout budget behind s\* | [2e+29 FLOP](../research/numbers.md#def-hwp-breakout-budget) | assumption, the hardwired-pause paper's | [@fithian2026hardwired], a 2026 working paper |
+| Research overhead behind the smuggled stock's [555 years](../research/numbers.md#prot-pool-years-fixed) | [12](../research/numbers.md#def-hwp-overhead) | assumption, the hardwired-pause paper's | [@fithian2026hardwired], a 2026 working paper |
+| The stock smuggled into one country, behind the same | [660,000 H100e](../research/numbers.md#org-smuggled-cum) | modelled, by the source | [@juniewicz2026smuggling], a 2026 report |
+| Prevention over deterrence in Gan's model | [7.8](../research/numbers.md#def-gan-prevent-multiple) | derived, at the model's chosen payoffs | [@gan2026clock], a 2026 preprint |
 | C\*: breakout time moved by one OOM of it | [2.3 years](../research/numbers.md#comp-years-per-oom-ho) | derived; C\* itself is a convention with no value in the ledger | [@ho2024algorithmic] |
 | Discovery rate behind undeclared T_d | [0.094/yr](../research/numbers.md#e5-hazard) | experiment, transferred from weapons programmes | E5's case table |
 | E6's race-model grid | [72 cells](../research/numbers.md#e6-o2-cells) | experiment, over an illustrative grid | E6 |
@@ -352,19 +423,22 @@ Table: Key inputs and their status {#tab:key-inputs}
 | Confidence of every claim's interval | [90%](../research/numbers.md#claim-confidence) | design choice | this work |
 
 What survives other values. The formal results do not depend on them: an admitted path stays safe
-whenever e_b * e_r <= m, for any margin and any continuous detection hazard (Proposition 1.2). Several
-verdicts do not move with T_r, m or beta. Cloud compute and distillation have no measured channel, so
-every party able to use them fails the line, and no margin bridges that. The verdicts on unregistered
-chips rest on response alone, since E24's record does not reach the response quantile within
-follow-up. One OOM of C\* moves breakout time by more than the illustrative line, and no margin covers
-C\*. E11 issues no certificate while [5 entries](../research/numbers.md#e11-entries-unbounded) have no
+whenever e_b * e_r <= m, for any margin and any continuous detection hazard (Proposition 1.2).
+Several verdicts do not move with T_r, m or beta. Cloud compute and distillation have no measured
+channel, so no party able to use them can be shown outside the line, and no margin bridges that. The
+verdicts on unregistered chips rest on response alone, since E24's record does not reach the
+response quantile within follow-up. One OOM of C\* moves breakout time by
+[47%](../research/numbers.md#l6-oom-over-line) of the illustrative line, and no margin covers C\*.
+E11 issues no certificate while [5 entries](../research/numbers.md#e11-entries-unbounded) have no
 bound. The pool's verdict turns on its assumed size, not on T_r: chip accounting resolves a
 [1e+26 FLOP](../research/numbers.md#phys-rahman-1e26-local) run under a pause only with the pool
 [1,200](../research/numbers.md#e8-pool-shrink-1e26-pause)-fold smaller, and no measure in E27's
-record closes a stock that far. Everything computed on the declared path moves with the inputs: the
-line, phi on top of it, the detection rate the declared path needs, the coalition share s\*, which
-binds over [5%](../research/numbers.md#e6-budget-binding-share) of the hardwired-pause paper's budget
-range at the illustrative T_r and [36%](../research/numbers.md#e6-budget-binding-share-e24) at E24's
-median time to a halt, and the notice of [12 months](../research/numbers.md#prot-notice-months), which
-matches MIRI's figure only by coincidence of these inputs. Precaution compounds: the fast-path tables,
+record, nor attrition at any rate E28 measured, closes a stock that far. Everything computed on the
+declared path moves with the inputs, and with the reading of the one observed detection time (Part
+II): the line, phi on top of it, the detection rate read from that time, the coalition share s\*,
+which binds over [54%](../research/numbers.md#e6-budget-binding-share) of the hardwired-pause paper's
+budget range at the illustrative T_r and [85%](../research/numbers.md#e6-budget-binding-share-e24)
+at E24's median time to a halt, and the notice of
+[30 months](../research/numbers.md#prot-notice-months), against MIRI's
+[12 months](../research/numbers.md#org-miri-withdrawal). Precaution compounds: the fast-path tables,
 the margin, phi and the in-run factor each push declared holdings toward the line.

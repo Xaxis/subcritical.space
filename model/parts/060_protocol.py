@@ -1,8 +1,8 @@
 """Part II: the protocol, derived (research/06-protocol.md).
 
 The numbers the protocol needs that Part I and the claims file did not compute: an illustrative
-response time and line for licensed, declared compute; the detection rate that line asks of the
-declared channels; the coalition share it allows on declared compute; how long the smuggled stock
+response time and line for licensed, declared compute, with the detection rate and T_d read from
+the one observed detection time on declared material; the coalition share it allows on declared compute; how long the smuggled stock
 would take to reach the one published breakout budget, at fixed algorithms and under algorithmic
 drift; the cost of tabulating breakout times on the fast efficiency path; the evaluation interval
 at the frontier's pace; the withdrawal notice the line implies; and the prize-to-penalty ratio above
@@ -21,19 +21,42 @@ SECONDS_PER_YEAR = 365.25 * 86_400
 def build(L, here) -> None:
     # -----------------------------------------------------------------------------------------
     # The response time for licensed, declared compute. Detection: the one historical detection
-    # time on declared material (IAEA accountancy and the DPRK, about nine months). Response: a
+    # time on declared material (IAEA accountancy and the DPRK, about nine months), read as one
+    # draw from a constant detection hazard. The maximum-likelihood rate from one draw is one over
+    # it, so the observation is the mean time to detection, and the time by which detection
+    # reaches 1 - beta is ln(1 / beta) times it (D4's T_d). Reading the nine months as that
+    # 1 - beta time instead shortens T_d by ln(1 / beta), the unsafe direction (second fresh
+    # review, M2); model/parts/101_l6_line.py keeps that reading as a named variant. Response: a
     # licence lapses unless renewed on positive evidence, so a violation the renewal rule checks
     # mechanically stops the chip within one licence period of powered time, with no decision to
     # wait for. A violation that needs a licensor's judgement adds a decision time no record
     # measures, which this illustration leaves out. Both are illustrations, not measurements.
 
     L.derive(
+        "prot-lambda-declared",
+        lambda q: 1 / (q["org-dprk-months"] / 12),
+        "1 / (org-dprk-months / 12)",
+        unit="/yr",
+        fmt=".1f",
+        label="illustrative detection rate on the declared path: the maximum-likelihood rate of a constant hazard from its one observed detection time (the DPRK's), whose mean that time is",
+        defined_in=here(),
+    )
+    L.derive(
+        "prot-td-declared-months",
+        lambda q: math.log(1 / q["def-prevent-beta"]) * q["org-dprk-months"],
+        "ln(1 / def-prevent-beta) * org-dprk-months",
+        unit="months",
+        fmt=",.0f",
+        label="illustrative T_d on the declared path: the time by which detection at that rate reaches 1 - beta, ln(1 / beta) times the one observed detection time",
+        defined_in=here(),
+    )
+    L.derive(
         "prot-tr-declared",
-        lambda q: (q["org-dprk-months"] + q["prot-licence-months"]) / 12,
-        "(org-dprk-months + prot-licence-months) / 12",
+        lambda q: (q["prot-td-declared-months"] + q["prot-licence-months"]) / 12,
+        "(prot-td-declared-months + prot-licence-months) / 12",
         unit="years",
         fmt=".1f",
-        label="illustrative response time T_r for licensed, declared compute: the DPRK detection time plus one licence period, for a violation the renewal rule checks mechanically (no decision time)",
+        label="illustrative response time T_r for licensed, declared compute: T_d at beta from the DPRK detection time plus one licence period, for a violation the renewal rule checks mechanically (no decision time)",
         defined_in=here(),
     )
     L.derive(
@@ -46,24 +69,13 @@ def build(L, here) -> None:
         defined_in=here(),
     )
 
-    # The detection rate that response time asks of the declared channels: with detection a
-    # Poisson process at rate lambda, T_d(beta) = ln(1 / beta) / lambda, so a T_d of nine months
-    # needs lambda = ln(1 / beta) / T_d.
-    L.derive(
-        "prot-lambda-declared",
-        lambda q: math.log(1 / q["def-prevent-beta"]) / (q["org-dprk-months"] / 12),
-        "ln(1 / def-prevent-beta) / (org-dprk-months / 12)",
-        unit="/yr",
-        fmt=".1f",
-        label="detection rate the declared channels need to reach the tolerated miss chance within the DPRK detection time",
-        defined_in=here(),
-    )
+    # The declared rate against the historical rate on covert programmes.
     L.derive(
         "prot-lambda-over-history",
         lambda q: q["prot-lambda-declared"] / q["e5-hazard"],
         "prot-lambda-declared / e5-hazard",
         fmt=",.0f",
-        label="that rate as a multiple of E5's fitted historical discovery rate of covert programmes (a rate transferred from weapons programmes; survivorship suggests a careful evader's is lower)",
+        label="the illustrative declared detection rate as a multiple of E5's fitted historical discovery rate of covert programmes (a rate transferred from weapons programmes; survivorship suggests a careful evader's is lower)",
         defined_in=here(),
     )
 
@@ -169,7 +181,7 @@ def build(L, here) -> None:
             (lambda f: lambda q: q["prot-line-declared"] * q[f])(factor_id),
             f"prot-line-declared * {factor_id}",
             unit="years",
-            fmt=".1f",
+            fmt=",.0f",
             label=f"breakout time at launch speed a declared holding must exceed to meet the illustrative line when runs absorb drift at {what} (an upper bound on the needed rise)",
             defined_in=here(),
         )
@@ -177,7 +189,7 @@ def build(L, here) -> None:
             f"prot-coalition-share-inrun{suffix}",
             (lambda f: lambda q: min(1.0, q["claim-whole-fleet-horizon"] / (q["prot-line-declared"] * q[f])))(factor_id),
             f"min(1, claim-whole-fleet-horizon / (prot-line-declared * {factor_id}))",
-            fmt="%",
+            fmt=".1%" if suffix else "%",
             label=f"largest coalition share on declared, licensed compute at the hardwired-pause budget when runs absorb drift at {what} (Proposition 7.1 with Corollary 1.6a; a lower bound on the share, as the factor is an upper bound)",
             defined_in=here(),
         )
@@ -221,7 +233,7 @@ def build(L, here) -> None:
         lambda q: q["prot-line-declared-inrun"] * q["prot-phi-quarter"],
         "prot-line-declared-inrun * prot-phi-quarter",
         unit="years",
-        fmt=".1f",
+        fmt=",.0f",
         label="launch-speed breakout time a declared path must show at each licence renewal, central in-run drift (Corollary 1.6a with phi0 = prot-phi-quarter)",
         defined_in=here(),
     )

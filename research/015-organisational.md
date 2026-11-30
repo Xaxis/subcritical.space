@@ -240,10 +240,10 @@ made the controlling state relent.
 ### What would test it
 
 E1 has run, on the algorithmic side of breakout time rather than this chapter's hardware side, and
-could not pin down the drift rate on public data: across six samples of the same models its point
-estimate runs from [2.6](numbers.md#e1-algo-annual-subset-min) to
-[1,512](numbers.md#e1-algo-annual-subset-max) a year, an unstable fit rather than one shown to be
-unidentified ([C2](04-claims.md#c2-breakout-time-from-verified-holdings-and-the-cap-leak-as-its-fixed-compute-case)).
+bounds the drift rate on public data only below the frontier: on confident compute estimates its 95%
+interval runs from [3.3](numbers.md#e1-sample-confident-rate-lo) to
+[32](numbers.md#e1-sample-confident-rate-hi) a year, its six samples disagree beyond their
+intervals, and at the frontier compute estimates are missing or too uncertain to bound it ([C2](04-claims.md#c2-breakout-time-from-verified-holdings-and-the-cap-leak-as-its-fixed-compute-case)).
 The claims file therefore rests the declared path's line on the compute a chip count sees, not on the
 drift term, which makes the supply this chapter measures carry more weight. The hardware side is
 **E22, the supply envelope backtest**, which has run. From sourced capacities (CoWoS wafers, logic,
@@ -310,9 +310,8 @@ information parties have, the size of the prize and the time to detection.
 Only some of these parameters can be measured. The number of parties near the frontier and the size
 of the lead can be estimated from compute holdings and release dates (O1, and the computational
 chapter). Decisiveness and enmity are not measured anywhere; every model assumes them. Safety
-investment is not disclosed in comparable units. What can be observed is the pace: the training
-compute of frontier models has grown [5.3](numbers.md#org-frontier-compute-growth) times a year
-[@sevilla2024computegrowth], its cost [2.4](numbers.md#org-train-cost-growth) times a year
+investment is not disclosed in comparable units. What can be observed is the pace: the training compute of frontier language models has grown
+[5](numbers.md#comp-frontier-compute-growth) times a year since 2020 [@epoch2026trends], its cost [2.4](numbers.md#org-train-cost-growth) times a year
 [@cottier2024rising], and the largest firms' capital spending [60%](numbers.md#org-capex-big4-growth) in
 a year [@day2026capex]. These are consistent with a race; they do not measure the safety margin
 given up. O2 is a mechanism the project can model and test in games, not one it can measure in the
@@ -352,7 +351,9 @@ The models agree that racing erodes safety, and disagree on what helps.
   [1.44](numbers.md#rec-ex-mu) and enmity of [0.9](numbers.md#rec-ex-eta): at every finite
   decisiveness tested some capability type gains by deviating, and the gain vanishes only as
   decisiveness grows without bound ([the check](verification/check-reproductions.md)). It holds in
-  that limit, not as stated.
+  that limit, not as stated. The finding is numerical, on discretised types, not a proof: the
+  published proof appendix could not be opened and the equilibrium found is not shown unique, so the
+  finding may be right and is for the authors to answer.
 - **Hidden capabilities make pacing harder.** Fudenberg and Koh model two firms choosing speed while a
   safety threshold advances: at low thresholds only racing is an equilibrium, at intermediate ones
   racing and pacing coexist, at high ones only pacing survives; and "if internal capabilities are
@@ -717,8 +718,8 @@ A candidate, not a finding.
    chips, useful AI included. Part II notes it and does not analyse it.
 3. **Start the line from the hole.** The registry will begin with unaccounted compute: the smuggled
    stock, die banks, stockpiled HBM and untraced legacy chips. The line (D4) should be computed as if
-   the worst-placed party holds all of it. That is a convention: charged to every party, the hole
-   puts every party inside the line until it is closed. For scale, against the hardwired-pause working paper's
+   the worst-placed party holds all of it. That is a convention: charged to every party, the hole leaves no party that can be shown outside the line until it is
+   closed, a failure to certify rather than a finding that every party is inside. For scale, against the hardwired-pause working paper's
    covert evasion fleet threshold of [6.4 million H100e](numbers.md#org-hwp-fe) for year-end 2026
    [@fithian2026hardwired], the compute smuggled into China through 2025 is about
    [10%](numbers.md#org-smuggled-share-of-fe), and China's implied total about
@@ -740,6 +741,15 @@ A candidate, not a finding.
    the protocol should count that as a gain in the power and imagery channels, not only as a cost to
    the denied party. The gain belongs to the footprint floor (C8), and E8 finds it delays a power
    channel's crossing by years, not decades (below).
+5. **Do not count on wear.** The pool's chips fail, but slower than drift lowers the chips a
+   breakout needs: at the highest rate any record of accelerator fleets supports, the pool's
+   multiple of the floor grows at every drift rate A3 gives (E28,
+   [P4](011-physical.md#p4-the-footprint-and-its-floor)). Of what keeps an old chip running, a
+   replacement chip passes through these chokepoints, which a pool held off the register already
+   lacks; the spare memory rows that absorb a GPU's failing memory are on the chip, and vendor
+   software does not retire it, since the toolkit that stopped building for the oldest architectures
+   left the previous series building for them [@cui2025gpuresilience; @nvidia2025cuda13]. Whether
+   repair of boards and memory without the vendor can be denied is unmeasured.
 
 ### What would test it
 
@@ -808,7 +818,7 @@ channels are those of other domains (nuclear and biological weapons), not of AI.
 | Iran, Fordow | [3 years](numbers.md#org-fordow-years-low) to [7 years](numbers.md#org-fordow-years-high) | Western intelligence, then commercial imagery |
 | Syria, reactor | about [6 years](numbers.md#org-syria-years) | national intelligence, after the site was destroyed |
 | USSR, Biopreparat | [16 years](numbers.md#org-biopreparat-years) | a defector |
-| South Africa, nuclear | [15 years](numbers.md#org-sa-years) active, never detected while active | self-disclosure |
+| South Africa, nuclear | [15 years](numbers.md#org-sa-years) active and never detected while active, as coded here; E5 codes it found in 1977, when a Soviet satellite saw its test site | self-disclosure; in E5, that satellite [@barletta1999sa] |
 
 - **Iraq.** Iraq decided in late 1981 to build enrichment capability [@albright-2002]. Before the 1991
   war the IAEA's knowledge was limited to its inspections of declared areas at Tuwaitha, which covered
@@ -851,7 +861,7 @@ channels are those of other domains (nuclear and biological weapons), not of AI.
   [@iaea-gc37-1084]. Declared material can be watched on a timescale of months; the response chain then
   failed.
 
-Across the seven undeclared programmes, the shortest time undetected is
+Across the seven undeclared programmes, with South Africa never found as the table codes it, the shortest time undetected is
 [3 years](numbers.md#org-covert-years-min) and the median [15 years](numbers.md#org-covert-years-median).
 Taking Fordow at its short end, they add up to [87 years](numbers.md#org-covert-years-sum) undetected,
 a discovery rate of about [0.08/yr](numbers.md#org-covert-hazard). E5 reproduces that figure,
@@ -967,8 +977,8 @@ A candidate, not a finding.
    and equipment removed or disabled during it, a length chosen for its assurance tasks rather than derived
    [@scher2025agreement]. Detection followed by a halt need not end the attempt: attempts are bounded
    only by halts that delete progress, which nothing yet verifies, and with progress kept a party on
-   the line wins within [8 attempts](numbers.md#formal-attempts-progress-kept) if each halt takes one
-   licence period ([Part III](05-formal.md#c1-the-line-per-path), Proposition 1.11).
+   the line wins once the chips it commits over the regime's life reach [20](numbers.md#l6-attempts-holdings) times the line's holdings, if
+   each halt takes one licence period ([Part III](05-formal.md#c1-the-line-per-path), Proposition 1.11).
 
 ### What would test it
 
@@ -1001,7 +1011,7 @@ Four quantities from this chapter should enter the protocol, as limits or as inp
    reversed a rule within months.
 2. **Unaccounted compute.** The stock outside the registry (smuggled chips, die banks, stockpiled
    memory, untraced legacy chips), in H100e. The line should be computed as if the worst-placed party
-   holds all of it, a convention under which every party is inside the line until the hole is closed. *Measurement:* models such as Epoch's, giving
+   holds all of it, a convention under which no party can be shown outside the line until the hole is closed. *Measurement:* models such as Epoch's, giving
    [660,000 H100e](numbers.md#org-smuggled-cum) smuggled into one country through 2025. *Weakest point:*
    it is estimated, never counted, with a wide interval
    ([290,000 H100e](numbers.md#org-smuggled-cum-low) to [1,600,000 H100e](numbers.md#org-smuggled-cum-high)),
@@ -1010,7 +1020,8 @@ Four quantities from this chapter should enter the protocol, as limits or as inp
    of [230](numbers.md#e8-smuggled-over-floor-1e26-pause-p50) times the chip floor of a
    [1e+26 FLOP](numbers.md#phys-rahman-1e26-local) run under a pause, at BF16, and
    [824](numbers.md#formal-pool-over-floor-bound) times the floor taken as a bound, so while that
-   stock is open, and charged to every party, its path fails the line for every party (C8).
+   stock is open, and charged to every party, no party can be shown outside the line through its
+   path (C8).
 3. **Supply growth and erosion horizon.** How fast new compute can be made (AI compute sold
    [2.67](numbers.md#org-sold-growth) times in a year; EUV capacity doubling in about
    [2.6 years](numbers.md#org-euv-doubling-years); packaging in

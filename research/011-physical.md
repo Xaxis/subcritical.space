@@ -120,7 +120,7 @@ Utilisation and precision can be misreported without moving a single chip.
 ### Evidence for and against
 
 **For compute as the main input.** Training compute for frontier language models has grown
-[5](numbers.md#phys-frontier-compute-growth) times a year since 2020 [@epoch2026trends]. Ho et al.
+[5](numbers.md#comp-frontier-compute-growth) times a year since 2020 [@epoch2026trends]. Ho et al.
 attribute [60%](numbers.md#phys-compute-share-low) to [95%](numbers.md#phys-compute-share-high) of
 pre-training performance gains on two language-modelling benchmarks from 2012 to 2023 to compute
 scaling [@ho2024algorithmic]. Across [809](numbers.md#phys-mertens-models) models,
@@ -159,9 +159,13 @@ and in Ho et al.'s data the highest compute tercile progressed faster than the l
 [52%](numbers.md#e1-ho-top-faster-share) of resamples [@ho2024algorithmiccode]. The rate itself runs
 from [2.6](numbers.md#e1-algo-annual-subset-min) to [1,512](numbers.md#e1-algo-annual-subset-max)
 times a year in compute-equivalent across samples of the same models, the top a near-degenerate fit
-on the largest models, whose compute slope flattens: on public data, how fast a fixed cap leaks is
-not pinned down. An unstable fit is not proof that the rate cannot be identified; a joint
-confidence region for compute and date, which would show that directly, has not been computed.
+on the largest models, whose compute slope flattens. Fieller's 95% interval bounds the rate in each
+sample, but the samples disagree beyond those intervals; on confident compute estimates, mostly
+below [1e+24 FLOP](numbers.md#e1-scale-test-flop), it runs from
+[3.3](numbers.md#e1-sample-confident-rate-lo) to [32](numbers.md#e1-sample-confident-rate-hi) a
+year, and at or above that compute the bound is orders of magnitude wide on all estimates and absent
+on confident ones. So how fast a fixed cap leaks is bounded below the frontier, widely, and not near
+it ([A3](012-computational.md#a3-algorithmic-progress)).
 
 **Inference substitutes too.** Ord illustrates the leak this way: a model trained with
 [1e+24 FLOP](numbers.md#phys-ord-train-small) might, with [10,000](numbers.md#phys-ord-inference-mult)
@@ -245,8 +249,8 @@ capability-index growth in E1.
   reported, so a precision switch cannot game a threshold.
 - Use training compute as a filter that triggers declaration and evaluation, not as the line. The
   line is D4, a time. Index the filter down with algorithmic progress. Whether more slowly for
-  thresholds far below the frontier is open: Gundlach et al. say so, and E1 could not
-  confirm the direction or pin down the rate on public data.
+  thresholds far below the frontier is open: Gundlach et al. say so, and E1 could not confirm the
+  direction, and bounds the rate on public data only below the frontier.
 - Draw C_train around the lineage: post-training, rollouts, teacher generation and synthetic data
   count, and continual-learning updates add to it.
 - Count inference capacity (copies times speed) but do not limit it. It is what makes AI useful,
@@ -257,14 +261,16 @@ capability-index growth in E1.
 
 - **E1** (compute against capability; how fast a fixed cap leaks) has run. It fitted capability on
   Epoch's model data against log compute and release date, and reran Ho et al.'s fit in compute
-  bins. The rate is not pinned down: beyond what compute explains, growth moves with date at about
+  bins. The rate is bounded only below the frontier: beyond what compute explains, growth moves with date at about
   [17](numbers.md#e1-algo-annual) times a year in compute-equivalent on all models (resampling
   interval [8](numbers.md#e1-algo-annual-lo) to [54](numbers.md#e1-algo-annual-hi)), but from
   [2.6](numbers.md#e1-algo-annual-subset-min) to [1,512](numbers.md#e1-algo-annual-subset-max)
   across six samples, far beyond any one sample's interval. The top comes from the largest models
-  alone, where the compute slope flattens, and marks an unstable fit, not a rate; that is not proof
-  that the rate cannot be identified, since no joint confidence region for compute and date has been
-  computed. The scale dependence came out the other
+  alone, where the compute slope flattens. Fieller's 95% interval bounds the rate in each sample,
+  and on confident compute estimates runs from [3.3](numbers.md#e1-sample-confident-rate-lo) to
+  [32](numbers.md#e1-sample-confident-rate-hi) a year, but those lie mostly below
+  [1e+24 FLOP](numbers.md#e1-scale-test-flop), and at or above it even confident estimates leave the
+  compute slope indistinguishable from zero. The scale dependence came out the other
   way on the full sample and is not robust across samples, so it is neither confirmed nor refuted;
   E15's ablations at three scales test it directly. On GPQA, training compute misplaces systems
   against PhD experts by up to [2.8 OOM](numbers.md#e1-gpqa-overlap-oom): the largest model that
@@ -791,6 +797,54 @@ and does [4.0e+23 FLOP](numbers.md#phys-miri-cap-pause-flop) over a pause's two-
 bound it needs [1.0 years](numbers.md#e8-cap-years-1e24-bound), inside a pause's run length, so the
 cap alone does not stop such a run.
 
+**The pool decays, but slower than drift lowers the floor (E28).** A pool that cannot be replenished
+loses chips as they fail, while algorithmic drift lowers the chips a breakout needs. Its multiple of
+the floor for a fixed capability therefore moves as the share of chips surviving times the drift
+since, and falls only if the hazard of failure exceeds the logarithm of the yearly drift rate. The
+records of accelerator fleets put the hazard well below that. NCSA's Delta physically replaced
+[0.4%/yr](numbers.md#attr-delta-a100-rate) of its A100 GPUs and
+[0.8%/yr](numbers.md#attr-delta-h100-rate) of its H100 GPUs, at most
+[2.6%/yr](numbers.md#attr-delta-h100-rate-hi) on so few replacements, with no clear trend in its
+hazard over the record [@cui2025gpuresilience]. Llama 3's pre-training logged interruptions its
+report attributes to the GPU at [11%/yr](numbers.md#attr-llama3-rate) a GPU
+[@grattafiori2024llama3]; read as losses, that is an upper reading, since operators sort faults into
+transient ones and permanent ones a vendor repairs or replaces [@kokolis2024reliability]. The one
+wear-out on record is Titan's. Its original GPUs, whose boards began failing in 2016 from a
+corroding resistor [@ornl2020titangpu], failed at [0.45%/yr](numbers.md#e28-orig-hazard-early)
+before two years of age and [12.7%/yr](numbers.md#e28-orig-hazard-wear) after, or
+[28.9%/yr](numbers.md#e28-orig-hazard-wear-removed) counting every removal as a loss, and
+[61%](numbers.md#e28-orig-surv-end) of them still ran when the machine was turned off at
+[5.7 years](numbers.md#e28-record-years) ([38%](numbers.md#e28-orig-surv-end-removed) counting every
+removal) [@ostrouchov2020titandata]. The highest of these readings,
+[29%/yr](numbers.md#attr-hazard-max), removes [25%](numbers.md#attr-loss-max) of a pool a year. For
+the pool's multiple not to grow, it must lose [34%](numbers.md#attr-breakeven-loss-small) a year at
+the small-compute bound on drift, [63%](numbers.md#attr-breakeven-loss-ho) at Ho et al.'s central
+rate and [83%](numbers.md#attr-breakeven-loss-rosetta) at the Rosetta rate. Aged as Titan's original
+GPUs were, every removal a loss, the pool over the bound floor would go from
+[1,200](numbers.md#e8-pool-shrink-1e26-pause) to [471](numbers.md#attr-record-multiple-nodrift) over
+the record's span with no drift, but to [5,116](numbers.md#attr-record-multiple-small) at the
+small-compute bound and [130,000](numbers.md#attr-record-multiple-ho) at Ho et al.'s rate. The
+highest reading wins only below [1.34](numbers.md#attr-breakeven-drift-max) a year of drift, or
+[1.14](numbers.md#attr-breakeven-drift-wear) at Titan's failure rate alone. That is below both
+central rates and below the small-compute bound; since that bound caps small-scale gains from above,
+a pool held to small-scale research could sit below the break-even, but nothing measures whether it
+would. With drift stopped, attrition alone would bring the pool below the bound floor in
+[24 years](numbers.md#attr-years-nodrift-max) at the highest reading,
+[56 years](numbers.md#attr-years-nodrift-wear) at Titan's failure rate,
+[64 years](numbers.md#attr-years-nodrift-llama3) at Llama 3's and
+[866 years](numbers.md#attr-years-nodrift-delta) at Delta's H100 rate, each held constant past any
+measured span. Depreciation schedules say nothing here: Amazon moved a subset of its servers from
+[6 years](numbers.md#attr-amzn-life-before) to [5 years](numbers.md#attr-amzn-life-after) for "an
+increased pace of technology development, particularly in the area of artificial intelligence and
+machine learning" [@amazon2025form10k], an accounting estimate of economic life, and a holder who
+cannot buy newer chips has no such reason to retire old ones. What decides the rest is untested:
+hazards past the record's span, which would have to rise above the break-even and stay there; chips
+held unpowered, which a machine in continuous use does not show; repair and cannibalisation by a
+holder without the vendor, where Delta's failing memory rows are remapped to spare rows on the chip
+until those run out and its failed GPUs were replaced by its operators [@cui2025gpuresilience]; and
+gating by software, which does not retire a chip today, since CUDA 13 stopped building for the
+oldest architectures while the 12.x toolkits still do [@nvidia2025cuda13].
+
 **Hardware lowers the energy floor on a known schedule.** At the estimated CMOS ceiling, before any
 overhead, the chips would spend [96 MWh](numbers.md#phys-floor-energy-1e26-cmos) on
 [1e+26 FLOP](numbers.md#phys-rahman-1e26-local) at FP16, against today's [130,000 MWh](numbers.md#phys-floor-energy-1e26) at the facility (P2).
@@ -901,11 +955,13 @@ what remains is a statement about our search and level 1's.
   Today the untraced pool would have to shrink [1,200](numbers.md#e8-pool-shrink-1e26-pause)-fold
   for it to resolve a [1e+26 FLOP](numbers.md#phys-rahman-1e26-local) run under a pause. No rate in
   E27's historical record of amnesties and registration windows would shrink it enough: at their
-  median recovery the pool stays [959](numbers.md#e27-pool-after-over-floor-bound) times the
-  bound. Until the
+  median recovery the pool stays [959](numbers.md#e27-pool-after-over-floor-bound) times the bound.
+  Nor does attrition: at the highest rate any record of accelerator fleets supports, the pool's
+  multiple of the floor for a fixed capability grows at every drift rate A3 gives (E28, under
+  "Evidence for and against"). Until the
   pool is closed, D3 must count it as a covert reserve in every party's breakout time, as the
   hardwired-pause working group does [@fithian2026hardwired]. That is a convention: charging the
-  whole pool to every party puts every party inside the line through it. At the historical discovery rate,
+  whole pool to every party leaves no party that can be shown outside the line through it. At the historical discovery rate,
   transferred from nuclear and biological programmes, the pool's detection time is a median of
   [32 years](numbers.md#e5-td-pool-years), and E5's Weibull fit gives [24 years](numbers.md#e5-td-weibull-years) for a path only the
   historical channels see, as the pool's is. That is decades either way, a central estimate under
@@ -920,7 +976,8 @@ what remains is a statement about our search and level 1's.
   the pool rather than hoping to find what it hides does not rest on T_d: chip accounting, the one
   aggregate channel, cannot resolve a run inside it.
 - **Thresholds** must fall with algorithmic progress (the floor for a fixed capability falls
-  about threefold a year on MIRI's assumption, a rate E1 cannot pin down on public data) and with
+  about threefold a year on MIRI's assumption, a rate E1 bounds on public data only below the
+  frontier) and with
   hardware efficiency, and be set for the run lengths a pause makes rational, or in chip-time,
   which holds whatever run length the adversary picks.
 - **Cost to useful AI.** Registering chips costs legitimate users little. A low cap on
@@ -951,7 +1008,9 @@ what remains is a statement about our search and level 1's.
   ([C8](04-claims.md#c8-the-aggregate-footprint-floor-a-margin-per-channel-and-the-untraced-pool)).
   What could refute the floor's role now: a published crossing-year analysis of satellite or grid
   detection; E13 measuring energy per operation below the e_min the bound uses; or a count of the
-  untraced pool, or a sourced estimate of the smuggled stock, whose upper end lies below the floor.
+  untraced pool, or a sourced estimate of the smuggled stock, whose upper end lies below the floor;
+  or chip lifetimes past [5.7 years](numbers.md#e28-record-years), or in storage, that show a pool
+  decaying faster than drift lowers the floor, which E28's record does not.
   E22 cannot do this: its envelope is an upper bound on supply, so it can show only that the
   estimates are consistent with supply, never that the pool is small (under "Evidence for and
   against"). A model of a distributed run's traffic or purchases would test the word "only".
@@ -994,7 +1053,8 @@ not among them: they corroborate, for the largest programmes, but they cannot en
 2. **Training compute of each lineage** (C_train, including post-training, rollouts, teacher
    generation and synthetic data). Declared, sealed and sampled; it triggers evaluation at
    thresholds that fall with algorithmic progress. Weakest point: inference and algorithms
-   substitute for it, and a cap leaks at a rate that E1 cannot pin down on public data.
+   substitute for it, and a cap leaks at a rate that E1 bounds on public data only below the
+   frontier.
 3. **Workload type at declared sites**, from power traces. It verifies that declared capacity does
    what its declaration says. Weakest point: it needs a declared site and a trusted meter, and it
    bounds the amount of hidden work only weakly (up to [1.16](numbers.md#phys-beta-worst) times
@@ -1009,5 +1069,7 @@ not among them: they corroborate, for the largest programmes, but they cannot en
 None of this has been tested against a real adversary. The floors are arithmetic on measured and
 vendor inputs. The estimates assume a utilisation; the bound assumes none, but holds only while FP8
 is the lowest precision a run can train at, and its run length T is an assumption about the
-adversary. The untraced pool is an assumed order of magnitude. The detection limits come from small
+adversary. The untraced pool is an assumed order of magnitude, and its attrition is measured only to
+[5.7 years](numbers.md#e28-record-years) of age, on one fleet with a defect (E28). The detection
+limits come from small
 samples and, for power metering, from simulation. The protocol built on them is a design.

@@ -39,8 +39,10 @@ taken as a bound at full utilisation and the FP8 peak (P4). For a
 [1,600 H100e-years](../research/numbers.md#e8-chip-years-1e26-bound) of chip-time at any run length.
 The untraced pool, an assumed [1,000,000 chips](../research/numbers.md#phys-chips-unaccounted)
 [@koopmanschap2026gpu] counted as one H100e a chip, is [1,200](../research/numbers.md#e8-pool-shrink-1e26-pause) times that chip
-floor, a point estimate at the assumed pool; nothing here closes it, nor would any rate in E27's
-historical record, so, charged to every party as the tables charge it, it puts every party inside the line. Facility channels are marginal (P4).
+floor, a point estimate at the assumed pool. Nothing here closes it, nor would any rate in E27's
+historical record or attrition at any rate measured on accelerator fleets (E28); charged to every
+party, as the tables charge it, it leaves no party that can be shown outside the line. Facility
+channels are marginal (P4).
 
 ## L3. Closed research loops
 

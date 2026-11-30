@@ -336,7 +336,8 @@ A candidate, not a finding:
   error, so it cannot decide
   ([C4](04-claims.md#c4-a-loop-gain-estimator-at-fixed-inputs-binding-at-its-confidence-bound)).
   It returns only if staged runs at two scales (E4(b)) show real rounds tight enough to separate the
-  two. Until then closed-loop training research at frontier scale is restricted outright, the
+  two and elicitation catches an agent that withholds gain in a pattern, which in E4 silences the rule
+  even on such rounds. Until then closed-loop training research at frontier scale is restricted outright, the
   prior-work rule [@miotti2025narrowpath], which binds only the loops a developer declares
   ([C4.8](verification/l4-red-team.md#c4)), and E4(b) and E9 go on narrowing the interval.
 - **Make verification mandatory, compute included.** A developer withdrew compute verification
@@ -372,8 +373,13 @@ A candidate, not a finding:
   [8.11](numbers.md#e4-diff-bias-meas2) times it, and where it is real variation in the round's gain,
   a second set measures that variation identically. A sandbagger that withholds gain in a pattern
   silences the upper bound by withholding [16%](numbers.md#e4-hide-silence-fav) of its gain in
-  favourable rounds and [42%](numbers.md#e4-hide-silence-cal) at the calibrated noise. The trigger's
-  rates are above; together they cut it.
+  favourable rounds and [42%](numbers.md#e4-hide-silence-cal) at the calibrated noise. More rounds do
+  not help: after [20 rounds per budget](numbers.md#e4-k-fa-rounds-fav) on favourable rounds, where an
+  honest agent's rule tells the loops apart, withholding [15%](numbers.md#e4-hide-silence-fav-kfa)
+  silenced it half the time, and an agent withholding on average a quarter of each round's gain kept
+  the K rule silent in [100%](numbers.md#e4-k-late-hide25-fav-kfa) of runs, since the interval narrows
+  around the biased estimate. The trigger's rates are above; together they cut it, and a staged run
+  alone cannot restore it.
 - **E4(b), staged.** An agent fine-tuned on the task improves a small model's recipe over n rounds
   at fixed training compute C. The researcher is a fixed agent, so the loop is open, and the run
   measures r for AI research labour on that target, not closure. Round k's gain is Delta_k in log
@@ -521,8 +527,8 @@ listed firm.
 sold rose from [5.1 million H100e](numbers.md#dyn-compute-sold-2024) in 2024 to
 [13.6 million H100e](numbers.md#dyn-compute-sold-2025) in 2025, a factor of
 [2.7](numbers.md#dyn-compute-sold-growth) (the survey's sum of Epoch's quarterly medians)
-[@epoch2026chipsales]. Frontier training compute grew [5.3](numbers.md#dyn-frontier-compute-growth)
-times a year from 2010 to 2024 [@sevilla2024computegrowth] and the cost of the largest runs
+[@epoch2026chipsales]. Training compute for frontier language models has grown
+[5](numbers.md#comp-frontier-compute-growth) times a year since 2020 [@epoch2026trends] and the cost of the largest runs
 [2.4](numbers.md#dyn-frontier-cost-growth) times a year [@cottier2024rising]. In theory, AI labour
 that scales with capital restores increasing returns to scale [@erdil2023explosive]; Davidson et
 al.'s model reaches a singularity within about [6](numbers.md#dyn-nber-singularity-years) years with
@@ -1015,7 +1021,8 @@ trigger.
    fires in [88%](numbers.md#e4-k-fa-n5) of runs on a loop well below 1 and barely more often on one
    above it, while the interval under-covers and the estimates lean subcritical
    ([C4](04-claims.md#c4-a-loop-gain-estimator-at-fixed-inputs-binding-at-its-confidence-bound)).
-   It returns only if E4(b) shows real staged rounds tight enough. Meanwhile the protocol
+   It returns only if E4(b) shows real staged rounds tight enough and elicitation catches an agent that
+   withholds gain in a pattern, which in E4 silences the trigger even on favourable rounds. Meanwhile the protocol
    restricts closed-loop training research at frontier scale outright, the prior-work ban, for the
    loops a developer declares. Weakest point: the noise of a real staged round is unmeasured, the
    data sit with developers, staged runs at small scale may not transfer, agents can sandbag, and the

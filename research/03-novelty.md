@@ -63,9 +63,9 @@ claim that carries it.
 | O3 Chokepoints | none stated | prior work | [@sastry2024compute]; [@scher2025agreement]; [@khan2020aichips] | denial-induced footprint growth as a detection gain; ranking stages by durability is unsupported and undecidable (E23) |
 | D1 Superintelligence against the best organisation | extends | extends prior work | [@robinson2026horizons]; [@wijk2024rebench]; [@genewein2026agiasi]; [@anthropic2026rsp] | as a definition: time and money matched together against an organisation, the alpha fraction, a censored t* that stops at each battery's ceiling (C10) |
 | D2 Loop gain | condition prior work; the estimator may be new | extends prior work, narrowly | [@srikanth2026aide2]; [@blumberg2020supercritical]; [@cunningham2026rsi]; [@burtsev2026criticality] | the exact round identity as the estimator of K, and the budget ladder, as a measurement design only: its estimator fails at calibrated noise (C4) |
-| D3 Breakout time | extends | extends prior work, as a combination | [@fithian2026hardwired]; [@gan2026clock]; [@pistillo2025loopholes]; [@villalobos2023tradeoff] | nothing: an accounting frame credited to prior work, since tabulating it in advance is cut (C2(a)), its backtest is cut as untestable on public data (C2(c), E18) and its gain over one multiplier is not shown (C2(b)) |
+| D3 Breakout time | extends | extends prior work, as a combination | [@fithian2026hardwired]; [@gan2026clock]; [@pistillo2025loopholes]; [@villalobos2023tradeoff] | nothing: an accounting frame credited to prior work, since tabulating it in advance is not shown (C2(a)), its backtest is cut as untestable on public data (C2(c), E18) and its gain over one multiplier is not shown (C2(b)) |
 | D4 Weapons-grade line | new | prior work | [@snell2007itc20]; [@hafemeister2008ctbt]; [@gan2026clock]; [@fithian2026hardwired] | applied to AI holdings (C1); the margin as an error budget is the partial-factor format of structural design |
-| D5 Elicited capability | extends | extends prior work | [@fda2007diagnostic]; [@greenblatt2024password]; [@abubaker2026fuzzing]; [@taylor2025auditinggames] | rates per named budget over a defined organism population, as a multi-party rule, against non-adaptive hiding: an untested design (C5) |
+| D5 Elicited capability | extends | prior work | [@fda2007diagnostic]; [@greenblatt2024password]; [@abubaker2026fuzzing]; [@taylor2025auditinggames]; [@hofstatter2025elicitationgame] | applied: rates per named budget over a defined organism population, as a multi-party rule, against non-adaptive hiding: an untested design (C5) |
 | D6 Closure | may be new, or only framing | extends prior work, narrowly; framing until tested | [@aghion2017ai]; [@burtsev2026criticality]; [@miotti2025narrowpath] | closure input by input against verifiable gates, the gain predicted from one gate at a time (C11) |
 | The pathway ranking | none stated | prior work | [@clarke2022mtair]; [@barrett2016asipath]; [@fithian2026hardwired]; [@remler2026distillation] | applied: the ranking itself, a judgement, with [9](numbers.md#path-pareto-ours) of [28](numbers.md#path-pairs) pairs Pareto-ordered under our grades, none reversed by three blind graders (C12) |
 | The organising idea (safeguards timeliness) | none stated | prior work, and the memo misstates the nuclear record | [@openai2023governance]; [@sastry2024compute]; [@iaea-glossary-2001] | nothing |
@@ -306,10 +306,11 @@ estimates may carry selection bias [@whitfill2025selection].
 **What remains.** Nothing.
 
 **Design consequence.** No single halving time is settled, and no scale-dependent rate either: on
-public data E1 pins down neither one multiplier nor a rate that depends on scale, and its fit is
-unstable across samples, which is not proof that the rate cannot be identified
+public data E1 bounds the rate only below the frontier, and its samples disagree beyond their
+intervals as the compute slope flattens on the largest models
 ([A3](012-computational.md#a3-algorithmic-progress)). D3 cannot assume either form: public data fix
-no interval for its drift term in advance, which is why the claims file cut its interval tabulated in advance (C2(a)), and
+no interval for its drift term near the line, which is why the claims file leaves its interval
+tabulated in advance not shown (C2(a)), and
 whether efficiency depends on scale is left to E15. If the ablations are right, a fixed multiplier
 overstates the leak at small scale and understates it for innovations that change the exponent.
 
@@ -802,10 +803,12 @@ measured algorithmic efficiency, reported with an interval (the survey's reading
 and 3). Not found by tracks 01, 03, 04 or 08. Level 1 calls it a combination: one expression
 evaluated per path, with a two-point interval over every input but C*, a loop-gain term measured
 once C4's estimator passes level 3 (it fails today), and the split between leaks a chip count sees
-and leaks it does not. Level 3 then cut the interval tabulated in advance: E1's fit of the drift
-rate on public data is unstable, from [2.6](numbers.md#e1-algo-annual-subset-min) to
-[1,512](numbers.md#e1-algo-annual-subset-max) a year across samples, the top a near-degenerate fit
-on the largest models, so public data fix no interval in advance, and the expression stays as an
+and leaks it does not. Level 3 then left the interval tabulated in advance not shown: E1's fit of
+the drift rate on public data runs from [2.6](numbers.md#e1-algo-annual-subset-min) to
+[1,512](numbers.md#e1-algo-annual-subset-max) a year across samples, beyond their intervals, and
+bounds the rate only below the frontier, from [3.3](numbers.md#e1-sample-confident-rate-lo) to
+[32](numbers.md#e1-sample-confident-rate-hi) a year on confident compute estimates, so public data
+fix no interval for holdings near the line, and the expression stays as an
 accounting frame credited to prior work. Whether it added anything rested on two claims, that it
 differs from a single-multiplier breakout time by more than either's interval and that it backtests.
 The backtest cannot be run as stated, since its target, the open-closed lag, has no day on which
@@ -816,8 +819,8 @@ arithmetic on Part I's ranges. So C2 is downgraded to an accounting frame and cl
 ([C2](04-claims.md#c2-breakout-time-from-verified-holdings-and-the-cap-leak-as-its-fixed-compute-case)).
 
 **Design consequence.** Efficiency may depend on scale and on the reference algorithm
-[@gundlach2025origin], but public data pin down neither a single multiplier nor a scale-dependent
-rate (E1), so D3 assumes neither and leaves scale to E15. A breakout attempt needs high reliability,
+[@gundlach2025origin], but public data fix neither a single multiplier nor a scale-dependent rate at
+the frontier (E1 bounds the rate only below it), so D3 assumes neither and leaves scale to E15. A breakout attempt needs high reliability,
 so the relevant horizon is a high-success one, which lags the median horizon [@ord2025halflife]. And
 D3, not D5, must account for what the holder could elicit from its own models with everything it
 holds (track 10).
@@ -980,7 +983,17 @@ is the case it excludes, so every gate keyed to elicited capability stays open t
   sandbagging elicitation"; "Google DeepMind Frontier Safety Framework v3 elicitation
   sandbagging"; plus full-text reads of the policy documents.
 
-**Label: extends prior work**, as the memo said. Tracks 01, 05 and 10 agree, and so does level 1.
+**Label: prior work, applied.** The memo, tracks 01, 05 and 10 and level 1 called it an extension.
+Level 6's second referee moved it down, and the works bear that out. Each part is prior work: the
+organisms and the comparison of elicitation methods on them, reported as a score per organism and
+method, with no benign controls, rates or bounds [@hofstatter2025elicitationgame]; both kinds of
+error, recorded as counts of models classified, with benign models lifted
+[@taylor2025auditinggames]; rates with intervals per method within each organism
+[@abubaker2026fuzzing]; and both rates with bounds on the intended population, as the rule of a test
+[@fda2007diagnostic]. The referee's reading goes slightly too far: neither of the two works it named
+reports a rate or a bound over a population, and the auditing game says it cannot. That is what C5
+would add, by applying the diagnostic-test template to the organism method, not by extending
+either.
 
 ### D6 Closure
 
@@ -1429,7 +1442,7 @@ R&D); track 04's "Anthropic RSP AI R&D threshold", "OpenAI Preparedness \"AI Sel
 The rule built on D2's estimator gated a loop while the upper confidence bound on the loop gain K
 exceeded a threshold K*, and escalated once the lower bound exceeded 1. It is not in the memo, and it
 is withdrawn with the trigger (C4): Part II now counts a lower bound above 1 as evidence, not as a
-stage of a rule. It was searched in case E4(b) revives it.
+stage of a rule. It was searched in case the trigger returns.
 
 **Closest prior work.** The second level 1 pass
 ([two-stage rule](verification/l1-searches-2.md#part-ii-the-two-stage-loop-gain-rule)) found both
@@ -1445,7 +1458,7 @@ textbook, as the formal file's Proposition 4.4 already says. Found and not opene
 that, by the search's summary, tests whether the upper confidence limit of a reproduction number
 stays below 1 (the server refused the request).
 
-**What remains.** Nothing. If E4(b) revives the rule, Part II must credit both works, not "none".
+**What remains.** Nothing. If the rule returns, Part II must credit both works, not "none".
 
 **Searches tried.**
 - Web: "NUREG/CR-6698 guide for validation of nuclear criticality safety calculational methodology
@@ -1736,18 +1749,21 @@ has not been re-reviewed ([its record](verification/l5-paperwright.md#verdict)).
    breakout and response times whenever e_b * e_r <= m, for any continuous detection hazard. Prior
    work: the partial-factor format of structural design (level 6).
 2. **D3 as one per-path expression** (C2), downgraded to an accounting frame: breakout time from
-   verified holdings, a combination credited to prior work. Tabulating it in advance is cut, since
-   E1's fit of the drift rate is unstable and public data fix no interval in advance; the backtest is cut as untestable on public data (E18), and
+   verified holdings, a combination credited to prior work. Tabulating it in advance is not shown,
+   since E1 bounds the drift rate only below the frontier; the backtest is cut as untestable on public data (E18), and
    its gain over one multiplier shows only where a cap already fails the line. No longer a
    candidate.
 3. **D2's estimator** (C4), downgraded to a measurement design: the exact round identity as the
    estimator of the loop gain for a staged AI research loop, and the budget ladder. The identity is
    proved, but at the only data-calibrated noise every estimator tried under-covers and is biased
    toward the unsafe side or useless, and the trigger built on it is cut. No longer a candidate, it
-   reopens only if a staged run (E4(b)) measures rounds far tighter than the calibrated ones.
+   reopens only if a staged run (E4(b)) measures rounds far tighter than the calibrated ones and
+   elicitation catches an agent that withholds gain in a pattern, which in E4 silences the trigger
+   even on such rounds.
 4. **D5's rates** (C5): miss and false-alarm rates per named budget over a defined population of
    organisms, as the rule of a trigger rival parties run. It bounds only non-adaptive hiding, and it
-   is an untested design (level 6): E3 has run only as a CPU pilot too small to test it.
+   is an untested design (level 6): E3 has run only as a CPU pilot too small to test it. It applies
+   diagnostic-test practice to prior work's organisms, extending neither (level 6's second referee).
 5. **The merging rule** (C3): channels that share a cause merged at the larger rate. Prior work:
    Fréchet's sharp bound on a union [@frechet1935bounds], with common-cause practice in risk
    assessment (level 6).

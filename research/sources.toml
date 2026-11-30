@@ -235,6 +235,15 @@ doi = "10.22004/ag.econ.320517"
 opened = "2026-11-27"
 found_in = "research/notes/04-dynamics.md"
 
+[source.amazon2025form10k]
+type = "vendor"
+title = "Amazon.com, Inc. Form 10-K for the fiscal year ended December 31, 2024"
+authors = "Amazon.com, Inc."
+year = 2025
+url = "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000004/amzn-20241231.htm"
+opened = "2026-11-30"
+found_in = "data/inputs/103-l6-attrition.toml, research/011-physical.md"
+
 [source.amd-mi300x]
 type = "vendor"
 title = "AMD Instinct MI300X Accelerator data sheet"
@@ -1351,6 +1360,15 @@ url = "https://www.ctbto.org/sites/default/files/2025-09/CTBT-Art.XIV-2025-3.pdf
 opened = "2026-11-27"
 found_in = "research/notes/08-arms-control.md"
 
+[source.cui2025gpuresilience]
+type = "preprint"
+title = "Story of Two GPUs: Characterizing the Resilience of Hopper H100 and Ampere A100 GPUs"
+authors = "Shengkun Cui, Archit Patke, Hung Nguyen, Aditya Ranjan, Ziheng Chen, Phuong Cao, Gregory Bauer, Brett Bode, Catello Di Martino, Saurabh Jha, Chandra Narayanaswami, Daby Sow, Zbigniew T. Kalbarczyk, Ravishankar K. Iyer"
+year = 2025
+arxiv = "2503.11901"
+opened = "2026-11-30"
+found_in = "data/inputs/103-l6-attrition.toml, research/011-physical.md"
+
 [source.cunningham2026rsi]
 type = "preprint"
 title = "The Economics of Recursive Self-Improvement"
@@ -2373,6 +2391,15 @@ url = "https://www.lesswrong.com/posts/sfGBkyDyu96eePZZ6/superintelligence-27-pa
 opened = "2026-11-28"
 found_in = "research/verification/l1-searches-2.md"
 
+[source.grattafiori2024llama3]
+type = "preprint"
+title = "The Llama 3 Herd of Models"
+authors = "Aaron Grattafiori, Abhimanyu Dubey, Abhinav Jauhri, et al. (Llama Team, AI @ Meta)"
+year = 2024
+arxiv = "2407.21783"
+opened = "2026-11-30"
+found_in = "data/inputs/103-l6-attrition.toml, research/011-physical.md"
+
 [source.greenblatt2024alignfaking]
 type = "preprint"
 title = "Alignment faking in large language models"
@@ -3204,6 +3231,15 @@ year = 2024
 arxiv = "2406.14713"
 opened = "2026-11-27"
 found_in = "research/notes/01-definitions.md"
+
+[source.kokolis2024reliability]
+type = "preprint"
+title = "Revisiting Reliability in Large-Scale Machine Learning Research Clusters"
+authors = "Apostolos Kokolis, Michael Kuchnik, John Hoffman, Adithya Kumar, Parth Malani, Faye Ma, Zachary DeVito, Shubho Sengupta, Kalyan Saladi, Carole-Jean Wu"
+year = 2024
+arxiv = "2410.21680"
+opened = "2026-11-30"
+found_in = "research/011-physical.md"
 
 [source.kokotajlo2025takeoff]
 type = "report"
@@ -4097,6 +4133,15 @@ url = "https://images.nvidia.com/aem-dam/en-zz/Solutions/data-center/HCC-Whitepa
 opened = "2026-11-27"
 found_in = "research/notes/07-compute-governance.md"
 
+[source.nvidia2025cuda13]
+type = "vendor"
+title = "CUDA Toolkit 13.0 Release Notes"
+authors = "NVIDIA"
+year = 2025
+url = "https://docs.nvidia.com/cuda/archive/13.0.0/cuda-toolkit-release-notes/"
+opened = "2026-11-30"
+found_in = "research/011-physical.md"
+
 [source.nvidia2025fleet]
 type = "vendor"
 title = "Opt-In NVIDIA Software Enables Data Center Fleet Management"
@@ -4359,6 +4404,25 @@ year = 2025
 url = "https://www.tobyord.com/writing/how-well-does-rl-scale"
 opened = "2026-11-27"
 found_in = "research/notes/03-algorithms.md"
+
+[source.ornl2020titangpu]
+type = "news"
+title = "GPU Lifetimes on Titan Supercomputer: Survival Analysis and Reliability"
+authors = "Oak Ridge National Laboratory"
+year = 2020
+url = "https://www.ornl.gov/news/gpu-lifetimes-titan-supercomputer-survival-analysis-and-reliability/"
+opened = "2026-11-30"
+found_in = "research/011-physical.md"
+
+[source.ostrouchov2020titandata]
+type = "dataset"
+title = "TitanGPULife: data and code for the SC20 paper 'GPU Lifetimes on Titan Supercomputer: Survival Analysis and Reliability'"
+authors = "George Ostrouchov, Don Maxwell, Rizwan A. Ashraf, Christian Engelmann, Mallikarjun Shankar, James H. Rogers (Oak Ridge National Laboratory)"
+year = 2020
+doi = "10.13139/ORNLNCCS/1657202"
+url = "https://github.com/olcf/TitanGPULife"
+opened = "2026-11-30"
+found_in = "tools/exp/e28_pool_attrition.py"
 
 [source.owen2024predictable]
 type = "preprint"

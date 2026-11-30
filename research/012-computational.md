@@ -17,10 +17,13 @@ The survey changed the memo in four places. Each is argued below, with its sourc
 
 1. Algorithmic progress is not one settled multiplier on physical compute. Ablations find most of it
    scale-dependent, which would make a cap's leak rate depend on where the cap sits. E1 did not find
-   the predicted rise with scale, and could not pin the rate down: across six samples of the same
-   models it ran from [2.6](numbers.md#e1-algo-annual-subset-min)x to
-   [1,512](numbers.md#e1-algo-annual-subset-max)x a year, the top a near-degenerate fit on the
-   largest models (A3). An unstable fit is not proof that the rate cannot be identified.
+   the predicted rise with scale, and bounds the rate only below the frontier: across six samples of
+   the same models it ran from [2.6](numbers.md#e1-algo-annual-subset-min)x to
+   [1,512](numbers.md#e1-algo-annual-subset-max)x a year, further apart than the samples' intervals
+   allow, as the compute slope flattens on the largest models; on confident compute estimates,
+   mostly below [1e+24 FLOP](numbers.md#e1-scale-test-flop), it runs from
+   [3.3](numbers.md#e1-sample-confident-rate-lo)x to [32](numbers.md#e1-sample-confident-rate-hi)x
+   (A3).
 2. Compute explains most of the difference between frontier models. "Unbounded scaling is not
    necessary, algorithms substitute" is weaker than the memo assumed; algorithms complement compute
    more than they replace it at the frontier (A1, A3). Compute's share of growth over time is another
@@ -41,8 +44,8 @@ algorithmic rate, the one-off post-training jump, inference spans conditioned on
 distillation. Joined in one expression, with each leak sorted by whether the chip channel can see it,
 they are a combination of prior work, C2 in
 [the claims file](04-claims.md#c2-breakout-time-from-verified-holdings-and-the-cap-leak-as-its-fixed-compute-case),
-now downgraded to an accounting frame that claims nothing. Tabulating it in advance with an
-interval is cut, since E1 cannot pin down the drift rate, and E18 left neither of the predictions
+now downgraded to an accounting frame that claims nothing. Tabulating it in advance with an interval
+is not shown, since E1 bounds the drift rate only below the frontier, and E18 left neither of the predictions
 that could have added something: the stated target of its backtest, the open-closed lag, cannot be
 tested on public data, a substitute backtest on catch-ups to records bears against its constant
 rate, and its gain over one multiplier is not shown.
@@ -424,8 +427,8 @@ reference algorithm. Units: a multiplier a year, or the halving time. It is spli
 pretraining architecture and optimisation, data quality and mixture, and post-training. The scale
 argument is kept because one number for all scales, the memo's assumption, may be wrong: ablations
 reproduce only a small part of the claimed gain at low compute [@gundlach2025origin]. But the
-evidence below pins down neither one multiplier nor a scale-dependent rate on public data (E1), so
-the definition leaves the dependence on scale to be measured (E15), not assumed either way.
+evidence below fixes neither one multiplier nor a scale-dependent rate at the frontier (E1 bounds
+the rate only below it), so the definition leaves the dependence on scale to be measured (E15), not assumed either way.
 
 ### How it is measured
 
@@ -495,9 +498,51 @@ time), but split into compute terciles, the highest progressed faster than the l
 predicts, but the sign is not robust across samples, and across six samples of the same models the
 rate itself ran from [2.6](numbers.md#e1-algo-annual-subset-min)x to
 [1,512](numbers.md#e1-algo-annual-subset-max)x a year, the top a near-degenerate fit on the largest
-models, whose compute slope flattens. On public data neither one multiplier nor a scale-dependent
-rate is pinned down. An unstable fit is not proof that the rate cannot be identified: a joint
-confidence region for compute and date, which would show that directly, has not been computed.
+models, whose compute slope flattens.
+
+The rate is a ratio, ECI points a year over ECI points per OOM, so the table gives both slopes for
+each sample, and the rate with Fieller's 95% interval, which takes the slopes' covariance from the
+same resamples. E1's result keeps two checks: the interval with the classical least-squares
+covariance, and the range over the joint 95% region for both slopes.
+
+| Sample | ECI points a year | ECI points per OOM | Rate a year (95%) |
+|---|---|---|---|
+| All joined models ([105 models](numbers.md#e1-sample-all-models)) | [15.2](numbers.md#e1-sample-all-per-year) ([13.1](numbers.md#e1-sample-all-per-year-lo) to [17.3](numbers.md#e1-sample-all-per-year-hi)) | [12.3](numbers.md#e1-sample-all-per-oom) ([9.2](numbers.md#e1-sample-all-per-oom-lo) to [15.5](numbers.md#e1-sample-all-per-oom-hi)) | [17](numbers.md#e1-sample-all-rate) ([7.4](numbers.md#e1-sample-all-rate-lo) to [67](numbers.md#e1-sample-all-rate-hi)) |
+| Not open weights ([16 models](numbers.md#e1-sample-closed-models)) | [6.8](numbers.md#e1-sample-closed-per-year) ([0.3](numbers.md#e1-sample-closed-per-year-lo) to [13.3](numbers.md#e1-sample-closed-per-year-hi)) | [16.4](numbers.md#e1-sample-closed-per-oom) ([9.8](numbers.md#e1-sample-closed-per-oom-lo) to [22.9](numbers.md#e1-sample-closed-per-oom-hi)) | [2.6](numbers.md#e1-sample-closed-rate) ([1.0](numbers.md#e1-sample-closed-rate-lo) to [16](numbers.md#e1-sample-closed-rate-hi)) |
+| Confident compute estimates ([59 models](numbers.md#e1-sample-confident-models)) | [14.0](numbers.md#e1-sample-confident-per-year) ([10.3](numbers.md#e1-sample-confident-per-year-lo) to [17.7](numbers.md#e1-sample-confident-per-year-hi)) | [15.9](numbers.md#e1-sample-confident-per-oom) ([11.3](numbers.md#e1-sample-confident-per-oom-lo) to [20.5](numbers.md#e1-sample-confident-per-oom-hi)) | [7.6](numbers.md#e1-sample-confident-rate) ([3.3](numbers.md#e1-sample-confident-rate-lo) to [32](numbers.md#e1-sample-confident-rate-hi)) |
+| At or above [1e+24 FLOP](numbers.md#e1-sample-ge24-floor-flop) ([60 models](numbers.md#e1-sample-ge24-models)) | [13.3](numbers.md#e1-sample-ge24-per-year) ([11.7](numbers.md#e1-sample-ge24-per-year-lo) to [14.8](numbers.md#e1-sample-ge24-per-year-hi)) | [5.1](numbers.md#e1-sample-ge24-per-oom) ([2.8](numbers.md#e1-sample-ge24-per-oom-lo) to [7.4](numbers.md#e1-sample-ge24-per-oom-hi)) | [390](numbers.md#e1-sample-ge24-rate) ([52](numbers.md#e1-sample-ge24-rate-lo) to [65,000](numbers.md#e1-sample-ge24-rate-hi)) |
+| At or above [3.2e+24 FLOP](numbers.md#e1-sample-ge245-floor-flop) ([48 models](numbers.md#e1-sample-ge245-models)) | [12.6](numbers.md#e1-sample-ge245-per-year) ([10.8](numbers.md#e1-sample-ge245-per-year-lo) to [14.4](numbers.md#e1-sample-ge245-per-year-hi)) | [4.0](numbers.md#e1-sample-ge245-per-oom) ([1.5](numbers.md#e1-sample-ge245-per-oom-lo) to [6.5](numbers.md#e1-sample-ge245-per-oom-hi)) | [1,500](numbers.md#e1-sample-ge245-rate) ([86](numbers.md#e1-sample-ge245-rate-lo) to [290,000,000](numbers.md#e1-sample-ge245-rate-hi)) |
+| Released 2024 on ([76 models](numbers.md#e1-sample-since2024-models)) | [16.7](numbers.md#e1-sample-since2024-per-year) ([14.4](numbers.md#e1-sample-since2024-per-year-lo) to [18.9](numbers.md#e1-sample-since2024-per-year-hi)) | [10.0](numbers.md#e1-sample-since2024-per-oom) ([6.2](numbers.md#e1-sample-since2024-per-oom-lo) to [13.8](numbers.md#e1-sample-since2024-per-oom-hi)) | [46](numbers.md#e1-sample-since2024-rate) ([13](numbers.md#e1-sample-since2024-rate-lo) to [630](numbers.md#e1-sample-since2024-rate-hi)) |
+
+The first slope holds across samples, except the [16 models](numbers.md#e1-sample-closed-models)
+without open weights; the second falls as a sample is cut to the largest models. Every sample bounds
+the rate, but [5 pairs](numbers.md#e1-fieller-disjoint-pairs) of the
+[15 pairs](numbers.md#e1-fieller-pairs) of samples give intervals that do not overlap, though the
+samples share models, so the spread is not sampling error. Two checks ask why the second slope
+falls. On the [21 models](numbers.md#e1-conf24-models) with confident compute estimates at or above
+[1e+24 FLOP](numbers.md#e1-scale-test-flop) it is [2.8 ECI points](numbers.md#e1-conf24-per-oom) per
+OOM ([-2.8 ECI points](numbers.md#e1-conf24-per-oom-lo) to
+[8.5 ECI points](numbers.md#e1-conf24-per-oom-hi)), below the
+[11.3](numbers.md#e1-sample-confident-per-oom-lo) at the low end of the confident sample's interval,
+so noise in the less certain estimates is not all of it, though over so narrow a range of compute
+even small noise flattens a slope. A curvature term on all models has the compute slope change by
+[-4.9 ECI points per OOM](numbers.md#e1-curvature-all) for each OOM of compute
+([-9.7 ECI points per OOM](numbers.md#e1-curvature-all-lo) to
+[-0.1 ECI points per OOM](numbers.md#e1-curvature-all-hi)); on confident estimates alone, by
+[-1.4 ECI points per OOM](numbers.md#e1-curvature-confident)
+([-14.0 ECI points per OOM](numbers.md#e1-curvature-confident-lo) to
+[11.2 ECI points per OOM](numbers.md#e1-curvature-confident-hi)), which decides nothing. So E1
+bounds the rate below the frontier, from [3.3](numbers.md#e1-sample-confident-rate-lo)x to
+[32](numbers.md#e1-sample-confident-rate-hi)x a year on confident estimates, of which
+[38 models](numbers.md#e1-confident-below-1e24) lie below
+[1e+24 FLOP](numbers.md#e1-scale-test-flop) and [2 models](numbers.md#e1-confident-ge-1e25) at or
+above [1e+25 FLOP](numbers.md#e1-ge-1e25-flop). Near the frontier it bounds the rate only by orders
+of magnitude, from [52](numbers.md#e1-sample-ge24-rate-lo)x to
+[65,000](numbers.md#e1-sample-ge24-rate-hi)x a year at or above
+[1e+24 FLOP](numbers.md#e1-sample-ge24-floor-flop), and on the confident estimates there not at all;
+at the frontier itself [23 models](numbers.md#e1-top25-dropped) of the 25 with the highest index
+have no public compute estimate. The gap is in the compute data for the most capable models, not a
+rate shown to be unidentifiable.
 
 *Selection bias.* If developers choose compute in response to algorithmic quality, the estimates are
 contaminated. In Whitfill's simulation with true progress of
@@ -591,8 +636,8 @@ treated as settled.
 ### What it means for the protocol
 
 Candidates. Thresholds must fall over time, and the schedule should be set by the rate at the cap's
-own scale, not by the headline. E1 could not pin that rate down on public data at any scale, so
-no schedule can be tabulated in advance with an interval; the times below are illustrations at
+own scale, not by the headline. E1 bounds that rate on public data only below the frontier, and
+widely, so no schedule can be tabulated in advance with an interval for caps near it; the times below are illustrations at
 published rates, at fixed physical compute. One OOM of leak takes
 [2.3 years](numbers.md#comp-years-per-oom-ho) at Ho et al.'s central rate,
 [2.1 years](numbers.md#comp-years-per-oom-scher) at the treaty's assumed rate,
@@ -841,9 +886,11 @@ span as Ord's example [@ord2025govaireport]. The cap leaks through four routes, 
    and the headline rates of [2.7](numbers.md#comp-ho-annual)x to [6](numbers.md#comp-rosetta-algo)x
    [@gundlach2025origin; @ho2024algorithmic; @ho2025rosetta]. The small-compute bound is half
    measured: of its two factors, only the first comes from Gundlach et al.'s own ablations, and the
-   second is their estimate from a survey of other innovations. E1 could not pin down g on public
-   data, at the cap's scale or any other, so the bracket is the published range, not a measured
-   interval.
+   second is their estimate from a survey of other innovations. E1 bounds g on public data only
+   below the frontier, from [3.3](numbers.md#e1-sample-confident-rate-lo)x to
+   [32](numbers.md#e1-sample-confident-rate-hi)x a year on confident compute estimates, an interval
+   whose upper end lies above the bracket; at a frontier cap's scale it gives no usable bound. So
+   the bracket is the published range, not a measured interval.
 4. **Distillation, a transfer from the teacher's level**: a capped student approaches an existing
    teacher's capability at the student's own compute [@deepseek2025r1; @busbridge2025distillation],
    and a student of equal or greater capacity can end above it [@furlanello2018born;
@@ -891,8 +938,9 @@ verifier, repeated sampling alone could cover the whole example headroom at once
 [6 OOM](numbers.md#comp-span-cheapver-inf) more inference per task. These times assume that no
 inference technique stacks on top of the post-training jump. If one more OOM did stack, each time
 would shorten by the time one OOM of drift takes at that rate (A3). They are illustrations at
-published rates. E1 could not pin down the drift rate, so none of them can be tabulated in advance
-with an interval; the claims file cuts that use, C2(a), for this reason.
+published rates. E1 bounds the drift rate only below the frontier, so none of them can be tabulated
+in advance with an interval near the line; the claims file leaves that use, C2(a), not shown for
+this reason.
 
 Against the placeholder response time of [1 yr](numbers.md#comp-response-years) alone, with no
 margin and the high post-training jump, a cap needs about
@@ -900,10 +948,10 @@ margin and the high post-training jump, a cap needs about
 [1.7 OOM](numbers.md#comp-headroom-needed-ho) at Ho et al.'s rate and
 [2.1 OOM](numbers.md#comp-headroom-needed-rosetta) at the Rosetta rate, and about
 [3.4 OOM](numbers.md#comp-headroom-needed-verifier) where a cheap verifier exists. The protocol's
-line is longer: Part II's declared-path line m T_r is [2.0 years](numbers.md#prot-line-declared),
+line is longer: Part II's declared-path line m T_r is [5.0 years](numbers.md#prot-line-declared),
 its margin times its declared response time. Against it, with the jump from typical to high, E18 finds a cap
-needs [1.1 OOM](numbers.md#e18-need-part1-lo) to [2.9 OOM](numbers.md#e18-need-part1-hi) across this
-chapter's bracket, and up to [4.6 OOM](numbers.md#e18-need-verifier-part1-hi) with a cheap verifier
+needs [1.6 OOM](numbers.md#e18-need-part1-lo) to [5.2 OOM](numbers.md#e18-need-part1-hi) across this
+chapter's bracket, and up to [6.9 OOM](numbers.md#e18-need-verifier-part1-hi) with a cheap verifier
 (under "What would test it"). For the line, E18's figures supersede the ones above. The
 [1 OOM](numbers.md#comp-heim-buffer-oom) buffer suggested for post-training enhancement
 [@heim2024thresholds] covers only the typical one-off jump.
@@ -970,7 +1018,7 @@ chip count sees and leaks it does not. It would have added something only if, fo
 the protocol cares about, it differed from a single-multiplier breakout time by more than either's
 interval, or if, backtested, it predicted the open-closed lag. E18 found neither (below), so C2 is
 downgraded to an accounting frame and claims nothing. Tabulating it in advance with an interval is
-cut, since E1 cannot pin down the drift rate. The combination was not
+not shown, since E1 bounds the drift rate only below the frontier. The combination was not
 found in the searches, which is a claim about those searches, not about the literature. Label: a
 combination of prior work.
 
@@ -979,15 +1027,14 @@ combination of prior work.
 E18, the cap leak, has run on this chapter's ranges, since E1 could not supply g at the cap's scale.
 It computes the leak time over a grid of headrooms at the corners of each rate range, with J over the
 post-training range and the inference span from one typical technique to the cheap-verifier span,
-against the declared path's illustrative m T_r of [2.0 years](numbers.md#prot-line-declared). For the example cap with no cheap verifier, the leak
+against the declared path's illustrative m T_r of [5.0 years](numbers.md#prot-line-declared). For the example cap with no cheap verifier, the leak
 time runs from [2.2 years](numbers.md#e18-leak-part1-lo) to [12.7 years](numbers.md#e18-leak-part1-hi)
 across this chapter's bracket, and from [0.53 years](numbers.md#e18-leak-subset-lo) to
-[5.5 years](numbers.md#e18-leak-subset-hi) across E1's six sample rates. At
-[4 samples](numbers.md#e18-subsets-inside-line) of those six rates the example cap fails the
-illustrative line at every post-training jump, and at [1 samples](numbers.md#e18-subsets-outside-line)
-it passes. The headroom a cap needs runs from [1.1 OOM](numbers.md#e18-need-part1-lo) to
-[2.9 OOM](numbers.md#e18-need-part1-hi) on this chapter's bracket and up to
-[7.7 OOM](numbers.md#e18-need-subset-hi) at the fastest sample rate, or
+[5.5 years](numbers.md#e18-leak-subset-hi) across E1's six sample rates. At [5 samples](numbers.md#e18-subsets-inside-line) of those six rates the example cap fails the
+illustrative line at every post-training jump, and at
+[0 samples](numbers.md#e18-subsets-outside-line) does it pass at every jump. The headroom a cap needs runs from [1.6 OOM](numbers.md#e18-need-part1-lo) to
+[5.2 OOM](numbers.md#e18-need-part1-hi) on this chapter's bracket and up to
+[17.2 OOM](numbers.md#e18-need-subset-hi) at the fastest sample rate, or
 [3.3 OOM](numbers.md#e18-need-record-tr-part1-hi) at the bracket's high corner with T_r taken from
 the record (E5's declared-path detection plus E24's median response, a median, not a high quantile).
 The Monte Carlo medians move by a factor of [1.25](numbers.md#e18-mc-median-spread) across three
@@ -1050,17 +1097,19 @@ error (D3).
    capability within [12 months](numbers.md#comp-consumer-lag-hi) and already hosts distributed RL
    rollouts.
 
-2. **The cap's leak rate at its own scale, in OOM a year, and its one-off leak, in OOM.** E1 has
-   run and could not pin down the rate on public data. E15, scale dependence at fixed algorithms,
+2. **The cap's leak rate at its own scale, in OOM a year, and its one-off leak, in OOM.** E1 has run
+   and bounds the rate on public data only below the frontier. E15, scale dependence at fixed algorithms,
    would measure the rate at the cap's scale, and E10 the one-off jump and the inference span;
    neither has run. Together they set how fast thresholds must fall and how much headroom a cap
-   needs: against Part II's declared-path line m T_r of [2.0 years](numbers.md#prot-line-declared),
-   E18 finds [1.1 OOM](numbers.md#e18-need-part1-lo) to [2.9 OOM](numbers.md#e18-need-part1-hi) (the
-   one-off jump plus two years' drift) on this chapter's bracket of published rates, and up to
-   [4.6 OOM](numbers.md#e18-need-verifier-part1-hi) where a cheap verifier exists. Weakest point: E1
-   could not pin down the rate on public data, which ran from
+   needs: against Part II's declared-path line m T_r of [5.0 years](numbers.md#prot-line-declared),
+   E18 finds [1.6 OOM](numbers.md#e18-need-part1-lo) to [5.2 OOM](numbers.md#e18-need-part1-hi) (the
+   one-off jump plus the drift over m T_r) on this chapter's bracket of published rates, and up to
+   [6.9 OOM](numbers.md#e18-need-verifier-part1-hi) where a cheap verifier exists. Weakest point: E1
+   bounds the rate on public data only below the frontier, from
+   [3.3](numbers.md#e1-sample-confident-rate-lo)x to [32](numbers.md#e1-sample-confident-rate-hi)x a
+   year on confident compute estimates, and its samples ran from
    [2.6](numbers.md#e1-algo-annual-subset-min)x to [1,512](numbers.md#e1-algo-annual-subset-max)x a
-   year with the choice of models; the scale dependence is measured only in small-scale ablations,
+   year, beyond their intervals; the scale dependence is measured only in small-scale ablations,
    which E1 did not confirm; whether techniques stack is unmeasured; and E18 found the leak arrives
    in jumps, with catch-ups implying rates from [1.91](numbers.md#e18-bt-gamma-lo) to
    [1,125](numbers.md#e18-bt-gamma-hi) a year, after a follower delay no rate term models.
@@ -1080,8 +1129,8 @@ error (D3).
    the Biological Weapons Convention than like nuclear safeguards.
 
 The protocol should change in three ways because of this chapter. D3 cannot rest on one tabulated
-efficiency multiplier, nor yet on a scale-dependent one: E1 could not pin down the drift rate, and
-whether it depends on scale is open until E15, so the declared path's breakout time rests on the
+efficiency multiplier, nor yet on a scale-dependent one: E1 bounds the drift rate only below the
+frontier, and whether it depends on scale is open until E15, so the declared path's breakout time rests on the
 compute a chip count sees. The compute limit should be on compute held, not training compute per
 run. And distillation from licensed models needs a gate of its own, keyed to the teacher, set high
 enough that it does not stop the cheap small models useful AI depends on, and below the line by the

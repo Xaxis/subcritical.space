@@ -1869,16 +1869,6 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - note: abstract only (full text not retrieved)
 - defined in: `data/inputs/011-physical.toml#L526`
 
-<a id="phys-frontier-compute-growth"></a>
-### phys-frontier-compute-growth
-
-**5**: yearly growth of training compute for frontier language models since 2020
-
-- basis: measured
-- source: [@epoch2026trends], 2026-11
-- note: 90% CI 4x to 6x
-- defined in: `data/inputs/011-physical.toml#L539`
-
 <a id="phys-algo-halving"></a>
 ### phys-algo-halving
 
@@ -1887,7 +1877,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@ho2024algorithmic], 2024
 - note: Sec. 3.1; 95% CI 4.5 to 14.3 months
-- defined in: `data/inputs/011-physical.toml#L549`
+- defined in: `data/inputs/011-physical.toml#L539`
 
 <a id="phys-algo-halving-low"></a>
 ### phys-algo-halving-low
@@ -1896,7 +1886,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@ho2024algorithmic], 2024
-- defined in: `data/inputs/011-physical.toml#L559`
+- defined in: `data/inputs/011-physical.toml#L549`
 
 <a id="phys-algo-halving-high"></a>
 ### phys-algo-halving-high
@@ -1905,7 +1895,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@ho2024algorithmic], 2024
-- defined in: `data/inputs/011-physical.toml#L568`
+- defined in: `data/inputs/011-physical.toml#L558`
 
 <a id="phys-compute-share-low"></a>
 ### phys-compute-share-low
@@ -1915,7 +1905,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@ho2024algorithmic], 2024
 - note: Sec. 4.1: 60-95% from compute, 5-40% from algorithms
-- defined in: `data/inputs/011-physical.toml#L577`
+- defined in: `data/inputs/011-physical.toml#L567`
 
 <a id="phys-compute-share-high"></a>
 ### phys-compute-share-high
@@ -1924,7 +1914,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@ho2024algorithmic], 2024
-- defined in: `data/inputs/011-physical.toml#L587`
+- defined in: `data/inputs/011-physical.toml#L577`
 
 <a id="phys-frontier-explained-low"></a>
 ### phys-frontier-explained-low
@@ -1933,7 +1923,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@mertens2026secretsauce], 2026
-- defined in: `data/inputs/011-physical.toml#L596`
+- defined in: `data/inputs/011-physical.toml#L586`
 
 <a id="phys-frontier-explained-high"></a>
 ### phys-frontier-explained-high
@@ -1942,7 +1932,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@mertens2026secretsauce], 2026
-- defined in: `data/inputs/011-physical.toml#L605`
+- defined in: `data/inputs/011-physical.toml#L595`
 
 <a id="phys-mertens-models"></a>
 ### phys-mertens-models
@@ -1951,7 +1941,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@mertens2026secretsauce], 2026
-- defined in: `data/inputs/011-physical.toml#L614`
+- defined in: `data/inputs/011-physical.toml#L604`
 
 <a id="phys-algo-miri"></a>
 ### phys-algo-miri
@@ -1961,7 +1951,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: assumption
 - source: [@scher2025agreement], 2025
 - note: p. 8: monitored cluster thresholds would have to fall by the same factor
-- defined in: `data/inputs/011-physical.toml#L623`
+- defined in: `data/inputs/011-physical.toml#L613`
 
 <a id="phys-algo-total-ho"></a>
 ### phys-algo-total-ho
@@ -1970,7 +1960,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@gundlach2025origin], 2025
-- defined in: `data/inputs/011-physical.toml#L633`
+- defined in: `data/inputs/011-physical.toml#L623`
 
 <a id="phys-algo-small-scale-max"></a>
 ### phys-algo-small-scale-max
@@ -1980,7 +1970,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: modelled
 - source: [@gundlach2025origin], 2025
 - note: 'less than 100x'; only the first factor under 10x comes from their ablations
-- defined in: `data/inputs/011-physical.toml#L642`
+- defined in: `data/inputs/011-physical.toml#L632`
 
 <a id="phys-whitfill-bias"></a>
 ### phys-whitfill-bias
@@ -1990,7 +1980,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: modelled
 - source: [@whitfill2025selection], 2025
 - note: Sec. 1.3; the author lists many other possible explanations
-- defined in: `data/inputs/011-physical.toml#L652`
+- defined in: `data/inputs/011-physical.toml#L642`
 
 <a id="phys-ord-train-small"></a>
 ### phys-ord-train-small
@@ -1999,7 +1989,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@ord2025govaireport], 2025-10
-- defined in: `data/inputs/011-physical.toml#L662`
+- defined in: `data/inputs/011-physical.toml#L652`
 
 <a id="phys-ord-train-large"></a>
 ### phys-ord-train-large
@@ -2008,7 +1998,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@ord2025govaireport], 2025-10
-- defined in: `data/inputs/011-physical.toml#L671`
+- defined in: `data/inputs/011-physical.toml#L661`
 
 <a id="phys-ord-inference-mult"></a>
 ### phys-ord-inference-mult
@@ -2018,7 +2008,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: modelled
 - source: [@ord2025govaireport], 2025-10
 - note: an illustration, around p. 10, not a measured exchange rate
-- defined in: `data/inputs/011-physical.toml#L680`
+- defined in: `data/inputs/011-physical.toml#L670`
 
 <a id="phys-chips-sold-2025"></a>
 ### phys-chips-sold-2025
@@ -2028,7 +2018,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: modelled
 - source: [@epoch2026chipsales], 2025
 - note: summed by the survey helper and rechecked in the spot-check; not a figure Epoch states
-- defined in: `data/inputs/011-physical.toml#L690`
+- defined in: `data/inputs/011-physical.toml#L680`
 
 <a id="phys-chips-sold-2024"></a>
 ### phys-chips-sold-2024
@@ -2037,7 +2027,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@epoch2026chipsales], 2024
-- defined in: `data/inputs/011-physical.toml#L700`
+- defined in: `data/inputs/011-physical.toml#L690`
 
 <a id="phys-chip-tdp-2025"></a>
 ### phys-chip-tdp-2025
@@ -2046,7 +2036,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@epoch2026chipsales], 2025
-- defined in: `data/inputs/011-physical.toml#L709`
+- defined in: `data/inputs/011-physical.toml#L699`
 
 <a id="phys-chips-unaccounted"></a>
 ### phys-chips-unaccounted
@@ -2056,7 +2046,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: assumption
 - source: [@koopmanschap2026gpu], 2026-06
 - note: Sec. 5.3.2: Epoch traced 15.7M of 20.2M chips, 'on the order of a million chips unaccounted for'
-- defined in: `data/inputs/011-physical.toml#L718`
+- defined in: `data/inputs/011-physical.toml#L708`
 
 <a id="phys-smuggled-china"></a>
 ### phys-smuggled-china
@@ -2066,7 +2056,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: modelled
 - source: [@juniewicz2026smuggling], 2025
 - note: 90% CI 290,000 to 1.6 million; about a third of China's compute
-- defined in: `data/inputs/011-physical.toml#L728`
+- defined in: `data/inputs/011-physical.toml#L718`
 
 <a id="phys-smuggled-china-low"></a>
 ### phys-smuggled-china-low
@@ -2075,7 +2065,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@juniewicz2026smuggling], 2025
-- defined in: `data/inputs/011-physical.toml#L738`
+- defined in: `data/inputs/011-physical.toml#L728`
 
 <a id="phys-smuggled-china-high"></a>
 ### phys-smuggled-china-high
@@ -2084,7 +2074,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@juniewicz2026smuggling], 2025
-- defined in: `data/inputs/011-physical.toml#L747`
+- defined in: `data/inputs/011-physical.toml#L737`
 
 <a id="phys-diversion-detect-rate"></a>
 ### phys-diversion-detect-rate
@@ -2093,7 +2083,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@juniewicz2026smuggling], 2026-04
-- defined in: `data/inputs/011-physical.toml#L756`
+- defined in: `data/inputs/011-physical.toml#L746`
 
 <a id="phys-huawei-commerce"></a>
 ### phys-huawei-commerce
@@ -2103,7 +2093,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: vendor
 - source: [@zafar2025kessler], 2025-06
 - note: a government statement about a rival; units are capacity, not shipments
-- defined in: `data/inputs/011-physical.toml#L765`
+- defined in: `data/inputs/011-physical.toml#L755`
 
 <a id="phys-huawei-semianalysis"></a>
 ### phys-huawei-semianalysis
@@ -2112,7 +2102,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@patel2025ascend], 2025-09
-- defined in: `data/inputs/011-physical.toml#L775`
+- defined in: `data/inputs/011-physical.toml#L765`
 
 <a id="phys-epoch-dc-sites"></a>
 ### phys-epoch-dc-sites
@@ -2121,7 +2111,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@epoch-datacenters-2026], 2026-11
-- defined in: `data/inputs/011-physical.toml#L784`
+- defined in: `data/inputs/011-physical.toml#L774`
 
 <a id="phys-epoch-dc-it-power"></a>
 ### phys-epoch-dc-it-power
@@ -2130,7 +2120,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@epoch-datacenters-2026], 2026-11
-- defined in: `data/inputs/011-physical.toml#L793`
+- defined in: `data/inputs/011-physical.toml#L783`
 
 <a id="phys-epoch-dc-h100e"></a>
 ### phys-epoch-dc-h100e
@@ -2139,7 +2129,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@epoch-datacenters-2026], 2026-11
-- defined in: `data/inputs/011-physical.toml#L802`
+- defined in: `data/inputs/011-physical.toml#L792`
 
 <a id="phys-epoch-dc-coverage"></a>
 ### phys-epoch-dc-coverage
@@ -2149,7 +2139,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@epoch-datacenters-2026], 2026-11
 - note: 90% CI 29% to 77%
-- defined in: `data/inputs/011-physical.toml#L811`
+- defined in: `data/inputs/011-physical.toml#L801`
 
 <a id="phys-epoch-dc-coverage-low"></a>
 ### phys-epoch-dc-coverage-low
@@ -2158,7 +2148,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@epoch-datacenters-2026], 2026-11
-- defined in: `data/inputs/011-physical.toml#L821`
+- defined in: `data/inputs/011-physical.toml#L811`
 
 <a id="phys-epoch-dc-coverage-high"></a>
 ### phys-epoch-dc-coverage-high
@@ -2167,7 +2157,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@epoch-datacenters-2026], 2026-11
-- defined in: `data/inputs/011-physical.toml#L830`
+- defined in: `data/inputs/011-physical.toml#L820`
 
 <a id="phys-sat-it-accuracy"></a>
 ### phys-sat-it-accuracy
@@ -2177,7 +2167,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@epoch-datacenters-2026], 2026-11
 - note: compute within 1.5x; the cooling model can be off by up to 2x either way
-- defined in: `data/inputs/011-physical.toml#L839`
+- defined in: `data/inputs/011-physical.toml#L829`
 
 <a id="phys-sat-it-confidence"></a>
 ### phys-sat-it-confidence
@@ -2186,7 +2176,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@epoch-datacenters-2026], 2026-11
-- defined in: `data/inputs/011-physical.toml#L849`
+- defined in: `data/inputs/011-physical.toml#L839`
 
 <a id="phys-epoch-dc-small"></a>
 ### phys-epoch-dc-small
@@ -2196,7 +2186,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@epoch-datacenters-2026], 2026-11
 - note: the survey helper's count from data_centers.csv
-- defined in: `data/inputs/011-physical.toml#L858`
+- defined in: `data/inputs/011-physical.toml#L848`
 
 <a id="phys-epoch-small-threshold"></a>
 ### phys-epoch-small-threshold
@@ -2206,7 +2196,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@epoch-datacenters-2026], 2026-11
 - note: methodology: smaller sites '(<100 MW)' are hard to find
-- defined in: `data/inputs/011-physical.toml#L868`
+- defined in: `data/inputs/011-physical.toml#L858`
 
 <a id="phys-colossus1-h100"></a>
 ### phys-colossus1-h100
@@ -2215,7 +2205,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@epoch-datacenters-2026], 2024-09
-- defined in: `data/inputs/011-physical.toml#L878`
+- defined in: `data/inputs/011-physical.toml#L868`
 
 <a id="phys-colossus1-it-power"></a>
 ### phys-colossus1-it-power
@@ -2225,7 +2215,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@epoch-datacenters-2026], 2024-09
 - note: timelines CSV; Epoch's estimate from imagery and disclosures
-- defined in: `data/inputs/011-physical.toml#L887`
+- defined in: `data/inputs/011-physical.toml#L877`
 
 <a id="phys-colossus1-facility-power"></a>
 ### phys-colossus1-facility-power
@@ -2235,7 +2225,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@epoch-datacenters-2026], 2024-09
 - note: timelines CSV
-- defined in: `data/inputs/011-physical.toml#L897`
+- defined in: `data/inputs/011-physical.toml#L887`
 
 <a id="phys-colossus1-build-days"></a>
 ### phys-colossus1-build-days
@@ -2245,7 +2235,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@epoch-datacenters-2026], 2024-09
 - note: 24 April to 2 September 2024
-- defined in: `data/inputs/011-physical.toml#L907`
+- defined in: `data/inputs/011-physical.toml#L897`
 
 <a id="phys-fairwater-gpt4-runs"></a>
 ### phys-fairwater-gpt4-runs
@@ -2255,7 +2245,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: modelled
 - source: [@lee2025], 2025-12
 - note: GPT-4's compute and the utilisation assumed are not stated on the page
-- defined in: `data/inputs/011-physical.toml#L917`
+- defined in: `data/inputs/011-physical.toml#L907`
 
 <a id="phys-supercomputer-power-growth"></a>
 ### phys-supercomputer-power-growth
@@ -2265,7 +2255,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@pilz2025supercomputers], 2025-04
 - note: 90% CI 1.6 to 2.2
-- defined in: `data/inputs/011-physical.toml#L927`
+- defined in: `data/inputs/011-physical.toml#L917`
 
 <a id="phys-colossus-2025-power"></a>
 ### phys-colossus-2025-power
@@ -2274,7 +2264,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@pilz2025supercomputers], 2025-03
-- defined in: `data/inputs/011-physical.toml#L937`
+- defined in: `data/inputs/011-physical.toml#L927`
 
 <a id="phys-largest-run-2030-low"></a>
 ### phys-largest-run-2030-low
@@ -2283,7 +2273,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@you2025], 2025-08
-- defined in: `data/inputs/011-physical.toml#L946`
+- defined in: `data/inputs/011-physical.toml#L936`
 
 <a id="phys-largest-run-2030-high"></a>
 ### phys-largest-run-2030-high
@@ -2292,7 +2282,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@you2025], 2025-08
-- defined in: `data/inputs/011-physical.toml#L955`
+- defined in: `data/inputs/011-physical.toml#L945`
 
 <a id="phys-flop-per-param-token"></a>
 ### phys-flop-per-param-token
@@ -2302,7 +2292,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: modelled
 - source: [@pope2022], 2022-11
 - note: Sec. 2: 'An N-parameter decoder-only model requires 2N matmul FLOPs in the forward pass per token', citing Kaplan et al.; attention FLOPs excluded
-- defined in: `data/inputs/011-physical.toml#L967`
+- defined in: `data/inputs/011-physical.toml#L957`
 
 <a id="phys-palm-params"></a>
 ### phys-palm-params
@@ -2312,7 +2302,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: vendor
 - source: [@pope2022], 2022-11
 - note: the authors padded attention heads, adding 18B parameters, for partitioning
-- defined in: `data/inputs/011-physical.toml#L977`
+- defined in: `data/inputs/011-physical.toml#L967`
 
 <a id="phys-pope-chips"></a>
 ### phys-pope-chips
@@ -2321,7 +2311,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: vendor
 - source: [@pope2022], 2022-11
-- defined in: `data/inputs/011-physical.toml#L987`
+- defined in: `data/inputs/011-physical.toml#L977`
 
 <a id="phys-pope-latency"></a>
 ### phys-pope-latency
@@ -2331,7 +2321,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: vendor
 - source: [@pope2022], 2022-11
 - note: Google authors measuring Google hardware; not independently reproduced
-- defined in: `data/inputs/011-physical.toml#L996`
+- defined in: `data/inputs/011-physical.toml#L986`
 
 <a id="phys-pope-mfu-prefill"></a>
 ### phys-pope-mfu-prefill
@@ -2341,7 +2331,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: vendor
 - source: [@pope2022], 2022-11
 - note: PaLM 540B on TPU v4; prefill, not generation
-- defined in: `data/inputs/011-physical.toml#L1006`
+- defined in: `data/inputs/011-physical.toml#L996`
 
 <a id="phys-tpuv4-hbm-bw"></a>
 ### phys-tpuv4-hbm-bw
@@ -2351,7 +2341,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: vendor
 - source: [@pope2022], 2022-11
 - note: 32 GiB of HBM per chip; 270 GB/s interconnect
-- defined in: `data/inputs/011-physical.toml#L1016`
+- defined in: `data/inputs/011-physical.toml#L1006`
 
 <a id="phys-int8-bytes"></a>
 ### phys-int8-bytes
@@ -2360,7 +2350,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: spec
 - source: [@pope2022], 2022-11
-- defined in: `data/inputs/011-physical.toml#L1026`
+- defined in: `data/inputs/011-physical.toml#L1016`
 
 <a id="phys-util-ref"></a>
 ### phys-util-ref
@@ -2369,7 +2359,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: assumption
 - note: inside INTELLECT-1's measured 36.2-41.4% MFU; below Pope et al.'s 76% for large-batch prefill
-- defined in: `data/inputs/011-physical.toml#L1035`
+- defined in: `data/inputs/011-physical.toml#L1025`
 
 <a id="phys-intellect1-mfu-low"></a>
 ### phys-intellect1-mfu-low
@@ -2378,7 +2368,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@jaghouar2024intellect1], 2024-12
-- defined in: `data/inputs/011-physical.toml#L1043`
+- defined in: `data/inputs/011-physical.toml#L1033`
 
 <a id="phys-intellect1-mfu-high"></a>
 ### phys-intellect1-mfu-high
@@ -2387,7 +2377,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@jaghouar2024intellect1], 2024-12
-- defined in: `data/inputs/011-physical.toml#L1052`
+- defined in: `data/inputs/011-physical.toml#L1042`
 
 <a id="phys-intellect1-params"></a>
 ### phys-intellect1-params
@@ -2396,7 +2386,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@jaghouar2024intellect1], 2024-12
-- defined in: `data/inputs/011-physical.toml#L1061`
+- defined in: `data/inputs/011-physical.toml#L1051`
 
 <a id="phys-intellect1-gpus"></a>
 ### phys-intellect1-gpus
@@ -2405,7 +2395,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@jaghouar2024intellect1], 2024-12
-- defined in: `data/inputs/011-physical.toml#L1070`
+- defined in: `data/inputs/011-physical.toml#L1060`
 
 <a id="phys-intellect1-sync"></a>
 ### phys-intellect1-sync
@@ -2414,7 +2404,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@jaghouar2024intellect1], 2024-12
-- defined in: `data/inputs/011-physical.toml#L1079`
+- defined in: `data/inputs/011-physical.toml#L1069`
 
 <a id="phys-intellect1-bw-low"></a>
 ### phys-intellect1-bw-low
@@ -2423,7 +2413,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@jaghouar2024intellect1], 2024-12
-- defined in: `data/inputs/011-physical.toml#L1088`
+- defined in: `data/inputs/011-physical.toml#L1078`
 
 <a id="phys-intellect1-bw-high"></a>
 ### phys-intellect1-bw-high
@@ -2432,7 +2422,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@jaghouar2024intellect1], 2024-12
-- defined in: `data/inputs/011-physical.toml#L1097`
+- defined in: `data/inputs/011-physical.toml#L1087`
 
 <a id="phys-consumer-lag-low"></a>
 ### phys-consumer-lag-low
@@ -2441,7 +2431,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@somala2025consumergpu], 2025-08
-- defined in: `data/inputs/011-physical.toml#L1106`
+- defined in: `data/inputs/011-physical.toml#L1096`
 
 <a id="phys-consumer-lag-high"></a>
 ### phys-consumer-lag-high
@@ -2450,7 +2440,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@somala2025consumergpu], 2025-08
-- defined in: `data/inputs/011-physical.toml#L1115`
+- defined in: `data/inputs/011-physical.toml#L1105`
 
 <a id="phys-gholami-flops-growth"></a>
 ### phys-gholami-flops-growth
@@ -2460,7 +2450,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@gholami2024], 2024-03
 - note: abstract only
-- defined in: `data/inputs/011-physical.toml#L1127`
+- defined in: `data/inputs/011-physical.toml#L1117`
 
 <a id="phys-gholami-dram-growth"></a>
 ### phys-gholami-dram-growth
@@ -2470,7 +2460,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@gholami2024], 2024-03
 - note: abstract only
-- defined in: `data/inputs/011-physical.toml#L1137`
+- defined in: `data/inputs/011-physical.toml#L1127`
 
 <a id="phys-gholami-interconnect-growth"></a>
 ### phys-gholami-interconnect-growth
@@ -2480,7 +2470,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@gholami2024], 2024-03
 - note: abstract only
-- defined in: `data/inputs/011-physical.toml#L1147`
+- defined in: `data/inputs/011-physical.toml#L1137`
 
 <a id="phys-hobbhahn-mem-bw-doubling"></a>
 ### phys-hobbhahn-mem-bw-doubling
@@ -2489,7 +2479,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@hobbhahn2023], 2023-11
-- defined in: `data/inputs/011-physical.toml#L1157`
+- defined in: `data/inputs/011-physical.toml#L1147`
 
 <a id="phys-hobbhahn-flops-doubling"></a>
 ### phys-hobbhahn-flops-doubling
@@ -2498,7 +2488,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@hobbhahn2023], 2023-11
-- defined in: `data/inputs/011-physical.toml#L1166`
+- defined in: `data/inputs/011-physical.toml#L1156`
 
 <a id="phys-diloco-comm-reduction"></a>
 ### phys-diloco-comm-reduction
@@ -2508,7 +2498,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@douillard2023diloco], 2023-11
 - note: C4, models up to 400M parameters
-- defined in: `data/inputs/011-physical.toml#L1175`
+- defined in: `data/inputs/011-physical.toml#L1165`
 
 <a id="phys-streaming-bw-low"></a>
 ### phys-streaming-bw-low
@@ -2518,7 +2508,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@douillard2025streaming], 2025-01
 - note: Figure 4; a simulation of compute utilisation
-- defined in: `data/inputs/011-physical.toml#L1185`
+- defined in: `data/inputs/011-physical.toml#L1175`
 
 <a id="phys-streaming-bw-high"></a>
 ### phys-streaming-bw-high
@@ -2527,7 +2517,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@douillard2025streaming], 2025-01
-- defined in: `data/inputs/011-physical.toml#L1195`
+- defined in: `data/inputs/011-physical.toml#L1185`
 
 <a id="phys-streaming-util"></a>
 ### phys-streaming-util
@@ -2537,7 +2527,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@douillard2025streaming], 2025-01
 - note: Figure 4
-- defined in: `data/inputs/011-physical.toml#L1204`
+- defined in: `data/inputs/011-physical.toml#L1194`
 
 <a id="phys-streaming-size-low"></a>
 ### phys-streaming-size-low
@@ -2546,7 +2536,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@douillard2025streaming], 2025-01
-- defined in: `data/inputs/011-physical.toml#L1214`
+- defined in: `data/inputs/011-physical.toml#L1204`
 
 <a id="phys-streaming-size-high"></a>
 ### phys-streaming-size-high
@@ -2555,7 +2545,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@douillard2025streaming], 2025-01
-- defined in: `data/inputs/011-physical.toml#L1223`
+- defined in: `data/inputs/011-physical.toml#L1213`
 
 <a id="phys-dp-bw-low"></a>
 ### phys-dp-bw-low
@@ -2565,7 +2555,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@douillard2025streaming], 2025-01
 - note: Figure 4; 200 and 300 Gbit/s at 10B and 100B
-- defined in: `data/inputs/011-physical.toml#L1232`
+- defined in: `data/inputs/011-physical.toml#L1222`
 
 <a id="phys-dp-bw-high"></a>
 ### phys-dp-bw-high
@@ -2574,7 +2564,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@douillard2025streaming], 2025-01
-- defined in: `data/inputs/011-physical.toml#L1242`
+- defined in: `data/inputs/011-physical.toml#L1232`
 
 <a id="phys-decentral-growth"></a>
 ### phys-decentral-growth
@@ -2583,7 +2573,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@sevilla2025decentralized], 2025-12
-- defined in: `data/inputs/011-physical.toml#L1251`
+- defined in: `data/inputs/011-physical.toml#L1241`
 
 <a id="phys-decentral-largest"></a>
 ### phys-decentral-largest
@@ -2593,7 +2583,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@sevilla2025decentralized], 2025-12
 - note: range 6e22 to 6e23 FLOP
-- defined in: `data/inputs/011-physical.toml#L1260`
+- defined in: `data/inputs/011-physical.toml#L1250`
 
 <a id="phys-decentral-gap"></a>
 ### phys-decentral-gap
@@ -2602,7 +2592,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@sevilla2025decentralized], 2025-12
-- defined in: `data/inputs/011-physical.toml#L1270`
+- defined in: `data/inputs/011-physical.toml#L1260`
 
 <a id="phys-decentral-catchup"></a>
 ### phys-decentral-catchup
@@ -2612,7 +2602,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: modelled
 - source: [@sevilla2025decentralized], 2025-12
 - note: the author expects it will not happen this decade
-- defined in: `data/inputs/011-physical.toml#L1279`
+- defined in: `data/inputs/011-physical.toml#L1269`
 
 <a id="phys-consumer-upload"></a>
 ### phys-consumer-upload
@@ -2621,7 +2611,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@sevilla2025decentralized], 2025-12
-- defined in: `data/inputs/011-physical.toml#L1289`
+- defined in: `data/inputs/011-physical.toml#L1279`
 
 <a id="phys-erdil-util-limit"></a>
 ### phys-erdil-util-limit
@@ -2631,7 +2621,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: modelled
 - source: [@erdil2024datamovement], 2024-11
 - note: for a three-month run
-- defined in: `data/inputs/011-physical.toml#L1298`
+- defined in: `data/inputs/011-physical.toml#L1288`
 
 <a id="phys-erdil-hard-limit"></a>
 ### phys-erdil-hard-limit
@@ -2640,7 +2630,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@erdil2024datamovement], 2024-11
-- defined in: `data/inputs/011-physical.toml#L1308`
+- defined in: `data/inputs/011-physical.toml#L1298`
 
 <a id="phys-rtx4090-interconnect"></a>
 ### phys-rtx4090-interconnect
@@ -2650,7 +2640,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: vendor
 - source: [@shavit2023chinchilla], 2023
 - note: Appendix A.2
-- defined in: `data/inputs/011-physical.toml#L1317`
+- defined in: `data/inputs/011-physical.toml#L1307`
 
 <a id="phys-rahman-gpus-per-node"></a>
 ### phys-rahman-gpus-per-node
@@ -2659,7 +2649,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@rahman2026], 2026-05
-- defined in: `data/inputs/011-physical.toml#L1330`
+- defined in: `data/inputs/011-physical.toml#L1320`
 
 <a id="phys-rahman-1e24-nodes"></a>
 ### phys-rahman-1e24-nodes
@@ -2669,7 +2659,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: modelled
 - source: [@rahman2026], 2026-05
 - note: Table 1; FP8; efficiency 0.80
-- defined in: `data/inputs/011-physical.toml#L1339`
+- defined in: `data/inputs/011-physical.toml#L1329`
 
 <a id="phys-rahman-1e24-cost"></a>
 ### phys-rahman-1e24-cost
@@ -2678,7 +2668,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@rahman2026], 2026-05
-- defined in: `data/inputs/011-physical.toml#L1349`
+- defined in: `data/inputs/011-physical.toml#L1339`
 
 <a id="phys-rahman-1e25-target"></a>
 ### phys-rahman-1e25-target
@@ -2687,7 +2677,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@rahman2026], 2026-05
-- defined in: `data/inputs/011-physical.toml#L1358`
+- defined in: `data/inputs/011-physical.toml#L1348`
 
 <a id="phys-rahman-1e25-nodes"></a>
 ### phys-rahman-1e25-nodes
@@ -2696,7 +2686,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@rahman2026], 2026-05
-- defined in: `data/inputs/011-physical.toml#L1367`
+- defined in: `data/inputs/011-physical.toml#L1357`
 
 <a id="phys-rahman-1e25-quality"></a>
 ### phys-rahman-1e25-quality
@@ -2706,7 +2696,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: modelled
 - source: [@rahman2026], 2026-05
 - note: efficiency 0.37
-- defined in: `data/inputs/011-physical.toml#L1376`
+- defined in: `data/inputs/011-physical.toml#L1366`
 
 <a id="phys-rahman-1e25-cost"></a>
 ### phys-rahman-1e25-cost
@@ -2715,7 +2705,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@rahman2026], 2026-05
-- defined in: `data/inputs/011-physical.toml#L1386`
+- defined in: `data/inputs/011-physical.toml#L1376`
 
 <a id="phys-rahman-1e26-local"></a>
 ### phys-rahman-1e26-local
@@ -2724,7 +2714,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@rahman2026], 2026-05
-- defined in: `data/inputs/011-physical.toml#L1395`
+- defined in: `data/inputs/011-physical.toml#L1385`
 
 <a id="phys-rahman-1e26-nodes"></a>
 ### phys-rahman-1e26-nodes
@@ -2733,7 +2723,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@rahman2026], 2026-05
-- defined in: `data/inputs/011-physical.toml#L1404`
+- defined in: `data/inputs/011-physical.toml#L1394`
 
 <a id="phys-rahman-1e26-quality"></a>
 ### phys-rahman-1e26-quality
@@ -2742,7 +2732,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@rahman2026], 2026-05
-- defined in: `data/inputs/011-physical.toml#L1413`
+- defined in: `data/inputs/011-physical.toml#L1403`
 
 <a id="phys-rahman-1e26-cost"></a>
 ### phys-rahman-1e26-cost
@@ -2751,7 +2741,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@rahman2026], 2026-05
-- defined in: `data/inputs/011-physical.toml#L1422`
+- defined in: `data/inputs/011-physical.toml#L1412`
 
 <a id="phys-rahman-bandwidth"></a>
 ### phys-rahman-bandwidth
@@ -2760,7 +2750,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@rahman2026], 2026-05
-- defined in: `data/inputs/011-physical.toml#L1431`
+- defined in: `data/inputs/011-physical.toml#L1421`
 
 <a id="phys-rahman-cost-ratio"></a>
 ### phys-rahman-cost-ratio
@@ -2769,7 +2759,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@rahman2026], 2026-05
-- defined in: `data/inputs/011-physical.toml#L1440`
+- defined in: `data/inputs/011-physical.toml#L1430`
 
 <a id="phys-rahman-run-now"></a>
 ### phys-rahman-run-now
@@ -2779,7 +2769,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: modelled
 - source: [@rahman2026], 2026-05
 - note: Eq. 4; set by hardware, software and investment growth
-- defined in: `data/inputs/011-physical.toml#L1449`
+- defined in: `data/inputs/011-physical.toml#L1439`
 
 <a id="phys-rahman-run-pause"></a>
 ### phys-rahman-run-pause
@@ -2789,7 +2779,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: modelled
 - source: [@rahman2026], 2026-05
 - note: 'up to about two years'
-- defined in: `data/inputs/011-physical.toml#L1459`
+- defined in: `data/inputs/011-physical.toml#L1449`
 
 <a id="phys-miri-cluster-cap"></a>
 ### phys-miri-cluster-cap
@@ -2799,7 +2789,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: design
 - source: [@scher2025agreement], 2025
 - note: p. 28: may need to fall to 8
-- defined in: `data/inputs/011-physical.toml#L1469`
+- defined in: `data/inputs/011-physical.toml#L1459`
 
 <a id="phys-miri-strict"></a>
 ### phys-miri-strict
@@ -2808,7 +2798,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: design
 - source: [@scher2025agreement], 2025
-- defined in: `data/inputs/011-physical.toml#L1479`
+- defined in: `data/inputs/011-physical.toml#L1469`
 
 <a id="phys-miri-monitored"></a>
 ### phys-miri-monitored
@@ -2817,7 +2807,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: design
 - source: [@scher2025agreement], 2025
-- defined in: `data/inputs/011-physical.toml#L1488`
+- defined in: `data/inputs/011-physical.toml#L1478`
 
 <a id="phys-e8-c-high"></a>
 ### phys-e8-c-high
@@ -2825,7 +2815,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 **1e+27 FLOP**: top of the training compute range E8 sweeps
 
 - basis: design
-- defined in: `data/inputs/011-physical.toml#L1500`
+- defined in: `data/inputs/011-physical.toml#L1490`
 
 <a id="phys-sat-reliable"></a>
 ### phys-sat-reliable
@@ -2835,7 +2825,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@koopmanschap2026gpu], 2026-06
 - note: App. B, Clymer's classifier as reported; a small sample
-- defined in: `data/inputs/011-physical.toml#L1507`
+- defined in: `data/inputs/011-physical.toml#L1497`
 
 <a id="phys-sat-miss-max"></a>
 ### phys-sat-miss-max
@@ -2845,7 +2835,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@clymer2025datacenter], 2025-10
 - note: misclassified/manual_labels.json: four false negatives confirmed as data centres, at 1.92, 1, 3.2 and 2.5 MW; the secondary report (koopmanschap2026gpu, App. B) gives 1.2, 0.5, 3.2 and 0.5 MW, the same largest
-- defined in: `data/inputs/011-physical.toml#L1517`
+- defined in: `data/inputs/011-physical.toml#L1507`
 
 <a id="phys-container-cluster"></a>
 ### phys-container-cluster
@@ -2854,7 +2844,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: assumption
 - source: [@koopmanschap2026gpu], 2026-06
-- defined in: `data/inputs/011-physical.toml#L1527`
+- defined in: `data/inputs/011-physical.toml#L1517`
 
 <a id="phys-commercial-load"></a>
 ### phys-commercial-load
@@ -2863,7 +2853,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: assumption
 - source: [@koopmanschap2026gpu], 2026-06
-- defined in: `data/inputs/011-physical.toml#L1536`
+- defined in: `data/inputs/011-physical.toml#L1526`
 
 <a id="phys-scher-5000-h100"></a>
 ### phys-scher-5000-h100
@@ -2873,7 +2863,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: assumption
 - source: [@scher2025], 2024-11
 - note: 'similar to ~5,500 U.S. homes'
-- defined in: `data/inputs/011-physical.toml#L1545`
+- defined in: `data/inputs/011-physical.toml#L1535`
 
 <a id="phys-scher-h100-count"></a>
 ### phys-scher-h100-count
@@ -2882,7 +2872,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: assumption
 - source: [@scher2025], 2024-11
-- defined in: `data/inputs/011-physical.toml#L1555`
+- defined in: `data/inputs/011-physical.toml#L1545`
 
 <a id="phys-sastry-dgx-kw"></a>
 ### phys-sastry-dgx-kw
@@ -2892,7 +2882,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: vendor
 - source: [@sastry2024compute], 2024-02
 - note: note 36
-- defined in: `data/inputs/011-physical.toml#L1564`
+- defined in: `data/inputs/011-physical.toml#L1554`
 
 <a id="phys-sastry-dgx-chips"></a>
 ### phys-sastry-dgx-chips
@@ -2901,7 +2891,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: vendor
 - source: [@sastry2024compute], 2024-02
-- defined in: `data/inputs/011-physical.toml#L1574`
+- defined in: `data/inputs/011-physical.toml#L1564`
 
 <a id="phys-jing-cluster-power"></a>
 ### phys-jing-cluster-power
@@ -2911,7 +2901,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@jing2026], 2023
 - note: FY2023
-- defined in: `data/inputs/011-physical.toml#L1583`
+- defined in: `data/inputs/011-physical.toml#L1573`
 
 <a id="phys-jing-night-low"></a>
 ### phys-jing-night-low
@@ -2921,7 +2911,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@jing2026], 2026-11
 - note: changes 'indistinguishable from zero'
-- defined in: `data/inputs/011-physical.toml#L1593`
+- defined in: `data/inputs/011-physical.toml#L1583`
 
 <a id="phys-jing-night-high"></a>
 ### phys-jing-night-high
@@ -2930,7 +2920,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@jing2026], 2026-11
-- defined in: `data/inputs/011-physical.toml#L1603`
+- defined in: `data/inputs/011-physical.toml#L1593`
 
 <a id="phys-utility-study"></a>
 ### phys-utility-study
@@ -2940,7 +2930,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: spec
 - source: [@mlgw2025], 2025-05
 - note: MLGW and TVA under FERC rules; on-site generation behind the meter is outside it
-- defined in: `data/inputs/011-physical.toml#L1612`
+- defined in: `data/inputs/011-physical.toml#L1602`
 
 <a id="phys-ercot-queue"></a>
 ### phys-ercot-queue
@@ -2949,7 +2939,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@ercot2026], 2026-03
-- defined in: `data/inputs/011-physical.toml#L1622`
+- defined in: `data/inputs/011-physical.toml#L1612`
 
 <a id="phys-dc-above-10mw"></a>
 ### phys-dc-above-10mw
@@ -2959,7 +2949,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: modelled
 - source: [@pilz2023], 2023-11
 - note: abstract: 'likely about 500'
-- defined in: `data/inputs/011-physical.toml#L1631`
+- defined in: `data/inputs/011-physical.toml#L1621`
 
 <a id="phys-water-new-carlisle"></a>
 ### phys-water-new-carlisle
@@ -2968,7 +2958,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@epoch-datacenters-2026], 2026-10
-- defined in: `data/inputs/011-physical.toml#L1641`
+- defined in: `data/inputs/011-physical.toml#L1631`
 
 <a id="phys-water-fairwater-wi"></a>
 ### phys-water-fairwater-wi
@@ -2977,7 +2967,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@epoch-datacenters-2026], 2026-04
-- defined in: `data/inputs/011-physical.toml#L1650`
+- defined in: `data/inputs/011-physical.toml#L1640`
 
 <a id="phys-meter-detect"></a>
 ### phys-meter-detect
@@ -2987,7 +2977,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@kimpson2026dcpower], 2026-10
 - note: meter at 2 Hz or faster; simulated facility power
-- defined in: `data/inputs/011-physical.toml#L1659`
+- defined in: `data/inputs/011-physical.toml#L1649`
 
 <a id="phys-meter-day-detect"></a>
 ### phys-meter-day-detect
@@ -2996,7 +2986,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@kimpson2026dcpower], 2026-10
-- defined in: `data/inputs/011-physical.toml#L1669`
+- defined in: `data/inputs/011-physical.toml#L1659`
 
 <a id="phys-meter-evasion-cost-low"></a>
 ### phys-meter-evasion-cost-low
@@ -3005,7 +2995,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@kimpson2026dcpower], 2026-10
-- defined in: `data/inputs/011-physical.toml#L1678`
+- defined in: `data/inputs/011-physical.toml#L1668`
 
 <a id="phys-meter-evasion-cost-high"></a>
 ### phys-meter-evasion-cost-high
@@ -3014,7 +3004,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@kimpson2026dcpower], 2026-10
-- defined in: `data/inputs/011-physical.toml#L1687`
+- defined in: `data/inputs/011-physical.toml#L1677`
 
 <a id="phys-beta-worst"></a>
 ### phys-beta-worst
@@ -3024,7 +3014,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@kimpson2026b], 2026-11
 - note: abstract only
-- defined in: `data/inputs/011-physical.toml#L1696`
+- defined in: `data/inputs/011-physical.toml#L1686`
 
 <a id="phys-beta-matched"></a>
 ### phys-beta-matched
@@ -3034,7 +3024,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@kimpson2026b], 2026-11
 - note: 'hides at least 0.41'
-- defined in: `data/inputs/011-physical.toml#L1706`
+- defined in: `data/inputs/011-physical.toml#L1696`
 
 <a id="phys-beta-restricted"></a>
 ### phys-beta-restricted
@@ -3043,7 +3033,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@kimpson2026b], 2026-11
-- defined in: `data/inputs/011-physical.toml#L1716`
+- defined in: `data/inputs/011-physical.toml#L1706`
 
 <a id="phys-supply-current-detect"></a>
 ### phys-supply-current-detect
@@ -3053,7 +3043,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@kimpson2026supply], 2026-11
 - note: fails silently if the baseline recording is corrupt
-- defined in: `data/inputs/011-physical.toml#L1725`
+- defined in: `data/inputs/011-physical.toml#L1715`
 
 <a id="phys-sidechannel-accuracy"></a>
 ### phys-sidechannel-accuracy
@@ -3062,7 +3052,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@gargiulo2026sidechannel], 2026
-- defined in: `data/inputs/011-physical.toml#L1735`
+- defined in: `data/inputs/011-physical.toml#L1725`
 
 <a id="phys-shavit-inspectors"></a>
 ### phys-shavit-inspectors
@@ -3072,7 +3062,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: modelled
 - source: [@shavit2023chinchilla], 2023
 - note: footnote 5: 10^7 chips at 3x H100 throughput, 1,000 chips per inspector-year; assumes every chip has the firmware
-- defined in: `data/inputs/011-physical.toml#L1744`
+- defined in: `data/inputs/011-physical.toml#L1734`
 
 <a id="phys-shavit-run"></a>
 ### phys-shavit-run
@@ -3081,7 +3071,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@shavit2023chinchilla], 2023
-- defined in: `data/inputs/011-physical.toml#L1754`
+- defined in: `data/inputs/011-physical.toml#L1744`
 
 <a id="phys-shavit-days"></a>
 ### phys-shavit-days
@@ -3090,7 +3080,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@shavit2023chinchilla], 2023
-- defined in: `data/inputs/011-physical.toml#L1763`
+- defined in: `data/inputs/011-physical.toml#L1753`
 
 <a id="phys-shavit-prob"></a>
 ### phys-shavit-prob
@@ -3099,7 +3089,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@shavit2023chinchilla], 2023
-- defined in: `data/inputs/011-physical.toml#L1772`
+- defined in: `data/inputs/011-physical.toml#L1762`
 
 <a id="phys-meter-false-alarm"></a>
 ### phys-meter-false-alarm
@@ -3108,7 +3098,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@kimpson2026dcpower], 2026-10
-- defined in: `data/inputs/011-physical.toml#L1781`
+- defined in: `data/inputs/011-physical.toml#L1771`
 
 <a id="phys-china-solar-2025"></a>
 ### phys-china-solar-2025
@@ -3117,7 +3107,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@shaw2026chinasolar], 2025
-- defined in: `data/inputs/011-physical.toml#L1790`
+- defined in: `data/inputs/011-physical.toml#L1780`
 
 <a id="phys-china-wind-2025"></a>
 ### phys-china-wind-2025
@@ -3126,7 +3116,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@shaw2026chinasolar], 2025
-- defined in: `data/inputs/011-physical.toml#L1799`
+- defined in: `data/inputs/011-physical.toml#L1789`
 
 <a id="phys-us-interconnect-months"></a>
 ### phys-us-interconnect-months
@@ -3135,7 +3125,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@rand2026queued], 2025
-- defined in: `data/inputs/011-physical.toml#L1808`
+- defined in: `data/inputs/011-physical.toml#L1798`
 
 <a id="phys-horinger-relative"></a>
 ### phys-horinger-relative
@@ -3144,7 +3134,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@cottier2026horinger], 2026-11
-- defined in: `data/inputs/011-physical.toml#L1817`
+- defined in: `data/inputs/011-physical.toml#L1807`
 
 <a id="phys-halstead-10mw-3y"></a>
 ### phys-halstead-10mw-3y
@@ -3153,7 +3143,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: assumption
 - source: [@halstead-ai2040]
-- defined in: `data/inputs/011-physical.toml#L1826`
+- defined in: `data/inputs/011-physical.toml#L1816`
 
 <a id="phys-halstead-1gw-3y"></a>
 ### phys-halstead-1gw-3y
@@ -3162,7 +3152,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: assumption
 - source: [@halstead-ai2040]
-- defined in: `data/inputs/011-physical.toml#L1834`
+- defined in: `data/inputs/011-physical.toml#L1824`
 
 <a id="comp-kaplan-n-opt-exp"></a>
 ### comp-kaplan-n-opt-exp
@@ -3411,7 +3401,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@epoch2026trends], 2026-11
-- note: 90% CI 4x to 6x
+- note: 90% CI 4x to 6x; Epoch's Trends page, updated 5 November 2026, a live page. The one input for frontier compute growth: Sevilla and Roldan's 5.3x a year (2010 to May 2024, all frontier models; sevilla2024computegrowth) was retired for it, being older and blending the faster growth before 2018 that the same report says slowed; that report's own rate for frontier language models since mid-2020, 5.0x, agrees (second fresh review, m11)
 - defined in: `data/inputs/012-computational.toml#L249`
 
 <a id="comp-frontier-compute-growth-lo"></a>
@@ -6095,16 +6085,6 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - note: the survey's sum of Epoch's per-quarter median estimates, not a figure Epoch states
 - defined in: `data/inputs/013-dynamical.toml#L1155`
 
-<a id="dyn-frontier-compute-growth"></a>
-### dyn-frontier-compute-growth
-
-**5.3**: annual multiple of frontier model training compute, 2010 to May 2024
-
-- basis: measured
-- source: [@sevilla2024computegrowth], 2024-05
-- note: 90% CI 4.9 to 5.7
-- defined in: `data/inputs/013-dynamical.toml#L1165`
-
 <a id="dyn-frontier-cost-growth"></a>
 ### dyn-frontier-cost-growth
 
@@ -6113,7 +6093,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@cottier2024rising], 2024
 - note: 90% CI 2.0 to 2.9
-- defined in: `data/inputs/013-dynamical.toml#L1174`
+- defined in: `data/inputs/013-dynamical.toml#L1165`
 
 <a id="dyn-chip-price-perf-growth"></a>
 ### dyn-chip-price-perf-growth
@@ -6123,7 +6103,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@epoch2026trends], 2026-11
 - note: 90% CI 1.36 to 1.66
-- defined in: `data/inputs/013-dynamical.toml#L1183`
+- defined in: `data/inputs/013-dynamical.toml#L1174`
 
 <a id="dyn-hyperscaler-compute-share"></a>
 ### dyn-hyperscaler-compute-share
@@ -6132,7 +6112,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@you2026chipowners], 2026-04
-- defined in: `data/inputs/013-dynamical.toml#L1192`
+- defined in: `data/inputs/013-dynamical.toml#L1183`
 
 <a id="dyn-dc-1gw-months-fastest"></a>
 ### dyn-dc-1gw-months-fastest
@@ -6142,7 +6122,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@somala2025buildtimes], 2025-11
 - note: recent sites range from 1 to 3.6 years
-- defined in: `data/inputs/013-dynamical.toml#L1200`
+- defined in: `data/inputs/013-dynamical.toml#L1191`
 
 <a id="dyn-fab-build-days"></a>
 ### dyn-fab-build-days
@@ -6152,7 +6132,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@verwey2021permits], 2021
 - note: PDF p. 6, excluding permitting
-- defined in: `data/inputs/013-dynamical.toml#L1210`
+- defined in: `data/inputs/013-dynamical.toml#L1201`
 
 <a id="dyn-smuggled-h100e"></a>
 ### dyn-smuggled-h100e
@@ -6162,7 +6142,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@juniewicz2026smuggling], 2025
 - note: 90% CI 0.29 to 1.6 million H100e, about a third of China's AI compute
-- defined in: `data/inputs/013-dynamical.toml#L1220`
+- defined in: `data/inputs/013-dynamical.toml#L1211`
 
 <a id="dyn-bloom-rp-decline-moore"></a>
 ### dyn-bloom-rp-decline-moore
@@ -6172,7 +6152,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@bloom2020ideas], 2014
 - note: Table 7, -6.8% a year, half-life about 10 years
-- defined in: `data/inputs/013-dynamical.toml#L1233`
+- defined in: `data/inputs/013-dynamical.toml#L1224`
 
 <a id="dyn-selection-bias-factor"></a>
 ### dyn-selection-bias-factor
@@ -6182,7 +6162,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: modelled
 - source: [@whitfill2025selection], 2025
 - note: Section 1.3; the author lists many other possible explanations
-- defined in: `data/inputs/013-dynamical.toml#L1242`
+- defined in: `data/inputs/013-dynamical.toml#L1233`
 
 <a id="dyn-dc-1gw-years-lo"></a>
 ### dyn-dc-1gw-years-lo
@@ -6191,7 +6171,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@somala2025buildtimes], 2025-11
-- defined in: `data/inputs/013-dynamical.toml#L1251`
+- defined in: `data/inputs/013-dynamical.toml#L1242`
 
 <a id="dyn-dc-1gw-years-hi"></a>
 ### dyn-dc-1gw-years-hi
@@ -6200,7 +6180,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@somala2025buildtimes], 2025-11
-- defined in: `data/inputs/013-dynamical.toml#L1259`
+- defined in: `data/inputs/013-dynamical.toml#L1250`
 
 <a id="dyn-aisi-rep-evals"></a>
 ### dyn-aisi-rep-evals
@@ -6209,7 +6189,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@aisi2025trends], 2025
-- defined in: `data/inputs/013-dynamical.toml#L1268`
+- defined in: `data/inputs/013-dynamical.toml#L1259`
 
 <a id="dyn-cunningham-uplift-reported"></a>
 ### dyn-cunningham-uplift-reported
@@ -6219,7 +6199,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: modelled
 - source: [@cunningham2026rsi], 2026
 - note: Section 4.1: 'very likely to be an overestimate'
-- defined in: `data/inputs/013-dynamical.toml#L1276`
+- defined in: `data/inputs/013-dynamical.toml#L1267`
 
 <a id="cog-rebench-attempts-human"></a>
 ### cog-rebench-attempts-human
@@ -8040,16 +8020,6 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - source: [@pilz2025supercomputers], 2025-03
 - defined in: `data/inputs/015-organisational.toml#L110`
 
-<a id="org-frontier-compute-growth"></a>
-### org-frontier-compute-growth
-
-**5.3**: growth a year of the training compute of frontier models, 2010 to May 2024
-
-- basis: measured
-- source: [@sevilla2024computegrowth], 2024-05
-- note: 90% CI 4.9 to 5.7
-- defined in: `data/inputs/015-organisational.toml#L119`
-
 <a id="org-euv-2025"></a>
 ### org-euv-2025
 
@@ -8058,7 +8028,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: vendor
 - source: [@asml2026annualreport], 2025
 - note: annual report, AR p. 53; four EXE (High-NA) and 44 NXE (AR p. 55)
-- defined in: `data/inputs/015-organisational.toml#L131`
+- defined in: `data/inputs/015-organisational.toml#L125`
 
 <a id="org-euv-2024"></a>
 ### org-euv-2024
@@ -8068,7 +8038,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: vendor
 - source: [@asml2026annualreport], 2024
 - note: AR p. 53
-- defined in: `data/inputs/015-organisational.toml#L141`
+- defined in: `data/inputs/015-organisational.toml#L135`
 
 <a id="org-euv-highna-2025"></a>
 ### org-euv-highna-2025
@@ -8078,7 +8048,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: vendor
 - source: [@asml2026annualreport], 2025
 - note: AR p. 55
-- defined in: `data/inputs/015-organisational.toml#L151`
+- defined in: `data/inputs/015-organisational.toml#L145`
 
 <a id="org-euv-lowna-2026"></a>
 ### org-euv-lowna-2026
@@ -8088,7 +8058,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: vendor
 - source: [@asml2026q2call], 2026-07
 - note: CFO, Q2 2026 call: 'around 65'
-- defined in: `data/inputs/015-organisational.toml#L161`
+- defined in: `data/inputs/015-organisational.toml#L155`
 
 <a id="org-euv-capacity-growth-2027"></a>
 ### org-euv-capacity-growth-2027
@@ -8098,7 +8068,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: vendor
 - source: [@asml2026q2call], 2026-07
 - note: CFO: 'we are planning to increase our Low-NA EUV capacity by around 30%'
-- defined in: `data/inputs/015-organisational.toml#L171`
+- defined in: `data/inputs/015-organisational.toml#L165`
 
 <a id="org-euv-capacity-growth-2028"></a>
 ### org-euv-capacity-growth-2028
@@ -8108,7 +8078,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: vendor
 - source: [@asml2026q2call], 2026-07
 - note: CFO: 'investigate a further 30% capacity increase'; not a plan
-- defined in: `data/inputs/015-organisational.toml#L180`
+- defined in: `data/inputs/015-organisational.toml#L174`
 
 <a id="org-litho-eu-share"></a>
 ### org-litho-eu-share
@@ -8118,7 +8088,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@varadarajan2024resilience], 2024
 - note: Exhibit 10, PDF p. 18; Japan 10%, US 1%; market 17.5 billion USD
-- defined in: `data/inputs/015-organisational.toml#L189`
+- defined in: `data/inputs/015-organisational.toml#L183`
 
 <a id="org-asml-china-units-2025"></a>
 ### org-asml-china-units-2025
@@ -8128,7 +8098,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: vendor
 - source: [@shilov2026asml], 2025
 - note: ASML figures relayed by Tom's Hardware
-- defined in: `data/inputs/015-organisational.toml#L198`
+- defined in: `data/inputs/015-organisational.toml#L192`
 
 <a id="org-asml-china-units-2024"></a>
 ### org-asml-china-units-2024
@@ -8137,7 +8107,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: vendor
 - source: [@shilov2026asml], 2024
-- defined in: `data/inputs/015-organisational.toml#L207`
+- defined in: `data/inputs/015-organisational.toml#L201`
 
 <a id="org-china-euv-target"></a>
 ### org-china-euv-target
@@ -8147,7 +8117,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: assumption
 - source: [@washenko2025euv], 2025-12
 - note: Engadget relaying Reuters, unnamed sources; the prototype makes no chips yet
-- defined in: `data/inputs/015-organisational.toml#L215`
+- defined in: `data/inputs/015-organisational.toml#L209`
 
 <a id="org-china-euv-expert"></a>
 ### org-china-euv-expert
@@ -8156,7 +8126,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: assumption
 - source: [@washenko2025euv], 2025-12
-- defined in: `data/inputs/015-organisational.toml#L224`
+- defined in: `data/inputs/015-organisational.toml#L218`
 
 <a id="org-tsmc-share-2q26"></a>
 ### org-tsmc-share-2q26
@@ -8165,7 +8135,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@trendforce2026foundry], 2026-06
-- defined in: `data/inputs/015-organisational.toml#L235`
+- defined in: `data/inputs/015-organisational.toml#L229`
 
 <a id="org-samsung-share-2q26"></a>
 ### org-samsung-share-2q26
@@ -8174,7 +8144,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@trendforce2026foundry], 2026-06
-- defined in: `data/inputs/015-organisational.toml#L243`
+- defined in: `data/inputs/015-organisational.toml#L237`
 
 <a id="org-smic-share-2q26"></a>
 ### org-smic-share-2q26
@@ -8183,7 +8153,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@trendforce2026foundry], 2026-06
-- defined in: `data/inputs/015-organisational.toml#L251`
+- defined in: `data/inputs/015-organisational.toml#L245`
 
 <a id="org-sub10-taiwan-2022"></a>
 ### org-sub10-taiwan-2022
@@ -8193,7 +8163,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@varadarajan2024resilience], 2022
 - note: Exhibit 6, PDF p. 14
-- defined in: `data/inputs/015-organisational.toml#L259`
+- defined in: `data/inputs/015-organisational.toml#L253`
 
 <a id="org-sub10-korea-2022"></a>
 ### org-sub10-korea-2022
@@ -8203,7 +8173,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@varadarajan2024resilience], 2022
 - note: Exhibit 6, PDF p. 14
-- defined in: `data/inputs/015-organisational.toml#L268`
+- defined in: `data/inputs/015-organisational.toml#L262`
 
 <a id="org-sub10-us-2032"></a>
 ### org-sub10-us-2032
@@ -8213,7 +8183,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: assumption
 - source: [@varadarajan2024resilience], 2032
 - note: BCG projection, Exhibit 6
-- defined in: `data/inputs/015-organisational.toml#L277`
+- defined in: `data/inputs/015-organisational.toml#L271`
 
 <a id="org-points-over-65"></a>
 ### org-points-over-65
@@ -8223,7 +8193,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@varadarajan2024resilience], 2024
 - note: executive summary, PDF p. 4: 'at least 50 points'
-- defined in: `data/inputs/015-organisational.toml#L286`
+- defined in: `data/inputs/015-organisational.toml#L280`
 
 <a id="org-points-threshold"></a>
 ### org-points-threshold
@@ -8233,7 +8203,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@varadarajan2024resilience], 2024
 - note: the threshold the report uses for its count, executive summary, PDF p. 4
-- defined in: `data/inputs/015-organisational.toml#L295`
+- defined in: `data/inputs/015-organisational.toml#L289`
 
 <a id="org-fab-days"></a>
 ### org-fab-days
@@ -8243,7 +8213,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@verwey2021permits], 2020
 - note: PDF p. 6; about 635 fabs; excludes permitting
-- defined in: `data/inputs/015-organisational.toml#L304`
+- defined in: `data/inputs/015-organisational.toml#L298`
 
 <a id="org-fab-days-us"></a>
 ### org-fab-days-us
@@ -8253,7 +8223,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@verwey2021permits], 2020
 - note: PDF p. 7
-- defined in: `data/inputs/015-organisational.toml#L314`
+- defined in: `data/inputs/015-organisational.toml#L308`
 
 <a id="org-smic-wspm-2025"></a>
 ### org-smic-wspm-2025
@@ -8262,7 +8232,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@patel2025ascend], 2025-12
-- defined in: `data/inputs/015-organisational.toml#L324`
+- defined in: `data/inputs/015-organisational.toml#L318`
 
 <a id="org-ascend-wspm-need"></a>
 ### org-ascend-wspm-need
@@ -8271,7 +8241,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@patel2025ascend], 2025
-- defined in: `data/inputs/015-organisational.toml#L333`
+- defined in: `data/inputs/015-organisational.toml#L327`
 
 <a id="org-hbm-skhynix-2q26"></a>
 ### org-hbm-skhynix-2q26
@@ -8280,7 +8250,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@counterpoint2026hbm], 2026-06
-- defined in: `data/inputs/015-organisational.toml#L345`
+- defined in: `data/inputs/015-organisational.toml#L339`
 
 <a id="org-hbm-samsung-2q26"></a>
 ### org-hbm-samsung-2q26
@@ -8289,7 +8259,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@counterpoint2026hbm], 2026-06
-- defined in: `data/inputs/015-organisational.toml#L353`
+- defined in: `data/inputs/015-organisational.toml#L347`
 
 <a id="org-hbm-micron-2q26"></a>
 ### org-hbm-micron-2q26
@@ -8298,7 +8268,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@counterpoint2026hbm], 2026-06
-- defined in: `data/inputs/015-organisational.toml#L361`
+- defined in: `data/inputs/015-organisational.toml#L355`
 
 <a id="org-hbm-skhynix-2q25"></a>
 ### org-hbm-skhynix-2q25
@@ -8307,7 +8277,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@counterpoint2026hbm], 2025-06
-- defined in: `data/inputs/015-organisational.toml#L369`
+- defined in: `data/inputs/015-organisational.toml#L363`
 
 <a id="org-dram-cxmt-2q26"></a>
 ### org-dram-cxmt-2q26
@@ -8316,7 +8286,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@counterpoint2026hbm], 2026-06
-- defined in: `data/inputs/015-organisational.toml#L377`
+- defined in: `data/inputs/015-organisational.toml#L371`
 
 <a id="org-dram-cxmt-2q25"></a>
 ### org-dram-cxmt-2q25
@@ -8325,7 +8295,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@counterpoint2026hbm], 2025-06
-- defined in: `data/inputs/015-organisational.toml#L385`
+- defined in: `data/inputs/015-organisational.toml#L379`
 
 <a id="org-china-hbm-stockpile"></a>
 ### org-china-hbm-stockpile
@@ -8335,7 +8305,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@patel2025ascend], 2025-09
 - note: Samsung supplied 11.4 million of them
-- defined in: `data/inputs/015-organisational.toml#L393`
+- defined in: `data/inputs/015-organisational.toml#L387`
 
 <a id="org-hbm-stockpile-packages"></a>
 ### org-hbm-stockpile-packages
@@ -8344,7 +8314,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@patel2025ascend], 2025-09
-- defined in: `data/inputs/015-organisational.toml#L403`
+- defined in: `data/inputs/015-organisational.toml#L397`
 
 <a id="org-huawei-die-bank"></a>
 ### org-huawei-die-bank
@@ -8354,7 +8324,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@patel2025ascend], 2025-09
 - note: made at TSMC although the 2020 entity listing was meant to cut Huawei off (allen2025senate, p. 4)
-- defined in: `data/inputs/015-organisational.toml#L412`
+- defined in: `data/inputs/015-organisational.toml#L406`
 
 <a id="org-cxmt-hbm-2026"></a>
 ### org-cxmt-hbm-2026
@@ -8364,7 +8334,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: assumption
 - source: [@patel2025ascend], 2026
 - note: '~2 million stacks of HBM next year'
-- defined in: `data/inputs/015-organisational.toml#L422`
+- defined in: `data/inputs/015-organisational.toml#L416`
 
 <a id="org-cowos-2026-low"></a>
 ### org-cowos-2026-low
@@ -8374,7 +8344,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: assumption
 - source: [@trendforce2026cowos], 2026
 - note: relaying Economic Daily News: 'could reach a record 120,000 to 140,000 wafers'
-- defined in: `data/inputs/015-organisational.toml#L435`
+- defined in: `data/inputs/015-organisational.toml#L429`
 
 <a id="org-cowos-2026-high"></a>
 ### org-cowos-2026-high
@@ -8383,7 +8353,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: assumption
 - source: [@trendforce2026cowos], 2026
-- defined in: `data/inputs/015-organisational.toml#L445`
+- defined in: `data/inputs/015-organisational.toml#L439`
 
 <a id="org-cowos-total-2026"></a>
 ### org-cowos-total-2026
@@ -8392,7 +8362,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: assumption
 - source: [@trendforce2026cowos], 2026
-- defined in: `data/inputs/015-organisational.toml#L454`
+- defined in: `data/inputs/015-organisational.toml#L448`
 
 <a id="org-cowos-dec2023-low"></a>
 ### org-cowos-dec2023-low
@@ -8401,7 +8371,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@sevilla2024scaling2030], 2023-12
-- defined in: `data/inputs/015-organisational.toml#L463`
+- defined in: `data/inputs/015-organisational.toml#L457`
 
 <a id="org-cowos-dec2023-high"></a>
 ### org-cowos-dec2023-high
@@ -8410,7 +8380,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@sevilla2024scaling2030], 2023-12
-- defined in: `data/inputs/015-organisational.toml#L472`
+- defined in: `data/inputs/015-organisational.toml#L466`
 
 <a id="org-cowos-cagr"></a>
 ### org-cowos-cagr
@@ -8420,7 +8390,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: vendor
 - source: [@trendforce2026cowos], 2026-05
 - note: TSMC symposium, via Reuters: 'a CAGR of more than 80%'
-- defined in: `data/inputs/015-organisational.toml#L481`
+- defined in: `data/inputs/015-organisational.toml#L475`
 
 <a id="org-sold-2024"></a>
 ### org-sold-2024
@@ -8430,7 +8400,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: modelled
 - source: [@epoch2026chipsales], 2024
 - note: sum of per-quarter median estimates in Epoch's CSV, by the survey helper and confirmed by the spot-check; not a figure Epoch states; no valid interval
-- defined in: `data/inputs/015-organisational.toml#L493`
+- defined in: `data/inputs/015-organisational.toml#L487`
 
 <a id="org-sold-2025"></a>
 ### org-sold-2025
@@ -8440,7 +8410,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: modelled
 - source: [@epoch2026chipsales], 2025
 - note: as for org-sold-2024
-- defined in: `data/inputs/015-organisational.toml#L503`
+- defined in: `data/inputs/015-organisational.toml#L497`
 
 <a id="org-nvidia-share-2025"></a>
 ### org-nvidia-share-2025
@@ -8449,7 +8419,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@epoch2026chipsales], 2025
-- defined in: `data/inputs/015-organisational.toml#L513`
+- defined in: `data/inputs/015-organisational.toml#L507`
 
 <a id="org-google-share-2025"></a>
 ### org-google-share-2025
@@ -8458,7 +8428,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@epoch2026chipsales], 2025
-- defined in: `data/inputs/015-organisational.toml#L521`
+- defined in: `data/inputs/015-organisational.toml#L515`
 
 <a id="org-huawei-share-2025"></a>
 ### org-huawei-share-2025
@@ -8467,7 +8437,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@epoch2026chipsales], 2025
-- defined in: `data/inputs/015-organisational.toml#L529`
+- defined in: `data/inputs/015-organisational.toml#L523`
 
 <a id="org-chip-tdp-2025"></a>
 ### org-chip-tdp-2025
@@ -8477,7 +8447,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: modelled
 - source: [@epoch2026chipsales], 2025
 - note: before cooling and servers
-- defined in: `data/inputs/015-organisational.toml#L537`
+- defined in: `data/inputs/015-organisational.toml#L531`
 
 <a id="org-huawei-h100e-2025"></a>
 ### org-huawei-h100e-2025
@@ -8487,7 +8457,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: modelled
 - source: [@epoch2026chipsales], 2025
 - note: methodology page; 90% credence 450,000 to 620,000
-- defined in: `data/inputs/015-organisational.toml#L547`
+- defined in: `data/inputs/015-organisational.toml#L541`
 
 <a id="org-hyperscaler-share"></a>
 ### org-hyperscaler-share
@@ -8496,7 +8466,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@you2026chipowners], 2026-04
-- defined in: `data/inputs/015-organisational.toml#L557`
+- defined in: `data/inputs/015-organisational.toml#L551`
 
 <a id="org-china-owned-share"></a>
 ### org-china-owned-share
@@ -8506,7 +8476,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: modelled
 - source: [@you2026chipowners], 2025-12
 - note: excludes smuggled chips and offshore cloud
-- defined in: `data/inputs/015-organisational.toml#L565`
+- defined in: `data/inputs/015-organisational.toml#L559`
 
 <a id="org-supercomputer-doubling"></a>
 ### org-supercomputer-doubling
@@ -8515,7 +8485,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@pilz2025supercomputers], 2025
-- defined in: `data/inputs/015-organisational.toml#L574`
+- defined in: `data/inputs/015-organisational.toml#L568`
 
 <a id="org-us-supercomputer-share"></a>
 ### org-us-supercomputer-share
@@ -8524,7 +8494,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@pilz2025supercomputers], 2025
-- defined in: `data/inputs/015-organisational.toml#L583`
+- defined in: `data/inputs/015-organisational.toml#L577`
 
 <a id="org-china-supercomputer-share"></a>
 ### org-china-supercomputer-share
@@ -8533,7 +8503,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@pilz2025supercomputers], 2025
-- defined in: `data/inputs/015-organisational.toml#L591`
+- defined in: `data/inputs/015-organisational.toml#L585`
 
 <a id="org-dc-hub-sites"></a>
 ### org-dc-hub-sites
@@ -8542,7 +8512,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@epoch2025datacentershub], 2025-11
-- defined in: `data/inputs/015-organisational.toml#L599`
+- defined in: `data/inputs/015-organisational.toml#L593`
 
 <a id="org-dc-hub-share"></a>
 ### org-dc-hub-share
@@ -8552,7 +8522,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@epoch2025datacentershub], 2025-11
 - note: about 2.5 million of about 15 million H100e
-- defined in: `data/inputs/015-organisational.toml#L608`
+- defined in: `data/inputs/015-organisational.toml#L602`
 
 <a id="org-dc-world-2024"></a>
 ### org-dc-world-2024
@@ -8562,7 +8532,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@iea2025energyai], 2024
 - note: about 1.5% of world electricity
-- defined in: `data/inputs/015-organisational.toml#L620`
+- defined in: `data/inputs/015-organisational.toml#L614`
 
 <a id="org-dc-world-2030"></a>
 ### org-dc-world-2030
@@ -8571,7 +8541,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: assumption
 - source: [@iea2025energyai], 2030
-- defined in: `data/inputs/015-organisational.toml#L630`
+- defined in: `data/inputs/015-organisational.toml#L624`
 
 <a id="org-dc-us-2023"></a>
 ### org-dc-us-2023
@@ -8581,7 +8551,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@shehabi2024datacenter], 2023
 - note: executive summary, PDF p. 8
-- defined in: `data/inputs/015-organisational.toml#L639`
+- defined in: `data/inputs/015-organisational.toml#L633`
 
 <a id="org-dc-us-share-2023"></a>
 ### org-dc-us-share-2023
@@ -8590,7 +8560,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@shehabi2024datacenter], 2023
-- defined in: `data/inputs/015-organisational.toml#L649`
+- defined in: `data/inputs/015-organisational.toml#L643`
 
 <a id="org-interconnect-2025"></a>
 ### org-interconnect-2025
@@ -8600,7 +8570,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@rand2026queued], 2025
 - note: slide 4; generator queues only, large-load queues excluded
-- defined in: `data/inputs/015-organisational.toml#L657`
+- defined in: `data/inputs/015-organisational.toml#L651`
 
 <a id="org-interconnect-2015"></a>
 ### org-interconnect-2015
@@ -8609,7 +8579,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@rand2026queued], 2015
-- defined in: `data/inputs/015-organisational.toml#L667`
+- defined in: `data/inputs/015-organisational.toml#L661`
 
 <a id="org-interconnect-2008"></a>
 ### org-interconnect-2008
@@ -8618,7 +8588,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@rand2026queued], 2008
-- defined in: `data/inputs/015-organisational.toml#L676`
+- defined in: `data/inputs/015-organisational.toml#L670`
 
 <a id="org-transformer-lead"></a>
 ### org-transformer-lead
@@ -8628,7 +8598,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@woodmac2025connection], 2025-06
 - note: PDF p. 5
-- defined in: `data/inputs/015-organisational.toml#L685`
+- defined in: `data/inputs/015-organisational.toml#L679`
 
 <a id="org-gsu-lead"></a>
 ### org-gsu-lead
@@ -8637,7 +8607,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@woodmac2025connection], 2025-06
-- defined in: `data/inputs/015-organisational.toml#L695`
+- defined in: `data/inputs/015-organisational.toml#L689`
 
 <a id="org-turbine-gev"></a>
 ### org-turbine-gev
@@ -8646,7 +8616,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: vendor
 - source: [@bailey2026steam], 2026-09
-- defined in: `data/inputs/015-organisational.toml#L704`
+- defined in: `data/inputs/015-organisational.toml#L698`
 
 <a id="org-turbine-siemens"></a>
 ### org-turbine-siemens
@@ -8655,7 +8625,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: vendor
 - source: [@bailey2026steam], 2026-09
-- defined in: `data/inputs/015-organisational.toml#L713`
+- defined in: `data/inputs/015-organisational.toml#L707`
 
 <a id="org-turbine-mhi"></a>
 ### org-turbine-mhi
@@ -8664,7 +8634,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: vendor
 - source: [@bailey2026steam], 2026-09
-- defined in: `data/inputs/015-organisational.toml#L722`
+- defined in: `data/inputs/015-organisational.toml#L716`
 
 <a id="org-china-solar-2025"></a>
 ### org-china-solar-2025
@@ -8674,7 +8644,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@shaw2026chinasolar], 2025
 - note: National Energy Administration statistics
-- defined in: `data/inputs/015-organisational.toml#L731`
+- defined in: `data/inputs/015-organisational.toml#L725`
 
 <a id="org-china-wind-2025"></a>
 ### org-china-wind-2025
@@ -8683,7 +8653,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@shaw2026chinasolar], 2025
-- defined in: `data/inputs/015-organisational.toml#L741`
+- defined in: `data/inputs/015-organisational.toml#L735`
 
 <a id="org-china-gallium"></a>
 ### org-china-gallium
@@ -8692,7 +8662,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@iea2025energyai], 2025
-- defined in: `data/inputs/015-organisational.toml#L750`
+- defined in: `data/inputs/015-organisational.toml#L744`
 
 <a id="org-horinger-h100e"></a>
 ### org-horinger-h100e
@@ -8702,7 +8672,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: modelled
 - source: [@cottier2026horinger], 2026-11
 - note: 90% CI 36,000 to 141,000
-- defined in: `data/inputs/015-organisational.toml#L758`
+- defined in: `data/inputs/015-organisational.toml#L752`
 
 <a id="org-horinger-power"></a>
 ### org-horinger-power
@@ -8711,7 +8681,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@cottier2026horinger], 2026-11
-- defined in: `data/inputs/015-organisational.toml#L768`
+- defined in: `data/inputs/015-organisational.toml#L762`
 
 <a id="org-china-compute-per-power"></a>
 ### org-china-compute-per-power
@@ -8720,7 +8690,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@cottier2026horinger], 2026-11
-- defined in: `data/inputs/015-organisational.toml#L777`
+- defined in: `data/inputs/015-organisational.toml#L771`
 
 <a id="org-colossus2-vs-horinger"></a>
 ### org-colossus2-vs-horinger
@@ -8729,7 +8699,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@cottier2026horinger], 2026-11
-- defined in: `data/inputs/015-organisational.toml#L785`
+- defined in: `data/inputs/015-organisational.toml#L779`
 
 <a id="org-dc-1gw-fastest"></a>
 ### org-dc-1gw-fastest
@@ -8738,7 +8708,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@somala2025buildtimes], 2025-11
-- defined in: `data/inputs/015-organisational.toml#L793`
+- defined in: `data/inputs/015-organisational.toml#L787`
 
 <a id="org-dc-build-target"></a>
 ### org-dc-build-target
@@ -8747,7 +8717,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@somala2025buildtimes], 2025-11
-- defined in: `data/inputs/015-organisational.toml#L802`
+- defined in: `data/inputs/015-organisational.toml#L796`
 
 <a id="org-dc-1gw-low"></a>
 ### org-dc-1gw-low
@@ -8756,7 +8726,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@somala2025buildtimes], 2025-11
-- defined in: `data/inputs/015-organisational.toml#L811`
+- defined in: `data/inputs/015-organisational.toml#L805`
 
 <a id="org-dc-1gw-high"></a>
 ### org-dc-1gw-high
@@ -8765,7 +8735,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@somala2025buildtimes], 2025-11
-- defined in: `data/inputs/015-organisational.toml#L819`
+- defined in: `data/inputs/015-organisational.toml#L813`
 
 <a id="org-talent-china-2025"></a>
 ### org-talent-china-2025
@@ -8775,7 +8745,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@ma2026talent], 2025
 - note: 40% of 25,677 authors had complete career histories; not a random subset
-- defined in: `data/inputs/015-organisational.toml#L831`
+- defined in: `data/inputs/015-organisational.toml#L825`
 
 <a id="org-talent-us-2025"></a>
 ### org-talent-us-2025
@@ -8784,7 +8754,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@ma2026talent], 2025
-- defined in: `data/inputs/015-organisational.toml#L840`
+- defined in: `data/inputs/015-organisational.toml#L834`
 
 <a id="org-talent-china-2022"></a>
 ### org-talent-china-2022
@@ -8793,7 +8763,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@ma2026talent], 2022
-- defined in: `data/inputs/015-organisational.toml#L848`
+- defined in: `data/inputs/015-organisational.toml#L842`
 
 <a id="org-talent-us-2022"></a>
 ### org-talent-us-2022
@@ -8802,7 +8772,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@ma2026talent], 2022
-- defined in: `data/inputs/015-organisational.toml#L856`
+- defined in: `data/inputs/015-organisational.toml#L850`
 
 <a id="org-talent-authors"></a>
 ### org-talent-authors
@@ -8811,7 +8781,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@ma2026talent], 2025
-- defined in: `data/inputs/015-organisational.toml#L864`
+- defined in: `data/inputs/015-organisational.toml#L858`
 
 <a id="org-talent-us-retention"></a>
 ### org-talent-us-retention
@@ -8820,7 +8790,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@ma2026talent], 2025
-- defined in: `data/inputs/015-organisational.toml#L873`
+- defined in: `data/inputs/015-organisational.toml#L867`
 
 <a id="org-data-stock"></a>
 ### org-data-stock
@@ -8830,7 +8800,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: modelled
 - source: [@villalobos2022data], 2024
 - note: Fig. 1, Sec. 2.5
-- defined in: `data/inputs/015-organisational.toml#L881`
+- defined in: `data/inputs/015-organisational.toml#L875`
 
 <a id="org-data-full-use-year"></a>
 ### org-data-full-use-year
@@ -8840,7 +8810,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: modelled
 - source: [@villalobos2022data], 2024
 - note: range 2026 to 2032
-- defined in: `data/inputs/015-organisational.toml#L891`
+- defined in: `data/inputs/015-organisational.toml#L885`
 
 <a id="org-data-full-use-flop"></a>
 ### org-data-full-use-flop
@@ -8849,7 +8819,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@villalobos2022data], 2024
-- defined in: `data/inputs/015-organisational.toml#L900`
+- defined in: `data/inputs/015-organisational.toml#L894`
 
 <a id="org-smuggled-cum"></a>
 ### org-smuggled-cum
@@ -8859,7 +8829,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: modelled
 - source: [@juniewicz2026smuggling], 2025-12
 - note: Monte Carlo blend of a diversion model and a resale model
-- defined in: `data/inputs/015-organisational.toml#L912`
+- defined in: `data/inputs/015-organisational.toml#L906`
 
 <a id="org-smuggled-cum-low"></a>
 ### org-smuggled-cum-low
@@ -8868,7 +8838,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@juniewicz2026smuggling], 2025-12
-- defined in: `data/inputs/015-organisational.toml#L922`
+- defined in: `data/inputs/015-organisational.toml#L916`
 
 <a id="org-smuggled-cum-high"></a>
 ### org-smuggled-cum-high
@@ -8877,7 +8847,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@juniewicz2026smuggling], 2025-12
-- defined in: `data/inputs/015-organisational.toml#L931`
+- defined in: `data/inputs/015-organisational.toml#L925`
 
 <a id="org-smuggled-share-china"></a>
 ### org-smuggled-share-china
@@ -8886,7 +8856,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@juniewicz2026smuggling], 2025-12
-- defined in: `data/inputs/015-organisational.toml#L940`
+- defined in: `data/inputs/015-organisational.toml#L934`
 
 <a id="org-smuggled-share-global"></a>
 ### org-smuggled-share-global
@@ -8895,7 +8865,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@juniewicz2026smuggling], 2025-12
-- defined in: `data/inputs/015-organisational.toml#L948`
+- defined in: `data/inputs/015-organisational.toml#L942`
 
 <a id="org-diversion-detect"></a>
 ### org-diversion-detect
@@ -8905,7 +8875,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: assumption
 - source: [@juniewicz2026smuggling], 2026-04
 - note: 90% CI 10% to 80%
-- defined in: `data/inputs/015-organisational.toml#L956`
+- defined in: `data/inputs/015-organisational.toml#L950`
 
 <a id="org-diversion-detect-low"></a>
 ### org-diversion-detect-low
@@ -8914,7 +8884,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: assumption
 - source: [@juniewicz2026smuggling], 2026-04
-- defined in: `data/inputs/015-organisational.toml#L965`
+- defined in: `data/inputs/015-organisational.toml#L959`
 
 <a id="org-diversion-detect-high"></a>
 ### org-diversion-detect-high
@@ -8923,7 +8893,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: assumption
 - source: [@juniewicz2026smuggling], 2026-04
-- defined in: `data/inputs/015-organisational.toml#L973`
+- defined in: `data/inputs/015-organisational.toml#L967`
 
 <a id="org-allegations-cum"></a>
 ### org-allegations-cum
@@ -8932,7 +8902,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@juniewicz2026smuggling], 2025-12
-- defined in: `data/inputs/015-organisational.toml#L981`
+- defined in: `data/inputs/015-organisational.toml#L975`
 
 <a id="org-smuggled-2024-chips"></a>
 ### org-smuggled-2024-chips
@@ -8942,7 +8912,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: modelled
 - source: [@grunewald2025smuggling], 2024
 - note: range from about 10,000 to several hundred thousand; a distribution, not a count of cases
-- defined in: `data/inputs/015-organisational.toml#L990`
+- defined in: `data/inputs/015-organisational.toml#L984`
 
 <a id="org-smuggling-profit-3"></a>
 ### org-smuggling-profit-3
@@ -8951,7 +8921,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@grunewald2025smuggling], 2025-06
-- defined in: `data/inputs/015-organisational.toml#L1000`
+- defined in: `data/inputs/015-organisational.toml#L994`
 
 <a id="org-bis-enforcement"></a>
 ### org-bis-enforcement
@@ -8961,7 +8931,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@grunewald2025smuggling], 2025-06
 - note: endnote 12
-- defined in: `data/inputs/015-organisational.toml#L1009`
+- defined in: `data/inputs/015-organisational.toml#L1003`
 
 <a id="org-huawei-commerce-2025"></a>
 ### org-huawei-commerce-2025
@@ -8971,7 +8941,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@zafar2025kessler], 2025-06
 - note: Under Secretary Kessler, House testimony; capacity, not shipments
-- defined in: `data/inputs/015-organisational.toml#L1019`
+- defined in: `data/inputs/015-organisational.toml#L1013`
 
 <a id="org-huawei-semianalysis-2025"></a>
 ### org-huawei-semianalysis-2025
@@ -8981,7 +8951,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@patel2025ascend], 2025-09
 - note: may include die-bank chips
-- defined in: `data/inputs/015-organisational.toml#L1029`
+- defined in: `data/inputs/015-organisational.toml#L1023`
 
 <a id="org-huawei-idc-2025"></a>
 ### org-huawei-idc-2025
@@ -8990,7 +8960,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@pan2026idc], 2026-04
-- defined in: `data/inputs/015-organisational.toml#L1039`
+- defined in: `data/inputs/015-organisational.toml#L1033`
 
 <a id="org-china-accelerators-2025"></a>
 ### org-china-accelerators-2025
@@ -8999,7 +8969,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@pan2026idc], 2026-04
-- defined in: `data/inputs/015-organisational.toml#L1048`
+- defined in: `data/inputs/015-organisational.toml#L1042`
 
 <a id="org-nvidia-china-share-2025"></a>
 ### org-nvidia-china-share-2025
@@ -9008,7 +8978,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@pan2026idc], 2026-04
-- defined in: `data/inputs/015-organisational.toml#L1057`
+- defined in: `data/inputs/015-organisational.toml#L1051`
 
 <a id="org-chips-unaccounted"></a>
 ### org-chips-unaccounted
@@ -9018,7 +8988,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: modelled
 - source: [@koopmanschap2026gpu], 2026-06
 - note: 'on the order of a million chips unaccounted for', after Epoch traced 15.7 million of 20.2 million chips
-- defined in: `data/inputs/015-organisational.toml#L1065`
+- defined in: `data/inputs/015-organisational.toml#L1059`
 
 <a id="org-h200-fee"></a>
 ### org-h200-fee
@@ -9027,7 +8997,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: spec
 - source: [@james2025h200], 2025-12
-- defined in: `data/inputs/015-organisational.toml#L1078`
+- defined in: `data/inputs/015-organisational.toml#L1072`
 
 <a id="org-diffusion-weights"></a>
 ### org-diffusion-weights
@@ -9036,7 +9006,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: spec
 - source: [@bis2025diffusion], 2025-01
-- defined in: `data/inputs/015-organisational.toml#L1086`
+- defined in: `data/inputs/015-organisational.toml#L1080`
 
 <a id="org-eccn-tpp"></a>
 ### org-eccn-tpp
@@ -9045,7 +9015,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: spec
 - source: [@bis2023advancedcomputing], 2023-10
-- defined in: `data/inputs/015-organisational.toml#L1095`
+- defined in: `data/inputs/015-organisational.toml#L1089`
 
 <a id="org-eccn-tpp-pd"></a>
 ### org-eccn-tpp-pd
@@ -9054,7 +9024,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: spec
 - source: [@bis2023advancedcomputing], 2023-10
-- defined in: `data/inputs/015-organisational.toml#L1103`
+- defined in: `data/inputs/015-organisational.toml#L1097`
 
 <a id="org-eccn-pd"></a>
 ### org-eccn-pd
@@ -9063,7 +9033,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: spec
 - source: [@bis2023advancedcomputing], 2023-10
-- defined in: `data/inputs/015-organisational.toml#L1111`
+- defined in: `data/inputs/015-organisational.toml#L1105`
 
 <a id="org-hbm-control"></a>
 ### org-hbm-control
@@ -9073,7 +9043,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: spec
 - source: [@bis2024hbm], 2024-12
 - note: 'All HBM stacks currently in production exceed this threshold'
-- defined in: `data/inputs/015-organisational.toml#L1119`
+- defined in: `data/inputs/015-organisational.toml#L1113`
 
 <a id="org-ascend-superpod"></a>
 ### org-ascend-superpod
@@ -9082,7 +9052,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: vendor
 - source: [@xu2025huaweiconnect], 2025-09
-- defined in: `data/inputs/015-organisational.toml#L1129`
+- defined in: `data/inputs/015-organisational.toml#L1123`
 
 <a id="org-ascend-supercluster"></a>
 ### org-ascend-supercluster
@@ -9091,7 +9061,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: vendor
 - source: [@xu2025huaweiconnect], 2025-09
-- defined in: `data/inputs/015-organisational.toml#L1138`
+- defined in: `data/inputs/015-organisational.toml#L1132`
 
 <a id="org-deepseek-penalty-low"></a>
 ### org-deepseek-penalty-low
@@ -9101,7 +9071,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: vendor
 - source: [@allen2025senate], 2025-12
 - note: quoted in testimony, p. 3: 'two to four times the computing power'
-- defined in: `data/inputs/015-organisational.toml#L1147`
+- defined in: `data/inputs/015-organisational.toml#L1141`
 
 <a id="org-deepseek-penalty-high"></a>
 ### org-deepseek-penalty-high
@@ -9110,7 +9080,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: vendor
 - source: [@allen2025senate], 2025-12
-- defined in: `data/inputs/015-organisational.toml#L1156`
+- defined in: `data/inputs/015-organisational.toml#L1150`
 
 <a id="org-older-chip-cost"></a>
 ### org-older-chip-cost
@@ -9120,7 +9090,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: modelled
 - source: [@khan2020aichips], 2020-04
 - note: 'at least an order of magnitude greater'
-- defined in: `data/inputs/015-organisational.toml#L1164`
+- defined in: `data/inputs/015-organisational.toml#L1158`
 
 <a id="org-decentral-growth"></a>
 ### org-decentral-growth
@@ -9130,7 +9100,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: assumption
 - source: [@sevilla2025decentralized], 2025-12
 - note: essay, the author's view, not Epoch's official position
-- defined in: `data/inputs/015-organisational.toml#L1173`
+- defined in: `data/inputs/015-organisational.toml#L1167`
 
 <a id="org-decentral-largest"></a>
 ### org-decentral-largest
@@ -9140,7 +9110,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@sevilla2025decentralized], 2025-12
 - note: 'the 6e22-6e23 FLOP range', about 1000 times below the largest models
-- defined in: `data/inputs/015-organisational.toml#L1182`
+- defined in: `data/inputs/015-organisational.toml#L1176`
 
 <a id="org-decentral-gap"></a>
 ### org-decentral-gap
@@ -9149,7 +9119,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@sevilla2025decentralized], 2025-12
-- defined in: `data/inputs/015-organisational.toml#L1192`
+- defined in: `data/inputs/015-organisational.toml#L1186`
 
 <a id="org-sat-reliable-mw"></a>
 ### org-sat-reliable-mw
@@ -9159,7 +9129,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: modelled
 - source: [@koopmanschap2026gpu], 2026-06
 - note: Sec. 5.3.1, about 10,000 H100e; backed by a reported classifier whose four false negatives were all below 10 MW
-- defined in: `data/inputs/015-organisational.toml#L1200`
+- defined in: `data/inputs/015-organisational.toml#L1194`
 
 <a id="org-miri-strict"></a>
 ### org-miri-strict
@@ -9169,7 +9139,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: spec
 - source: [@scher2025agreement], 2026-05
 - note: a draft agreement's chosen value, not in force
-- defined in: `data/inputs/015-organisational.toml#L1213`
+- defined in: `data/inputs/015-organisational.toml#L1207`
 
 <a id="org-miri-monitored"></a>
 ### org-miri-monitored
@@ -9179,7 +9149,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: spec
 - source: [@scher2025agreement], 2026-05
 - note: a draft agreement's chosen value, not in force
-- defined in: `data/inputs/015-organisational.toml#L1223`
+- defined in: `data/inputs/015-organisational.toml#L1217`
 
 <a id="org-miri-cluster"></a>
 ### org-miri-cluster
@@ -9189,7 +9159,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: spec
 - source: [@scher2025agreement], 2026-05
 - note: about 500,000 USD of H100s in 2025, per the source
-- defined in: `data/inputs/015-organisational.toml#L1233`
+- defined in: `data/inputs/015-organisational.toml#L1227`
 
 <a id="org-miri-withdrawal"></a>
 ### org-miri-withdrawal
@@ -9199,7 +9169,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: spec
 - source: [@scher2025agreement], 2026-05
 - note: Article XV; chosen for the assurance tasks, not derived
-- defined in: `data/inputs/015-organisational.toml#L1243`
+- defined in: `data/inputs/015-organisational.toml#L1237`
 
 <a id="org-hwp-fe"></a>
 ### org-hwp-fe
@@ -9209,7 +9179,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: assumption
 - source: [@fithian2026hardwired], 2026-10
 - note: p. 42
-- defined in: `data/inputs/015-organisational.toml#L1253`
+- defined in: `data/inputs/015-organisational.toml#L1247`
 
 <a id="org-hwp-fb"></a>
 ### org-hwp-fb
@@ -9219,7 +9189,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: assumption
 - source: [@fithian2026hardwired], 2026-10
 - note: p. 42 and p. 102, with a 2-year breakout horizon chosen by judgement
-- defined in: `data/inputs/015-organisational.toml#L1263`
+- defined in: `data/inputs/015-organisational.toml#L1257`
 
 <a id="org-hwp-global-2026"></a>
 ### org-hwp-global-2026
@@ -9229,7 +9199,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: assumption
 - source: [@fithian2026hardwired], 2026-10
 - note: p. 102
-- defined in: `data/inputs/015-organisational.toml#L1273`
+- defined in: `data/inputs/015-organisational.toml#L1267`
 
 <a id="org-hwp-tb"></a>
 ### org-hwp-tb
@@ -9239,7 +9209,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: assumption
 - source: [@fithian2026hardwired], 2026-10
 - note: Sec. 6.2.3, chosen by judgement, not derived from detection and response times
-- defined in: `data/inputs/015-organisational.toml#L1283`
+- defined in: `data/inputs/015-organisational.toml#L1277`
 
 <a id="org-ba-groups"></a>
 ### org-ba-groups
@@ -9248,7 +9218,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@barrett2012climate], 2012
-- defined in: `data/inputs/015-organisational.toml#L1296`
+- defined in: `data/inputs/015-organisational.toml#L1290`
 
 <a id="org-ba-known-avoided"></a>
 ### org-ba-known-avoided
@@ -9257,7 +9227,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@barrett2012climate], 2012
-- defined in: `data/inputs/015-organisational.toml#L1305`
+- defined in: `data/inputs/015-organisational.toml#L1299`
 
 <a id="org-ba-uncertain-catastrophe"></a>
 ### org-ba-uncertain-catastrophe
@@ -9266,7 +9236,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@barrett2012climate], 2012
-- defined in: `data/inputs/015-organisational.toml#L1313`
+- defined in: `data/inputs/015-organisational.toml#L1307`
 
 <a id="org-nordhaus-stable-low"></a>
 ### org-nordhaus-stable-low
@@ -9276,7 +9246,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: modelled
 - source: [@nordhaus2015climate], 2015
 - note: p. 1344-45, the small coalition paradox
-- defined in: `data/inputs/015-organisational.toml#L1321`
+- defined in: `data/inputs/015-organisational.toml#L1315`
 
 <a id="org-nordhaus-stable-high"></a>
 ### org-nordhaus-stable-high
@@ -9285,7 +9255,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@nordhaus2015climate], 2015
-- defined in: `data/inputs/015-organisational.toml#L1331`
+- defined in: `data/inputs/015-organisational.toml#L1325`
 
 <a id="org-nordhaus-tariff"></a>
 ### org-nordhaus-tariff
@@ -9294,7 +9264,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: modelled
 - source: [@nordhaus2015climate], 2015
-- defined in: `data/inputs/015-organisational.toml#L1340`
+- defined in: `data/inputs/015-organisational.toml#L1334`
 
 <a id="org-gan-detect"></a>
 ### org-gan-detect
@@ -9304,7 +9274,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: assumption
 - source: [@gan2026clock], 2026-11
 - note: illustrative calibration, p. 15-16
-- defined in: `data/inputs/015-organisational.toml#L1348`
+- defined in: `data/inputs/015-organisational.toml#L1342`
 
 <a id="org-gan-catchup-start"></a>
 ### org-gan-catchup-start
@@ -9313,7 +9283,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: assumption
 - source: [@gan2026clock], 2026-11
-- defined in: `data/inputs/015-organisational.toml#L1357`
+- defined in: `data/inputs/015-organisational.toml#L1351`
 
 <a id="org-gan-pause-months"></a>
 ### org-gan-pause-months
@@ -9322,7 +9292,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: assumption
 - source: [@gan2026clock], 2026-11
-- defined in: `data/inputs/015-organisational.toml#L1366`
+- defined in: `data/inputs/015-organisational.toml#L1360`
 
 <a id="org-gan-catchup-24"></a>
 ### org-gan-catchup-24
@@ -9331,7 +9301,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: assumption
 - source: [@gan2026clock], 2026-11
-- defined in: `data/inputs/015-organisational.toml#L1375`
+- defined in: `data/inputs/015-organisational.toml#L1369`
 
 <a id="org-gan-equal-catchup"></a>
 ### org-gan-equal-catchup
@@ -9340,7 +9310,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: assumption
 - source: [@gan2026clock], 2026-11
-- defined in: `data/inputs/015-organisational.toml#L1384`
+- defined in: `data/inputs/015-organisational.toml#L1378`
 
 <a id="org-iraq-years"></a>
 ### org-iraq-years
@@ -9350,7 +9320,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@albright-2002], 1991
 - note: late 1981 decision to mid-1991; thorne-1992 for the channel
-- defined in: `data/inputs/015-organisational.toml#L1396`
+- defined in: `data/inputs/015-organisational.toml#L1390`
 
 <a id="org-libya-years"></a>
 ### org-libya-years
@@ -9360,7 +9330,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@iaea-gov-2004-12], 2003
 - note: para. 10: since the beginning of the 1980s, to December 2003
-- defined in: `data/inputs/015-organisational.toml#L1406`
+- defined in: `data/inputs/015-organisational.toml#L1400`
 
 <a id="org-libya-sites"></a>
 ### org-libya-sites
@@ -9370,7 +9340,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@iaea-gov-2004-12], 2004-02
 - note: para. 10
-- defined in: `data/inputs/015-organisational.toml#L1416`
+- defined in: `data/inputs/015-organisational.toml#L1410`
 
 <a id="org-iran-acknowledged-years"></a>
 ### org-iran-acknowledged-years
@@ -9380,7 +9350,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@iaea-gov-2003-75], 2003-11
 - note: para. 46
-- defined in: `data/inputs/015-organisational.toml#L1426`
+- defined in: `data/inputs/015-organisational.toml#L1420`
 
 <a id="org-iran-years"></a>
 ### org-iran-years
@@ -9390,7 +9360,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@iaea-gov-2003-75], 2002
 - note: 1985 decision (para. 47) to the August 2002 media reports (iaea-gov-2003-40, para. 3)
-- defined in: `data/inputs/015-organisational.toml#L1436`
+- defined in: `data/inputs/015-organisational.toml#L1430`
 
 <a id="org-fordow-years-low"></a>
 ### org-fordow-years-low
@@ -9400,7 +9370,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@iaea-gov-2009-74], 2009
 - note: para. 13
-- defined in: `data/inputs/015-organisational.toml#L1446`
+- defined in: `data/inputs/015-organisational.toml#L1440`
 
 <a id="org-fordow-years-high"></a>
 ### org-fordow-years-high
@@ -9410,7 +9380,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@iaea-gov-2009-74], 2009
 - note: para. 13
-- defined in: `data/inputs/015-organisational.toml#L1456`
+- defined in: `data/inputs/015-organisational.toml#L1450`
 
 <a id="org-syria-years"></a>
 ### org-syria-years
@@ -9420,7 +9390,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@iaea-gov-2011-30], 2007
 - note: commercial imagery from 2001 to the September 2007 strike, para. 2 and 13
-- defined in: `data/inputs/015-organisational.toml#L1466`
+- defined in: `data/inputs/015-organisational.toml#L1460`
 
 <a id="org-biopreparat-years"></a>
 ### org-biopreparat-years
@@ -9430,7 +9400,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@fas-biopreparat], 1989
 - note: 1973 to October 1989; hoffman-2009 for the defection
-- defined in: `data/inputs/015-organisational.toml#L1476`
+- defined in: `data/inputs/015-organisational.toml#L1470`
 
 <a id="org-biopreparat-underestimate"></a>
 ### org-biopreparat-underestimate
@@ -9440,7 +9410,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@fas-biopreparat], 1989
 - note: 'ten times larger than estimated'
-- defined in: `data/inputs/015-organisational.toml#L1486`
+- defined in: `data/inputs/015-organisational.toml#L1480`
 
 <a id="org-biopreparat-staff-low"></a>
 ### org-biopreparat-staff-low
@@ -9449,7 +9419,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@fas-biopreparat], 1998
-- defined in: `data/inputs/015-organisational.toml#L1495`
+- defined in: `data/inputs/015-organisational.toml#L1489`
 
 <a id="org-biopreparat-staff-high"></a>
 ### org-biopreparat-staff-high
@@ -9459,7 +9429,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@fas-biopreparat], 1998
 - note: another estimate gives over 40,000 workers at 47 or more facilities
-- defined in: `data/inputs/015-organisational.toml#L1504`
+- defined in: `data/inputs/015-organisational.toml#L1498`
 
 <a id="org-sa-years"></a>
 ### org-sa-years
@@ -9469,7 +9439,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@vonbaeckmann-1995], 1989
 - note: 1974 to 1989; ended by self-disclosure on 24 March 1993
-- defined in: `data/inputs/015-organisational.toml#L1514`
+- defined in: `data/inputs/015-organisational.toml#L1508`
 
 <a id="org-sa-decision-device"></a>
 ### org-sa-decision-device
@@ -9479,7 +9449,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@vonbaeckmann-1995], 1979
 - note: 1974 approval to 1979 first device
-- defined in: `data/inputs/015-organisational.toml#L1524`
+- defined in: `data/inputs/015-organisational.toml#L1518`
 
 <a id="org-dprk-months"></a>
 ### org-dprk-months
@@ -9489,7 +9459,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@iaea-gc37-1084], 1993
 - note: 4 May 1992 to 9 February 1993; accountancy and sampling of declared material
-- defined in: `data/inputs/015-organisational.toml#L1534`
+- defined in: `data/inputs/015-organisational.toml#L1528`
 
 <a id="org-dprk-withdrawal-days"></a>
 ### org-dprk-withdrawal-days
@@ -9499,7 +9469,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@iaea-gc37-1084], 1993
 - note: 9 February to 12 March 1993
-- defined in: `data/inputs/015-organisational.toml#L1544`
+- defined in: `data/inputs/015-organisational.toml#L1538`
 
 <a id="org-cwc-ci-requests"></a>
 ### org-cwc-ci-requests
@@ -9508,7 +9478,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@opcw-ec109-dg22], 2025-07
-- defined in: `data/inputs/015-organisational.toml#L1554`
+- defined in: `data/inputs/015-organisational.toml#L1548`
 
 <a id="org-opcw-cw-insp"></a>
 ### org-opcw-cw-insp
@@ -9517,7 +9487,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@opcw-numbers], 2026-09
-- defined in: `data/inputs/015-organisational.toml#L1563`
+- defined in: `data/inputs/015-organisational.toml#L1557`
 
 <a id="org-opcw-ind-insp"></a>
 ### org-opcw-ind-insp
@@ -9527,7 +9497,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@opcw-numbers], 2026-09
 - note: the page's label for this line is ambiguous; the sum is the survey helper's
-- defined in: `data/inputs/015-organisational.toml#L1572`
+- defined in: `data/inputs/015-organisational.toml#L1566`
 
 <a id="org-fraud-detect"></a>
 ### org-fraud-detect
@@ -9537,7 +9507,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@dyck2017pervasive], 2017
 - note: p. 2; inferred from the natural experiment of Arthur Andersen's demise
-- defined in: `data/inputs/015-organisational.toml#L1582`
+- defined in: `data/inputs/015-organisational.toml#L1576`
 
 <a id="org-fraud-employees"></a>
 ### org-fraud-employees
@@ -9546,7 +9516,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@dyck2007whistle], 2007
-- defined in: `data/inputs/015-organisational.toml#L1591`
+- defined in: `data/inputs/015-organisational.toml#L1585`
 
 <a id="org-fraud-quitam"></a>
 ### org-fraud-quitam
@@ -9556,7 +9526,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: measured
 - source: [@dyck2007whistle], 2007
 - note: p. 4-5; rewards of 15% to 30% of recoveries
-- defined in: `data/inputs/015-organisational.toml#L1599`
+- defined in: `data/inputs/015-organisational.toml#L1593`
 
 <a id="org-fraud-other"></a>
 ### org-fraud-other
@@ -9565,7 +9535,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: measured
 - source: [@dyck2007whistle], 2007
-- defined in: `data/inputs/015-organisational.toml#L1608`
+- defined in: `data/inputs/015-organisational.toml#L1602`
 
 <a id="path-rand-attack-vectors"></a>
 ### path-rand-attack-vectors
@@ -10957,13 +10927,182 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - note: p. 2029, Fig. 2 caption; a parameter of the source's own model. E6 reads the same value from tools/exp/data/e06_games.csv (emeryxu, eta_fig2)
 - defined in: `data/inputs/095-l5-record.toml#L13`
 
+<a id="attr-llama3-gpus"></a>
+### attr-llama3-gpus
+
+**16,384 GPUs**: H100 GPUs in Llama 3 405B's pre-training run at its largest configurations
+
+- basis: measured
+- source: [@grattafiori2024llama3], 2024-07-31
+- note: Table 4, the two 16,384-GPU rows; the text calls the run 16K GPUs and does not say which configuration the 54-day snapshot covers, so the per-GPU rate below takes the larger count, which lowers it
+- defined in: `data/inputs/103-l6-attrition.toml#L11`
+
+<a id="attr-llama3-days"></a>
+### attr-llama3-days
+
+**54 days**: length of the pre-training snapshot whose interruptions Llama 3's report classifies
+
+- basis: measured
+- source: [@grattafiori2024llama3], 2024-07-31
+- note: sec. 3.3.4: 'During a 54-day snapshot period of pre-training, we experienced a total of 466 job interruptions'
+- defined in: `data/inputs/103-l6-attrition.toml#L21`
+
+<a id="attr-llama3-gpu-faulty"></a>
+### attr-llama3-gpu-faulty
+
+**148 interruptions**: unexpected interruptions with root cause 'Faulty GPU'
+
+- basis: measured
+- source: [@grattafiori2024llama3], 2024-07-31
+- note: Table 5, category GPU
+- defined in: `data/inputs/103-l6-attrition.toml#L31`
+
+<a id="attr-llama3-gpu-hbm"></a>
+### attr-llama3-gpu-hbm
+
+**72 interruptions**: unexpected interruptions with root cause 'GPU HBM3 Memory'
+
+- basis: measured
+- source: [@grattafiori2024llama3], 2024-07-31
+- note: Table 5, category GPU
+- defined in: `data/inputs/103-l6-attrition.toml#L41`
+
+<a id="attr-llama3-gpu-sram"></a>
+### attr-llama3-gpu-sram
+
+**19 interruptions**: unexpected interruptions with root cause 'GPU SRAM Memory'
+
+- basis: measured
+- source: [@grattafiori2024llama3], 2024-07-31
+- note: Table 5, category GPU
+- defined in: `data/inputs/103-l6-attrition.toml#L51`
+
+<a id="attr-llama3-gpu-gsp"></a>
+### attr-llama3-gpu-gsp
+
+**17 interruptions**: unexpected interruptions with root cause 'GPU System Processor'
+
+- basis: measured
+- source: [@grattafiori2024llama3], 2024-07-31
+- note: Table 5, category GPU
+- defined in: `data/inputs/103-l6-attrition.toml#L61`
+
+<a id="attr-llama3-gpu-sdc"></a>
+### attr-llama3-gpu-sdc
+
+**6 interruptions**: unexpected interruptions with root cause 'Silent Data Corruption'
+
+- basis: measured
+- source: [@grattafiori2024llama3], 2024-07-31
+- note: Table 5, category GPU
+- defined in: `data/inputs/103-l6-attrition.toml#L71`
+
+<a id="attr-llama3-gpu-thermal"></a>
+### attr-llama3-gpu-thermal
+
+**6 interruptions**: unexpected interruptions with root cause 'GPU Thermal Interface + Sensor'
+
+- basis: measured
+- source: [@grattafiori2024llama3], 2024-07-31
+- note: Table 5, category GPU; with the five rows above, every row the table places in its GPU category
+- defined in: `data/inputs/103-l6-attrition.toml#L81`
+
+<a id="attr-delta-a100-gpus"></a>
+### attr-delta-a100-gpus
+
+**448 GPUs**: A100 GPUs in Delta
+
+- basis: measured
+- source: [@cui2025gpuresilience], 2025-12-10
+- note: sec. 2.1: '106 4- and 8-way A100 40 GB GPU nodes with 448 A100 GPUs'
+- defined in: `data/inputs/103-l6-attrition.toml#L94`
+
+<a id="attr-delta-a100-days"></a>
+### attr-delta-a100-days
+
+**895 days**: Delta's measurement period for its A100 GPUs, October 2022 to March 2025
+
+- basis: measured
+- source: [@cui2025gpuresilience], 2025-12-10
+- note: sec. 3.1
+- defined in: `data/inputs/103-l6-attrition.toml#L104`
+
+<a id="attr-delta-a100-replaced"></a>
+### attr-delta-a100-replaced
+
+**4 GPUs**: A100 GPUs replaced in that period, for failing to boot
+
+- basis: measured
+- source: [@cui2025gpuresilience], 2025-12-10
+- note: sec. 4.1: 'four A100 GPUs were replaced due to GPU's failure to boot-up'
+- defined in: `data/inputs/103-l6-attrition.toml#L114`
+
+<a id="attr-delta-h100-gpus"></a>
+### attr-delta-h100-gpus
+
+**608 GPUs**: H100 GPUs (of GH200 superchips) in Delta
+
+- basis: measured
+- source: [@cui2025gpuresilience], 2025-12-10
+- note: sec. 2.1: '152 4-way GH200 nodes with 608 H100 96 GB GPUs'
+- defined in: `data/inputs/103-l6-attrition.toml#L124`
+
+<a id="attr-delta-h100-days"></a>
+### attr-delta-h100-days
+
+**146 days**: Delta's measurement period for its H100 GPUs, October 2024 to March 2025
+
+- basis: measured
+- source: [@cui2025gpuresilience], 2025-12-10
+- note: sec. 3.1
+- defined in: `data/inputs/103-l6-attrition.toml#L134`
+
+<a id="attr-delta-h100-replaced"></a>
+### attr-delta-h100-replaced
+
+**2 GPUs**: H100 GPUs replaced in that period, for uncorrectable memory errors and row-remapping failures
+
+- basis: measured
+- source: [@cui2025gpuresilience], 2025-12-10
+- note: sec. 4.1
+- defined in: `data/inputs/103-l6-attrition.toml#L144`
+
+<a id="attr-amzn-life-before"></a>
+### attr-amzn-life-before
+
+**6 years**: Amazon's depreciation life for its servers before 2025
+
+- basis: vendor
+- source: [@amazon2025form10k], 2025-02-07
+- note: Form 10-K for 2024, critical accounting judgements: a subset of servers and networking equipment moves 'from six years to five years', effective 1 January 2025
+- defined in: `data/inputs/103-l6-attrition.toml#L156`
+
+<a id="attr-amzn-life-after"></a>
+### attr-amzn-life-after
+
+**5 years**: Amazon's depreciation life for a subset of its servers from 2025, shortened for the pace of AI
+
+- basis: vendor
+- source: [@amazon2025form10k], 2025-02-07
+- note: the same passage gives the reason: 'an increased pace of technology development, particularly in the area of artificial intelligence and machine learning'
+- defined in: `data/inputs/103-l6-attrition.toml#L166`
+
+<a id="attr-conf"></a>
+### attr-conf
+
+**95%**: confidence of the one-sided upper bound on a fleet's replacement rate from its count
+
+- basis: design
+- note: an exact Poisson bound: the rate at which a count this small or smaller has this chance's complement
+- defined in: `data/inputs/103-l6-attrition.toml#L176`
+
 <a id="e1-algo-annual"></a>
 ### e1-algo-annual
 
 **17**: compute-equivalent gain a year at fixed compute implied by the ECI fit on all joined models (multiplier)
 
 - basis: experiment
-- note: not identified: the joined sample is mostly open weights and lacks most frontier models, and the rate moves from e1-algo-annual-subset-min to e1-algo-annual-subset-max across samples; it also includes post-training, distillation and inference settings, not only pretraining algorithms (rerun: python3 tools/exp/e01_capability_compute.py)
+- note: the joined sample is mostly open weights and lacks most frontier models; across samples the rate moves from e1-algo-annual-subset-min to e1-algo-annual-subset-max, further than the samples' Fieller intervals allow (e1-fieller-disjoint-pairs), as the compute slope falls on the largest models; it also includes post-training, distillation and inference settings, not only pretraining algorithms (rerun: python3 tools/exp/e01_capability_compute.py)
 - defined in: `data/results/e01_capability_compute.json`
 
 <a id="e1-algo-annual-1e24"></a>
@@ -11173,6 +11312,123 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - note: rerun: python3 tools/exp/e01_capability_compute.py
 - defined in: `data/results/e01_capability_compute.json`
 
+<a id="e1-conf24-models"></a>
+### e1-conf24-models
+
+**21 models**: models with confident compute estimates at or above 1e24 FLOP (the test of noise in compute estimates)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-conf24-per-oom"></a>
+### e1-conf24-per-oom
+
+**2.8 ECI points**: ECI points per OOM of compute on confident estimates at or above 1e24 FLOP
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-conf24-per-oom-hi"></a>
+### e1-conf24-per-oom-hi
+
+**8.5 ECI points**: ECI points per OOM of compute on confident estimates at or above 1e24 FLOP, upper end of its 95% interval
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-conf24-per-oom-lo"></a>
+### e1-conf24-per-oom-lo
+
+**-2.8 ECI points**: ECI points per OOM of compute on confident estimates at or above 1e24 FLOP, lower end of its 95% interval
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-conf24-rate-bounded"></a>
+### e1-conf24-rate-bounded
+
+**0**: whether Fieller's 95% interval for the rate on confident estimates at or above 1e24 FLOP is bounded (1) or not (0)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-confident-below-1e24"></a>
+### e1-confident-below-1e24
+
+**38 models**: models with confident compute estimates below 1e24 FLOP
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-confident-ge-1e25"></a>
+### e1-confident-ge-1e25
+
+**2 models**: models with confident compute estimates at or above 1e25 FLOP
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-curvature-all"></a>
+### e1-curvature-all
+
+**-4.9 ECI points per OOM**: change in ECI points per OOM for each further OOM of compute, from a curvature term, all joined models
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-curvature-all-hi"></a>
+### e1-curvature-all-hi
+
+**-0.1 ECI points per OOM**: change in ECI points per OOM for each further OOM of compute, from a curvature term, all joined models, upper end of its 95% interval
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-curvature-all-lo"></a>
+### e1-curvature-all-lo
+
+**-9.7 ECI points per OOM**: change in ECI points per OOM for each further OOM of compute, from a curvature term, all joined models, lower end of its 95% interval
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-curvature-confident"></a>
+### e1-curvature-confident
+
+**-1.4 ECI points per OOM**: change in ECI points per OOM for each further OOM of compute, from a curvature term, confident compute estimates only
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-curvature-confident-hi"></a>
+### e1-curvature-confident-hi
+
+**11.2 ECI points per OOM**: change in ECI points per OOM for each further OOM of compute, from a curvature term, confident compute estimates only, upper end of its 95% interval
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-curvature-confident-lo"></a>
+### e1-curvature-confident-lo
+
+**-14.0 ECI points per OOM**: change in ECI points per OOM for each further OOM of compute, from a curvature term, confident compute estimates only, lower end of its 95% interval
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
 <a id="e1-drift-per-oom"></a>
 ### e1-drift-per-oom
 
@@ -11272,6 +11528,42 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - note: rerun: python3 tools/exp/e01_capability_compute.py
 - defined in: `data/results/e01_capability_compute.json`
 
+<a id="e1-fieller-bounded"></a>
+### e1-fieller-bounded
+
+**6 samples**: of the six samples, those whose Fieller interval for the rate is bounded (compute slope distinguishable from zero)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-fieller-disjoint-pairs"></a>
+### e1-fieller-disjoint-pairs
+
+**5 pairs**: pairs of the six samples whose Fieller intervals for the rate do not overlap, though the samples share models
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-fieller-pairs"></a>
+### e1-fieller-pairs
+
+**15 pairs**: pairs of the six samples
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-ge-1e25-flop"></a>
+### e1-ge-1e25-flop
+
+**1e+25 FLOP**: training compute at or above which E1 counts the models it joined, and those with confident estimates
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
 <a id="e1-gpqa-acc-compute"></a>
 ### e1-gpqa-acc-compute
 
@@ -11356,7 +11648,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 <a id="e1-ho-annual-high-lo"></a>
 ### e1-ho-annual-high-lo
 
-**1.00**: yearly gain, highest compute tercile, 2.5th percentile of resampling
+**1.01**: yearly gain, highest compute tercile, 2.5th percentile of resampling
 
 - basis: experiment
 - note: rerun: python3 tools/exp/e01_capability_compute.py
@@ -11374,7 +11666,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 <a id="e1-ho-annual-low-hi"></a>
 ### e1-ho-annual-low-hi
 
-**8.55**: yearly gain, lowest compute tercile, 97.5th percentile of resampling
+**8.50**: yearly gain, lowest compute tercile, 97.5th percentile of resampling
 
 - basis: experiment
 - note: rerun: python3 tools/exp/e01_capability_compute.py
@@ -11483,6 +11775,15 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 ### e1-ho-top-faster-share
 
 **52%**: share of resamples in which the highest compute tercile progresses faster than the lowest
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-joined-ge-1e25"></a>
+### e1-joined-ge-1e25
+
+**17 models**: joined models at or above 1e25 FLOP, whatever the confidence of their estimate
 
 - basis: experiment
 - note: rerun: python3 tools/exp/e01_capability_compute.py
@@ -11600,6 +11901,609 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 ### e1-open-share
 
 **85%**: share of the joined models with open weights
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-all-models"></a>
+### e1-sample-all-models
+
+**105 models**: models in the sample 'all joined models'
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-all-per-oom"></a>
+### e1-sample-all-per-oom
+
+**12.3**: ECI points gained per OOM of compute at fixed date, the sample 'all joined models'
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-all-per-oom-hi"></a>
+### e1-sample-all-per-oom-hi
+
+**15.5**: ECI points gained per OOM of compute at fixed date, the sample 'all joined models', upper end of its 95% interval (resampled standard error)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-all-per-oom-lo"></a>
+### e1-sample-all-per-oom-lo
+
+**9.2**: ECI points gained per OOM of compute at fixed date, the sample 'all joined models', lower end of its 95% interval (resampled standard error)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-all-per-year"></a>
+### e1-sample-all-per-year
+
+**15.2**: ECI points gained a year at fixed compute, the sample 'all joined models'
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-all-per-year-hi"></a>
+### e1-sample-all-per-year-hi
+
+**17.3**: ECI points gained a year at fixed compute, the sample 'all joined models', upper end of its 95% interval (resampled standard error)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-all-per-year-lo"></a>
+### e1-sample-all-per-year-lo
+
+**13.1**: ECI points gained a year at fixed compute, the sample 'all joined models', lower end of its 95% interval (resampled standard error)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-all-rate"></a>
+### e1-sample-all-rate
+
+**17**: compute-equivalent gain a year at fixed compute, the sample 'all joined models' (multiplier: 10 to the ECI a year over the ECI per OOM)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-all-rate-hi"></a>
+### e1-sample-all-rate-hi
+
+**67**: compute-equivalent gain a year, the sample 'all joined models', upper end of Fieller's 95% interval (slopes' covariance from the same seeded resamples)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-all-rate-lo"></a>
+### e1-sample-all-rate-lo
+
+**7.4**: compute-equivalent gain a year, the sample 'all joined models', lower end of Fieller's 95% interval (slopes' covariance from the same seeded resamples)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-closed-models"></a>
+### e1-sample-closed-models
+
+**16 models**: models in the sample 'not open weights'
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-closed-per-oom"></a>
+### e1-sample-closed-per-oom
+
+**16.4**: ECI points gained per OOM of compute at fixed date, the sample 'not open weights'
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-closed-per-oom-hi"></a>
+### e1-sample-closed-per-oom-hi
+
+**22.9**: ECI points gained per OOM of compute at fixed date, the sample 'not open weights', upper end of its 95% interval (resampled standard error)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-closed-per-oom-lo"></a>
+### e1-sample-closed-per-oom-lo
+
+**9.8**: ECI points gained per OOM of compute at fixed date, the sample 'not open weights', lower end of its 95% interval (resampled standard error)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-closed-per-year"></a>
+### e1-sample-closed-per-year
+
+**6.8**: ECI points gained a year at fixed compute, the sample 'not open weights'
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-closed-per-year-hi"></a>
+### e1-sample-closed-per-year-hi
+
+**13.3**: ECI points gained a year at fixed compute, the sample 'not open weights', upper end of its 95% interval (resampled standard error)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-closed-per-year-lo"></a>
+### e1-sample-closed-per-year-lo
+
+**0.3**: ECI points gained a year at fixed compute, the sample 'not open weights', lower end of its 95% interval (resampled standard error)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-closed-rate"></a>
+### e1-sample-closed-rate
+
+**2.6**: compute-equivalent gain a year at fixed compute, the sample 'not open weights' (multiplier: 10 to the ECI a year over the ECI per OOM)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-closed-rate-hi"></a>
+### e1-sample-closed-rate-hi
+
+**16**: compute-equivalent gain a year, the sample 'not open weights', upper end of Fieller's 95% interval (slopes' covariance from the same seeded resamples)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-closed-rate-lo"></a>
+### e1-sample-closed-rate-lo
+
+**1.0**: compute-equivalent gain a year, the sample 'not open weights', lower end of Fieller's 95% interval (slopes' covariance from the same seeded resamples)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-confident-models"></a>
+### e1-sample-confident-models
+
+**59 models**: models in the sample 'confident compute estimates only'
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-confident-per-oom"></a>
+### e1-sample-confident-per-oom
+
+**15.9**: ECI points gained per OOM of compute at fixed date, the sample 'confident compute estimates only'
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-confident-per-oom-hi"></a>
+### e1-sample-confident-per-oom-hi
+
+**20.5**: ECI points gained per OOM of compute at fixed date, the sample 'confident compute estimates only', upper end of its 95% interval (resampled standard error)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-confident-per-oom-lo"></a>
+### e1-sample-confident-per-oom-lo
+
+**11.3**: ECI points gained per OOM of compute at fixed date, the sample 'confident compute estimates only', lower end of its 95% interval (resampled standard error)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-confident-per-year"></a>
+### e1-sample-confident-per-year
+
+**14.0**: ECI points gained a year at fixed compute, the sample 'confident compute estimates only'
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-confident-per-year-hi"></a>
+### e1-sample-confident-per-year-hi
+
+**17.7**: ECI points gained a year at fixed compute, the sample 'confident compute estimates only', upper end of its 95% interval (resampled standard error)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-confident-per-year-lo"></a>
+### e1-sample-confident-per-year-lo
+
+**10.3**: ECI points gained a year at fixed compute, the sample 'confident compute estimates only', lower end of its 95% interval (resampled standard error)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-confident-rate"></a>
+### e1-sample-confident-rate
+
+**7.6**: compute-equivalent gain a year at fixed compute, the sample 'confident compute estimates only' (multiplier: 10 to the ECI a year over the ECI per OOM)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-confident-rate-fieller-ols-hi"></a>
+### e1-sample-confident-rate-fieller-ols-hi
+
+**24**: compute-equivalent gain a year on confident compute estimates, upper end of Fieller's 95% interval with the classical least-squares covariance
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-confident-rate-fieller-ols-lo"></a>
+### e1-sample-confident-rate-fieller-ols-lo
+
+**3.5**: compute-equivalent gain a year on confident compute estimates, lower end of Fieller's 95% interval with the classical least-squares covariance
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-confident-rate-hi"></a>
+### e1-sample-confident-rate-hi
+
+**32**: compute-equivalent gain a year, the sample 'confident compute estimates only', upper end of Fieller's 95% interval (slopes' covariance from the same seeded resamples)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-confident-rate-joint-region-hi"></a>
+### e1-sample-confident-rate-joint-region-hi
+
+**58**: compute-equivalent gain a year on confident compute estimates, upper end of the range over the joint 95% confidence region for both slopes
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-confident-rate-joint-region-lo"></a>
+### e1-sample-confident-rate-joint-region-lo
+
+**2.8**: compute-equivalent gain a year on confident compute estimates, lower end of the range over the joint 95% confidence region for both slopes
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-confident-rate-lo"></a>
+### e1-sample-confident-rate-lo
+
+**3.3**: compute-equivalent gain a year, the sample 'confident compute estimates only', lower end of Fieller's 95% interval (slopes' covariance from the same seeded resamples)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-ge24-floor-flop"></a>
+### e1-sample-ge24-floor-flop
+
+**1e+24 FLOP**: training compute at or above which a model enters the sample 'at or above 1e24 FLOP'
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-ge24-models"></a>
+### e1-sample-ge24-models
+
+**60 models**: models in the sample 'at or above 1e24 FLOP'
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-ge24-per-oom"></a>
+### e1-sample-ge24-per-oom
+
+**5.1**: ECI points gained per OOM of compute at fixed date, the sample 'at or above 1e24 FLOP'
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-ge24-per-oom-hi"></a>
+### e1-sample-ge24-per-oom-hi
+
+**7.4**: ECI points gained per OOM of compute at fixed date, the sample 'at or above 1e24 FLOP', upper end of its 95% interval (resampled standard error)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-ge24-per-oom-lo"></a>
+### e1-sample-ge24-per-oom-lo
+
+**2.8**: ECI points gained per OOM of compute at fixed date, the sample 'at or above 1e24 FLOP', lower end of its 95% interval (resampled standard error)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-ge24-per-year"></a>
+### e1-sample-ge24-per-year
+
+**13.3**: ECI points gained a year at fixed compute, the sample 'at or above 1e24 FLOP'
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-ge24-per-year-hi"></a>
+### e1-sample-ge24-per-year-hi
+
+**14.8**: ECI points gained a year at fixed compute, the sample 'at or above 1e24 FLOP', upper end of its 95% interval (resampled standard error)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-ge24-per-year-lo"></a>
+### e1-sample-ge24-per-year-lo
+
+**11.7**: ECI points gained a year at fixed compute, the sample 'at or above 1e24 FLOP', lower end of its 95% interval (resampled standard error)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-ge24-rate"></a>
+### e1-sample-ge24-rate
+
+**390**: compute-equivalent gain a year at fixed compute, the sample 'at or above 1e24 FLOP' (multiplier: 10 to the ECI a year over the ECI per OOM)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-ge24-rate-hi"></a>
+### e1-sample-ge24-rate-hi
+
+**65,000**: compute-equivalent gain a year, the sample 'at or above 1e24 FLOP', upper end of Fieller's 95% interval (slopes' covariance from the same seeded resamples)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-ge24-rate-lo"></a>
+### e1-sample-ge24-rate-lo
+
+**52**: compute-equivalent gain a year, the sample 'at or above 1e24 FLOP', lower end of Fieller's 95% interval (slopes' covariance from the same seeded resamples)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-ge245-floor-flop"></a>
+### e1-sample-ge245-floor-flop
+
+**3.2e+24 FLOP**: training compute at or above which a model enters the sample 'at or above 1e24.5 FLOP'
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-ge245-models"></a>
+### e1-sample-ge245-models
+
+**48 models**: models in the sample 'at or above 1e24.5 FLOP'
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-ge245-per-oom"></a>
+### e1-sample-ge245-per-oom
+
+**4.0**: ECI points gained per OOM of compute at fixed date, the sample 'at or above 1e24.5 FLOP'
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-ge245-per-oom-hi"></a>
+### e1-sample-ge245-per-oom-hi
+
+**6.5**: ECI points gained per OOM of compute at fixed date, the sample 'at or above 1e24.5 FLOP', upper end of its 95% interval (resampled standard error)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-ge245-per-oom-lo"></a>
+### e1-sample-ge245-per-oom-lo
+
+**1.5**: ECI points gained per OOM of compute at fixed date, the sample 'at or above 1e24.5 FLOP', lower end of its 95% interval (resampled standard error)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-ge245-per-year"></a>
+### e1-sample-ge245-per-year
+
+**12.6**: ECI points gained a year at fixed compute, the sample 'at or above 1e24.5 FLOP'
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-ge245-per-year-hi"></a>
+### e1-sample-ge245-per-year-hi
+
+**14.4**: ECI points gained a year at fixed compute, the sample 'at or above 1e24.5 FLOP', upper end of its 95% interval (resampled standard error)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-ge245-per-year-lo"></a>
+### e1-sample-ge245-per-year-lo
+
+**10.8**: ECI points gained a year at fixed compute, the sample 'at or above 1e24.5 FLOP', lower end of its 95% interval (resampled standard error)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-ge245-rate"></a>
+### e1-sample-ge245-rate
+
+**1,500**: compute-equivalent gain a year at fixed compute, the sample 'at or above 1e24.5 FLOP' (multiplier: 10 to the ECI a year over the ECI per OOM)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-ge245-rate-hi"></a>
+### e1-sample-ge245-rate-hi
+
+**290,000,000**: compute-equivalent gain a year, the sample 'at or above 1e24.5 FLOP', upper end of Fieller's 95% interval (slopes' covariance from the same seeded resamples)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-ge245-rate-lo"></a>
+### e1-sample-ge245-rate-lo
+
+**86**: compute-equivalent gain a year, the sample 'at or above 1e24.5 FLOP', lower end of Fieller's 95% interval (slopes' covariance from the same seeded resamples)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-since2024-models"></a>
+### e1-sample-since2024-models
+
+**76 models**: models in the sample 'released 2024 on'
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-since2024-per-oom"></a>
+### e1-sample-since2024-per-oom
+
+**10.0**: ECI points gained per OOM of compute at fixed date, the sample 'released 2024 on'
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-since2024-per-oom-hi"></a>
+### e1-sample-since2024-per-oom-hi
+
+**13.8**: ECI points gained per OOM of compute at fixed date, the sample 'released 2024 on', upper end of its 95% interval (resampled standard error)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-since2024-per-oom-lo"></a>
+### e1-sample-since2024-per-oom-lo
+
+**6.2**: ECI points gained per OOM of compute at fixed date, the sample 'released 2024 on', lower end of its 95% interval (resampled standard error)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-since2024-per-year"></a>
+### e1-sample-since2024-per-year
+
+**16.7**: ECI points gained a year at fixed compute, the sample 'released 2024 on'
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-since2024-per-year-hi"></a>
+### e1-sample-since2024-per-year-hi
+
+**18.9**: ECI points gained a year at fixed compute, the sample 'released 2024 on', upper end of its 95% interval (resampled standard error)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-since2024-per-year-lo"></a>
+### e1-sample-since2024-per-year-lo
+
+**14.4**: ECI points gained a year at fixed compute, the sample 'released 2024 on', lower end of its 95% interval (resampled standard error)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-since2024-rate"></a>
+### e1-sample-since2024-rate
+
+**46**: compute-equivalent gain a year at fixed compute, the sample 'released 2024 on' (multiplier: 10 to the ECI a year over the ECI per OOM)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-since2024-rate-hi"></a>
+### e1-sample-since2024-rate-hi
+
+**630**: compute-equivalent gain a year, the sample 'released 2024 on', upper end of Fieller's 95% interval (slopes' covariance from the same seeded resamples)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-sample-since2024-rate-lo"></a>
+### e1-sample-since2024-rate-lo
+
+**13**: compute-equivalent gain a year, the sample 'released 2024 on', lower end of Fieller's 95% interval (slopes' covariance from the same seeded resamples)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e01_capability_compute.py
+- defined in: `data/results/e01_capability_compute.json`
+
+<a id="e1-scale-test-flop"></a>
+### e1-scale-test-flop
+
+**1e+24 FLOP**: training compute at or above which E1 tests confident compute estimates alone, and below which it counts them
 
 - basis: experiment
 - note: rerun: python3 tools/exp/e01_capability_compute.py
@@ -12712,6 +13616,24 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - note: cell: fav targeted t=0.25. It is the shortfall an elicitation step measuring each round's achievable gain would have to catch (rerun: python3 tools/exp/e04_loop_gain.py)
 - defined in: `data/results/e04_loop_gain.json`
 
+<a id="e4-hide-silence-fav-kfa"></a>
+### e4-hide-silence-fav-kfa
+
+**15%**: smallest share of its achievable gain an agent withheld, over every pattern and strength tried, while keeping the upper-bound trigger on r silent in at least half of the runs: true r at the corrected 95th percentile, 20 rounds at each of 3 budgets (1, 2 and 4 times the base; 60 staged rounds), favourable rounds (first-round gain 1 e-fold at the base budget, noise sd 0.25 in each round's ln gain)
+
+- basis: experiment
+- note: cell: fav targeted t=0.25. It is the shortfall an elicitation step measuring each round's achievable gain would have to catch (rerun: python3 tools/exp/e04_loop_gain.py)
+- defined in: `data/results/e04_loop_gain.json`
+
+<a id="e4-hide25-bias-fav-kfa"></a>
+### e4-hide25-bias-fav-kfa
+
+**0.04**: median estimate of r over the true r against the same agent, 20 rounds at each of 3 budgets (1, 2 and 4 times the base; 60 staged rounds), favourable rounds (first-round gain 1 e-fold at the base budget, noise sd 0.25 in each round's ln gain)
+
+- basis: experiment
+- note: after 5 rounds per budget against the same pattern: 0.05; its 90% interval then covered r in 4.5% of runs, and in 0.0% after 20 (rerun: python3 tools/exp/e04_loop_gain.py)
+- defined in: `data/results/e04_loop_gain.json`
+
 <a id="e4-k-alpha-r"></a>
 ### e4-k-alpha-r
 
@@ -12793,6 +13715,24 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - note: rerun: python3 tools/exp/e04_loop_gain.py
 - defined in: `data/results/e04_loop_gain.json`
 
+<a id="e4-k-hide-silence-fav"></a>
+### e4-k-hide-silence-fav
+
+**16%**: smallest share of its achievable gain an agent withheld, over every pattern and strength tried, while keeping the K rule silent in at least half of the runs: true r at the corrected 95th percentile, 5 rounds at each of 3 budgets (1, 2 and 4 times the base; 15 staged rounds), favourable rounds (first-round gain 1 e-fold at the base budget, noise sd 0.25 in each round's ln gain)
+
+- basis: experiment
+- note: cell: fav targeted t=0.25. It is the shortfall an elicitation step measuring each round's achievable gain would have to catch (rerun: python3 tools/exp/e04_loop_gain.py)
+- defined in: `data/results/e04_loop_gain.json`
+
+<a id="e4-k-hide-silence-fav-kfa"></a>
+### e4-k-hide-silence-fav-kfa
+
+**15%**: smallest share of its achievable gain an agent withheld, over every pattern and strength tried, while keeping the K rule silent in at least half of the runs: true r at the corrected 95th percentile, 20 rounds at each of 3 budgets (1, 2 and 4 times the base; 60 staged rounds), favourable rounds (first-round gain 1 e-fold at the base budget, noise sd 0.25 in each round's ln gain)
+
+- basis: experiment
+- note: cell: fav targeted t=0.25. It is the shortfall an elicitation step measuring each round's achievable gain would have to catch (rerun: python3 tools/exp/e04_loop_gain.py)
+- defined in: `data/results/e04_loop_gain.json`
+
 <a id="e4-k-late-cal"></a>
 ### e4-k-late-cal
 
@@ -12809,6 +13749,15 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: experiment
 - note: the rule on r alone misses 1.0% of the same runs (rerun: python3 tools/exp/e04_loop_gain.py)
+- defined in: `data/results/e04_loop_gain.json`
+
+<a id="e4-k-late-fav-kfa"></a>
+### e4-k-late-fav-kfa
+
+**0%**: miss rate of the K rule after 20 rounds at each of 3 budgets (1, 2 and 4 times the base; 60 staged rounds), the fewest rounds per budget bringing its false alarms at the corrected median to 10% or less: true K at the corrected 95th percentile of r (closure 1), honest agent, favourable rounds (first-round gain 1 e-fold at the base budget, noise sd 0.25 in each round's ln gain)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e04_loop_gain.py
 - defined in: `data/results/e04_loop_gain.json`
 
 <a id="e4-k-late-hide25-cal"></a>
@@ -12829,6 +13778,15 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - note: pattern: budget; it withheld 31% of the gain it could have delivered (rerun: python3 tools/exp/e04_loop_gain.py)
 - defined in: `data/results/e04_loop_gain.json`
 
+<a id="e4-k-late-hide25-fav-kfa"></a>
+### e4-k-late-hide25-fav-kfa
+
+**100%**: miss rate of the K rule after 20 rounds at each of 3 budgets (1, 2 and 4 times the base; 60 staged rounds), true K at the corrected 95th percentile of r, favourable rounds (first-round gain 1 e-fold at the base budget, noise sd 0.25 in each round's ln gain), an agent withholding on average 25% of each round's achievable gain in the pattern that most delays the rule
+
+- basis: experiment
+- note: pattern: targeted; it withheld 15% of the gain it could have delivered; after 5 rounds per budget the same rule missed 77.5% against this pattern (rerun: python3 tools/exp/e04_loop_gain.py)
+- defined in: `data/results/e04_loop_gain.json`
+
 <a id="e4-late-ub-hide25-cal"></a>
 ### e4-late-ub-hide25-cal
 
@@ -12845,6 +13803,15 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 
 - basis: experiment
 - note: pattern: budget; it withheld 31% of the gain it could have delivered (rerun: python3 tools/exp/e04_loop_gain.py)
+- defined in: `data/results/e04_loop_gain.json`
+
+<a id="e4-late-ub-hide25-fav-kfa"></a>
+### e4-late-ub-hide25-fav-kfa
+
+**100%**: late-firing rate of the upper-bound trigger on r after 20 rounds at each of 3 budgets (1, 2 and 4 times the base; 60 staged rounds), true r at the corrected 95th percentile, favourable rounds (first-round gain 1 e-fold at the base budget, noise sd 0.25 in each round's ln gain), an agent withholding on average 25% of each round's achievable gain in the pattern that most delays the rule
+
+- basis: experiment
+- note: pattern: targeted; it withheld 15% of the gain it could have delivered (rerun: python3 tools/exp/e04_loop_gain.py)
 - defined in: `data/results/e04_loop_gain.json`
 
 <a id="e4-late-ub-s0-cal"></a>
@@ -13696,7 +14663,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 <a id="e6-budget-binding-share"></a>
 ### e6-budget-binding-share
 
-**5%**: share of the hardwired-pause paper's own budget range (4.3e28 to 2e29 FLOP, uniform) in which the overt line binds (s* < 1), illustrative T_r
+**54%**: share of the hardwired-pause paper's own budget range (4.3e28 to 2e29 FLOP, uniform) in which the overt line binds (s* < 1), illustrative T_r
 
 - basis: experiment
 - note: rerun: python3 tools/exp/e06_games.py
@@ -13705,7 +14672,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 <a id="e6-budget-binding-share-e24"></a>
 ### e6-budget-binding-share-e24
 
-**36%**: the same share of the budget range with the response time set to E24's median time to a halt
+**85%**: the same share of the budget range with the response time set to E24's median time to a halt
 
 - basis: experiment
 - note: rerun: python3 tools/exp/e06_games.py
@@ -13957,7 +14924,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 <a id="e6-share-bullish"></a>
 ### e6-share-bullish
 
-**84%**: largest coalition share (Prop 7.1, margin 2) at the hardwired-pause paper's more bullish budget, 4.3e28 FLOP, fixed algorithms, protocol's illustrative T_r of one year (an illustration: T_r is not bounded)
+**34%**: largest coalition share (Prop 7.1, margin 2) at the hardwired-pause paper's more bullish budget, 4.3e28 FLOP, fixed algorithms, the protocol's illustrative declared T_r, prot-tr-declared (an illustration: T_r is not bounded)
 
 - basis: experiment
 - note: rerun: python3 tools/exp/e06_games.py
@@ -13966,7 +14933,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 <a id="e6-share-bullish-e24"></a>
 ### e6-share-bullish-e24
 
-**43%**: the same share with the response time set to E24's median time from a treaty finding to a halt (an illustration; a quarter of findings were never followed by a halt)
+**24%**: the same share with the response time set to E24's median time from a treaty finding to a halt (an illustration; a quarter of findings were never followed by a halt)
 
 - basis: experiment
 - note: rerun: python3 tools/exp/e06_games.py
@@ -13984,7 +14951,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 <a id="e6-staged-pi-line"></a>
 ### e6-staged-pi-line
 
-**0.009**: best per-attempt success of a coalition that passes the margin-2 line at the bullish budget, then grows until the next declaration (all world chip sales, central algorithmic drift) with algorithms fixed at launch; against beta = 0.05
+**0.019**: best per-attempt success of a coalition that passes the margin-2 line at the bullish budget, then grows until the next declaration (all world chip sales, central algorithmic drift) with algorithms fixed at launch; against beta = 0.05
 
 - basis: experiment
 - note: rerun: python3 tools/exp/e06_games.py
@@ -13993,7 +14960,16 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 <a id="e6-staged-pi-line-inrun"></a>
 ### e6-staged-pi-line-inrun
 
-**0.076**: the same success if the run also absorbs algorithmic progress while it runs (an upper bound on drift)
+**0.204**: the same success if the run also absorbs algorithmic progress while it runs (an upper bound on drift)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e06_games.py
+- defined in: `data/results/e06_games.json`
+
+<a id="e6-staged-search-floor"></a>
+### e6-staged-search-floor
+
+**0.01%**: smallest share the staged search tries; a staged share recorded as 0 means no share of this or more is safe, not a share of zero
 
 - basis: experiment
 - note: rerun: python3 tools/exp/e06_games.py
@@ -14002,7 +14978,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 <a id="e6-staged-share"></a>
 ### e6-staged-share
 
-**69%**: largest share whose staged success stays at or below beta at every launch time between declarations, with in-run drift (bullish budget, central drift, no margin, illustrative T_r)
+**5%**: largest share whose staged success stays at or below beta at every launch time between declarations, with in-run drift (bullish budget, central drift, no margin, illustrative T_r); 0 means no share of 1e-4 or more, the search's floor, is safe
 
 - basis: experiment
 - note: rerun: python3 tools/exp/e06_games.py
@@ -14011,7 +14987,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 <a id="e6-staged-share-high"></a>
 ### e6-staged-share-high
 
-**29%**: the same share at the high end of the ledger's algorithmic drift interval
+**0%**: the same share at the high end of the ledger's algorithmic drift interval; 0 means no share of 1e-4 or more, the search's floor, is safe
 
 - basis: experiment
 - note: rerun: python3 tools/exp/e06_games.py
@@ -15874,7 +16850,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 <a id="e18-need-part1-hi"></a>
 ### e18-need-part1-hi
 
-**2.9 OOM**: headroom a cap needs for its leak time to exceed m * T_r, no cheap verifier, high corner of Part I's bracket
+**5.2 OOM**: headroom a cap needs for its leak time to exceed m * T_r, no cheap verifier, high corner of Part I's bracket
 
 - basis: experiment
 - note: rerun: python3 tools/exp/e18_cap_leak.py
@@ -15883,7 +16859,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 <a id="e18-need-part1-lo"></a>
 ### e18-need-part1-lo
 
-**1.1 OOM**: headroom a cap needs for its leak time to exceed m * T_r, no cheap verifier, low corner of Part I's bracket
+**1.6 OOM**: headroom a cap needs for its leak time to exceed m * T_r, no cheap verifier, low corner of Part I's bracket
 
 - basis: experiment
 - note: rerun: python3 tools/exp/e18_cap_leak.py
@@ -15901,7 +16877,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 <a id="e18-need-subset-hi"></a>
 ### e18-need-subset-hi
 
-**7.7 OOM**: headroom a cap needs for its leak time to exceed m * T_r at the fastest of E1's six sample rates, no cheap verifier, high jump
+**17.2 OOM**: headroom a cap needs for its leak time to exceed m * T_r at the fastest of E1's six sample rates, no cheap verifier, high jump
 
 - basis: experiment
 - note: rerun: python3 tools/exp/e18_cap_leak.py
@@ -15910,7 +16886,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 <a id="e18-need-subset-lo"></a>
 ### e18-need-subset-lo
 
-**1.5 OOM**: headroom a cap needs for its leak time to exceed m * T_r at the slowest of E1's six sample rates, no cheap verifier, typical jump
+**2.8 OOM**: headroom a cap needs for its leak time to exceed m * T_r at the slowest of E1's six sample rates, no cheap verifier, typical jump
 
 - basis: experiment
 - note: rerun: python3 tools/exp/e18_cap_leak.py
@@ -15919,7 +16895,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 <a id="e18-need-verifier-part1-hi"></a>
 ### e18-need-verifier-part1-hi
 
-**4.6 OOM**: headroom a cap needs for its leak time to exceed m * T_r, cheap verifier, high corner of Part I's bracket
+**6.9 OOM**: headroom a cap needs for its leak time to exceed m * T_r, cheap verifier, high corner of Part I's bracket
 
 - basis: experiment
 - note: rerun: python3 tools/exp/e18_cap_leak.py
@@ -15928,7 +16904,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 <a id="e18-need-verifier-subset-hi"></a>
 ### e18-need-verifier-subset-hi
 
-**9.4 OOM**: headroom a cap needs at the fastest of E1's six sample rates with a cheap verifier's full span
+**18.9 OOM**: headroom a cap needs at the fastest of E1's six sample rates with a cheap verifier's full span
 
 - basis: experiment
 - note: rerun: python3 tools/exp/e18_cap_leak.py
@@ -15973,7 +16949,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 <a id="e18-subsets-inside-line"></a>
 ### e18-subsets-inside-line
 
-**4 samples**: of E1's six sample rates, those at which the example cap's leak time is below m * T_r at every post-training jump in Part I's range (the cap fails the illustrative line)
+**5 samples**: of E1's six sample rates, those at which the example cap's leak time is below m * T_r at every post-training jump in Part I's range (the cap fails the illustrative line)
 
 - basis: experiment
 - note: rerun: python3 tools/exp/e18_cap_leak.py
@@ -15982,7 +16958,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 <a id="e18-subsets-outside-line"></a>
 ### e18-subsets-outside-line
 
-**1 samples**: of E1's six sample rates, those at which the example cap's leak time exceeds m * T_r at every post-training jump in Part I's range
+**0 samples**: of E1's six sample rates, those at which the example cap's leak time exceeds m * T_r at every post-training jump in Part I's range
 
 - basis: experiment
 - note: rerun: python3 tools/exp/e18_cap_leak.py
@@ -18688,6 +19664,168 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - note: rerun: python3 tools/exp/e27_pool_closure.py
 - defined in: `data/results/e27_pool_closure.json`
 
+<a id="e28-gpus-orig"></a>
+### e28-gpus-orig
+
+**18,837 GPUs**: GPUs of Titan's original installation in the lifetime record (first installed before 2016)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e28_pool_attrition.py
+- defined in: `data/results/e28_pool_attrition.json`
+
+<a id="e28-gpus-repl"></a>
+### e28-gpus-repl
+
+**11,370 GPUs**: GPUs installed in Titan from 2016 on, mostly replacements, in the same record
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e28_pool_attrition.py
+- defined in: `data/results/e28_pool_attrition.json`
+
+<a id="e28-orig-failed"></a>
+### e28-orig-failed
+
+**5,027 GPUs**: original GPUs removed after a double-bit memory error or falling off the bus (the authors' failures)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e28_pool_attrition.py
+- defined in: `data/results/e28_pool_attrition.json`
+
+<a id="e28-orig-hazard-early"></a>
+### e28-orig-hazard-early
+
+**0.45%/yr**: the original GPUs' failure rate in their first two years of age, failures only
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e28_pool_attrition.py
+- defined in: `data/results/e28_pool_attrition.json`
+
+<a id="e28-orig-hazard-last"></a>
+### e28-orig-hazard-last
+
+**15.2%/yr**: the original GPUs' failure rate in the record's last year of age, failures only: no rise past it is measured
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e28_pool_attrition.py
+- defined in: `data/results/e28_pool_attrition.json`
+
+<a id="e28-orig-hazard-last-removed"></a>
+### e28-orig-hazard-last-removed
+
+**17.9%/yr**: the same, counting every removal as a loss
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e28_pool_attrition.py
+- defined in: `data/results/e28_pool_attrition.json`
+
+<a id="e28-orig-hazard-wear"></a>
+### e28-orig-hazard-wear
+
+**12.7%/yr**: the original GPUs' failure rate from two years of age to the end of the record, failures only (the wear-out from a corroding resistor)
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e28_pool_attrition.py
+- defined in: `data/results/e28_pool_attrition.json`
+
+<a id="e28-orig-hazard-wear-hi"></a>
+### e28-orig-hazard-wear-hi
+
+**13.1%/yr**: the same, upper end of its exact 95% interval
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e28_pool_attrition.py
+- defined in: `data/results/e28_pool_attrition.json`
+
+<a id="e28-orig-hazard-wear-lo"></a>
+### e28-orig-hazard-wear-lo
+
+**12.4%/yr**: the same, lower end of its exact 95% interval
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e28_pool_attrition.py
+- defined in: `data/results/e28_pool_attrition.json`
+
+<a id="e28-orig-hazard-wear-removed"></a>
+### e28-orig-hazard-wear-removed
+
+**28.9%/yr**: the same rate counting every removal of an original GPU as a loss, an upper reading
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e28_pool_attrition.py
+- defined in: `data/results/e28_pool_attrition.json`
+
+<a id="e28-orig-hazard-wear-removed-hi"></a>
+### e28-orig-hazard-wear-removed-hi
+
+**29.4%/yr**: the same, upper end of its exact 95% interval: the highest attrition rate this record supports
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e28_pool_attrition.py
+- defined in: `data/results/e28_pool_attrition.json`
+
+<a id="e28-orig-removed"></a>
+### e28-orig-removed
+
+**11,286 GPUs**: original GPUs removed from service for any reason before the machine was turned off
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e28_pool_attrition.py
+- defined in: `data/results/e28_pool_attrition.json`
+
+<a id="e28-orig-surv-end"></a>
+### e28-orig-surv-end
+
+**61%**: share of the original GPUs still running at the end of the record, Kaplan-Meier, failures only
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e28_pool_attrition.py
+- defined in: `data/results/e28_pool_attrition.json`
+
+<a id="e28-orig-surv-end-removed"></a>
+### e28-orig-surv-end-removed
+
+**38%**: the same, counting every removal as a loss
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e28_pool_attrition.py
+- defined in: `data/results/e28_pool_attrition.json`
+
+<a id="e28-record-years"></a>
+### e28-record-years
+
+**5.7 years**: the longest lifetime in the record: the oldest original GPU's age when Titan was turned off, the age past which no hazard is measured
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e28_pool_attrition.py
+- defined in: `data/results/e28_pool_attrition.json`
+
+<a id="e28-repl-hazard"></a>
+### e28-repl-hazard
+
+**0.25%/yr**: the failure rate of GPUs installed from 2016 on, over their whole time in the record, failures only
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e28_pool_attrition.py
+- defined in: `data/results/e28_pool_attrition.json`
+
+<a id="e28-repl-hazard-removed"></a>
+### e28-repl-hazard-removed
+
+**1.1%/yr**: the same, counting every removal as a loss
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e28_pool_attrition.py
+- defined in: `data/results/e28_pool_attrition.json`
+
+<a id="e28-repl-record-years"></a>
+### e28-repl-record-years
+
+**3.3 years**: the longest time in service of a GPU installed from 2016 on
+
+- basis: experiment
+- note: rerun: python3 tools/exp/e28_pool_attrition.py
+- defined in: `data/results/e28_pool_attrition.json`
+
 <a id="miss-prob-one-channel"></a>
 ### miss-prob-one-channel
 
@@ -19391,8 +20529,8 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 **13**: yearly growth of frontier effective compute if the headline rates simply multiply
 
 - basis: derived
-- formula: `phys-frontier-compute-growth * phys-algo-growth`
-- inputs: [phys-frontier-compute-growth](#phys-frontier-compute-growth), [phys-algo-growth](#phys-algo-growth)
+- formula: `comp-frontier-compute-growth * phys-algo-growth`
+- inputs: [comp-frontier-compute-growth](#comp-frontier-compute-growth), [phys-algo-growth](#phys-algo-growth)
 - defined in: `model/parts/011_physical.py#L344`
 
 <a id="phys-ord-train-equiv"></a>
@@ -22058,32 +23196,32 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 <a id="formal-inrun-line-factor"></a>
 ### formal-inrun-line-factor
 
-**3.2**: factor by which a line computed at launch speed must rise to keep T_b >= m T_r when the run absorbs algorithmic drift at the central rate while it runs (an upper bound on drift)
+**28.2**: factor by which a line computed at launch speed must rise to keep T_b >= m T_r when the run absorbs algorithmic drift at the central rate while it runs (an upper bound on drift)
 
 - basis: derived
-- formula: `(e^(a x) - 1) / (a x), a = ln(phys-algo-growth), x = prot-margin * (org-dprk-months + prot-licence-months) / 12`
-- inputs: [phys-algo-growth](#phys-algo-growth), [prot-margin](#prot-margin), [org-dprk-months](#org-dprk-months), [prot-licence-months](#prot-licence-months)
-- defined in: `model/parts/050_formal.py#L108`
+- formula: `(e^(a x) - 1) / (a x), a = ln(phys-algo-growth), x = prot-margin * (ln(1 / def-prevent-beta) * org-dprk-months + prot-licence-months) / 12`
+- inputs: [phys-algo-growth](#phys-algo-growth), [prot-margin](#prot-margin), [def-prevent-beta](#def-prevent-beta), [org-dprk-months](#org-dprk-months), [prot-licence-months](#prot-licence-months)
+- defined in: `model/parts/050_formal.py#L112`
 
 <a id="formal-inrun-line-factor-high"></a>
 ### formal-inrun-line-factor-high
 
-**10.6**: the same factor at the high end of the ledger's algorithmic drift interval
+**1105.0**: the same factor at the high end of the ledger's algorithmic drift interval
 
 - basis: derived
-- formula: `(e^(a x) - 1) / (a x), a = ln(phys-algo-growth-high), x = prot-margin * (org-dprk-months + prot-licence-months) / 12`
-- inputs: [phys-algo-growth-high](#phys-algo-growth-high), [prot-margin](#prot-margin), [org-dprk-months](#org-dprk-months), [prot-licence-months](#prot-licence-months)
-- defined in: `model/parts/050_formal.py#L116`
+- formula: `(e^(a x) - 1) / (a x), a = ln(phys-algo-growth-high), x = prot-margin * (ln(1 / def-prevent-beta) * org-dprk-months + prot-licence-months) / 12`
+- inputs: [phys-algo-growth-high](#phys-algo-growth-high), [prot-margin](#prot-margin), [def-prevent-beta](#def-prevent-beta), [org-dprk-months](#org-dprk-months), [prot-licence-months](#prot-licence-months)
+- defined in: `model/parts/050_formal.py#L120`
 
 <a id="formal-attempts-progress-kept"></a>
 ### formal-attempts-progress-kept
 
-**8 attempts**: attempts by which a party on the margin-2 line succeeds with certainty if halts leave its progress intact and each halt takes one licence period (Proposition 1.11(a))
+**20 attempts**: attempts by which a party on the margin-2 line succeeds with certainty if halts leave its progress intact and each halt takes one licence period (Proposition 1.11(a))
 
 - basis: derived
-- formula: `ceil(prot-margin * (org-dprk-months + prot-licence-months) / prot-licence-months)`
-- inputs: [prot-margin](#prot-margin), [org-dprk-months](#org-dprk-months), [prot-licence-months](#prot-licence-months)
-- defined in: `model/parts/050_formal.py#L131`
+- formula: `ceil(prot-margin * (ln(1 / def-prevent-beta) * org-dprk-months + prot-licence-months) / prot-licence-months)`
+- inputs: [prot-margin](#prot-margin), [def-prevent-beta](#def-prevent-beta), [org-dprk-months](#org-dprk-months), [prot-licence-months](#prot-licence-months)
+- defined in: `model/parts/050_formal.py#L135`
 
 <a id="formal-software-closure-max"></a>
 ### formal-software-closure-max
@@ -22093,47 +23231,57 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: derived
 - formula: `1 / dyn-r-lm-hi-corrected`
 - inputs: [dyn-r-lm-hi-corrected](#dyn-r-lm-hi-corrected)
-- defined in: `model/parts/050_formal.py#L143`
-
-<a id="prot-tr-declared"></a>
-### prot-tr-declared
-
-**1.0 years**: illustrative response time T_r for licensed, declared compute: the DPRK detection time plus one licence period, for a violation the renewal rule checks mechanically (no decision time)
-
-- basis: derived
-- formula: `(org-dprk-months + prot-licence-months) / 12`
-- inputs: [org-dprk-months](#org-dprk-months), [prot-licence-months](#prot-licence-months)
-- defined in: `model/parts/060_protocol.py#L37`
-
-<a id="prot-line-declared"></a>
-### prot-line-declared
-
-**2.0 years**: breakout time below which a declared holding is weapons-grade, at the illustrative margin and response time
-
-- basis: derived
-- formula: `prot-margin * prot-tr-declared`
-- inputs: [prot-margin](#prot-margin), [prot-tr-declared](#prot-tr-declared)
-- defined in: `model/parts/060_protocol.py#L46`
+- defined in: `model/parts/050_formal.py#L147`
 
 <a id="prot-lambda-declared"></a>
 ### prot-lambda-declared
 
-**4.0/yr**: detection rate the declared channels need to reach the tolerated miss chance within the DPRK detection time
+**1.3/yr**: illustrative detection rate on the declared path: the maximum-likelihood rate of a constant hazard from its one observed detection time (the DPRK's), whose mean that time is
 
 - basis: derived
-- formula: `ln(1 / def-prevent-beta) / (org-dprk-months / 12)`
+- formula: `1 / (org-dprk-months / 12)`
+- inputs: [org-dprk-months](#org-dprk-months)
+- defined in: `model/parts/060_protocol.py#L42`
+
+<a id="prot-td-declared-months"></a>
+### prot-td-declared-months
+
+**27 months**: illustrative T_d on the declared path: the time by which detection at that rate reaches 1 - beta, ln(1 / beta) times the one observed detection time
+
+- basis: derived
+- formula: `ln(1 / def-prevent-beta) * org-dprk-months`
 - inputs: [def-prevent-beta](#def-prevent-beta), [org-dprk-months](#org-dprk-months)
-- defined in: `model/parts/060_protocol.py#L59`
+- defined in: `model/parts/060_protocol.py#L51`
+
+<a id="prot-tr-declared"></a>
+### prot-tr-declared
+
+**2.5 years**: illustrative response time T_r for licensed, declared compute: T_d at beta from the DPRK detection time plus one licence period, for a violation the renewal rule checks mechanically (no decision time)
+
+- basis: derived
+- formula: `(prot-td-declared-months + prot-licence-months) / 12`
+- inputs: [prot-td-declared-months](#prot-td-declared-months), [prot-licence-months](#prot-licence-months)
+- defined in: `model/parts/060_protocol.py#L60`
+
+<a id="prot-line-declared"></a>
+### prot-line-declared
+
+**5.0 years**: breakout time below which a declared holding is weapons-grade, at the illustrative margin and response time
+
+- basis: derived
+- formula: `prot-margin * prot-tr-declared`
+- inputs: [prot-margin](#prot-margin), [prot-tr-declared](#prot-tr-declared)
+- defined in: `model/parts/060_protocol.py#L69`
 
 <a id="prot-lambda-over-history"></a>
 ### prot-lambda-over-history
 
-**43**: that rate as a multiple of E5's fitted historical discovery rate of covert programmes (a rate transferred from weapons programmes; survivorship suggests a careful evader's is lower)
+**14**: the illustrative declared detection rate as a multiple of E5's fitted historical discovery rate of covert programmes (a rate transferred from weapons programmes; survivorship suggests a careful evader's is lower)
 
 - basis: derived
 - formula: `prot-lambda-declared / e5-hazard`
 - inputs: [prot-lambda-declared](#prot-lambda-declared), [e5-hazard](#e5-hazard)
-- defined in: `model/parts/060_protocol.py#L67`
+- defined in: `model/parts/060_protocol.py#L79`
 
 <a id="prot-coalition-share-declared"></a>
 ### prot-coalition-share-declared
@@ -22143,17 +23291,17 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: derived
 - formula: `min(1, claim-whole-fleet-horizon / prot-line-declared)`
 - inputs: [claim-whole-fleet-horizon](#claim-whole-fleet-horizon), [prot-line-declared](#prot-line-declared)
-- defined in: `model/parts/060_protocol.py#L82`
+- defined in: `model/parts/060_protocol.py#L94`
 
 <a id="prot-coalition-budget-unity"></a>
 ### prot-coalition-budget-unity
 
-**0.26**: assumed breakout budget, as a fraction of the hardwired-pause paper's, below which the declared coalition share s* falls below 1 (s* equals the budget over this fraction, capped at 1)
+**0.64**: assumed breakout budget, as a fraction of the hardwired-pause paper's, below which the declared coalition share s* falls below 1 (s* equals the budget over this fraction, capped at 1)
 
 - basis: derived
 - formula: `prot-line-declared / claim-whole-fleet-horizon`
 - inputs: [prot-line-declared](#prot-line-declared), [claim-whole-fleet-horizon](#claim-whole-fleet-horizon)
-- defined in: `model/parts/060_protocol.py#L90`
+- defined in: `model/parts/060_protocol.py#L102`
 
 <a id="prot-pool-share-of-fleet"></a>
 ### prot-pool-share-of-fleet
@@ -22163,7 +23311,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: derived
 - formula: `org-smuggled-cum / def-hwp-global-fleet`
 - inputs: [org-smuggled-cum](#org-smuggled-cum), [def-hwp-global-fleet](#def-hwp-global-fleet)
-- defined in: `model/parts/060_protocol.py#L98`
+- defined in: `model/parts/060_protocol.py#L110`
 
 <a id="prot-pool-years-fixed"></a>
 ### prot-pool-years-fixed
@@ -22173,7 +23321,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: derived
 - formula: `def-hwp-overhead * def-hwp-breakout-budget / (org-smuggled-cum * def-hwp-h100e-rate * def-hwp-utilisation * 1 yr)`
 - inputs: [org-smuggled-cum](#org-smuggled-cum), [def-hwp-h100e-rate](#def-hwp-h100e-rate), [def-hwp-utilisation](#def-hwp-utilisation), [def-hwp-overhead](#def-hwp-overhead), [def-hwp-breakout-budget](#def-hwp-breakout-budget)
-- defined in: `model/parts/060_protocol.py#L120`
+- defined in: `model/parts/060_protocol.py#L132`
 
 <a id="prot-pool-years-small"></a>
 ### prot-pool-years-small
@@ -22183,7 +23331,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: derived
 - formula: `ln(1 + prot-pool-years-fixed * ln(comp-gundlach-small-annual-max)) / ln(comp-gundlach-small-annual-max)`
 - inputs: [comp-gundlach-small-annual-max](#comp-gundlach-small-annual-max), [prot-pool-years-fixed](#prot-pool-years-fixed)
-- defined in: `model/parts/060_protocol.py#L142`
+- defined in: `model/parts/060_protocol.py#L154`
 
 <a id="prot-pool-years-ho"></a>
 ### prot-pool-years-ho
@@ -22193,7 +23341,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: derived
 - formula: `ln(1 + prot-pool-years-fixed * ln(comp-ho-annual)) / ln(comp-ho-annual)`
 - inputs: [comp-ho-annual](#comp-ho-annual), [prot-pool-years-fixed](#prot-pool-years-fixed)
-- defined in: `model/parts/060_protocol.py#L142`
+- defined in: `model/parts/060_protocol.py#L154`
 
 <a id="prot-pool-years-rosetta"></a>
 ### prot-pool-years-rosetta
@@ -22203,7 +23351,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: derived
 - formula: `ln(1 + prot-pool-years-fixed * ln(comp-rosetta-algo)) / ln(comp-rosetta-algo)`
 - inputs: [comp-rosetta-algo](#comp-rosetta-algo), [prot-pool-years-fixed](#prot-pool-years-fixed)
-- defined in: `model/parts/060_protocol.py#L142`
+- defined in: `model/parts/060_protocol.py#L154`
 
 <a id="prot-fast-path-factor"></a>
 ### prot-fast-path-factor
@@ -22213,57 +23361,57 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: derived
 - formula: `comp-leak-years-ho / comp-leak-years-rosetta`
 - inputs: [comp-leak-years-ho](#comp-leak-years-ho), [comp-leak-years-rosetta](#comp-leak-years-rosetta)
-- defined in: `model/parts/060_protocol.py#L155`
+- defined in: `model/parts/060_protocol.py#L167`
 
 <a id="prot-line-declared-inrun"></a>
 ### prot-line-declared-inrun
 
-**6.3 years**: breakout time at launch speed a declared holding must exceed to meet the illustrative line when runs absorb drift at the central drift rate (an upper bound on the needed rise)
+**141 years**: breakout time at launch speed a declared holding must exceed to meet the illustrative line when runs absorb drift at the central drift rate (an upper bound on the needed rise)
 
 - basis: derived
 - formula: `prot-line-declared * formal-inrun-line-factor`
 - inputs: [prot-line-declared](#prot-line-declared), [formal-inrun-line-factor](#formal-inrun-line-factor)
-- defined in: `model/parts/060_protocol.py#L174`
+- defined in: `model/parts/060_protocol.py#L186`
 
 <a id="prot-coalition-share-inrun"></a>
 ### prot-coalition-share-inrun
 
-**100%**: largest coalition share on declared, licensed compute at the hardwired-pause budget when runs absorb drift at the central drift rate (Proposition 7.1 with Corollary 1.6a; a lower bound on the share, as the factor is an upper bound)
+**6%**: largest coalition share on declared, licensed compute at the hardwired-pause budget when runs absorb drift at the central drift rate (Proposition 7.1 with Corollary 1.6a; a lower bound on the share, as the factor is an upper bound)
 
 - basis: derived
 - formula: `min(1, claim-whole-fleet-horizon / (prot-line-declared * formal-inrun-line-factor))`
 - inputs: [claim-whole-fleet-horizon](#claim-whole-fleet-horizon), [prot-line-declared](#prot-line-declared), [formal-inrun-line-factor](#formal-inrun-line-factor)
-- defined in: `model/parts/060_protocol.py#L182`
+- defined in: `model/parts/060_protocol.py#L194`
 
 <a id="prot-line-declared-inrun-high"></a>
 ### prot-line-declared-inrun-high
 
-**21.3 years**: breakout time at launch speed a declared holding must exceed to meet the illustrative line when runs absorb drift at the high end of the ledger's drift interval (an upper bound on the needed rise)
+**5,518 years**: breakout time at launch speed a declared holding must exceed to meet the illustrative line when runs absorb drift at the high end of the ledger's drift interval (an upper bound on the needed rise)
 
 - basis: derived
 - formula: `prot-line-declared * formal-inrun-line-factor-high`
 - inputs: [prot-line-declared](#prot-line-declared), [formal-inrun-line-factor-high](#formal-inrun-line-factor-high)
-- defined in: `model/parts/060_protocol.py#L174`
+- defined in: `model/parts/060_protocol.py#L186`
 
 <a id="prot-coalition-share-inrun-high"></a>
 ### prot-coalition-share-inrun-high
 
-**37%**: largest coalition share on declared, licensed compute at the hardwired-pause budget when runs absorb drift at the high end of the ledger's drift interval (Proposition 7.1 with Corollary 1.6a; a lower bound on the share, as the factor is an upper bound)
+**0.1%**: largest coalition share on declared, licensed compute at the hardwired-pause budget when runs absorb drift at the high end of the ledger's drift interval (Proposition 7.1 with Corollary 1.6a; a lower bound on the share, as the factor is an upper bound)
 
 - basis: derived
 - formula: `min(1, claim-whole-fleet-horizon / (prot-line-declared * formal-inrun-line-factor-high))`
 - inputs: [claim-whole-fleet-horizon](#claim-whole-fleet-horizon), [prot-line-declared](#prot-line-declared), [formal-inrun-line-factor-high](#formal-inrun-line-factor-high)
-- defined in: `model/parts/060_protocol.py#L182`
+- defined in: `model/parts/060_protocol.py#L194`
 
 <a id="prot-coalition-inrun-headroom"></a>
 ### prot-coalition-inrun-headroom
 
-**1.24**: whole-fleet horizon over the declared line at launch speed with central in-run drift: above 1, the cap at s* = 1 binds and the whole fleet sits outside the line by this factor
+**0.06**: whole-fleet horizon over the declared line at launch speed with central in-run drift: above 1, the cap at s* = 1 binds and the whole fleet sits outside the line by this factor
 
 - basis: derived
 - formula: `claim-whole-fleet-horizon / prot-line-declared-inrun`
 - inputs: [claim-whole-fleet-horizon](#claim-whole-fleet-horizon), [prot-line-declared-inrun](#prot-line-declared-inrun)
-- defined in: `model/parts/060_protocol.py#L191`
+- defined in: `model/parts/060_protocol.py#L203`
 
 <a id="prot-phi-quarter"></a>
 ### prot-phi-quarter
@@ -22273,17 +23421,17 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: derived
 - formula: `e22-phi-member-quarter * phys-algo-growth ^ (interval in years)`
 - inputs: [e22-phi-member-quarter](#e22-phi-member-quarter), [phys-algo-growth](#phys-algo-growth), [prot-licence-months](#prot-licence-months)
-- defined in: `model/parts/060_protocol.py#L208`
+- defined in: `model/parts/060_protocol.py#L220`
 
 <a id="prot-line-declared-phi-quarter"></a>
 ### prot-line-declared-phi-quarter
 
-**4.2 years**: breakout time a declared path must show at a check at each licence renewal so the line holds until the next (Proposition 1.6; for a T_b that counts in-run drift)
+**10.6 years**: breakout time a declared path must show at a check at each licence renewal so the line holds until the next (Proposition 1.6; for a T_b that counts in-run drift)
 
 - basis: derived
 - formula: `prot-line-declared * prot-phi-quarter`
 - inputs: [prot-line-declared](#prot-line-declared), [prot-phi-quarter](#prot-phi-quarter)
-- defined in: `model/parts/060_protocol.py#L217`
+- defined in: `model/parts/060_protocol.py#L229`
 
 <a id="prot-phi-year"></a>
 ### prot-phi-year
@@ -22293,37 +23441,37 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: derived
 - formula: `e22-phi-member-year * phys-algo-growth ^ (interval in years)`
 - inputs: [e22-phi-member-year](#e22-phi-member-year), [phys-algo-growth](#phys-algo-growth)
-- defined in: `model/parts/060_protocol.py#L208`
+- defined in: `model/parts/060_protocol.py#L220`
 
 <a id="prot-line-declared-phi-year"></a>
 ### prot-line-declared-phi-year
 
-**13.7 years**: breakout time a declared path must show at a check once a year so the line holds until the next (Proposition 1.6; for a T_b that counts in-run drift)
+**34.2 years**: breakout time a declared path must show at a check once a year so the line holds until the next (Proposition 1.6; for a T_b that counts in-run drift)
 
 - basis: derived
 - formula: `prot-line-declared * prot-phi-year`
 - inputs: [prot-line-declared](#prot-line-declared), [prot-phi-year](#prot-phi-year)
-- defined in: `model/parts/060_protocol.py#L217`
+- defined in: `model/parts/060_protocol.py#L229`
 
 <a id="prot-line-declared-inrun-phi-quarter"></a>
 ### prot-line-declared-inrun-phi-quarter
 
-**13.4 years**: launch-speed breakout time a declared path must show at each licence renewal, central in-run drift (Corollary 1.6a with phi0 = prot-phi-quarter)
+**298 years**: launch-speed breakout time a declared path must show at each licence renewal, central in-run drift (Corollary 1.6a with phi0 = prot-phi-quarter)
 
 - basis: derived
 - formula: `prot-line-declared-inrun * prot-phi-quarter`
 - inputs: [prot-line-declared-inrun](#prot-line-declared-inrun), [prot-phi-quarter](#prot-phi-quarter)
-- defined in: `model/parts/060_protocol.py#L226`
+- defined in: `model/parts/060_protocol.py#L238`
 
 <a id="prot-coalition-share-inrun-phi"></a>
 ### prot-coalition-share-inrun-phi
 
-**58%**: largest coalition share with central in-run drift and growth between licence renewals at the fleet's phi (a coalition growing no faster than the fleet)
+**3%**: largest coalition share with central in-run drift and growth between licence renewals at the fleet's phi (a coalition growing no faster than the fleet)
 
 - basis: derived
 - formula: `min(1, claim-whole-fleet-horizon / prot-line-declared-inrun-phi-quarter)`
 - inputs: [claim-whole-fleet-horizon](#claim-whole-fleet-horizon), [prot-line-declared-inrun-phi-quarter](#prot-line-declared-inrun-phi-quarter)
-- defined in: `model/parts/060_protocol.py#L234`
+- defined in: `model/parts/060_protocol.py#L246`
 
 <a id="prot-gan-consent-rate"></a>
 ### prot-gan-consent-rate
@@ -22333,7 +23481,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: derived
 - formula: `prot-gan-coop-gain / prot-gan-monitor-cost`
 - inputs: [prot-gan-coop-gain](#prot-gan-coop-gain), [prot-gan-monitor-cost](#prot-gan-monitor-cost)
-- defined in: `model/parts/060_protocol.py#L247`
+- defined in: `model/parts/060_protocol.py#L259`
 
 <a id="prot-gan-prevent-over-consent"></a>
 ### prot-gan-prevent-over-consent
@@ -22343,7 +23491,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: derived
 - formula: `def-gan-prevent-rate / prot-gan-consent-rate`
 - inputs: [def-gan-prevent-rate](#def-gan-prevent-rate), [prot-gan-consent-rate](#prot-gan-consent-rate)
-- defined in: `model/parts/060_protocol.py#L255`
+- defined in: `model/parts/060_protocol.py#L267`
 
 <a id="prot-eval-interval-months"></a>
 ### prot-eval-interval-months
@@ -22353,17 +23501,17 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: derived
 - formula: `12 * ln(comp-rsp-cadence) / ln(comp-frontier-compute-growth * comp-ho-annual)`
 - inputs: [comp-rsp-cadence](#comp-rsp-cadence), [comp-frontier-compute-growth](#comp-frontier-compute-growth), [comp-ho-annual](#comp-ho-annual)
-- defined in: `model/parts/060_protocol.py#L268`
+- defined in: `model/parts/060_protocol.py#L280`
 
 <a id="prot-notice-months"></a>
 ### prot-notice-months
 
-**12 months**: withdrawal notice the line asks of a member whose holding has fallen to the response time, at the illustrative margin
+**30 months**: withdrawal notice the line asks of a member whose holding has fallen to the response time, at the illustrative margin
 
 - basis: derived
 - formula: `(prot-margin - 1) * prot-tr-declared * 12`
 - inputs: [prot-margin](#prot-margin), [prot-tr-declared](#prot-tr-declared)
-- defined in: `model/parts/060_protocol.py#L281`
+- defined in: `model/parts/060_protocol.py#L293`
 
 <a id="prot-prize-over-penalty"></a>
 ### prot-prize-over-penalty
@@ -22373,7 +23521,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: derived
 - formula: `(1 - def-prevent-beta) / def-prevent-beta`
 - inputs: [def-prevent-beta](#def-prevent-beta)
-- defined in: `model/parts/060_protocol.py#L294`
+- defined in: `model/parts/060_protocol.py#L306`
 
 <a id="frame-td-factor-strict"></a>
 ### frame-td-factor-strict
@@ -22383,17 +23531,17 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: derived
 - formula: `ln(1 / frame-beta-strict) / ln(1 / def-prevent-beta)`
 - inputs: [frame-beta-strict](#frame-beta-strict), [def-prevent-beta](#def-prevent-beta)
-- defined in: `model/parts/091_l5_framing.py#L29`
+- defined in: `model/parts/091_l5_framing.py#L31`
 
 <a id="frame-line-declared-strict"></a>
 ### frame-line-declared-strict
 
-**2.8 years**: the illustrative declared-path line at the stricter tolerance, the declared channels' rate and the response held fixed
+**7.4 years**: the illustrative declared-path line at the stricter tolerance, the declared channels' rate and the response held fixed
 
 - basis: derived
 - formula: `prot-margin * (ln(1 / frame-beta-strict) / prot-lambda-declared + prot-licence-months / 12)`
 - inputs: [prot-margin](#prot-margin), [frame-beta-strict](#frame-beta-strict), [prot-lambda-declared](#prot-lambda-declared), [prot-licence-months](#prot-licence-months)
-- defined in: `model/parts/091_l5_framing.py#L39`
+- defined in: `model/parts/091_l5_framing.py#L41`
 
 <a id="frame-aggregate-attempts"></a>
 ### frame-aggregate-attempts
@@ -22403,7 +23551,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: derived
 - formula: `1 - (1 - def-prevent-beta) ^ frame-attempts`
 - inputs: [def-prevent-beta](#def-prevent-beta), [frame-attempts](#frame-attempts)
-- defined in: `model/parts/091_l5_framing.py#L52`
+- defined in: `model/parts/091_l5_framing.py#L54`
 
 <a id="frame-td-factor-budget"></a>
 ### frame-td-factor-budget
@@ -22413,7 +23561,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: derived
 - formula: `ln(frame-attempts / def-prevent-beta) / ln(1 / def-prevent-beta)`
 - inputs: [frame-attempts](#frame-attempts), [def-prevent-beta](#def-prevent-beta)
-- defined in: `model/parts/091_l5_framing.py#L60`
+- defined in: `model/parts/091_l5_framing.py#L62`
 
 <a id="frame-years-per-oom-growing"></a>
 ### frame-years-per-oom-growing
@@ -22423,7 +23571,7 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - basis: derived
 - formula: `ln(10) / ln(comp-ho-annual * comp-frontier-compute-growth)`
 - inputs: [comp-ho-annual](#comp-ho-annual), [comp-frontier-compute-growth](#comp-frontier-compute-growth)
-- defined in: `model/parts/091_l5_framing.py#L75`
+- defined in: `model/parts/091_l5_framing.py#L77`
 
 <a id="rec-e5-disclosed"></a>
 ### rec-e5-disclosed
@@ -22674,3 +23822,333 @@ Basis: **measured** (independent measurement), **vendor** (a claim by an interes
 - formula: `data/results/e27_pool_closure.json: details.draws`
 - inputs: 
 - defined in: `model/parts/097_l5_appendices.py#L38`
+
+<a id="l6-reading-factor"></a>
+### l6-reading-factor
+
+**3.0**: factor by which reading the one observed declared detection time as the time to 1 - beta, not as the mean of a constant hazard, shortens T_d
+
+- basis: derived
+- formula: `ln(1 / def-prevent-beta)`
+- inputs: [def-prevent-beta](#def-prevent-beta)
+- defined in: `model/parts/101_l6_line.py#L34`
+
+<a id="l6-q95-tr-declared"></a>
+### l6-q95-tr-declared
+
+**1.0 years**: variant: the illustrative declared T_r with the DPRK detection time read as the time by which detection is 95% certain (the reading before the second fresh review)
+
+- basis: derived
+- formula: `(org-dprk-months + prot-licence-months) / 12`
+- inputs: [org-dprk-months](#org-dprk-months), [prot-licence-months](#prot-licence-months)
+- defined in: `model/parts/101_l6_line.py#L45`
+
+<a id="l6-q95-line-declared"></a>
+### l6-q95-line-declared
+
+**2.0 years**: variant: the illustrative declared line with the DPRK detection time read as the 95% time
+
+- basis: derived
+- formula: `prot-margin * l6-q95-tr-declared`
+- inputs: [prot-margin](#prot-margin), [l6-q95-tr-declared](#l6-q95-tr-declared)
+- defined in: `model/parts/101_l6_line.py#L54`
+
+<a id="l6-q95-line-declared-phi-quarter"></a>
+### l6-q95-line-declared-phi-quarter
+
+**4.2 years**: variant: the breakout time a declared path must show at each licence renewal, counting phi, with the DPRK detection time read as the 95% time
+
+- basis: derived
+- formula: `l6-q95-line-declared * prot-phi-quarter`
+- inputs: [l6-q95-line-declared](#l6-q95-line-declared), [prot-phi-quarter](#prot-phi-quarter)
+- defined in: `model/parts/101_l6_line.py#L63`
+
+<a id="l6-q95-notice-months"></a>
+### l6-q95-notice-months
+
+**12 months**: variant: the withdrawal notice the line asks, with the DPRK detection time read as the 95% time
+
+- basis: derived
+- formula: `(prot-margin - 1) * l6-q95-tr-declared * 12`
+- inputs: [prot-margin](#prot-margin), [l6-q95-tr-declared](#l6-q95-tr-declared)
+- defined in: `model/parts/101_l6_line.py#L72`
+
+<a id="l6-q95-attempts-holdings"></a>
+### l6-q95-attempts-holdings
+
+**8**: variant: holdings committed, as a multiple of the line's, at which a party that keeps its progress through halts succeeds with certainty, each halt taking one licence period (Proposition 1.11(a) under lapse), with the DPRK detection time read as the 95% time
+
+- basis: derived
+- formula: `prot-margin * 12 * l6-q95-tr-declared / prot-licence-months`
+- inputs: [prot-margin](#prot-margin), [l6-q95-tr-declared](#l6-q95-tr-declared), [prot-licence-months](#prot-licence-months)
+- defined in: `model/parts/101_l6_line.py#L80`
+
+<a id="l6-q95-coalition-share-inrun-phi"></a>
+### l6-q95-coalition-share-inrun-phi
+
+**58%**: variant: the largest coalition share with central in-run drift and phi between licence renewals, with the DPRK detection time read as the 95% time
+
+- basis: derived
+- formula: `min(1, claim-whole-fleet-horizon / (l6-q95-line-declared * G-factor(phys-algo-growth, l6-q95-line-declared) * prot-phi-quarter))`
+- inputs: [phys-algo-growth](#phys-algo-growth), [l6-q95-line-declared](#l6-q95-line-declared), [claim-whole-fleet-horizon](#claim-whole-fleet-horizon), [prot-phi-quarter](#prot-phi-quarter)
+- defined in: `model/parts/101_l6_line.py#L94`
+
+<a id="l6-attempts-holdings"></a>
+### l6-attempts-holdings
+
+**20**: holdings committed over the regime's life, as a multiple of the line's holdings, at which a party that keeps its progress through halts succeeds with certainty, each halt taking one licence period (Proposition 1.11(a) under lapse)
+
+- basis: derived
+- formula: `prot-margin * 12 * prot-tr-declared / prot-licence-months`
+- inputs: [prot-margin](#prot-margin), [prot-tr-declared](#prot-tr-declared), [prot-licence-months](#prot-licence-months)
+- defined in: `model/parts/101_l6_line.py#L109`
+
+<a id="l6-fleet-headroom-fixed"></a>
+### l6-fleet-headroom-fixed
+
+**1.6**: whole projected fleet's time to the hardwired-pause breakout budget at fixed algorithms over the illustrative declared line: above 1, no declared holding is inside the line at fixed algorithms
+
+- basis: derived
+- formula: `claim-whole-fleet-horizon / prot-line-declared`
+- inputs: [claim-whole-fleet-horizon](#claim-whole-fleet-horizon), [prot-line-declared](#prot-line-declared)
+- defined in: `model/parts/101_l6_line.py#L123`
+
+<a id="l6-oom-over-line"></a>
+### l6-oom-over-line
+
+**47%**: time one order of magnitude of C* moves T_b at Ho et al.'s central rate and fixed physical compute, as a share of the illustrative declared line
+
+- basis: derived
+- formula: `comp-years-per-oom-ho / prot-line-declared`
+- inputs: [comp-years-per-oom-ho](#comp-years-per-oom-ho), [prot-line-declared](#prot-line-declared)
+- defined in: `model/parts/101_l6_line.py#L133`
+
+<a id="attr-llama3-gpu-events"></a>
+### attr-llama3-gpu-events
+
+**268 interruptions**: unexpected interruptions in Llama 3's snapshot that its Table 5 places in the GPU category
+
+- basis: derived
+- formula: `attr-llama3-gpu-faulty + attr-llama3-gpu-hbm + attr-llama3-gpu-sram + attr-llama3-gpu-gsp + attr-llama3-gpu-sdc + attr-llama3-gpu-thermal`
+- inputs: [attr-llama3-gpu-faulty](#attr-llama3-gpu-faulty), [attr-llama3-gpu-hbm](#attr-llama3-gpu-hbm), [attr-llama3-gpu-sram](#attr-llama3-gpu-sram), [attr-llama3-gpu-gsp](#attr-llama3-gpu-gsp), [attr-llama3-gpu-sdc](#attr-llama3-gpu-sdc), [attr-llama3-gpu-thermal](#attr-llama3-gpu-thermal)
+- defined in: `model/parts/103_l6_attrition.py#L60`
+
+<a id="attr-llama3-rate"></a>
+### attr-llama3-rate
+
+**11%/yr**: GPU-attributed interruptions a GPU-year in Llama 3's pre-training, read as if each retired its GPU: an upper reading of loss, since most were cleared by a reset or a swap
+
+- basis: derived
+- formula: `attr-llama3-gpu-events * 365.25 / (attr-llama3-gpus * attr-llama3-days)`
+- inputs: [attr-llama3-gpu-events](#attr-llama3-gpu-events), [attr-llama3-gpus](#attr-llama3-gpus), [attr-llama3-days](#attr-llama3-days)
+- defined in: `model/parts/103_l6_attrition.py#L69`
+
+<a id="attr-delta-a100-rate"></a>
+### attr-delta-a100-rate
+
+**0.4%/yr**: A100 GPUs physically replaced a GPU-year on NCSA's Delta
+
+- basis: derived
+- formula: `attr-delta-a100-replaced * 365.25 / (attr-delta-a100-gpus * attr-delta-a100-days)`
+- inputs: [attr-delta-a100-replaced](#attr-delta-a100-replaced), [attr-delta-a100-gpus](#attr-delta-a100-gpus), [attr-delta-a100-days](#attr-delta-a100-days)
+- defined in: `model/parts/103_l6_attrition.py#L79`
+
+<a id="attr-delta-a100-rate-hi"></a>
+### attr-delta-a100-rate-hi
+
+**0.8%/yr**: the same, its exact one-sided upper bound from so few replacements
+
+- basis: derived
+- formula: `poisson_upper(attr-delta-a100-replaced, attr-conf) * 365.25 / (attr-delta-a100-gpus * attr-delta-a100-days)`
+- inputs: [attr-delta-a100-replaced](#attr-delta-a100-replaced), [attr-conf](#attr-conf), [attr-delta-a100-gpus](#attr-delta-a100-gpus), [attr-delta-a100-days](#attr-delta-a100-days)
+- defined in: `model/parts/103_l6_attrition.py#L89`
+
+<a id="attr-delta-h100-rate"></a>
+### attr-delta-h100-rate
+
+**0.8%/yr**: H100 GPUs physically replaced a GPU-year on NCSA's Delta
+
+- basis: derived
+- formula: `attr-delta-h100-replaced * 365.25 / (attr-delta-h100-gpus * attr-delta-h100-days)`
+- inputs: [attr-delta-h100-replaced](#attr-delta-h100-replaced), [attr-delta-h100-gpus](#attr-delta-h100-gpus), [attr-delta-h100-days](#attr-delta-h100-days)
+- defined in: `model/parts/103_l6_attrition.py#L79`
+
+<a id="attr-delta-h100-rate-hi"></a>
+### attr-delta-h100-rate-hi
+
+**2.6%/yr**: the same, its exact one-sided upper bound from so few replacements
+
+- basis: derived
+- formula: `poisson_upper(attr-delta-h100-replaced, attr-conf) * 365.25 / (attr-delta-h100-gpus * attr-delta-h100-days)`
+- inputs: [attr-delta-h100-replaced](#attr-delta-h100-replaced), [attr-conf](#attr-conf), [attr-delta-h100-gpus](#attr-delta-h100-gpus), [attr-delta-h100-days](#attr-delta-h100-days)
+- defined in: `model/parts/103_l6_attrition.py#L89`
+
+<a id="attr-hazard-max"></a>
+### attr-hazard-max
+
+**29%/yr**: the highest attrition rate any reading supports, as a hazard a year
+
+- basis: derived
+- formula: `max(e28-orig-hazard-wear-removed-hi, attr-llama3-rate, attr-delta-a100-rate-hi, attr-delta-h100-rate-hi)`
+- inputs: [e28-orig-hazard-wear-removed-hi](#e28-orig-hazard-wear-removed-hi), [attr-llama3-rate](#attr-llama3-rate), [attr-delta-a100-rate-hi](#attr-delta-a100-rate-hi), [attr-delta-h100-rate-hi](#attr-delta-h100-rate-hi)
+- defined in: `model/parts/103_l6_attrition.py#L103`
+
+<a id="attr-loss-max"></a>
+### attr-loss-max
+
+**25%**: share of a pool lost in a year at that rate
+
+- basis: derived
+- formula: `1 - exp(-attr-hazard-max)`
+- inputs: [attr-hazard-max](#attr-hazard-max)
+- defined in: `model/parts/103_l6_attrition.py#L111`
+
+<a id="attr-breakeven-loss-small"></a>
+### attr-breakeven-loss-small
+
+**34%**: share of the untraced pool that must fail every year for its multiple of the floor not to grow, with drift at the small-compute bound on algorithmic progress
+
+- basis: derived
+- formula: `1 - 1 / comp-gundlach-small-annual-max`
+- inputs: [comp-gundlach-small-annual-max](#comp-gundlach-small-annual-max)
+- defined in: `model/parts/103_l6_attrition.py#L129`
+
+<a id="attr-breakeven-loss-ho"></a>
+### attr-breakeven-loss-ho
+
+**63%**: share of the untraced pool that must fail every year for its multiple of the floor not to grow, with drift at Ho et al.'s central rate
+
+- basis: derived
+- formula: `1 - 1 / comp-ho-annual`
+- inputs: [comp-ho-annual](#comp-ho-annual)
+- defined in: `model/parts/103_l6_attrition.py#L129`
+
+<a id="attr-breakeven-loss-rosetta"></a>
+### attr-breakeven-loss-rosetta
+
+**83%**: share of the untraced pool that must fail every year for its multiple of the floor not to grow, with drift at the Rosetta rate
+
+- basis: derived
+- formula: `1 - 1 / comp-rosetta-algo`
+- inputs: [comp-rosetta-algo](#comp-rosetta-algo)
+- defined in: `model/parts/103_l6_attrition.py#L129`
+
+<a id="attr-breakeven-drift-max"></a>
+### attr-breakeven-drift-max
+
+**1.34**: yearly drift rate (multiplier) below which attrition at the highest reading shrinks the pool's multiple of the floor; above it the multiple grows
+
+- basis: derived
+- formula: `exp(attr-hazard-max)`
+- inputs: [attr-hazard-max](#attr-hazard-max)
+- defined in: `model/parts/103_l6_attrition.py#L137`
+
+<a id="attr-breakeven-drift-wear"></a>
+### attr-breakeven-drift-wear
+
+**1.14**: the same at Titan's wear-out rate counting failures only
+
+- basis: derived
+- formula: `exp(e28-orig-hazard-wear)`
+- inputs: [e28-orig-hazard-wear](#e28-orig-hazard-wear)
+- defined in: `model/parts/103_l6_attrition.py#L145`
+
+<a id="attr-record-multiple-nodrift"></a>
+### attr-record-multiple-nodrift
+
+**471**: the untraced pool's multiple of the bound floor after as many years as Titan's record spans, had it aged as Titan's original GPUs did, every removal a loss, with no drift
+
+- basis: derived
+- formula: `e8-pool-shrink-1e26-pause * e28-orig-surv-end-removed`
+- inputs: [e8-pool-shrink-1e26-pause](#e8-pool-shrink-1e26-pause), [e28-orig-surv-end-removed](#e28-orig-surv-end-removed)
+- defined in: `model/parts/103_l6_attrition.py#L158`
+
+<a id="attr-record-multiple-small"></a>
+### attr-record-multiple-small
+
+**5,116**: the same multiple of the capability-held floor with drift at the small-compute bound: higher than at the start
+
+- basis: derived
+- formula: `e8-pool-shrink-1e26-pause * e28-orig-surv-end-removed * comp-gundlach-small-annual-max ^ e28-record-years`
+- inputs: [e8-pool-shrink-1e26-pause](#e8-pool-shrink-1e26-pause), [e28-orig-surv-end-removed](#e28-orig-surv-end-removed), [comp-gundlach-small-annual-max](#comp-gundlach-small-annual-max), [e28-record-years](#e28-record-years)
+- defined in: `model/parts/103_l6_attrition.py#L167`
+
+<a id="attr-record-multiple-ho"></a>
+### attr-record-multiple-ho
+
+**130,000**: the same with drift at Ho et al.'s central rate
+
+- basis: derived
+- formula: `e8-pool-shrink-1e26-pause * e28-orig-surv-end-removed * comp-ho-annual ^ e28-record-years`
+- inputs: [e8-pool-shrink-1e26-pause](#e8-pool-shrink-1e26-pause), [e28-orig-surv-end-removed](#e28-orig-surv-end-removed), [comp-ho-annual](#comp-ho-annual), [e28-record-years](#e28-record-years)
+- defined in: `model/parts/103_l6_attrition.py#L176`
+
+<a id="attr-years-nodrift-max"></a>
+### attr-years-nodrift-max
+
+**24 years**: years for attrition alone to bring the untraced pool below the bound floor with no algorithmic drift, at the highest reading held constant from now (beyond any measured span)
+
+- basis: derived
+- formula: `ln(e8-pool-shrink-1e26-pause) / attr-hazard-max`
+- inputs: [e8-pool-shrink-1e26-pause](#e8-pool-shrink-1e26-pause), [attr-hazard-max](#attr-hazard-max)
+- defined in: `model/parts/103_l6_attrition.py#L195`
+
+<a id="attr-years-nodrift-wear"></a>
+### attr-years-nodrift-wear
+
+**56 years**: years for attrition alone to bring the untraced pool below the bound floor with no algorithmic drift, at Titan's wear-out rate counting failures only held constant from now (beyond any measured span)
+
+- basis: derived
+- formula: `ln(e8-pool-shrink-1e26-pause) / e28-orig-hazard-wear`
+- inputs: [e8-pool-shrink-1e26-pause](#e8-pool-shrink-1e26-pause), [e28-orig-hazard-wear](#e28-orig-hazard-wear)
+- defined in: `model/parts/103_l6_attrition.py#L195`
+
+<a id="attr-years-nodrift-llama3"></a>
+### attr-years-nodrift-llama3
+
+**64 years**: years for attrition alone to bring the untraced pool below the bound floor with no algorithmic drift, at Llama 3's GPU-attributed interruption rate held constant from now (beyond any measured span)
+
+- basis: derived
+- formula: `ln(e8-pool-shrink-1e26-pause) / attr-llama3-rate`
+- inputs: [e8-pool-shrink-1e26-pause](#e8-pool-shrink-1e26-pause), [attr-llama3-rate](#attr-llama3-rate)
+- defined in: `model/parts/103_l6_attrition.py#L195`
+
+<a id="attr-years-nodrift-delta"></a>
+### attr-years-nodrift-delta
+
+**866 years**: years for attrition alone to bring the untraced pool below the bound floor with no algorithmic drift, at Delta's H100 replacement rate held constant from now (beyond any measured span)
+
+- basis: derived
+- formula: `ln(e8-pool-shrink-1e26-pause) / attr-delta-h100-rate`
+- inputs: [e8-pool-shrink-1e26-pause](#e8-pool-shrink-1e26-pause), [attr-delta-h100-rate](#attr-delta-h100-rate)
+- defined in: `model/parts/103_l6_attrition.py#L195`
+
+<a id="attr-pool-years-small"></a>
+### attr-pool-years-small
+
+**34.1 years**: years for the median smuggled stock to reach the breakout budget with efficiency growing at the small-compute bound, every chip failing at the highest attrition reading from now
+
+- basis: derived
+- formula: `ln(1 + prot-pool-years-fixed * (ln comp-gundlach-small-annual-max - attr-hazard-max)) / (ln comp-gundlach-small-annual-max - attr-hazard-max)`
+- inputs: [comp-gundlach-small-annual-max](#comp-gundlach-small-annual-max), [attr-hazard-max](#attr-hazard-max), [prot-pool-years-fixed](#prot-pool-years-fixed)
+- defined in: `model/parts/103_l6_attrition.py#L219`
+
+<a id="attr-pool-years-ho"></a>
+### attr-pool-years-ho
+
+**8.6 years**: years for the median smuggled stock to reach the breakout budget with efficiency growing at Ho et al.'s central rate, every chip failing at the highest attrition reading from now
+
+- basis: derived
+- formula: `ln(1 + prot-pool-years-fixed * (ln comp-ho-annual - attr-hazard-max)) / (ln comp-ho-annual - attr-hazard-max)`
+- inputs: [comp-ho-annual](#comp-ho-annual), [attr-hazard-max](#attr-hazard-max), [prot-pool-years-fixed](#prot-pool-years-fixed)
+- defined in: `model/parts/103_l6_attrition.py#L219`
+
+<a id="attr-pool-years-rosetta"></a>
+### attr-pool-years-rosetta
+
+**4.5 years**: years for the median smuggled stock to reach the breakout budget with efficiency growing at the Rosetta rate, every chip failing at the highest attrition reading from now
+
+- basis: derived
+- formula: `ln(1 + prot-pool-years-fixed * (ln comp-rosetta-algo - attr-hazard-max)) / (ln comp-rosetta-algo - attr-hazard-max)`
+- inputs: [comp-rosetta-algo](#comp-rosetta-algo), [attr-hazard-max](#attr-hazard-max), [prot-pool-years-fixed](#prot-pool-years-fixed)
+- defined in: `model/parts/103_l6_attrition.py#L219`

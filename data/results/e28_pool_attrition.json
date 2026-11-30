@@ -1,0 +1,412 @@
+{
+  "data": [
+    {
+      "sha256": "fb8706a5f7b9cdb63220b7274c2aa4e41f5fff0f3aef23c85b58c09142e5f900",
+      "url": "https://raw.githubusercontent.com/olcf/TitanGPULife/f3303559ff63d341eb913ac530267b412d30ed7e/code/TitanGPUmodel.Rmd",
+      "what": "Ostrouchov et al., Titan GPU analysis code (defines dead, out, batch and days)"
+    },
+    {
+      "sha256": "07ece0f04e2bf20eb7c9e7eba05f6cd772ea89da08af5761be403635d3490ada",
+      "url": "https://raw.githubusercontent.com/olcf/TitanGPULife/f3303559ff63d341eb913ac530267b412d30ed7e/data/gc_summary_loc.csv",
+      "what": "Ostrouchov et al., Titan GPU lifetimes, one record per GPU (gc_summary_loc.csv)"
+    }
+  ],
+  "details": {
+    "cannot_show": [
+      "One fleet of one GPU model, in continuous use, under a vendor's replacement programme; today's accelerators and their packaging differ.",
+      "Its wear-out came from a defect (silver sulfide corrosion of a resistor, in ORNL's summary), so it is one defect's tail, not a general life.",
+      "No hazard past the oldest GPU's age at shutdown is measured: whether it keeps rising is unknown.",
+      "Chips held in storage, repaired or cannibalised by a holder without vendor support are not in the record.",
+      "The removals without a recorded failure are not explained in the table; the two readings bracket them."
+    ],
+    "conventions": {
+      "interval": "exact two-sided Poisson (Garwood) interval on each band's event count, over its fixed exposure",
+      "seed": "nothing is random; the seed is recorded by convention",
+      "wear_from_years": 2.0,
+      "year": "Julian, 365.25 days; the authors' own analysis divides by 365"
+    },
+    "counts": {
+      "original_in_service_at_end": 7551,
+      "original_removed_without_failure": 6259,
+      "replacement_in_service_at_end": 11086
+    },
+    "hazard_by_age_year": {
+      "original_every_removal": [
+        {
+          "age_from": 0.0,
+          "age_to": 1.0,
+          "events": 50,
+          "gpu_years": 18820.2,
+          "hazard": 0.00266,
+          "hazard_hi": 0.0035,
+          "hazard_lo": 0.00197
+        },
+        {
+          "age_from": 1.0,
+          "age_to": 2.0,
+          "events": 215,
+          "gpu_years": 18709.0,
+          "hazard": 0.01149,
+          "hazard_hi": 0.01313,
+          "hazard_lo": 0.01001
+        },
+        {
+          "age_from": 2.0,
+          "age_to": 3.0,
+          "events": 4928,
+          "gpu_years": 17281.3,
+          "hazard": 0.28516,
+          "hazard_hi": 0.29324,
+          "hazard_lo": 0.27726
+        },
+        {
+          "age_from": 3.0,
+          "age_to": 4.0,
+          "events": 4393,
+          "gpu_years": 10032.0,
+          "hazard": 0.4379,
+          "hazard_hi": 0.45104,
+          "hazard_lo": 0.42504
+        },
+        {
+          "age_from": 4.0,
+          "age_to": 5.0,
+          "events": 1125,
+          "gpu_years": 7643.9,
+          "hazard": 0.14718,
+          "hazard_hi": 0.15603,
+          "hazard_lo": 0.1387
+        },
+        {
+          "age_from": 5.0,
+          "age_to": 5.698,
+          "events": 575,
+          "gpu_years": 3207.2,
+          "hazard": 0.17928,
+          "hazard_hi": 0.19456,
+          "hazard_lo": 0.16493
+        }
+      ],
+      "original_failure_only": [
+        {
+          "age_from": 0.0,
+          "age_to": 1.0,
+          "events": 17,
+          "gpu_years": 18820.2,
+          "hazard": 0.0009,
+          "hazard_hi": 0.00145,
+          "hazard_lo": 0.00053
+        },
+        {
+          "age_from": 1.0,
+          "age_to": 2.0,
+          "events": 153,
+          "gpu_years": 18709.0,
+          "hazard": 0.00818,
+          "hazard_hi": 0.00958,
+          "hazard_lo": 0.00693
+        },
+        {
+          "age_from": 2.0,
+          "age_to": 3.0,
+          "events": 2067,
+          "gpu_years": 17281.3,
+          "hazard": 0.11961,
+          "hazard_hi": 0.12488,
+          "hazard_lo": 0.11451
+        },
+        {
+          "age_from": 3.0,
+          "age_to": 4.0,
+          "events": 1347,
+          "gpu_years": 10032.0,
+          "hazard": 0.13427,
+          "hazard_hi": 0.14164,
+          "hazard_lo": 0.12719
+        },
+        {
+          "age_from": 4.0,
+          "age_to": 5.0,
+          "events": 956,
+          "gpu_years": 7643.9,
+          "hazard": 0.12507,
+          "hazard_hi": 0.13325,
+          "hazard_lo": 0.11726
+        },
+        {
+          "age_from": 5.0,
+          "age_to": 5.698,
+          "events": 487,
+          "gpu_years": 3207.2,
+          "hazard": 0.15185,
+          "hazard_hi": 0.16595,
+          "hazard_lo": 0.13866
+        }
+      ],
+      "replacement_every_removal": [
+        {
+          "age_from": 0.0,
+          "age_to": 1.0,
+          "events": 208,
+          "gpu_years": 11150.8,
+          "hazard": 0.01865,
+          "hazard_hi": 0.02137,
+          "hazard_lo": 0.0162
+        },
+        {
+          "age_from": 1.0,
+          "age_to": 2.0,
+          "events": 46,
+          "gpu_years": 10022.5,
+          "hazard": 0.00459,
+          "hazard_hi": 0.00612,
+          "hazard_lo": 0.00336
+        },
+        {
+          "age_from": 2.0,
+          "age_to": 3.0,
+          "events": 30,
+          "gpu_years": 3930.2,
+          "hazard": 0.00763,
+          "hazard_hi": 0.0109,
+          "hazard_lo": 0.00515
+        },
+        {
+          "age_from": 3.0,
+          "age_to": 3.322,
+          "events": 0,
+          "gpu_years": 23.3,
+          "hazard": 0.0,
+          "hazard_hi": 0.15854,
+          "hazard_lo": 0.0
+        }
+      ],
+      "replacement_failure_only": [
+        {
+          "age_from": 0.0,
+          "age_to": 1.0,
+          "events": 24,
+          "gpu_years": 11150.8,
+          "hazard": 0.00215,
+          "hazard_hi": 0.0032,
+          "hazard_lo": 0.00138
+        },
+        {
+          "age_from": 1.0,
+          "age_to": 2.0,
+          "events": 20,
+          "gpu_years": 10022.5,
+          "hazard": 0.002,
+          "hazard_hi": 0.00308,
+          "hazard_lo": 0.00122
+        },
+        {
+          "age_from": 2.0,
+          "age_to": 3.0,
+          "events": 18,
+          "gpu_years": 3930.2,
+          "hazard": 0.00458,
+          "hazard_hi": 0.00724,
+          "hazard_lo": 0.00271
+        },
+        {
+          "age_from": 3.0,
+          "age_to": 3.322,
+          "events": 0,
+          "gpu_years": 23.3,
+          "hazard": 0.0,
+          "hazard_hi": 0.15854,
+          "hazard_lo": 0.0
+        }
+      ]
+    },
+    "ledger_inputs": {},
+    "rates": {
+      "original_early_failure_only": {
+        "events": 170,
+        "gpu_years": 37529.2,
+        "hazard": 0.00453,
+        "hi": 0.005264,
+        "lo": 0.003874
+      },
+      "original_last_year_every_removal": {
+        "events": 575,
+        "gpu_years": 3207.2,
+        "hazard": 0.179284,
+        "hi": 0.194555,
+        "lo": 0.164927
+      },
+      "original_last_year_failure_only": {
+        "events": 487,
+        "gpu_years": 3207.2,
+        "hazard": 0.151846,
+        "hi": 0.16595,
+        "lo": 0.138657
+      },
+      "original_wear_every_removal": {
+        "events": 11021,
+        "gpu_years": 38164.4,
+        "hazard": 0.288777,
+        "hi": 0.294219,
+        "lo": 0.28341
+      },
+      "original_wear_failure_only": {
+        "events": 4857,
+        "gpu_years": 38164.4,
+        "hazard": 0.127265,
+        "hi": 0.130896,
+        "lo": 0.123711
+      },
+      "replacement_every_removal": {
+        "events": 284,
+        "gpu_years": 25126.7,
+        "hazard": 0.011303,
+        "hi": 0.012697,
+        "lo": 0.010026
+      },
+      "replacement_failure_only": {
+        "events": 62,
+        "gpu_years": 25126.7,
+        "hazard": 0.002467,
+        "hi": 0.003163,
+        "lo": 0.001892
+      }
+    },
+    "readings": {
+      "every_removal": "every removal from service counted as a loss, an upper reading: the record removed many original GPUs with no failure recorded, and a holder without a vendor's programme would keep running them",
+      "failure_only": "a GPU removed after a double-bit memory error (DBE) or falling off the bus (OTB), the authors' 'dead'; every other removal censored"
+    }
+  },
+  "experiment": "E28",
+  "name": "e28_pool_attrition",
+  "numbers": {
+    "e28-gpus-orig": {
+      "fmt": ",.0f",
+      "label": "GPUs of Titan's original installation in the lifetime record (first installed before 2016)",
+      "note": "",
+      "unit": "GPUs",
+      "value": 18837.0
+    },
+    "e28-gpus-repl": {
+      "fmt": ",.0f",
+      "label": "GPUs installed in Titan from 2016 on, mostly replacements, in the same record",
+      "note": "",
+      "unit": "GPUs",
+      "value": 11370.0
+    },
+    "e28-orig-failed": {
+      "fmt": ",.0f",
+      "label": "original GPUs removed after a double-bit memory error or falling off the bus (the authors' failures)",
+      "note": "",
+      "unit": "GPUs",
+      "value": 5027.0
+    },
+    "e28-orig-hazard-early": {
+      "fmt": ".2%",
+      "label": "the original GPUs' failure rate in their first two years of age, failures only",
+      "note": "",
+      "unit": "/yr",
+      "value": 0.004529800669534749
+    },
+    "e28-orig-hazard-last": {
+      "fmt": ".1%",
+      "label": "the original GPUs' failure rate in the record's last year of age, failures only: no rise past it is measured",
+      "note": "",
+      "unit": "/yr",
+      "value": 0.15184556199858515
+    },
+    "e28-orig-hazard-last-removed": {
+      "fmt": ".1%",
+      "label": "the same, counting every removal as a loss",
+      "note": "",
+      "unit": "/yr",
+      "value": 0.1792837744336478
+    },
+    "e28-orig-hazard-wear": {
+      "fmt": ".1%",
+      "label": "the original GPUs' failure rate from two years of age to the end of the record, failures only (the wear-out from a corroding resistor)",
+      "note": "",
+      "unit": "/yr",
+      "value": 0.1272651571296826
+    },
+    "e28-orig-hazard-wear-hi": {
+      "fmt": ".1%",
+      "label": "the same, upper end of its exact 95% interval",
+      "note": "",
+      "unit": "/yr",
+      "value": 0.13089557839768357
+    },
+    "e28-orig-hazard-wear-lo": {
+      "fmt": ".1%",
+      "label": "the same, lower end of its exact 95% interval",
+      "note": "",
+      "unit": "/yr",
+      "value": 0.12371094138225021
+    },
+    "e28-orig-hazard-wear-removed": {
+      "fmt": ".1%",
+      "label": "the same rate counting every removal of an original GPU as a loss, an upper reading",
+      "note": "",
+      "unit": "/yr",
+      "value": 0.2887768780576965
+    },
+    "e28-orig-hazard-wear-removed-hi": {
+      "fmt": ".1%",
+      "label": "the same, upper end of its exact 95% interval: the highest attrition rate this record supports",
+      "note": "",
+      "unit": "/yr",
+      "value": 0.2942194804778732
+    },
+    "e28-orig-removed": {
+      "fmt": ",.0f",
+      "label": "original GPUs removed from service for any reason before the machine was turned off",
+      "note": "",
+      "unit": "GPUs",
+      "value": 11286.0
+    },
+    "e28-orig-surv-end": {
+      "fmt": "%",
+      "label": "share of the original GPUs still running at the end of the record, Kaplan-Meier, failures only",
+      "note": "",
+      "unit": "",
+      "value": 0.6143936879053965
+    },
+    "e28-orig-surv-end-removed": {
+      "fmt": "%",
+      "label": "the same, counting every removal as a loss",
+      "note": "",
+      "unit": "",
+      "value": 0.37710310196924746
+    },
+    "e28-record-years": {
+      "fmt": ".1f",
+      "label": "the longest lifetime in the record: the oldest original GPU's age when Titan was turned off, the age past which no hazard is measured",
+      "note": "",
+      "unit": "years",
+      "value": 5.697528899536098
+    },
+    "e28-repl-hazard": {
+      "fmt": ".2%",
+      "label": "the failure rate of GPUs installed from 2016 on, over their whole time in the record, failures only",
+      "note": "",
+      "unit": "/yr",
+      "value": 0.0024674904431345062
+    },
+    "e28-repl-hazard-removed": {
+      "fmt": ".1%",
+      "label": "the same, counting every removal as a loss",
+      "note": "",
+      "unit": "/yr",
+      "value": 0.01130269815887419
+    },
+    "e28-repl-record-years": {
+      "fmt": ".1f",
+      "label": "the longest time in service of a GPU installed from 2016 on",
+      "note": "",
+      "unit": "years",
+      "value": 3.321523848454894
+    }
+  },
+  "script": "tools/exp/e28_pool_attrition.py",
+  "seed": 20261130
+}

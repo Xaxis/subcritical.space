@@ -94,23 +94,27 @@ def build(L, here) -> None:
     # runs (Corollary 1.6a). With speed rising as e^(a tau), the launch-speed time must reach
     # G(m T_r) = (e^(a m T_r) - 1) / a instead of m T_r; the factor is G(m T_r) / (m T_r). An upper
     # bound: it assumes the run adopts every gain the moment it appears. T_r is prot-tr-declared's
-    # formula, written out because the protocol's module is built after this one.
+    # formula, written out because the protocol's module is built after this one: T_d is
+    # ln(1 / beta) times the one observed detection time, read as the mean of a constant hazard.
     def _inrun_factor(growth: float, m: float, tr: float) -> float:
         x = math.log(growth) * m * tr
         return math.expm1(x) / x
 
+    def _tr_declared(q) -> float:
+        return (math.log(1 / q["def-prevent-beta"]) * q["org-dprk-months"] + q["prot-licence-months"]) / 12
+
     L.derive(
         "formal-inrun-line-factor",
-        lambda q: _inrun_factor(q["phys-algo-growth"], q["prot-margin"], (q["org-dprk-months"] + q["prot-licence-months"]) / 12),
-        "(e^(a x) - 1) / (a x), a = ln(phys-algo-growth), x = prot-margin * (org-dprk-months + prot-licence-months) / 12",
+        lambda q: _inrun_factor(q["phys-algo-growth"], q["prot-margin"], _tr_declared(q)),
+        "(e^(a x) - 1) / (a x), a = ln(phys-algo-growth), x = prot-margin * (ln(1 / def-prevent-beta) * org-dprk-months + prot-licence-months) / 12",
         fmt=".1f",
         label="factor by which a line computed at launch speed must rise to keep T_b >= m T_r when the run absorbs algorithmic drift at the central rate while it runs (an upper bound on drift)",
         defined_in=here(),
     )
     L.derive(
         "formal-inrun-line-factor-high",
-        lambda q: _inrun_factor(q["phys-algo-growth-high"], q["prot-margin"], (q["org-dprk-months"] + q["prot-licence-months"]) / 12),
-        "(e^(a x) - 1) / (a x), a = ln(phys-algo-growth-high), x = prot-margin * (org-dprk-months + prot-licence-months) / 12",
+        lambda q: _inrun_factor(q["phys-algo-growth-high"], q["prot-margin"], _tr_declared(q)),
+        "(e^(a x) - 1) / (a x), a = ln(phys-algo-growth-high), x = prot-margin * (ln(1 / def-prevent-beta) * org-dprk-months + prot-licence-months) / 12",
         fmt=".1f",
         label="the same factor at the high end of the ledger's algorithmic drift interval",
         defined_in=here(),
@@ -122,9 +126,9 @@ def build(L, here) -> None:
     L.derive(
         "formal-attempts-progress-kept",
         lambda q: math.ceil(
-            q["prot-margin"] * (q["org-dprk-months"] + q["prot-licence-months"]) / q["prot-licence-months"] - 1e-9
+            q["prot-margin"] * 12 * _tr_declared(q) / q["prot-licence-months"] - 1e-9
         ),
-        "ceil(prot-margin * (org-dprk-months + prot-licence-months) / prot-licence-months)",
+        "ceil(prot-margin * (ln(1 / def-prevent-beta) * org-dprk-months + prot-licence-months) / prot-licence-months)",
         unit="attempts",
         fmt=",.0f",
         label="attempts by which a party on the margin-2 line succeeds with certainty if halts leave its progress intact and each halt takes one licence period (Proposition 1.11(a))",

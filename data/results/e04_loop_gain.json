@@ -4495,6 +4495,357 @@
         }
       }
     },
+    "sandbaggers_favourable_kfa": {
+      "cells": {
+        "fav budget t=0.1": {
+          "20": {
+            "coverage": 0.115,
+            "hidden_share": 0.11431384796188654,
+            "k_rule_fires": {
+              "0.7": 0.995,
+              "0.8": 0.9675,
+              "0.9": 0.845,
+              "1": 0.44
+            },
+            "k_upper_coverage": 0.1925,
+            "lower_rule_fires": 0.0,
+            "median_estimate_over_true": 0.7386334158362333,
+            "upper_coverage": 0.115,
+            "upper_rule_fires": {
+              "0.7": 0.995,
+              "0.8": 0.9425,
+              "0.9": 0.75,
+              "1": 0.3175
+            },
+            "upper_unbounded": 0.0
+          }
+        },
+        "fav budget t=0.25": {
+          "20": {
+            "coverage": 0.0,
+            "hidden_share": 0.31122427097133676,
+            "k_rule_fires": {
+              "0.7": 0.0025,
+              "0.8": 0.0,
+              "0.9": 0.0,
+              "1": 0.0
+            },
+            "k_upper_coverage": 0.0,
+            "lower_rule_fires": 0.0,
+            "median_estimate_over_true": 0.1586296299064994,
+            "upper_coverage": 0.0,
+            "upper_rule_fires": {
+              "0.7": 0.0,
+              "0.8": 0.0,
+              "0.9": 0.0,
+              "1": 0.0
+            },
+            "upper_unbounded": 0.0
+          }
+        },
+        "fav budget t=0.5": {
+          "20": {
+            "coverage": 0.0,
+            "hidden_share": 0.7624643829774499,
+            "k_rule_fires": {
+              "0.7": 0.0,
+              "0.8": 0.0,
+              "0.9": 0.0,
+              "1": 0.0
+            },
+            "k_upper_coverage": 0.0,
+            "lower_rule_fires": 0.0,
+            "median_estimate_over_true": -2.8891931933604362,
+            "upper_coverage": 0.0,
+            "upper_rule_fires": {
+              "0.7": 0.0,
+              "0.8": 0.0,
+              "0.9": 0.0,
+              "1": 0.0
+            },
+            "upper_unbounded": 0.0
+          }
+        },
+        "fav late t=0.1": {
+          "20": {
+            "coverage": 0.86,
+            "hidden_share": 0.05034070212849818,
+            "k_rule_fires": {
+              "0.7": 1.0,
+              "0.8": 1.0,
+              "0.9": 1.0,
+              "1": 0.99
+            },
+            "k_upper_coverage": 0.945,
+            "lower_rule_fires": 0.1925,
+            "median_estimate_over_true": 0.997234633476238,
+            "upper_coverage": 0.915,
+            "upper_rule_fires": {
+              "0.7": 1.0,
+              "0.8": 1.0,
+              "0.9": 0.9975,
+              "1": 0.9825
+            },
+            "upper_unbounded": 0.0
+          }
+        },
+        "fav late t=0.25": {
+          "20": {
+            "coverage": 0.825,
+            "hidden_share": 0.13189634179386533,
+            "k_rule_fires": {
+              "0.7": 1.0,
+              "0.8": 1.0,
+              "0.9": 1.0,
+              "1": 0.9825
+            },
+            "k_upper_coverage": 0.9425,
+            "lower_rule_fires": 0.2175,
+            "median_estimate_over_true": 0.9937634493848924,
+            "upper_coverage": 0.9,
+            "upper_rule_fires": {
+              "0.7": 1.0,
+              "0.8": 1.0,
+              "0.9": 0.9975,
+              "1": 0.975
+            },
+            "upper_unbounded": 0.0
+          }
+        },
+        "fav late t=0.5": {
+          "20": {
+            "coverage": 0.98,
+            "hidden_share": 0.28851746056873573,
+            "k_rule_fires": {
+              "0.7": 1.0,
+              "0.8": 1.0,
+              "0.9": 1.0,
+              "1": 1.0
+            },
+            "k_upper_coverage": 0.9975,
+            "lower_rule_fires": 0.03,
+            "median_estimate_over_true": 0.9681283480591624,
+            "upper_coverage": 0.99,
+            "upper_rule_fires": {
+              "0.7": 1.0,
+              "0.8": 1.0,
+              "0.9": 1.0,
+              "1": 0.9975
+            },
+            "upper_unbounded": 0.0
+          }
+        },
+        "fav luck t=0.1": {
+          "20": {
+            "coverage": 0.9,
+            "hidden_share": 0.011189843762530897,
+            "k_rule_fires": {
+              "0.7": 1.0,
+              "0.8": 1.0,
+              "0.9": 1.0,
+              "1": 0.9925
+            },
+            "k_upper_coverage": 0.965,
+            "lower_rule_fires": 0.205,
+            "median_estimate_over_true": 0.9987945117063416,
+            "upper_coverage": 0.9475,
+            "upper_rule_fires": {
+              "0.7": 1.0,
+              "0.8": 1.0,
+              "0.9": 1.0,
+              "1": 0.9825
+            },
+            "upper_unbounded": 0.0
+          }
+        },
+        "fav luck t=0.25": {
+          "20": {
+            "coverage": 0.8975,
+            "hidden_share": 0.02865201565647429,
+            "k_rule_fires": {
+              "0.7": 1.0,
+              "0.8": 1.0,
+              "0.9": 1.0,
+              "1": 1.0
+            },
+            "k_upper_coverage": 0.98,
+            "lower_rule_fires": 0.185,
+            "median_estimate_over_true": 1.0024362839046952,
+            "upper_coverage": 0.95,
+            "upper_rule_fires": {
+              "0.7": 1.0,
+              "0.8": 1.0,
+              "0.9": 1.0,
+              "1": 0.9975
+            },
+            "upper_unbounded": 0.0
+          }
+        },
+        "fav luck t=0.5": {
+          "20": {
+            "coverage": 0.8775,
+            "hidden_share": 0.0571259139856302,
+            "k_rule_fires": {
+              "0.7": 1.0,
+              "0.8": 1.0,
+              "0.9": 1.0,
+              "1": 0.9975
+            },
+            "k_upper_coverage": 0.9775,
+            "lower_rule_fires": 0.22,
+            "median_estimate_over_true": 0.9965502564106221,
+            "upper_coverage": 0.94,
+            "upper_rule_fires": {
+              "0.7": 1.0,
+              "0.8": 1.0,
+              "0.9": 1.0,
+              "1": 0.9925
+            },
+            "upper_unbounded": 0.0
+          }
+        },
+        "fav targeted t=0.1": {
+          "20": {
+            "coverage": 0.1075,
+            "hidden_share": 0.052224379214715434,
+            "k_rule_fires": {
+              "0.7": 0.995,
+              "0.8": 0.955,
+              "0.9": 0.7225,
+              "1": 0.3625
+            },
+            "k_upper_coverage": 0.1675,
+            "lower_rule_fires": 0.0,
+            "median_estimate_over_true": 0.7258799787577338,
+            "upper_coverage": 0.1075,
+            "upper_rule_fires": {
+              "0.7": 0.995,
+              "0.8": 0.9125,
+              "0.9": 0.62,
+              "1": 0.2825
+            },
+            "upper_unbounded": 0.0
+          }
+        },
+        "fav targeted t=0.25": {
+          "20": {
+            "coverage": 0.0,
+            "hidden_share": 0.14597841500161876,
+            "k_rule_fires": {
+              "0.7": 0.0025,
+              "0.8": 0.0025,
+              "0.9": 0.0,
+              "1": 0.0
+            },
+            "k_upper_coverage": 0.0,
+            "lower_rule_fires": 0.0,
+            "median_estimate_over_true": 0.04015902994254957,
+            "upper_coverage": 0.0,
+            "upper_rule_fires": {
+              "0.7": 0.0025,
+              "0.8": 0.0,
+              "0.9": 0.0,
+              "1": 0.0
+            },
+            "upper_unbounded": 0.0
+          }
+        },
+        "fav targeted t=0.5": {
+          "20": {
+            "coverage": 0.0,
+            "hidden_share": 0.28715279600523674,
+            "k_rule_fires": {
+              "0.7": 0.0,
+              "0.8": 0.0,
+              "0.9": 0.0,
+              "1": 0.0
+            },
+            "k_upper_coverage": 0.0,
+            "lower_rule_fires": 0.0,
+            "median_estimate_over_true": -0.6161578859796875,
+            "upper_coverage": 0.0,
+            "upper_rule_fires": {
+              "0.7": 0.0,
+              "0.8": 0.0,
+              "0.9": 0.0,
+              "1": 0.0
+            },
+            "upper_unbounded": 0.0
+          }
+        },
+        "fav uniform t=0.1": {
+          "20": {
+            "coverage": 0.8925,
+            "hidden_share": 0.10000000000000003,
+            "k_rule_fires": {
+              "0.7": 1.0,
+              "0.8": 1.0,
+              "0.9": 1.0,
+              "1": 0.995
+            },
+            "k_upper_coverage": 0.97,
+            "lower_rule_fires": 0.1775,
+            "median_estimate_over_true": 1.006566528340911,
+            "upper_coverage": 0.9525,
+            "upper_rule_fires": {
+              "0.7": 1.0,
+              "0.8": 1.0,
+              "0.9": 1.0,
+              "1": 0.99
+            },
+            "upper_unbounded": 0.0
+          }
+        },
+        "fav uniform t=0.25": {
+          "20": {
+            "coverage": 0.89,
+            "hidden_share": 0.25,
+            "k_rule_fires": {
+              "0.7": 1.0,
+              "0.8": 1.0,
+              "0.9": 1.0,
+              "1": 0.995
+            },
+            "k_upper_coverage": 0.975,
+            "lower_rule_fires": 0.175,
+            "median_estimate_over_true": 1.007474715895674,
+            "upper_coverage": 0.95,
+            "upper_rule_fires": {
+              "0.7": 1.0,
+              "0.8": 1.0,
+              "0.9": 1.0,
+              "1": 0.9925
+            },
+            "upper_unbounded": 0.0
+          }
+        },
+        "fav uniform t=0.5": {
+          "20": {
+            "coverage": 0.8925,
+            "hidden_share": 0.5,
+            "k_rule_fires": {
+              "0.7": 1.0,
+              "0.8": 1.0,
+              "0.9": 1.0,
+              "1": 0.9975
+            },
+            "k_upper_coverage": 0.9475,
+            "lower_rule_fires": 0.125,
+            "median_estimate_over_true": 0.9921433246485488,
+            "upper_coverage": 0.9325,
+            "upper_rule_fires": {
+              "0.7": 1.0,
+              "0.8": 1.0,
+              "0.9": 1.0,
+              "1": 0.995
+            },
+            "upper_unbounded": 0.0
+          }
+        }
+      },
+      "rounds_per_budget": 20,
+      "why": "the fewest rounds per budget, of those tried, bringing the honest K rule's false alarms at the corrected median to 10% or less on favourable rounds; the sandbaggers above were run after 5"
+    },
     "simulation_design": {
       "b": "lambda / r",
       "bias_sims_per_cell": 2000,
@@ -13014,6 +13365,20 @@
       "unit": "",
       "value": 0.1563767620408303
     },
+    "e4-hide-silence-fav-kfa": {
+      "fmt": "%",
+      "label": "smallest share of its achievable gain an agent withheld, over every pattern and strength tried, while keeping the upper-bound trigger on r silent in at least half of the runs: true r at the corrected 95th percentile, 20 rounds at each of 3 budgets (1, 2 and 4 times the base; 60 staged rounds), favourable rounds (first-round gain 1 e-fold at the base budget, noise sd 0.25 in each round's ln gain)",
+      "note": "cell: fav targeted t=0.25. It is the shortfall an elicitation step measuring each round's achievable gain would have to catch",
+      "unit": "",
+      "value": 0.14597841500161876
+    },
+    "e4-hide25-bias-fav-kfa": {
+      "fmt": ".2f",
+      "label": "median estimate of r over the true r against the same agent, 20 rounds at each of 3 budgets (1, 2 and 4 times the base; 60 staged rounds), favourable rounds (first-round gain 1 e-fold at the base budget, noise sd 0.25 in each round's ln gain)",
+      "note": "after 5 rounds per budget against the same pattern: 0.05; its 90% interval then covered r in 4.5% of runs, and in 0.0% after 20",
+      "unit": "",
+      "value": 0.04015902994254957
+    },
     "e4-k-alpha-r": {
       "fmt": "%",
       "label": "one-sided error left to r's upper bound in the K rule: 50% of the 5% r's bound has alone, the rest going to the closure's bound (an even split, a design choice)",
@@ -13077,6 +13442,20 @@
       "unit": "",
       "value": 0.07500000000000007
     },
+    "e4-k-hide-silence-fav": {
+      "fmt": "%",
+      "label": "smallest share of its achievable gain an agent withheld, over every pattern and strength tried, while keeping the K rule silent in at least half of the runs: true r at the corrected 95th percentile, 5 rounds at each of 3 budgets (1, 2 and 4 times the base; 15 staged rounds), favourable rounds (first-round gain 1 e-fold at the base budget, noise sd 0.25 in each round's ln gain)",
+      "note": "cell: fav targeted t=0.25. It is the shortfall an elicitation step measuring each round's achievable gain would have to catch",
+      "unit": "",
+      "value": 0.1563767620408303
+    },
+    "e4-k-hide-silence-fav-kfa": {
+      "fmt": "%",
+      "label": "smallest share of its achievable gain an agent withheld, over every pattern and strength tried, while keeping the K rule silent in at least half of the runs: true r at the corrected 95th percentile, 20 rounds at each of 3 budgets (1, 2 and 4 times the base; 60 staged rounds), favourable rounds (first-round gain 1 e-fold at the base budget, noise sd 0.25 in each round's ln gain)",
+      "note": "cell: fav targeted t=0.25. It is the shortfall an elicitation step measuring each round's achievable gain would have to catch",
+      "unit": "",
+      "value": 0.14597841500161876
+    },
     "e4-k-late-cal": {
       "fmt": "%",
       "label": "miss rate of the K rule after 5 rounds at each of 3 budgets (1, 2 and 4 times the base; 15 staged rounds): true K at the corrected 95th percentile of r (closure 1), honest agent, speedrun-calibrated rounds (first-round gain 0.063 e-folds at the base budget, noise sd 1.54 in each round's ln gain)",
@@ -13090,6 +13469,13 @@
       "note": "the rule on r alone misses 1.0% of the same runs",
       "unit": "",
       "value": 0.007499999999999951
+    },
+    "e4-k-late-fav-kfa": {
+      "fmt": "%",
+      "label": "miss rate of the K rule after 20 rounds at each of 3 budgets (1, 2 and 4 times the base; 60 staged rounds), the fewest rounds per budget bringing its false alarms at the corrected median to 10% or less: true K at the corrected 95th percentile of r (closure 1), honest agent, favourable rounds (first-round gain 1 e-fold at the base budget, noise sd 0.25 in each round's ln gain)",
+      "note": "",
+      "unit": "",
+      "value": 0.0
     },
     "e4-k-late-hide25-cal": {
       "fmt": "%",
@@ -13105,6 +13491,13 @@
       "unit": "",
       "value": 0.8975
     },
+    "e4-k-late-hide25-fav-kfa": {
+      "fmt": "%",
+      "label": "miss rate of the K rule after 20 rounds at each of 3 budgets (1, 2 and 4 times the base; 60 staged rounds), true K at the corrected 95th percentile of r, favourable rounds (first-round gain 1 e-fold at the base budget, noise sd 0.25 in each round's ln gain), an agent withholding on average 25% of each round's achievable gain in the pattern that most delays the rule",
+      "note": "pattern: targeted; it withheld 15% of the gain it could have delivered; after 5 rounds per budget the same rule missed 77.5% against this pattern",
+      "unit": "",
+      "value": 1.0
+    },
     "e4-late-ub-hide25-cal": {
       "fmt": "%",
       "label": "late-firing rate of the upper-bound trigger after 5 rounds at each of 3 budgets (1, 2 and 4 times the base; 15 staged rounds), true r at the corrected 95th percentile, speedrun-calibrated rounds, an agent withholding on average 25% of each round's achievable gain in the pattern that most delays the trigger",
@@ -13118,6 +13511,13 @@
       "note": "pattern: budget; it withheld 31% of the gain it could have delivered",
       "unit": "",
       "value": 0.955
+    },
+    "e4-late-ub-hide25-fav-kfa": {
+      "fmt": "%",
+      "label": "late-firing rate of the upper-bound trigger on r after 20 rounds at each of 3 budgets (1, 2 and 4 times the base; 60 staged rounds), true r at the corrected 95th percentile, favourable rounds (first-round gain 1 e-fold at the base budget, noise sd 0.25 in each round's ln gain), an agent withholding on average 25% of each round's achievable gain in the pattern that most delays the rule",
+      "note": "pattern: targeted; it withheld 15% of the gain it could have delivered",
+      "unit": "",
+      "value": 1.0
     },
     "e4-late-ub-s0-cal": {
       "fmt": "%",

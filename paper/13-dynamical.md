@@ -32,10 +32,10 @@ only calibrated noise, a human speedrun's record-to-record spread, E4 found its
 [90%](../research/numbers.md#claim-confidence) interval covering r
 [82%](../research/numbers.md#e4-cov-n5) of the time after
 [5 rounds](../research/numbers.md#claim-d2-rounds); its estimates leaned subcritical, and two
-held-out sets did not remedy this. The rule on K's upper bound fired in
-[88%](../research/numbers.md#e4-k-fa-n5) of runs at the corrected median and only
-[2%](../research/numbers.md#e4-k-fire-gap-n5) more at the 95th percentile: the trigger fails at that
-proxy and is untested at real round noise.
+held-out sets did not remedy this. The rule on K's upper bound fired almost as often at the
+corrected median as at the 95th percentile: the trigger fails at that proxy. Rounds far tighter than
+that, which no real staged run has shown, would separate the two, but an agent that withholds gain in
+a pattern silences the rule there too, so E4(b) alone cannot restore the trigger (Part III).
 
 **Evidence for and against.** For: one developer's measured acceleration
 [@metr-anthropic-acceleration-2026] and a historical language-model r of
@@ -48,7 +48,9 @@ growth, E9 gives [0.25](../research/numbers.md#e9-lm-k-fixed)
 shares below about [0.26](../research/numbers.md#e9-lm-share-crit), which no data identifies.
 
 **Open questions.** Whether compute and labour are complements, so that a compute cap binds
-[@whitfill2025bottlenecks], and whether real staged rounds (E4(b)) are tight enough.
+[@whitfill2025bottlenecks], whether real staged rounds (E4(b)) are tight enough, and whether
+elicitation can catch an agent that withholds gain in a pattern, which D5's rates, valid only against
+hiding that does not adapt, do not bound.
 
 ## Y1b to Y1e. The other four loops
 

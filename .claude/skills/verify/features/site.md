@@ -116,7 +116,7 @@ rendered at build time from `research/` and `data/`, deployed by `tools/site/dep
   their own section label (`Page search`), so the chapters rank above them. The index loads only when the search opens. Pagefind compiles WebAssembly, so the CSP's
   `script-src` carries `'wasm-unsafe-eval'` (`site/next.config.ts`); without it the sheet says the
   index could not be loaded.
-- Glossary: the codes D1 to D6, C1 to C12, E1 to E27 and L1 to L6 in prose link to where each is
+- Glossary: the codes D1 to D6, C1 to C12, E1 to E28 and L1 to L6 in prose link to where each is
   defined (`site/lib/glossary.ts`, read from the anatomy chapter's headings, the record and the
   plan; `site/lib/terms.ts` finds them, leaving attack ids like C3.8, assumptions like A1.8 and C*
   alone), and preview their names. Off in the survey notes, which predate the codes.

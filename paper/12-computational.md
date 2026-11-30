@@ -46,14 +46,18 @@ dependence [@gundlach2025origin] and selection bias [@whitfill2025selection]. Ce
 language models run from [2.7](../research/numbers.md#comp-ho-annual)x to
 [6](../research/numbers.md#comp-rosetta-algo)x a year [@ho2024algorithmic; @ho2025rosetta], and at
 low compute at most [1.52](../research/numbers.md#comp-gundlach-small-annual-max)x, partly by
-estimate. E1 pinned down neither one multiplier nor a scale-dependent rate: in Ho et al.'s data
+estimate. E1 settled neither one multiplier for all scales nor a scale-dependent rate: in Ho et al.'s data
 [@ho2024algorithmiccode] the top tercile beat the bottom in only
 [52%](../research/numbers.md#e1-ho-top-faster-share) of resamples; drift fell with scale on Epoch's
-index, though the sign was not robust; and across six samples the rate ran from
-[2.6](../research/numbers.md#e1-algo-annual-subset-min)x to
-[1,512](../research/numbers.md#e1-algo-annual-subset-max)x a year, the top a near-degenerate fit on
-the largest models, whose compute slope flattens. Public data cannot steady the fit, which is not
-proof that the rate cannot be identified.
+index, though the sign was not robust. Across six samples the rate's 95% intervals do not all
+overlap (@tab:experiments-e1-samples). On confident compute estimates, mostly below
+[1e+24 FLOP](../research/numbers.md#e1-scale-test-flop), it runs from
+[3.3](../research/numbers.md#e1-sample-confident-rate-lo)x to
+[32](../research/numbers.md#e1-sample-confident-rate-hi)x a year; at or above that compute the
+compute slope is indistinguishable from zero, so E1 cannot tell noise in compute estimates from a
+real flattening, and the rate there has no upper bound (Part III). Public data bound the rate below the frontier, not at it; Ho et al. bound theirs on
+pretraining loss, a halving time of [4.5 months](../research/numbers.md#phys-algo-halving-low) to
+[14.3 months](../research/numbers.md#phys-algo-halving-high) at 95% [@ho2024algorithmic].
 
 ## A4. Data
 
@@ -98,13 +102,13 @@ for one with pretraining [@snell2024testtime], post-training is worth a multiple
 [@deepseek2025r1]. If the routes differ, J and S_v no longer subtract from one headroom: cap and
 line go per route, or as a region each route crosses at its own rate, which E10 would measure. The
 leak time also inherits all the uncertainty of C\*, a convention with no error bound: one OOM of C\*
-moves it by [2.3 years](../research/numbers.md#comp-years-per-oom-ho), more than the illustrative
-line of [2.0 years](../research/numbers.md#prot-line-declared).
+moves it by [2.3 years](../research/numbers.md#comp-years-per-oom-ho),
+[47%](../research/numbers.md#l6-oom-over-line) of the illustrative line of [5.0 years](../research/numbers.md#prot-line-declared).
 
 At [3 OOM](../research/numbers.md#comp-example-headroom-oom) of headroom without a cheap verifier, E18
 puts the leak time at [2.2 years](../research/numbers.md#e18-leak-part1-lo) to
-[12.7 years](../research/numbers.md#e18-leak-part1-hi) across published rates; a rate public data do
-not pin down allows no table in advance. The expression separates from one multiplier only where the
+[12.7 years](../research/numbers.md#e18-leak-part1-hi) across published rates; a rate public data
+bound only below the frontier allows no table in advance for holdings near the line. The expression separates from one multiplier only where the
 cap is already inside the line, in all [8 cases](../research/numbers.md#e18-b-sep-fails-line), by
 arithmetic on the ranges. Its stated target, the open-closed lag of
 [4 months](../research/numbers.md#comp-open-closed-lag) [@edwards2026openclosed], is untestable on
@@ -121,5 +125,5 @@ at zero headroom, a delay the expression lacks.
 A chip count meters compute held, inference and RL rollouts included, absorbing the inference
 leak. Drift, post-training and distillation are invisible to it (E5 misses distillation with
 certainty; undeclared efficiency is unsized); they show only in capability at declared checkpoints,
-or are gated at teacher outputs. With the rate not pinned down and the leak in jumps, headroom is a
-design choice until E10 and E15 report.
+or are gated at teacher outputs. With the rate unbounded at the frontier and the leak in jumps,
+headroom is a design choice until E10 and E15 report.

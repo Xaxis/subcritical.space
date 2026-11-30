@@ -337,8 +337,8 @@ def build(L, here) -> None:
     )
     L.derive(
         "phys-effective-growth",
-        lambda q: q["phys-frontier-compute-growth"] * q["phys-algo-growth"],
-        "phys-frontier-compute-growth * phys-algo-growth",
+        lambda q: q["comp-frontier-compute-growth"] * q["phys-algo-growth"],
+        "comp-frontier-compute-growth * phys-algo-growth",
         fmt=",.0f",
         label="yearly growth of frontier effective compute if the headline rates simply multiply",
         defined_in=here(),

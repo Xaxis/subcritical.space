@@ -1,4 +1,4 @@
-// The work's codes, D1 to D6, C1 to C12, E1 to E27 and L1 to L6, each with its name and the page
+// The work's codes, D1 to D6, C1 to C12, E1 to E28 and L1 to L6, each with its name and the page
 // that defines it, read from the files that define them so a name can never drift from its source:
 // the definitions' headings in the anatomy chapter, the claims as the record names them, the
 // experiment plan, and the record's levels. Markdown links each code in prose to its entry

@@ -11,10 +11,14 @@ in the files themselves: the claims file, [the formal file](05-formal.md#summary
 [Part II](06-protocol.md#what-the-protocol-must-do), Part I, the experiments' result files and the
 model's current values. A fix that was reported but cannot be seen in the files is recorded as open.
 The formal checks were rerun for this record, and all fourteen pass with no counterexample; the
-fourteenth, with Propositions 1.10 and 1.11, came after L6. All six levels have run, the third in
-part; L5 is resolved by us and has not been re-reviewed. No claim has passed all six, so none is a
+fourteenth, with Propositions 1.10 and 1.11, came after the first L6 review, and the second reran
+all fourteen. No check has changed since. All six levels have run, the third in part and the sixth
+twice; L5 is resolved by us and has not been re-reviewed. No claim has passed all six, so none is a
 contribution, and after L6 none is a candidate either: six are applications of prior work
-and six are downgraded to a design, a definition, framing or a judgement.
+and six are downgraded to a design, a definition, framing or a judgement. The second L6 review
+moved no standing; it moved C2(a) from cut to not shown, cut C4's trigger on a sandbagger's
+evidence, moved C5's label to an application, and changed the declared path's numbers by reading
+its one observed detection time as a mean rather than a 95% time.
 
 Nothing here has been tested against a real adversary. The red team was a helper reading the work
 and rerunning its scripts, not an opponent with resources and a motive, and the fresh reviewer was a
@@ -37,7 +41,8 @@ The six levels:
 5. **L5, Paperwright**: its integrity, reviewer and editor desks, resolved by us
    ([the record of it](verification/l5-paperwright.md#verdict)).
 6. **L6, fresh reviewer**: a reviewer who had not seen the work, reading the paper in full before
-   this record ([its report](verification/l6-fresh-review.md#verdict)).
+   this record. It ran twice: on the paper before L5 ([the first report](verification/l6-fresh-review.md#verdict))
+   and on the paper as revised at L5 ([the second report](verification/l6-fresh-review-2.md#verdict)).
 
 The status words. At L1: **new** (the search did not find it), **extends** (the core is prior work;
 a stated, narrow difference was not found), **prior work** (found in substance), **application**
@@ -49,7 +54,8 @@ results so far bear against the claim, a claimed part or its use), **untested** 
 could test it has run), **pending**. At L4: **survives**, **survives with corrections**, **fails**,
 **cut in part**. L6 uses L4's four words, judged against the reviewer's own standing for each claim:
 a claim that **fails** at L6 lost its standing there, and one **cut in part** lost a part to prior
-work. L5 uses L4's words too, for what the desks' notes did to the claim as the paper states it:
+work. Since L6 ran twice, its cell opens with the harsher of the two verdicts and gives the other
+after it. L5 uses L4's words too, for what the desks' notes did to the claim as the paper states it:
 **survives** where they changed only wording or credit, **survives with corrections** where they
 narrowed a statement, a condition or the evidence. Every L5 verdict is resolved by us, not passed:
 we decided each note, and no desk has read the revised paper.
@@ -68,18 +74,18 @@ Each cell gives the level's verdict and, after it, a few words of why.
 
 | Claim | Standing | L1 prior art | L2 proof | L3 experiments | L4 red team | L5 Paperwright | L6 fresh reviewer |
 |---|---|---|---|---|---|---|---|
-| [C1, the line](04-claims.md#c1-the-line-tb-m-td-tresp-with-tr-computed-not-chosen) | **application**: (c) cut; (b) prior work | **prior work**: EASI from 1977, Nitze 1988 | **corrected**: three times; every check passes | **against**: no bounded response time; attempts compound | **cut in part**: (c) cut; (a), (b) corrected | **survives with corrections**: attempts must be bounded (Proposition 1.11); every party fails only under two conventions | **cut in part**: (b) is the partial-factor format of structural design |
-| [C2, breakout time](04-claims.md#c2-breakout-time-from-verified-holdings-and-the-cap-leak-as-its-fixed-compute-case) | **downgraded**: to an accounting frame | **extends**: less than claimed; relabelled a combination | **proved under assumptions**: monotone inputs; Corollary 2.3 assumes a constant rate | **against**: (a) cut; (c) untestable on public data, so cut; (b) not shown | **survives with corrections** | **survives with corrections**: E1 an unstable fit, not shown unidentified | **survives with corrections**: (c) untestable as stated, not cut by a backtest |
-| [C3, detection](04-claims.md#c3-detection-as-the-evader-sees-it-the-per-path-evader-minimised-miss) | **application**: the merging rule prior work | **prior work**: path analysis, interdiction; merging rule Fréchet 1935 | **corrected**: Theorem 3.2 restricted | **supports**: (c) estimated, under a transfer; (b) only illustrated; E26: footprint slope not identified | **survives with corrections** | **survives with corrections**: E5's two biases unsigned, so no verdict on its rate holds either way | **cut in part**: the merging rule is the textbook bound on a union |
-| [C4, loop gain](04-claims.md#c4-a-loop-gain-estimator-at-fixed-inputs-binding-at-its-confidence-bound) | **downgraded**: to a measurement design | **extends**: narrowly; round identity and budget ladder | **corrected**: trigger moved from per-round ratio to K | **against**: interval under-covers; trigger fails at the only calibrated proxy | **fails**: as a trigger; (c) cut | **survives**: wording and credit only | **survives with corrections**: fails at a proxy, untested at real round noise |
-| [C5, elicited capability](04-claims.md#c5-elicited-capability-with-measured-miss-and-false-alarm-rates-per-named-budget) | **downgraded**: to an untested design | **extends**: diagnostic-test statistics credited | **proved**: textbook | **untested**: E3 only a CPU pilot | **survives with corrections**: non-adaptive hiding only | **survives with corrections**: hardened organisms resist better, not fully | **fails**: not a candidate; untested, as C11 is |
-| [C6, coupled-gain certificate](04-claims.md#c6-the-coupled-gain-certificate-as-a-treaty-test) | **application**: no certificate while edges unmeasured | **prior work**: the network small-gain theorem | **proved**: signed case through K+; (c) restates C4 | **against**: no certificate can issue today | **survives with corrections** | **survives with corrections**: "if and only if" dropped; Burtsev credited | **survives**: E11 shows nothing can issue |
-| [C7, coalition share](04-claims.md#c7-the-coalition-share-derived-from-the-response-time) | **application**: of C1 | **prior work**: hardwired-pause threshold; cartel leniency | **corrected**: (b) false as stated; drift, repeated play added | **against**: in-run drift met its refuter; (a) corrected, phi added | **survives with corrections**: (b), (c) downgraded | **survives with corrections**: E6's grid illustrative; Emery-Xu fails as stated, holds in the limit | **survives with corrections**: vacuous at fixed algorithms on its own inputs |
-| [C8, footprint floor](04-claims.md#c8-the-aggregate-footprint-floor-a-margin-per-channel-and-the-untraced-pool) | **application**: with calculations; (b) cut | **extends**: narrowly; the bound and crossing years | **corrected**: full utilisation, then FP8 | **untested**: E8 computes on ledger inputs; E27 tests closing the pool, not C8's parts | **cut in part**: (b) cut | **survives with corrections**: pool multiples reconciled, one chip as one H100e | **fails**: not a candidate; (a) cannot fail, (c) rests on an assumed pool |
-| [C9, licence clock](04-claims.md#c9-the-height-clocked-licence-valid-only-once-logged) | **application**: engineering | **prior work**: part by part; offline header check on a microcontroller, so the refuter fires in part | **corrected**: P2 false as stated, now the counter's | **mixed**: supports P2; the rate floor dominated | **survives with corrections**: C9.4 answered, hole stated | **survives with corrections**: the log rests on an honest hash majority | **survives**: E25 the strongest empirical check |
-| [C10, matched-budget endpoint](04-claims.md#c10-superintelligence-against-an-institution-at-matched-time-and-budget-and-the-crossover-budget) | **downgraded**: to a definition, (c) narrowed | **extends**: matched time and money remain | **empirical**: t* well defined; (c) needs an unsaturated battery | **against**: (c) only until a battery saturates; (b) untested | **survives with corrections**: as a definition only | **survives with corrections**: D1's free parameters left to agreement | **survives with corrections**: E21's flip tests the rank named, not (b) |
-| [C11, closure by input](04-claims.md#c11-closure-judged-input-by-input-with-narrow-optimisers-inside-the-loop) | **downgraded**: to framing until E4(d) | **extends**: narrowly; task-based automation model; second search agrees | **corrected**: closures add, weighted by shares | **untested**: E4(d), E4(e) not run | **survives with corrections**: as framing until E4(d) | **survives with corrections**: L3's boundary by who makes the change | **survives**: Theorem 11.2 right; the test has not run |
-| [C12, the pathway ranking](04-claims.md#c12-the-pathways-ranked-by-their-effect-on-the-line) | **downgraded**: to a judgement; [9](numbers.md#path-pareto-ours) of [28](numbers.md#path-pairs) pairs Pareto-ordered under our grades; blind grades reverse none | **application**: and a judgement; Bostrom 2014 to credit | **empirical**: a judgement, not a theorem | **mixed**: E4, E5, E1, E2, E11, E9, E18 in part | **survives with corrections**: as a judgement | **survives with corrections**: a partial order; the rest a judgement | **fails**: no pair fixed by evidence; theft of weights not ranked |
+| [C1, the line](04-claims.md#c1-the-line-tb-m-td-tresp-with-tr-computed-not-chosen) | **application**: (c) cut; (b) prior work | **prior work**: EASI from 1977, Nitze 1988 | **corrected**: three times; every check passes | **against**: no bounded response time; attempts compound | **cut in part**: (c) cut; (a), (b) corrected | **survives with corrections**: attempts must be bounded (Proposition 1.11); every party fails only under two conventions | **cut in part**: (b) is the partial-factor format of structural design. Second review: survives with corrections, T_d read as a mean (M2), a failure to certify (M1) |
+| [C2, breakout time](04-claims.md#c2-breakout-time-from-verified-holdings-and-the-cap-leak-as-its-fixed-compute-case) | **downgraded**: to an accounting frame | **extends**: less than claimed; relabelled a combination | **proved under assumptions**: monotone inputs; Corollary 2.3 assumes a constant rate | **against**: (a) not shown, E1 bounding the rate only below the frontier; (c) untestable on public data, so cut; (b) not shown | **survives with corrections** | **survives with corrections**: E1 an unstable fit, not shown unidentified | **survives with corrections**: (c) untestable as stated, not cut by a backtest. Second review: the same, (a) not shown rather than cut (M3) |
+| [C3, detection](04-claims.md#c3-detection-as-the-evader-sees-it-the-per-path-evader-minimised-miss) | **application**: the merging rule prior work | **prior work**: path analysis, interdiction; merging rule Fréchet 1935 | **corrected**: Theorem 3.2 restricted | **supports**: (c) estimated, under a transfer; (b) only illustrated; E26: footprint slope not identified | **survives with corrections** | **survives with corrections**: E5's two biases unsigned, so no verdict on its rate holds either way | **cut in part**: the merging rule is the textbook bound on a union. Second review: survives |
+| [C4, loop gain](04-claims.md#c4-a-loop-gain-estimator-at-fixed-inputs-binding-at-its-confidence-bound) | **downgraded**: to a measurement design; the trigger cut | **extends**: narrowly; round identity and budget ladder | **corrected**: trigger moved from per-round ratio to K | **against**: interval under-covers; trigger fails at the only calibrated proxy, and a pattern sandbagger silences it on favourable rounds | **fails**: as a trigger; (c) cut | **survives**: wording and credit only | **survives with corrections**: fails at a proxy, untested at real round noise. Second review: the same verdict, the trigger cut instead on a sandbagger's evidence (M4) |
+| [C5, elicited capability](04-claims.md#c5-elicited-capability-with-measured-miss-and-false-alarm-rates-per-named-budget) | **downgraded**: to an untested design, an application of prior work | **extends**: diagnostic-test statistics credited | **proved**: textbook | **untested**: E3 only a CPU pilot | **survives with corrections**: non-adaptive hiding only | **survives with corrections**: hardened organisms resist better, not fully | **fails**: not a candidate; untested, as C11 is. Second review: cut in part, an application of prior work, not an extension |
+| [C6, coupled-gain certificate](04-claims.md#c6-the-coupled-gain-certificate-as-a-treaty-test) | **application**: no certificate while edges unmeasured | **prior work**: the network small-gain theorem | **proved**: signed case through K+; (c) restates C4 | **against**: no certificate can issue today | **survives with corrections** | **survives with corrections**: "if and only if" dropped; Burtsev credited | **survives**: E11 shows nothing can issue. Second review: survives |
+| [C7, coalition share](04-claims.md#c7-the-coalition-share-derived-from-the-response-time) | **application**: of C1 | **prior work**: hardwired-pause threshold; cartel leniency | **corrected**: (b) false as stated; drift, repeated play added | **against**: in-run drift met its refuter; (a) corrected, phi added | **survives with corrections**: (b), (c) downgraded | **survives with corrections**: E6's grid illustrative; Emery-Xu fails as stated, holds in the limit | **survives with corrections**: vacuous at fixed algorithms on its own inputs. Second review: the same, its share recomputed under M2 |
+| [C8, footprint floor](04-claims.md#c8-the-aggregate-footprint-floor-a-margin-per-channel-and-the-untraced-pool) | **application**: with calculations; (b) cut | **extends**: narrowly; the bound and crossing years | **corrected**: full utilisation, then FP8 | **untested**: E8 computes on ledger inputs; E27 and E28 test closing the pool, not C8's parts | **cut in part**: (b) cut | **survives with corrections**: pool multiples reconciled, one chip as one H100e | **fails**: not a candidate; (a) cannot fail, (c) rests on an assumed pool. Second review: survives with corrections, attrition tested (M5) |
+| [C9, licence clock](04-claims.md#c9-the-height-clocked-licence-valid-only-once-logged) | **application**: engineering | **prior work**: part by part; offline header check on a microcontroller, so the refuter fires in part | **corrected**: P2 false as stated, now the counter's | **mixed**: supports P2; the rate floor dominated | **survives with corrections**: C9.4 answered, hole stated | **survives with corrections**: the log rests on an honest hash majority | **survives**: E25 the strongest empirical check. Second review: survives |
+| [C10, matched-budget endpoint](04-claims.md#c10-superintelligence-against-an-institution-at-matched-time-and-budget-and-the-crossover-budget) | **downgraded**: to a definition, (c) narrowed | **extends**: matched time and money remain | **empirical**: t* well defined; (c) needs an unsaturated battery | **against**: (c) only until a battery saturates; (b) untested | **survives with corrections**: as a definition only | **survives with corrections**: D1's free parameters left to agreement | **survives with corrections**: E21's flip tests the rank named, not (b). Second review: the same, E21's shares averages over runs (m4) |
+| [C11, closure by input](04-claims.md#c11-closure-judged-input-by-input-with-narrow-optimisers-inside-the-loop) | **downgraded**: to framing until E4(d) | **extends**: narrowly; task-based automation model; second search agrees | **corrected**: closures add, weighted by shares | **untested**: E4(d), E4(e) not run | **survives with corrections**: as framing until E4(d) | **survives with corrections**: L3's boundary by who makes the change | **survives**: Theorem 11.2 right; the test has not run. Second review: survives |
+| [C12, the pathway ranking](04-claims.md#c12-the-pathways-ranked-by-their-effect-on-the-line) | **downgraded**: to a judgement; [9](numbers.md#path-pareto-ours) of [28](numbers.md#path-pairs) pairs Pareto-ordered under our grades; blind grades reverse none | **application**: and a judgement; Bostrom 2014 to credit | **empirical**: a judgement, not a theorem | **mixed**: E4, E5, E1, E2, E11, E9, E18 in part | **survives with corrections**: as a judgement | **survives with corrections**: a partial order; the rest a judgement | **fails**: no pair fixed by evidence; theft of weights not ranked. Second review: survives with corrections, one ranking rule stated (m2) |
 
 ## C1. The line
 
@@ -91,22 +97,30 @@ Each cell gives the level's verdict and, after it, a few words of why.
   corrected three times: per path; after the red team, for evaders that move progress between paths
   (Propositions 1.7 and 1.8) and for repeated attempts (Proposition 1.9); and after E6, for the drift
   a run absorbs while it runs (Corollary 1.6a). `c1_margin.py` passes on every correction.
-  Propositions 1.7 and 1.8 are not proved for a run whose speed rises with drift.
+  Proposition 1.10 and Corollary 1.10a, added after the first L6 review, extend Propositions 1.7
+  and 1.8 to a run whose speed rises with drift where a re-check caps its speed; on a path nothing
+  re-checks, an evader that waits for drift succeeds, and a mix of the two kinds of path is not
+  proved. The second L6 review checked Propositions 1.10 and 1.11 by hand.
 - **L3** (E5, E24, E6, E22): against (c). E5 puts T_d on undeclared paths at a median of
   [31 years](numbers.md#e5-td-site-now-years) to [32 years](numbers.md#e5-td-pool-years), central
   estimates under a transfer from weapons programmes, not bounds (E5's Weibull fit gives
   [24 years](numbers.md#e5-td-weibull-years)). In E24, of
   [8 findings](numbers.md#e24-halt-findings) made while the party was in its treaty,
   [25%](numbers.md#e24-halt-share-never) were not followed by a halt within what the sources cover,
-  so the record reaches no high quantile of response time for the line to use. In E6, repeated
+  so the record reaches no high quantile of response time for the line to use; from so few findings
+  no 95th percentile could be read without an assumed tail, whatever they showed, and
+  [67%](numbers.md#e24-halt-share-reversed) of the halts that came were later reversed or shown
+  incomplete (L6's second review, m5). In E6, repeated
   attempts compound when caught members are re-admitted. E22 bounds the supply part of phi, the fall
   in T_b before the next check, at [2.5](numbers.md#e22-phi-member-year) a year for the fleet; with
   drift between checks at the central rate, Part II puts phi at [2.1](numbers.md#prot-phi-quarter) a
   quarter and [6.8](numbers.md#prot-phi-year) a year
   ([the response time](06-protocol.md#response-time)). The margin covers estimation error only, so a
-  declared path must show [4.2 years](numbers.md#prot-line-declared-phi-quarter) when checked at
-  each renewal and [13.7 years](numbers.md#prot-line-declared-phi-year) when checked yearly, against
-  a line of [2.0 years](numbers.md#prot-line-declared) without phi.
+  declared path must show [10.6 years](numbers.md#prot-line-declared-phi-quarter) when checked at
+  each renewal and [34.2 years](numbers.md#prot-line-declared-phi-year) when checked yearly, against
+  a line of [5.0 years](numbers.md#prot-line-declared) without phi. These rest on the illustrative
+  T_d, [27 months](numbers.md#prot-td-declared-months), the one observed detection time read as the
+  mean of a constant hazard since L6's second review (M2).
 - **L4** ([report](verification/l4-red-team.md#c1)): one fatal attack and five serious ones. (c) is
   cut: under Part II's deadlock rule every response waited on a political decision (C1.5). The per-path
   test admitted a holding that a switching evader broke (C1.1), the guarantee holds per attempt only
@@ -115,8 +129,10 @@ Each cell gives the level's verdict and, after it, a few words of why.
 - **L5** ([report](verification/l5-paperwright.md#the-reviewers-major-concerns)): survives with
   corrections, resolved by us and not re-reviewed. The reviewer found the per-attempt guarantee does
   not compose over attempts: Proposition 1.11 now shows that with progress kept a party on the line
-  wins within [8 attempts](numbers.md#formal-attempts-progress-kept) if each halt takes one licence
-  period, and bounded attempts are a footing of
+  wins within [20 attempts](numbers.md#formal-attempts-progress-kept) on the same holdings if each
+  halt takes one licence period; under lapse, which bars reusing halted chips, the bound is in
+  holdings, [20](numbers.md#l6-attempts-holdings) times the line's (L6's second review, m1). Bounded
+  attempts are a footing of
   [Part II](06-protocol.md#what-must-hold-for-the-protocol-to-stand). No operational trigger exists,
   since no procedure yields C* with a bounded error; beta is stated as a design choice; the declared
   path's T_r is a placeholder from one case. That every party fails the line while the pool is open
@@ -128,16 +144,33 @@ Each cell gives the level's verdict and, after it, a few words of why.
   without opening it. Accepted: (b) is prior work, and C1 is an application only. L6 also found E5's
   detection times called bounds (M1) and E24's censored finding called never halted (m2); both are
   corrected above.
+- **L6, second review** ([M1, M2](verification/l6-fresh-review-2.md#major);
+  [m1, m3](verification/l6-fresh-review-2.md#minor)): survives with corrections; it agrees with the
+  standing once M2 is corrected. M2: the model read the one observed detection time, the IAEA's
+  [9 months](numbers.md#org-dprk-months) on the DPRK, as the time by which detection is 95% certain,
+  which shortened every declared-path number by ln(1/beta), [3.0](numbers.md#l6-reading-factor), in
+  the unsafe direction. It now reads that time as the mean of a constant hazard, so T_d is
+  [27 months](numbers.md#prot-td-declared-months), T_r [2.5 years](numbers.md#prot-tr-declared), the
+  line [5.0 years](numbers.md#prot-line-declared) and the notice
+  [30 months](numbers.md#prot-notice-months); Part II shows the earlier reading once, a line of
+  [2.0 years](numbers.md#l6-q95-line-declared). M1: that every party fails the line rests on two
+  conventions chosen to be safe, so it is a failure to certify, not a finding that every party is
+  inside, and Part II now shows the line once with the pool apportioned. m1: under lapse the bound
+  on attempts is in holdings (L5, above). m3: Corollary 1.10b's assumption on g is in its statement.
+  Accepted. Still open: the declared T_d rests on one observation, and reading it as a mean is an
+  assumption, not a measurement.
 
 Standing: [an application of prior work](04-claims.md#c1-the-line-tb-m-td-tresp-with-tr-computed-not-chosen),
-with (c) cut and (b) prior work (L6).
+with (c) cut and (b) prior work (L6). Its line certifies no party while the pool is open, a failure
+to certify on two conventions, and its declared-path numbers rest on one detection time read as a
+mean (L6's second review).
 
 | Attack | Severity | Owner | Resolution |
 |---|---|---|---|
 | C1.1 | Serious | Formal part; claims writer | Fixed: Propositions 1.7 and 1.8 give the line for adaptive evaders, `c1_margin.py` reproduces the red team's instance and the corrected line rejects it, and the claim uses Proposition 1.8's line or the scalar test where progress can move. |
 | C1.2 | Serious | Claims writer; protocol writer | Conceded: (a) is restricted to a regime whose pool is closed, and Part II declares the line unmet until then. |
 | C1.3 | Serious | Claims writer | Fixed in the statement: T_b is reported conditional on the agreed C*, and m covers estimation error only. |
-| C1.4 | Serious | Formal part; claims writer | Fixed in the text: Proposition 1.9 states the guarantee per attempt, and Part II requires halts to return chips and attempts to be bounded; no mechanism yet bounds them, as the formal file says. Proposition 1.11, added after L6, shows that with progress kept a party on the line wins within [8 attempts](numbers.md#formal-attempts-progress-kept), and bounded attempts are now a footing of Part II (L5). |
+| C1.4 | Serious | Formal part; claims writer | Fixed in the text: Proposition 1.9 states the guarantee per attempt, and Part II requires halts to return chips and attempts to be bounded; no mechanism yet bounds them, as the formal file says. Proposition 1.11, added after the first L6 review, shows that with progress kept a party on the line wins within [20 attempts](numbers.md#formal-attempts-progress-kept) on the same holdings, or under lapse once the chips it commits reach [20](numbers.md#l6-attempts-holdings) times the line's holdings (m1 of the second review), and bounded attempts are now a footing of Part II (L5). |
 | C1.5 | Fatal for (c) | Claims writer; protocol writer | Conceded: (c) is cut; Part II moved to lapse by default, which leaves a licensor's judgement with no drilled decision time. |
 | C1.6 | Minor | E24 | Fixed: E24 leads with the [8 findings](numbers.md#e24-halt-findings) made in treaty, [25%](numbers.md#e24-halt-share-never) not halted within what the sources cover (wording corrected at L6, m2), and keeps findings after a withdrawal apart. |
 | C1.7 | Serious | Claims writer | Conceded: the statement says m does not cover error a misreporting party introduces; that error is not priced. |
@@ -153,13 +186,24 @@ with (c) cut and (b) prior work (L6).
   over. Corollary 2.3, the cap's leak, assumes drift closes the headroom at a constant rate; its proof
   stands as arithmetic on that model, and E18 finds the model wrong (below), so a leak time from it is
   an average over jumps, not a bound on when the next lands.
-- **L3** (E1): against (a), which is cut. E1 does not pin the drift rate down: across six samples of the
-  same models it runs from [2.6](numbers.md#e1-algo-annual-subset-min) to
+- **L3** (E1): against (a), which is not shown. Across six samples of the same models the drift
+  rate runs from [2.6](numbers.md#e1-algo-annual-subset-min) to
   [1,512](numbers.md#e1-algo-annual-subset-max) a year, the highest from the largest models alone,
-  where the compute slope flattens, an unstable fit rather than a rate. An unstable fit does not
-  show the rate unidentified; a joint confidence region, which would, has not been computed (L5). On the full sample drift falls with scale,
+  where the compute slope flattens. After L6's second review (M3), E1 reports each sample's two
+  slopes and Fieller's 95% interval for their ratio: every sample bounds the rate
+  ([6 samples](numbers.md#e1-fieller-bounded)), and on confident compute estimates it runs from
+  [3.3](numbers.md#e1-sample-confident-rate-lo) to [32](numbers.md#e1-sample-confident-rate-hi) a
+  year ([2.8](numbers.md#e1-sample-confident-rate-joint-region-lo) to
+  [58](numbers.md#e1-sample-confident-rate-joint-region-hi) over the joint confidence region L5 said
+  had not been computed). But the samples disagree beyond their intervals
+  ([5 pairs](numbers.md#e1-fieller-disjoint-pairs) of [15 pairs](numbers.md#e1-fieller-pairs)
+  disjoint), the confident sample lies mostly below [1e+24 FLOP](numbers.md#e1-scale-test-flop), and
+  at or above that compute the interval runs from [52](numbers.md#e1-sample-ge24-rate-lo) to
+  [65,000](numbers.md#e1-sample-ge24-rate-hi) a year, with no upper bound on confident estimates
+  alone. On the full sample drift falls with scale,
   [-0.34 OOM a year per OOM](numbers.md#e1-drift-per-oom), the case where two evaluations fail, and the
-  sign is not robust across samples. No interval tabulated in advance can hold on public data.
+  sign is not robust across samples. So E1 bounds the rate below the frontier, widely, and not at
+  it: no interval tabulated in advance holds for the holding classes near the line.
 - **L3** (E18): against the constant-rate model behind Corollary 2.3; (c) is cut as untestable on
   public data, and (b) not shown. In the backtest a model at or below a then-frontier record's
   compute matched it after [0.48 years](numbers.md#e18-bt-h0-lo) to
@@ -185,17 +229,30 @@ with (c) cut and (b) prior work (L6).
   the standing, and finds (c) untestable as stated rather than cut by a backtest: its target has
   [0 days](numbers.md#e18-oc-evaluable-days) to test on. Accepted: (c) is cut as untestable on
   public data.
+- **L6, second review** ([M3](verification/l6-fresh-review-2.md#major);
+  [its first disagreement](verification/l6-fresh-review-2.md#where-this-review-disagrees-with-the-earlier-levels)):
+  survives with corrections. It agrees with the standing, and finds that E1 does not support
+  cutting (a): the spread across samples comes from a ratio whose denominator collapses on samples
+  truncated on compute, and the samples with the best compute data give a usable interval, as the
+  red team's C2.3 had said. Accepted in part: the cut's reason was wrong, and the joint region, now
+  computed, does not reinstate (a), since it holds for models mostly below the frontier and none
+  holds near the line (L3, above). (a) is not shown rather than cut, for want of frontier compute
+  data, and would reopen with confident compute estimates for frontier models. Every "public data
+  pin down no drift" in the research files and the paper now says E1 bounds the drift below the
+  frontier and not at it. Still open: whether the flattening at scale is noise in confident
+  estimates or a real curvature, which E1 cannot separate.
 
 Standing: [downgraded to an accounting frame](04-claims.md#c2-breakout-time-from-verified-holdings-and-the-cap-leak-as-its-fixed-compute-case),
-credited to prior work. (a) is cut, (c) is cut as untestable on public data, with E18's substitute
-backtest against the constant-rate model, and (b) shows a gain only where it decides nothing, so C2
-claims nothing. E15 and E10, with the distillation uplift, could reopen (b).
+credited to prior work. (a) is not shown, since E1 bounds the drift only below the frontier; (c) is
+cut as untestable on public data, with E18's substitute backtest against the constant-rate model;
+and (b) shows a gain only where it decides nothing, so C2 claims nothing. E15 and E10, with the
+distillation uplift, could reopen (b), and confident compute estimates for frontier models (a).
 
 | Attack | Severity | Owner | Resolution |
 |---|---|---|---|
 | C2.1 | Serious | Claims writer | Fixed in the statement: the interval covers every input but C*. |
 | C2.2 | Serious | E1 | Fixed: E1 reports the interaction and drift per OOM of compute, [-0.34 OOM a year per OOM](numbers.md#e1-drift-per-oom), not robust across samples, and the statement adds a termwise bound. |
-| C2.3 | Serious | E1; claims writer | Fixed: E1 reports six samples, with [23 models](numbers.md#e1-top25-dropped) of the 25 highest-scoring lacking a compute estimate, and labels the rate not pinned down, an unstable fit (narrowed at L5 from "not identified"); on that result (a) is cut. |
+| C2.3 | Serious | E1; claims writer | Fixed: E1 reports six samples, with [23 models](numbers.md#e1-top25-dropped) of the 25 highest-scoring lacking a compute estimate, and labels the rate not pinned down, an unstable fit (narrowed at L5 from "not identified"); on that result (a) was cut. L6's second review (M3) showed the cut's reason wrong: with Fieller's interval per sample, E1 bounds the rate on confident compute estimates, [3.3](numbers.md#e1-sample-confident-rate-lo) to [32](numbers.md#e1-sample-confident-rate-hi) a year, mostly below the frontier, and not at it, so (a) is not shown rather than cut, and the tables name the population they use. |
 | C2.4 | Serious (interpretation) | Claims writer | Fixed in the claim's results, which call the forecast bound wide and overshooting at the top rather than conservative. |
 | C2.5 | Serious | Claims writer | Fixed in the statement: distillation enters at the teacher's level plus an uplift term, which E10 is to measure. |
 | C2.6 | Serious for Part II; minor for C2 | Protocol writer | Fixed in Part II: placement by compute now adds E1's [2.8 OOM](numbers.md#e1-gpqa-overlap-oom) overlap, an allowance from one benchmark that Part II still calls a weak fallback. |
@@ -250,6 +307,12 @@ claims nothing. E15 and E10, with the distillation uplift, could reopen (b).
   [@frechet1935bounds]. L6 also found E5's detection times called
   lower bounds and measurements (M1); the claims file, Part I and Part II now give them as central
   estimates under a transfer.
+- **L6, second review** ([m7, m13](verification/l6-fresh-review-2.md#minor)): survives; it agrees
+  with the standing. It asked that the covert detection times, which no verdict can rest on in
+  either direction, be quoted less (m7): in the paper they now appear as numbers only in E5's own
+  section and in D4, and elsewhere as "decades, a transfer from weapons programmes". It found O4's
+  table coding South Africa as never found while E5 codes it found in 1977 (m13): the table now
+  carries both codings. No number moves.
 
 Standing: [an application of prior work](04-claims.md#c3-detection-as-the-evader-sees-it-the-per-path-evader-minimised-miss),
 with the merging rule prior work too (L6).
@@ -283,7 +346,17 @@ with the merging rule prior work too (L6).
   the corrected median the K rule fires in [88%](numbers.md#e4-k-fa-n5) of runs, and at the 95th
   percentile only [2%](numbers.md#e4-k-fire-gap-n5) more often, within Monte Carlo error. E9 finds
   that no data identifies compute's share of research input, and the speedrun's r is withdrawn as
-  not identified.
+  not identified. A pattern sandbagger defeats the trigger even on favourable rounds, large and
+  tightly measured, which no real staged run has shown: after
+  [5 rounds](numbers.md#claim-d2-rounds) per budget an agent withholding on average a quarter of
+  each round's gain makes the K rule miss [90%](numbers.md#e4-k-late-hide25-fav) of loops at the
+  corrected 95th percentile. Rerun after L6's second review (M4) at
+  [20 rounds per budget](numbers.md#e4-k-fa-rounds-fav), where the honest K rule tells the loops
+  apart, the same agent kept it silent in [100%](numbers.md#e4-k-late-hide25-fav-kfa) of runs, with
+  a median estimate of [0.04](numbers.md#e4-hide25-bias-fav-kfa) of the true r, and the least
+  withheld share that silences it half the time fell only from
+  [16%](numbers.md#e4-k-hide-silence-fav) to [15%](numbers.md#e4-k-hide-silence-fav-kfa): more
+  rounds narrow the interval around a biased estimate.
 - **L4** ([report](verification/l4-red-team.md#c4)): fails as a trigger (C4.1), which E4's final run
   confirms for the rule on r and the K rule.
 - **L5** ([report](verification/l5-paperwright.md#every-note)): survives, resolved, not re-reviewed.
@@ -292,12 +365,26 @@ with the merging rule prior work too (L6).
   the source derives.
 - **L6** ([m5](verification/l6-fresh-review.md#minor)): survives with corrections. It agrees with
   the downgrade, and would say the trigger fails at the only calibrated proxy and is untested at
-  real round noise. Accepted as wording; the standing does not move.
+  real round noise. Accepted as wording; the standing does not move. The second review found that
+  wording too mild (below).
+- **L6, second review** ([M4](verification/l6-fresh-review-2.md#major);
+  [its second disagreement](verification/l6-fresh-review-2.md#where-this-review-disagrees-with-the-earlier-levels)):
+  survives with corrections. The paper left out E4's sandbagging results, which decide C4, and this
+  record's line that E4(b) decides whether C4 reopens contradicted its own resolution of C4.2.
+  Accepted: the trigger is cut because a pattern sandbagger silences it on rounds far tighter than
+  the calibrated ones, at both round counts E4 ran (L3, above), not only because it fails
+  at calibrated noise; "untested at real round noise" is withdrawn, since it implied real rounds
+  might rescue the trigger. The label "a measurement design" stays for (a), the identity and budget
+  ladder, which now gives a lower bound on K unless elicitation catches the withheld share. D2, Y1a,
+  E4, the abstract, the introduction and the conclusion state the sandbagging results.
 
 Standing: [downgraded to a measurement design](04-claims.md#c4-a-loop-gain-estimator-at-fixed-inputs-binding-at-its-confidence-bound).
-(c), the trigger, is cut: it fails at the only calibrated proxy and is untested at real round noise
-(L6). The identity and budget ladder are not a candidate contribution. E4(b), on real staged rounds,
-decides whether C4 reopens or is cut.
+(c), the trigger, is cut: it fails at the only calibrated proxy, and a pattern sandbagger silences
+it even on far tighter rounds (L6's second review). The identity and budget ladder are not a
+candidate contribution, and against an agent that withholds gain they give a lower bound on K.
+E4(b), on real staged rounds, can cut C4; reopening the trigger would also need elicitation that
+survives patterned withholding, which is adaptive hiding, outside C5 and measured nowhere in this
+work.
 
 | Attack | Severity | Owner | Resolution |
 |---|---|---|---|
@@ -337,9 +424,20 @@ decides whether C4 reopens or is cut.
   formal part is textbook, C11 in the same position is downgraded, the closest prior work
   [@hofstatter2025elicitationgame] was not cited in the paper, and the population gap applies at
   every capability level. Accepted: C5 is downgraded to an untested design.
+- **L6, second review** ([its sixth disagreement](verification/l6-fresh-review-2.md#where-this-review-disagrees-with-the-earlier-levels)):
+  cut in part. It agrees with the standing, and reads C5 as an application of prior work, not an
+  extension: rates per method on a stated population of organisms are what Hofstätter et al. and
+  the auditing-game work do in substance [@hofstatter2025elicitationgame; @taylor2025auditinggames].
+  Both were opened by their arXiv identifiers. They report a score or a count per organism and
+  method, with no rates over a population or bounds, and the auditing game says it cannot estimate
+  them, so the review overstates in saying they report the rates; but L1's own finding, that both
+  rates with bounds are diagnostic-test practice [@fda2007diagnostic] applied to elicitation, makes
+  C5 an application. Accepted: its label moves from "extends prior work" to "application of prior
+  work" in the claims and novelty files and the paper; the standing does not move.
 
 Standing: [downgraded to an untested design](04-claims.md#c5-elicited-capability-with-measured-miss-and-false-alarm-rates-per-named-budget)
-(L6), valid at most against non-adaptive hiding inside the sampled population. The statement now
+(L6), an application of prior work (L6's second review), valid at most against non-adaptive hiding
+inside the sampled population. The statement now
 carries that as its scope line, which leaves open every gate Part II keys to elicited capability: a
 system's starting point on the line, the agent in D2's staged runs, the distillation teacher's
 threshold and the replication and release thresholds.
@@ -379,6 +477,12 @@ threshold and the replication and release thresholds.
   paper's proofs appendix.
 - **L6** ([table](verification/l6-fresh-review.md#each-claim-the-papers-standing-and-this-reviews)):
   survives; it agrees with the standing.
+- **L6, second review** ([table](verification/l6-fresh-review-2.md#each-claim-the-papers-standing-and-this-reviews);
+  [m9, m10](verification/l6-fresh-review-2.md#minor)): survives; it agrees with the standing and
+  checked Theorem 6.4 line by line. It asked for the short proofs in the paper (m9): the proofs
+  appendix now proves Theorem 6.2 and Corollary 6.5 with the rest. And for which checks test more
+  than arithmetic (m10): Theorem 6.4's check integrates the loop law numerically, a route the proof
+  does not take, and the methods appendix now sorts every check that way.
 
 Standing: [an application of prior work](04-claims.md#c6-the-coupled-gain-certificate-as-a-treaty-test);
 no certificate issues while any edge is unmeasured, and E11 finds none can issue today.
@@ -403,10 +507,10 @@ no certificate issues while any edge is unmeasured, and E11 finds none can issue
 - **L3** (E6): against (a) as first stated, and (a) is corrected; (b) is illustrated, not measured.
   The published games reproduce, among them Gan's [32](numbers.md#e6-gan-reproduced) published values.
   A coalition that passes the line computed at launch speed and absorbs drift during its run succeeds
-  per attempt with [0.076](numbers.md#e6-staged-pi-line-inrun), above beta of
+  per attempt with [0.204](numbers.md#e6-staged-pi-line-inrun), above beta of
   [5%](numbers.md#def-prevent-beta), which meets this claim's own staged-accumulation refuter. Over the
-  hardwired-pause paper's budget range the overt line binds in only
-  [5%](numbers.md#e6-budget-binding-share) of it at the illustrative T_r. E6's games are our
+  hardwired-pause paper's budget range the overt line binds in
+  [54%](numbers.md#e6-budget-binding-share) of it at the illustrative T_r. E6's games are our
   rebuilds of published models, run on illustrative parameters, so what they find is structural to
   those models, not evidence about real parties (L5).
 - **L3** (E22): against s* without growth between declarations. E22 bounds only the supply part of
@@ -414,13 +518,13 @@ no certificate issues while any edge is unmeasured, and E11 finds none can issue
   [2.5](numbers.md#e22-phi-member-year) a year; with the central drift between checks multiplied in,
   Part II's phi is [2.1](numbers.md#prot-phi-quarter) at each licence renewal and
   [6.8](numbers.md#prot-phi-year) a year. With that phi at each renewal on top of in-run drift at
-  the central rate, Part II's share is [58%](numbers.md#prot-coalition-share-inrun-phi), against
-  [100%](numbers.md#prot-coalition-share-inrun) without it, for a coalition that grows no faster
+  the central rate, Part II's share is [3%](numbers.md#prot-coalition-share-inrun-phi), against
+  [6%](numbers.md#prot-coalition-share-inrun) without it, for a coalition that grows no faster
   than the fleet; one that takes more than its share of new chips must hold less
   ([the coalition share](06-protocol.md#the-coalition-share-derived-from-the-response-time)). E6's
-  staged share, [69%](numbers.md#e6-staged-share), already counts supply: its coalition buys all
+  staged share, [5%](numbers.md#e6-staged-share), already counts supply: its coalition buys all
   world chip sales at the 2025 rate, an upper bound for one coalition, while algorithms improve
-  between declarations. It differs from Part II's [58%](numbers.md#prot-coalition-share-inrun-phi)
+  between declarations. It differs from Part II's [3%](numbers.md#prot-coalition-share-inrun-phi)
   in budget (the paper's bullish one), margin (none), T_r (illustrative) and purchase rate (all new
   chips, against the fleet's growth). All of it rests on the one published breakout budget and the
   illustrative T_r.
@@ -438,6 +542,17 @@ no certificate issues while any edge is unmeasured, and E11 finds none can issue
   on its own inputs: at fixed algorithms on the declared path s* is
   [100%](numbers.md#prot-coalition-share-declared). Accepted: the claim says so, and that s* binds
   only with drift, growth between renewals or a smaller assumed budget.
+- **L6, second review** ([table](verification/l6-fresh-review-2.md#each-claim-the-papers-standing-and-this-reviews);
+  [M2](verification/l6-fresh-review-2.md#major); [m6, m11](verification/l6-fresh-review-2.md#minor)):
+  survives with corrections; it agrees with the standing, vacuous or input-driven. Under M2's
+  reading of T_d, the share with in-run drift and phi is
+  [3%](numbers.md#prot-coalition-share-inrun-phi), from
+  [58%](numbers.md#l6-q95-coalition-share-inrun-phi) under the earlier reading, and E6's staged
+  share is [5%](numbers.md#e6-staged-share), with no share of
+  [0.01%](numbers.md#e6-staged-search-floor) or more safe at the high drift. O2 now
+  states Emery-Xu et al.'s Proposition 2 in the body with the review's caution (m6), and frontier
+  compute growth has one input in O2, Epoch's figure for frontier language models since 2020
+  [@epoch2026trends] (m11). Accepted.
 
 Standing: [an application of C1](04-claims.md#c7-the-coalition-share-derived-from-the-response-time),
 with (b) empty for decisive-advantage payoffs and s* lowered for in-run drift and for growth between
@@ -447,7 +562,7 @@ declarations.
 |---|---|---|---|
 | C7.1 | Serious | Claims writer | Conceded: (b) is downgraded and stated empty for decisive-advantage payoffs; E6's sourced payoffs fall inside condition (ii), as illustrations. |
 | C7.2 | Serious | Formal part; claims writer | Fixed: the formal file restores the conditions and `c7_coalition.py` counts only where a condition was tested, recording the untested single parties; the claim no longer says none can deviate. |
-| C7.3 | Serious | Claims writer; protocol writer | Fixed: (a) gives s* over the breakout budget, Part II writes it as a function of the budget, and E6 finds the overt line binds over only [5%](numbers.md#e6-budget-binding-share) of the paper's own range at the illustrative T_r. |
+| C7.3 | Serious | Claims writer; protocol writer | Fixed: (a) gives s* over the breakout budget, Part II writes it as a function of the budget, and E6 finds the overt line binds over [54%](numbers.md#e6-budget-binding-share) of the paper's own range at the illustrative T_r. |
 | C7.4 | Serious | Protocol writer | Fixed: Part II gives the covert path no share until a response there is drilled, and the two covert figures are gone from the ledger. |
 | C7.5 | Serious | Claims writer | Conceded: the statement says s counts the accounted fleet, which a covert path does not draw on, and states the fleet's uncertainty. |
 | C7.6 | Serious | Claims writer | Conceded: against a coalition that includes a major power the result is empty. |
@@ -499,6 +614,17 @@ declarations.
   [2.1](numbers.md#e27-stock-spread-median) times the lowest. How far guns, missiles and fissile
   material stand in for chips, smaller and easier to hide for their value, is not measured, and the
   pool is still an assumption, so (c) is no more tested than before.
+- **L3** (E28): tests the route E27 left out, attrition, which L6's second review found analysed
+  nowhere (M5), and finds it does not close the pool either; like E27, it bears on (d) and Part II's
+  first footing, not on C8's own parts. E28 reads the hazard by age from Titan's per-GPU lifetime
+  record [@ostrouchov2020titandata], and the model sets it, with fleet counts from Llama 3's training
+  cluster and NCSA's Delta [@grattafiori2024llama3; @cui2025gpuresilience], against the floor as drift lowers it. At the highest reading any fleet record supports,
+  [29%/yr](numbers.md#attr-hazard-max), the pool's multiple of the floor shrinks only below
+  [1.34](numbers.md#attr-breakeven-drift-max) a year of drift, below A3's central rates, and with no
+  drift it reaches the floor only after [24 years](numbers.md#attr-years-nodrift-max), past the
+  [5.7 years](numbers.md#e28-record-years) the record spans. Its one fleet carried a defect and ran
+  without pause; hazards past the record, chips in storage and repair without the vendor are not
+  measured.
 - **L4** ([report](verification/l4-red-team.md#c8)): survives with corrections, with (b) cut because
   it could not fail (C8.2). The bound had been computed at BF16 while FP8 training at scale is in
   production (C8.1).
@@ -511,10 +637,19 @@ declarations.
   a sum, the ground on which (b) was cut; (c) rests on an assumed pool with a spread we chose; the
   crossing years are trend extrapolations; and E8 computes rather than tests. Accepted: C8 is an
   application with calculations, and the pool's multiple is given as a point at an assumed pool.
+- **L6, second review** ([M1, M5](verification/l6-fresh-review-2.md#major);
+  [m7, m8](verification/l6-fresh-review-2.md#minor)): survives with corrections; it agrees with the
+  standing and finds the pool's verdict overreaching. M5: "nothing closes the pool" rested on E27,
+  which tests surrender and registration of durable goods, while chips wear out; E28 now tests
+  attrition (L3, above), and Part II, the limitations and the conclusion say no route tested closes
+  the pool. M1: the pool charged to every party is a convention chosen to be safe, so the verdict is
+  a failure to certify; Part II now shows the smuggled stock charged to its one destination, which
+  is still inside on the covert path. m8: the methods appendix marks the pool's source, among other
+  key inputs, as a preprint. Accepted. Part II's first footing still fails, now on two routes.
 
 Standing: [an application with calculations](04-claims.md#c8-the-aggregate-footprint-floor-a-margin-per-channel-and-the-untraced-pool)
-(L6), with (b) cut and no experimental support: E8 computes on ledger inputs, and E27 tests the
-closing of the pool that (d) calls for, not C8's own parts.
+(L6), with (b) cut and no experimental support: E8 computes on ledger inputs, and E27 and E28 test
+the closing of the pool that (d) calls for, not C8's own parts.
 
 | Attack | Severity | Owner | Resolution |
 |---|---|---|---|
@@ -565,6 +700,12 @@ closing of the pool that (d) calls for, not C8's own parts.
 - **L6** ([table](verification/l6-fresh-review.md#each-claim-the-papers-standing-and-this-reviews)):
   survives; it agrees with the standing, and calls E25 on the real header chain the strongest
   empirical check in the work.
+- **L6, second review** ([table](verification/l6-fresh-review-2.md#each-claim-the-papers-standing-and-this-reviews)):
+  survives; it agrees with the standing and again calls E25 the paper's best test. It found
+  Propositions 9.1 and 9.4 proved only in the online record (m9); the proofs appendix now has them,
+  Proposition 9.4 as a reduction to the hash and consensus assumptions. Its call for archived input
+  files touches E25 least, since its headers are Bitcoin's public chain, which any full node
+  reproduces.
 
 Standing: [an application of prior work](04-claims.md#c9-the-height-clocked-licence-valid-only-once-logged),
 claimed as engineering, with the rate floor dominated.
@@ -592,8 +733,9 @@ claimed as engineering, with the rate floor dominated.
 - **L3** (E21, its public part): (b) untested, and (c) downgraded. No battery compares with an
   organisation; of [3 clusters](numbers.md#e21-clusters) with a public human comparison, t* has an
   interval in [2 clusters](numbers.md#e21-clusters-tstar). On MLE-bench the best entry beats the
-  median entrant in [71.1%](numbers.md#e21-mle-median-best) of competitions and the gold threshold
-  in [25.8%](numbers.md#e21-mle-gold-best), so the verdict flips in
+  median entrant in [71.1%](numbers.md#e21-mle-median-best) and the gold threshold
+  in [25.8%](numbers.md#e21-mle-gold-best) of its runs, each share averaged over competitions, not a
+  count of competitions (L6's second review, m4), so the verdict flips in
   [45.3%](numbers.md#e21-mle-flip-best), just the difference of the two: it depends on the rank
   named, could not have failed to appear, and does not test (b) (L6). t* rises with release date, a
   rank correlation of [0.57](numbers.md#e21-rebench-rho) on RE-Bench and
@@ -620,6 +762,11 @@ claimed as engineering, with the rate floor dominated.
   the standing, and reads E21's flips as the verdict depending on the rank named, not as (b)'s
   refuter met. Accepted, checked against E21's code: the flip share is the median share minus the
   gold share, both rank thresholds, so (b) is untested, not against.
+- **L6, second review** ([m4](verification/l6-fresh-review-2.md#minor)): survives with corrections;
+  it agrees with the standing, and finds the MLE-bench shares cannot be counts of competitions, not
+  being whole numbers of them. Accepted, checked against E21's code: each is the share of an entry's
+  seeded runs that win on a competition, averaged over competitions, and D1, the cognitive chapter
+  and the paper now say so, the flip share included. No number or verdict moves.
 
 Standing: [downgraded to a definition](04-claims.md#c10-superintelligence-against-an-institution-at-matched-time-and-budget-and-the-crossover-budget),
 with (c) narrowed to "while the battery's baselines last" and "without saturating" withdrawn.
@@ -655,6 +802,10 @@ with (c) narrowed to "while the battery's baselines last" and "without saturatin
   them substitutes. Closure is written chi, so e is only P2's energy per operation.
 - **L6** ([table](verification/l6-fresh-review.md#each-claim-the-papers-standing-and-this-reviews)):
   survives; it agrees with the standing. Theorem 11.2 is right, and the test has not run.
+- **L6, second review** ([table](verification/l6-fresh-review-2.md#each-claim-the-papers-standing-and-this-reviews)):
+  survives; it agrees with the standing, reads Theorem 11.2 as an aggregation identity under a
+  share-weighted form, and notes E4(d) has not run. Its proof, with the other short results, is now
+  in the paper's proofs appendix (m9).
 
 Standing: [downgraded to framing](04-claims.md#c11-closure-judged-input-by-input-with-narrow-optimisers-inside-the-loop)
 until E4(d) decides.
@@ -727,6 +878,16 @@ until E4(d) decides.
   model family whose helpers wrote our grades, and graded from our survey notes, so their agreement
   overstates what independent graders would show. L6 also found that the tie at the top turns on
   detection not rising with a breakout's intensity (M9), which E26 could not decide.
+- **L6, second review** ([m2](verification/l6-fresh-review-2.md#minor)): survives with corrections;
+  it agrees with the standing and finds the table's ranking rule stated inconsistently: the caption
+  ranks by effect, then visibility, while the text applied that rule only below the top, as if
+  declared scaling's third place, with an effect grade as high as any, came from another judgement.
+  Read on our grades, one rule, effect first and then how hard a pathway is to see, with
+  equal grades sharing a rank, gives every place in the table, declared scaling's third included,
+  but one: it puts undeclared compute first alone, where the table ties it with self-improvement.
+  The paper and the pathways chapter now state that rule once and name the tie as its one
+  departure, a judgement, since the two effects fall on opposite sides of the line with no common
+  scale. No grade or rank moved, and the rule is itself a judgement.
 
 Standing: [downgraded to a judgement](04-claims.md#c12-the-pathways-ranked-by-their-effect-on-the-line)
 (L6). Its label stays an application of prior work; [9](numbers.md#path-pareto-ours) of
@@ -751,10 +912,10 @@ The red team made nine attacks on [Part II](06-protocol.md#what-the-protocol-mus
 |---|---|---|---|
 | P1 | Fatal for the second footing as stated | Protocol writer | Fixed in part: licences now [lapse unless renewed on evidence](06-protocol.md#lapse-by-default-and-its-price), so a failed check or withheld signature stops a chip within one period by design; a licensor's judgement still takes a decision time no record measures, and the price is hold-up. |
 | P2 | Serious | Protocol writer | Fixed: the section now says the design trusts at least three parties, and [a table](06-protocol.md#verification-and-whom-it-trusts) lists each trusted party with what a breach breaks. |
-| P3 | Serious | Protocol writer | Conceded: [Part II](06-protocol.md#undeclared-compute-and-secret-programmes) says nothing in it closes the pool today and lists steps to shrink it; open. An earlier version of this record, and Part II's first footing, expected E22 to test those steps. That premise was wrong: E22 bounds supply from above and cannot show the pool closing. E27 has since tested closure on historical cases and finds that no rate the record shows closes it ([under C8](#c8-the-footprint-floor)); how far those cases stand in for chips is not measured. The red-team report stays as written; its P3 names no experiment. |
+| P3 | Serious | Protocol writer | Conceded: [Part II](06-protocol.md#undeclared-compute-and-secret-programmes) says nothing in it closes the pool today and lists steps to shrink it; open. An earlier version of this record, and Part II's first footing, expected E22 to test those steps. That premise was wrong: E22 bounds supply from above and cannot show the pool closing. E27 has since tested closure on historical cases and finds that no rate the record shows closes it ([under C8](#c8-the-footprint-floor)); how far those cases stand in for chips is not measured. E28, after L6's second review (M5), finds that attrition does not close it either at any drift rate A3 gives. The red-team report stays as written; its P3 names no experiment. |
 | P4 | Serious | Protocol writer | Conceded: Part II declares the line unmet until the pool closes and classifies on declared paths as an interim rule, which it says is no prevention guarantee. |
 | P5 | Serious | Protocol writer | Conceded: the trust table names one secure element behind licences, attestation, location and the counter, with evaluators' enclaves on the same hardware; only inspection and re-execution do not rest on it. |
-| P6 | Minor | Protocol writer | Conceded: Part II now has no loop-gain trigger; the rule is the prior-work ban until E4(b) finds one. |
+| P6 | Minor | Protocol writer | Conceded: Part II now has no loop-gain trigger; the rule is the prior-work ban until E4(b) measures rounds on which a rule tells loops apart and elicitation catches an agent that withholds gain in a pattern, which silences the rule even on such rounds (L6's second review, M4). |
 | P7 | Minor | Protocol writer | Fixed: the cost of L2 now reads low for makers and high for host states, which have reversed such rules within months. |
 | P8 | Minor | Protocol writer | Fixed: every number in Part II is a ledger link, and `python3 tools/check.py` reports that each shows the model's value. |
 | P9 | Serious | Protocol writer | Conceded: [Part II](06-protocol.md#where-it-fails) says it offers a major power with its own chip chain deterrence only, so it prevents breakouts by the parties least able to make them; open. |
@@ -765,7 +926,7 @@ Attacks on claims that the red team aimed at Part II's text, and how Part II now
 |---|---|---|---|
 | C1.2 | Serious | Protocol writer | Conceded: Part II declares the line unmet while the pool is open. |
 | C1.3 | Serious | Protocol writer | Fixed: every table is conditional on the agreed C*, and [the margin](06-protocol.md#the-margin) is stated not to cover it. |
-| C1.5 | Fatal for C1(c) | Protocol writer | Fixed in part: lapse by default replaces the deadlock rule, and [the illustrative T_r](06-protocol.md#response-time) of [1.0 years](numbers.md#prot-tr-declared) is limited to violations the renewal rule checks mechanically; judgement adds an unmeasured decision time. |
+| C1.5 | Fatal for C1(c) | Protocol writer | Fixed in part: lapse by default replaces the deadlock rule, and [the illustrative T_r](06-protocol.md#response-time) of [2.5 years](numbers.md#prot-tr-declared) is limited to violations the renewal rule checks mechanically; judgement adds an unmeasured decision time. |
 | C1.7 | Serious | Protocol writer | Conceded: the margin is stated not to cover error a party makes on purpose. |
 | C2.3 | Serious | Protocol writer | Conceded: [the tables](06-protocol.md#breakout-time-read-from-tables-agreed-in-advance) name their population and take the fast end, but gains a party does not declare are unsized, so a tabulated T_b is an upper bound for a party that hides them. |
 | C2.6 | Serious for Part II | Protocol writer | Fixed: placement by compute adds E1's [2.8 OOM](numbers.md#e1-gpqa-overlap-oom) overlap, and the fallback is still called weak. |
@@ -776,7 +937,7 @@ Attacks on claims that the red team aimed at Part II's text, and how Part II now
 | C4.3 | Serious | Protocol writer | Fixed: Part II says the two-set remedy fails at calibrated noise. |
 | C5.5 | Serious for Part II | Protocol writer | Fixed: as C2.6. |
 | C6.3 | Serious | Protocol writer | Fixed: [the edges section](06-protocol.md#the-edges-between-loops) says the certificate omits weight theft and espionage. |
-| C7.3 | Serious | Protocol writer | Fixed: [the coalition share](06-protocol.md#the-coalition-share-derived-from-the-response-time) is written as a function of the budget, reaching 1 at a budget of [0.26](numbers.md#prot-coalition-budget-unity) times the published one at fixed algorithms. |
+| C7.3 | Serious | Protocol writer | Fixed: [the coalition share](06-protocol.md#the-coalition-share-derived-from-the-response-time) is written as a function of the budget, reaching 1 at a budget of [0.64](numbers.md#prot-coalition-budget-unity) times the published one at fixed algorithms. |
 | C7.4 | Serious | Protocol writer | Fixed: the covert path has no share until a response is drilled. |
 | C9.3 | Serious | Protocol writer | Fixed in design: log replicas under rival operators, prior work as the second level 1 search found [@starkex-dac; @syta2016cosi; @chrome-ct-policy]. |
 | C11.3 | Serious | Protocol writer | Conceded: closure by input changes no rule until E4(d). |
@@ -790,8 +951,8 @@ none is a claim; each changed a claim, Part I, Part II or an experiment's own re
 
 - **Drift during a run (Corollary 1.6a, found by E6).** A line computed at launch speed, with
   algorithms fixed when a run starts, does not cover a run that absorbs drift as it goes. It must rise
-  by a factor of [3.2](numbers.md#formal-inrun-line-factor) at the central drift rate and
-  [10.6](numbers.md#formal-inrun-line-factor-high) at the high end, both upper bounds, at the
+  by a factor of [28.2](numbers.md#formal-inrun-line-factor) at the central drift rate and
+  [1105.0](numbers.md#formal-inrun-line-factor-high) at the high end, both upper bounds, at the
   protocol's margin and declared T_r ([formal file](05-formal.md#c1-the-line-per-path)). It enters C1's
   statement, C7's share (Proposition 7.1) and Part II's tables.
 - **Repeated play (after Theorem 7.2).** Condition (ii) survives whether caught members are re-admitted
@@ -828,9 +989,9 @@ none is a claim; each changed a claim, Part I, Part II or an experiment's own re
   [1.65](numbers.md#e22-phi-member-quarter) a quarter and [2.5](numbers.md#e22-phi-member-year) a
   year; drift between checks at the central rate raises phi to [2.1](numbers.md#prot-phi-quarter) and
   [6.8](numbers.md#prot-phi-year). Checked at each renewal, a declared path must show
-  [4.2 years](numbers.md#prot-line-declared-phi-quarter)
-  ([13.4 years](numbers.md#prot-line-declared-inrun-phi-quarter) computed at launch speed); checked
-  yearly, [13.7 years](numbers.md#prot-line-declared-phi-year)
+  [10.6 years](numbers.md#prot-line-declared-phi-quarter)
+  ([298 years](numbers.md#prot-line-declared-inrun-phi-quarter) computed at launch speed); checked
+  yearly, [34.2 years](numbers.md#prot-line-declared-phi-year)
   ([the response time](06-protocol.md#response-time)). A party that buys more than its share of new
   chips has a larger phi. It enters C1, C7's share and Part II.
 - **The cap leaks in jumps (E18, against Corollary 2.3).** Corollary 2.3 assumes drift closes a cap's
@@ -874,7 +1035,8 @@ none is a claim; each changed a claim, Part I, Part II or an experiment's own re
 
 ## Level 6
 
-A referee who had not seen the work read the flattened paper in full, checked its statements against
+This is the first L6 review, on the paper before L5; the second, on the paper as L5 left it, is
+[below](#level-6-second-review). A referee who had not seen the work read the flattened paper in full, checked its statements against
 the research files, the ledger, the experiments and the formal checks, and only then opened this
 record ([the report](verification/l6-fresh-review.md#verdict)). Its verdict is revise (major), with
 nothing fatal: no proof it followed fails, no experiment contradicts the paper's own conclusion, and
@@ -890,15 +1052,17 @@ change of standing it asked for was made in the claims file and this record.
 The rows record the research files, then the paper. After L6 all eighteen files in `paper/` were
 rebuilt from the research files, at about three-fifths of their former length, with each claim's
 standing stated once, in Part III's record. Each finding was then checked against `paper/` itself,
-passage by passage: every one is fixed there but part of m9, since the paper does not cite Harack et
-al., and m13 in part, since the paper is shorter but not half its length.
+passage by passage: every one is fixed there but part of m9, since the paper did not cite Harack et
+al., and m13 in part, since the paper was shorter but not half its length. The paper has cited
+Harack et al. since; it has also grown, with three appendices, and the second review's M6 takes up
+its length.
 
 | Finding | Severity | Owner | Resolution |
 |---|---|---|---|
 | M1 | Major | Part I; protocol writer; claims writer | Fixed: D4, P4, O4, the pathways chapter, Part II and the claims file give E5's undeclared T_d as central estimates under a transfer from weapons programmes, not bounds or measurements, with the Weibull fit's [24 years](numbers.md#e5-td-weibull-years) beside the constant rate's [32 years](numbers.md#e5-td-hist-years). D4 and Part II give the site's spread, [0 years](numbers.md#e5-td-site-now-years-lo) to [43 years](numbers.md#e5-td-site-now-years-hi), and [0.0 years](numbers.md#e5-td-site-satopt-years) with satellites working as in the one sample, a chance E5 draws with no source. In the paper: the introduction, D4, O4, the pathways chapter, Part II's line and the experiments chapter, which gives the site's spread. |
 | M2 | Major | Protocol writer; Part I | Fixed in D4, Part II and the claims file: the [5%](numbers.md#def-prevent-beta) tolerance is this work's choice, not Gan's calibration, Gan's parties consent to at most [0.056/month](numbers.md#prot-gan-consent-rate) of monitoring, and prevention at that tolerance needs [4.5](numbers.md#prot-gan-prevent-over-consent) times that, so Part II calls prevention near the line a design choice the only calibrated model does not support. In the paper: D4, Part II's margin and its account of what useful AI keeps. |
 | M3 | Major | Protocol writer | Fixed in Part II: its summary and [where the promise is not kept](06-protocol.md#where-the-promise-is-not-kept) say the line is evaluable today only on the declared path, with illustrative inputs, and that every party able to rent compute or query a stronger model fails it through cloud and distillation, as through the pool. D4 says the pool puts every party inside the line and that cloud and distillation are missed with certainty. In the paper: the introduction, D4, Part II's line, where the promise is not kept, the limitations and the conclusion. At L5 both verdicts were made conditional on the two conventions that produce them, the whole pool charged to every party and cloud and distillation given no detection, in the paper and the research files. |
-| M4 | Major | Paper | Answered in the research files: D3 says T_b inherits all the uncertainty in C*, Part II that C* is a convention and every table conditional on it, and both that one OOM of C* moves T_b by [2.3 years](numbers.md#comp-years-per-oom-ho), more than the illustrative line of [2.0 years](numbers.md#prot-line-declared). In the paper: fixed in the introduction, which says the time axis moves the capability threshold into C* rather than removing it, and in D3, the computational perspective and the limitations. |
+| M4 | Major | Paper | Answered in the research files: D3 says T_b inherits all the uncertainty in C*, Part II that C* is a convention and every table conditional on it, and both that one OOM of C* moves T_b by [2.3 years](numbers.md#comp-years-per-oom-ho), more than the illustrative line then, [2.0 years](numbers.md#l6-q95-line-declared). Since the second review read the declared T_d as a mean (M2), it is [47%](numbers.md#l6-oom-over-line) of the line of [5.0 years](numbers.md#prot-line-declared), as D3 and Part II now say. In the paper: fixed in the introduction, which says the time axis moves the capability threshold into C* rather than removing it, and in D3, the computational perspective and the limitations. |
 | M5 | Major | Claims writer; Part I; protocol writer | Fixed in the claims and novelty files, D4, Part I's opening and definitions table, and Part II's summary, margin section and table of what is ours: C1(b) is the partial-factor format of structural design (EN 1990) [@jrc2008eurocodes], and C3's merging rule the textbook bound on a union, with the common-cause practice of risk assessment [@mosleh1998nureg5485]; both are prior work, and C1 and C3 are applications only. Fréchet's 1935 paper could not be opened then; the second level 1 search has since opened it [@frechet1935bounds]. In the paper: D4, Part II's margin, the formal results, the record and Part II's list of what is ours; the introduction and the conclusion no longer list either as ours. |
 | M6 | Major | Claims writer; Part I | Fixed in the claims and novelty files, D5 and Part I's opening and definitions table: C5 is an untested design, as C11 is framing, valid against non-adaptive hiding only and on the sampled population only; the closest prior work, [@hofstatter2025elicitationgame], is cited; and the population gap is stated at every capability level. In the paper: D5, which calls it an untested design, cites Hofstatter et al. and states the population gap at every level, and the record. |
 | M7 | Major | Claims writer; Part I; protocol writer | Fixed in the claims and novelty files, P4, the pathways chapter and Part II: C8 and P4 are an application with calculations, E8 computes rather than tests, and the pool's multiple is a point at an assumed pool of [1,000,000 chips](numbers.md#phys-chips-unaccounted), the spread E8 draws around it our reading of "order of magnitude", not a sourced range; Part II's table gives the pool over the floor taken as a bound, [1,200](numbers.md#e8-pool-shrink-1e26-pause) times, as such a point. In the paper: P4 says E8 computes, not tests, and gives the pool's multiple as a point, as Part II's limit L2 and the experiments chapter give the shrink; no percentile range of the pool remains. |
@@ -912,11 +1076,82 @@ al., and m13 in part, since the paper is shorter but not half its length.
 | m6 | Minor | Part I; formal part; protocol writer; claims writer | Fixed in Part I, the formal file, Part II, the claims file and this record: beta is the miss tolerance only, b the returns exponent, mu the detection rates, zeta the confidence errors, omega the certificate's threshold, xi_min the block-rate floor, r_s Spearman's correlation and P Proposition E.3's penalty; rho is the spectral radius and lambda the return to input. D1, as the cognitive chapter states it, gives the money budget as psi_k over N_d decisive clusters, and C10 follows. In the paper: fixed throughout, in D1, D2, the dynamical and organisational perspectives and the formal results. |
 | m7 | Minor | Part I; claims writer | Fixed in D4 and the claims file: D4 keeps the brief's name but says it marks a position against the line, not a material property or a verdict on capability, and labels every party on today's inputs; in running text both say "inside the line". Part II uses the name only in links to D4. In the paper: fixed; the introduction and D4 keep the name as D4's, with the same caveat, and running text says "inside the line". |
 | m8 | Minor | Claims writer | Fixed in this record and the claims file: each level's cell gives that level's verdict, and the standing, one label set, may sit below it, as C8's and C12's do, which the claims file says; D3's "a combination of prior work" is L1's relabelling, which C2's L1 cell names. In the paper: fixed; the introduction counts six applications and six downgraded claims, as this record does, and its record table uses this record's labels. |
-| m9 | Minor | Claims writer; protocol writer; paper | Fixed in the research files: Part II cites Hendrycks, Schmidt and Wang [@hendrycks2025superintelligence], Wasil et al. [@wasil2024verification], Avenhaus and Canty [@avenhaus1996compliance], Bonneau, Clark and Goldfeder [@bonneau2015bitcoinbeacon] for the inspection beacon, and Downs, Rocke and Barsoom [@downs1996compliance]; the novelty file cites Avenhaus and Canty and Bonneau et al., the claims file Downs et al., and Harack et al. [@harack2025oxford] was already cited. Mixing rival blocs into the beacon is still unsearched. In the paper: Part II's verification chapter cites Wasil et al., Avenhaus and Canty and Bonneau et al., the last two also in its list of what is ours; D4, O2, where the protocol fails and the limitations cite Hendrycks et al.; what must hold and the limitations cite Downs et al. Open there: the paper does not cite Harack et al. |
+| m9 | Minor | Claims writer; protocol writer; paper | Fixed in the research files: Part II cites Hendrycks, Schmidt and Wang [@hendrycks2025superintelligence], Wasil et al. [@wasil2024verification], Avenhaus and Canty [@avenhaus1996compliance], Bonneau, Clark and Goldfeder [@bonneau2015bitcoinbeacon] for the inspection beacon, and Downs, Rocke and Barsoom [@downs1996compliance]; the novelty file cites Avenhaus and Canty and Bonneau et al., the claims file Downs et al., and Harack et al. [@harack2025oxford] was already cited. Mixing rival blocs into the beacon is still unsearched. In the paper: Part II's verification chapter cites Wasil et al., Avenhaus and Canty and Bonneau et al., the last two also in its list of what is ours; D4, O2, where the protocol fails and the limitations cite Hendrycks et al.; what must hold and the limitations cite Downs et al. Open there then: the paper did not cite Harack et al.; it has since, in Part II's verification and limits chapters and the limitations. |
 | m10 | Minor | Part I; protocol writer | Fixed in P4 and in Part II's limit on undeclared compute (L2), which cite the classifier itself [@clymer2025datacenter] beside the reading of it by Koopmanschap and Barten, and in Part II's table of channels, which cites both for the [10 MW](numbers.md#phys-sat-reliable) line. In the paper: P4 and Part II's limit L2. |
 | m11 | Minor | Part I | Fixed: P1 calls the copy count, [140,000,000](numbers.md#phys-flow-2025-copies), an upper bound that mixes two batch regimes. In the paper: P1. |
 | m12 | Minor | Part I | Fixed: D6 says Theorem 11.2 treats closure as an elasticity while D6 defines it as a share of ungated increments, and that reading one as the other is for E4(d) to check. In the paper: D6. |
-| m13 | Minor | Paper | Fixed in part: the paper was rebuilt with one record table and one standing statement per claim, both in Part III, and its introduction gives only the counts; it is about three-fifths of its former length, not half. |
+| m13 | Minor | Paper | Fixed in part: the paper was rebuilt with one record table and one standing statement per claim, both in Part III, and its introduction gives only the counts; it was about three-fifths of its former length, not half. It has since grown, with three appendices, and the second review's M6 takes up its length. |
+
+## Level 6, second review
+
+A second referee who had not seen the work read the paper as level 5 left it (commit dcb7d48), in
+full, checked it against the research files, the ledger, the model, the experiments, the formal
+checks and nine sources opened by their identifiers, and wrote its findings before opening this
+record or any "Results so far" section of the claims file
+([the report](verification/l6-fresh-review-2.md#verdict)). Its verdict is major revision, with
+nothing fatal. Every number it traced resolves to the ledger; E5, E24 and E26 rerun byte for byte;
+all fourteen formal checks pass on its rerun; its own check of Proposition 1.8, written from the
+statement and not from our code, found no counterexample; and the proofs it worked through hold
+under their assumptions, Propositions 1.10 and 1.11 among them, which no referee had read. Every
+source it opened says what the paper cites it for. Like every level, it is a separate instance of
+the model family that wrote the work, not an independent person.
+
+It differed from this record's standing on C4, whose trigger fails against a sandbagger and not
+only at calibrated noise, and on C5's label, an application rather than an extension; and on the
+reasons, not the standing, for C1 (the illustrative T_r), C2 (E1 does not support cutting (a)) and
+C8 (E27 tests one route of closing the pool)
+([its comparison](verification/l6-fresh-review-2.md#where-this-review-disagrees-with-the-earlier-levels)).
+It raised, as no level had, M1's reading of the line's verdict as a failure to certify, M2, M3's
+mechanism carried to a conclusion, M4's omission, M5, m1, m2, m4 and m5, and m8's current counts.
+
+Each finding went to one of six helpers, which checked it against the code, the ledger or its
+source; their changes were then made in the research files, the model and the paper. None was
+rejected: m12 is answered without changing the term, M6 is accepted in part, and two things a
+reader needs are left open. No standing moved. C2(a) moved from cut to not shown (M3), C4's trigger
+is now cut on a pattern sandbagger's evidence with the label "a measurement design" kept (M4), and
+C5's label moved to an application of prior work (the sixth disagreement). Under M2 every
+declared-path number moved: the one observed detection time is read as a mean, so the illustrative
+line is [5.0 years](numbers.md#prot-line-declared) where it was
+[2.0 years](numbers.md#l6-q95-line-declared), and every sentence in this record that rested on the
+earlier reading is corrected. The rows say where each fix is.
+
+| Finding | Severity | Claims | Resolution |
+|---|---|---|---|
+| M1 | Major | C1, C8 | Fixed: "every party fails the line" rested on two conventions chosen to be safe, the whole untraced pool charged to every party and no detection for cloud and distillation, which support only that no party can be shown outside the line. The abstract, the introduction, D4, Part II, the limitations, the conclusion, the methods appendix and the research files now call it a failure to certify. Part II shows the line once with the pool apportioned: the smuggled stock charged to its one destination still puts that country inside on the covert path, since no response there is bounded, so on covert paths the line adds nothing to "hold no covert reserve"; on the declared path at fixed algorithms even the whole fleet would take [1.6](numbers.md#l6-fleet-headroom-fixed) times the line to break out, and with in-run drift and phi a party above [3%](numbers.md#prot-coalition-share-inrun-phi) of the fleet is inside. Open: below that share only the cloud and distillation convention keeps a party from being shown outside, and no rate for those channels is measured. |
+| M2 | Major | C1, C7 | Fixed: the model read the IAEA's one observed detection time on the DPRK, [9 months](numbers.md#org-dprk-months), as the time by which detection is 95% certain, which shortened the illustrative T_d by ln(1/beta), [3.0](numbers.md#l6-reading-factor), in the unsafe direction. It now reads that time as one draw from a constant hazard whose mean it is, a rate of [1.3/yr](numbers.md#prot-lambda-declared), so T_d is [27 months](numbers.md#prot-td-declared-months), T_r [2.5 years](numbers.md#prot-tr-declared), the line [5.0 years](numbers.md#prot-line-declared), the notice [30 months](numbers.md#prot-notice-months), the bound in holdings [20](numbers.md#l6-attempts-holdings) times the line's, the coalition share with drift and phi [3%](numbers.md#prot-coalition-share-inrun-phi) and E6's staged share [5%](numbers.md#e6-staged-share). The model's formal and protocol parts and E6 follow; Part II shows the earlier reading once, a line of [2.0 years](numbers.md#l6-q95-line-declared) and a share of [58%](numbers.md#l6-q95-coalition-share-inrun-phi). Open: the declared T_d rests on one observation, and reading it as a mean is an assumption, not a measurement. |
+| M3 | Major | C2 | Fixed: E1 now reports each sample's two slopes with 95% intervals and Fieller's 95% interval for their ratio. Every sample bounds the rate ([6 samples](numbers.md#e1-fieller-bounded)), and on confident compute estimates it runs from [3.3](numbers.md#e1-sample-confident-rate-lo) to [32](numbers.md#e1-sample-confident-rate-hi) a year ([3.5](numbers.md#e1-sample-confident-rate-fieller-ols-lo) to [24](numbers.md#e1-sample-confident-rate-fieller-ols-hi) with the classical covariance). The review's account holds only below the frontier: the samples disagree beyond their intervals ([5 pairs](numbers.md#e1-fieller-disjoint-pairs) of [15 pairs](numbers.md#e1-fieller-pairs) disjoint), the confident sample lies mostly below [1e+24 FLOP](numbers.md#e1-scale-test-flop), and at or above it the confident estimates of [21 models](numbers.md#e1-conf24-models) give a compute slope of [2.8 ECI points](numbers.md#e1-conf24-per-oom) per OOM ([-2.8 ECI points](numbers.md#e1-conf24-per-oom-lo) to [8.5 ECI points](numbers.md#e1-conf24-per-oom-hi)), so on them the rate has no upper bound. The abstract, D3, A3, the experiments, the limitations, the conclusion and the research files now say E1 bounds the drift below the frontier, widely, and not at it; the paper gains E1's subset table; and Part II's Rosetta fast path is a convention, a central rate that E1's upper end exceeds. C2(a) moves from cut to not shown. Open: whether the flattening at scale is noise in confident estimates or a real curvature, which E1 cannot separate. |
+| M4 | Major | C4 | Fixed: the paper left out E4's sandbagging results, which the research files carried. D2, Y1a, E4, the abstract, the introduction and the conclusion now state them, and every statement that E4(b) alone decides whether the trigger reopens is corrected, in the research files, the paper and this record. E4 was rerun with the sandbaggers after [20 rounds per budget](numbers.md#e4-k-fa-rounds-fav) on favourable rounds, where the honest K rule tells the loops apart: an agent withholding on average a quarter of each round's gain kept it silent in [100%](numbers.md#e4-k-late-hide25-fav-kfa) of runs, with a median estimate of [0.04](numbers.md#e4-hide25-bias-fav-kfa) of the true r, so more rounds narrow the interval around a biased estimate, as the review reasoned; every earlier result reproduced, and two final runs were byte-identical. The trigger is cut on that evidence; "a measurement design" stays for (a), now a lower bound on K unless elicitation catches the withheld share. Open: reopening the trigger needs elicitation that survives patterned withholding, which is adaptive hiding, outside C5 and measured nowhere in this work. |
+| M5 | Major | C8 | Fixed: no file analysed chip attrition, and "nothing closes the pool" rested on E27, which tests surrender and registration of durable goods. E28 reads attrition from Titan's per-GPU lifetime record [@ostrouchov2020titandata], and the model sets it, with fleet counts from Llama 3's training cluster and NCSA's Delta [@grattafiori2024llama3; @cui2025gpuresilience], against the floor as drift lowers it: even the highest reading, [29%/yr](numbers.md#attr-hazard-max), shrinks the pool's multiple of the floor only below [1.34](numbers.md#attr-breakeven-drift-max) a year of drift, below A3's central rates, and with no drift closes it only after [24 years](numbers.md#attr-years-nodrift-max), past the [5.7 years](numbers.md#e28-record-years) the record spans. Part II, the limitations, the conclusion and the research files now say no route tested closes the pool. Open: hazards past the record, chips in storage, repair without the vendor, and whether a restriction on research could hold the drift a pool can use below the break-even. |
+| M6 | Major | none | Accepted in part: the introduction now states the contribution in one place, with a table of the paper's negative results, how strong each is and what would overturn it; the verification record moved to an appendix, so Part III holds the formal results, the experiments and the limitations; and passages that restated a result already given with its evidence are cut. The main text is not cut to a third, since the owner's brief asks for an extensive research paper, and the codes, the two L1 to L6 systems among them, stay. Open, with the owner: whether to split the paper, as L5 suggested. |
+| m1 | Minor | C1 | Fixed: Proposition 1.11(a)'s count is for attempts on the same holdings, which lapse forbids. Part II, the formal results, the limitations, the conclusion and the research files state the bound under lapse in holdings: success is certain once the chips a party commits over the regime's life reach [20](numbers.md#l6-attempts-holdings) times the line's holdings, if each halt takes one licence period; the formal statement keeps the count, [20 attempts](numbers.md#formal-attempts-progress-kept), on the same holdings. |
+| m2 | Minor | C12 | Fixed: one rule, effect first and then how hard a pathway is to see, with equal grades sharing a rank, gives every place in the table on our grades, declared scaling's third included, but one: it puts undeclared compute first alone, where the table ties it with self-improvement. The paper and the pathways chapter state the rule once and name the tie as its one departure, a judgement, since the two effects fall on opposite sides of the line with no common scale. No grade or rank moved. |
+| m3 | Minor | C1 | Fixed: Corollary 1.10b's assumption, that g bounds the speed available at each time after launch whether the party ran or waited, is now in its statement in the formal results, the proofs appendix and the formal file. It holds at a constant drift rate, the case the paper evaluates and the check uses, so no result moves. |
+| m4 | Minor | C10 | Fixed: checked against E21's code, each MLE-bench share is the share of an entry's seeded runs that win on a competition, averaged over competitions, not a count of competitions. D1, the cognitive chapter and the paper's cognitive perspective and E21 say so, the flip share included. No number moves. |
+| m5 | Minor | C1, C7 | Fixed: D4 and E24 in the paper now report that [67%](numbers.md#e24-halt-share-reversed) of the halts were later reversed or shown incomplete, and D4, E24 and the anatomy chapter say that from [8 findings](numbers.md#e24-halt-findings) no 95th percentile can be read without an assumed tail, so the verdict that history bounds no response does not rest on the unhalted share alone. |
+| m6 | Minor | C7 | Fixed: O2 now states in its body that Emery-Xu et al.'s Proposition 2 [@emeryxu2024uncertainty] fails as stated, with the review's caution: a numerical reconstruction on discretised types, a largest deviation gain of [0.017](numbers.md#e6-ex-prop2-br-gain-max) and a public-minus-private gap of at least [0.003](numbers.md#e6-ex-public-minus-private-min), the published proof appendix unopened, uniqueness not shown, and the finding the authors' to answer. Open, with the owner: whether to put it to the authors. |
+| m7 | Minor | C3, C8 | Fixed: the covert detection times were quoted in D4, P4, O4, Part II and E5. In the paper they now appear as numbers only in E5's section and in D4, where the line is defined; P4, O4 and Part II say "decades, a transfer from weapons programmes". The research files keep them in their tables and derivations, each labelled a central estimate under a transfer. |
+| m8 | Minor | C1, C7, C8 | Fixed in part: the methods appendix's key-inputs table marks each source's status (the hardwired-pause working paper, Koopmanschap and Barten's and Gan's preprints, flexHEG's preprint) and adds the research overhead behind the pool's horizon and Gan's prevention multiple. The share of cited works with only a URL is given in words, close to half, in the paper's record, since the ledger has no such number. Open: deriving that count in the model. |
+| m9 | Minor | C1 to C6, C8 to C12 | Fixed: the proofs appendix now proves every formal result the paper states, compressed from the formal file, the textbook ones marked and credited, among them Theorems 3.1 to 3.3, Lemmas 4.1 and 4.2, Theorem 6.2, Theorem 8.1, Propositions 9.1 and 9.4, Proposition 10.1, Theorem 11.2, Proposition 12.1 and Theorems E.1 and E.2. No statement changed. Open: no referee has read the added proofs, and Proposition 9.4 is a reduction to the hash and consensus assumptions, not a proof of them. |
+| m10 | Minor | C1 to C12 | Fixed: read against `tools/formal/`, only the checks that compute exact success chances of adaptive plans (Propositions 1.7, 1.8, 1.10 and 1.11(a), Corollaries 1.6a, 1.10a and 1.10b) and those that integrate the round and loop laws numerically (Lemmas 4.1 and 4.2, Proposition 4.3(a), Theorem 6.4, Corollary 6.5) take a route the proof does not; the rest recompute a textbook result or re-evaluate a one-line inequality. The formal results say so, and the methods appendix sorts every check. No check changed. |
+| m11 | Minor | C2, C7 | Fixed in O2 and the organisational chapter: frontier compute growth had two inputs, Sevilla and Roldan's frontier models from 2010 to 2024 [@sevilla2024computegrowth] and Epoch's figure for frontier language models since 2020 [@epoch2026trends]. The second, [5](numbers.md#comp-frontier-compute-growth) a year, is kept, since it covers the population and period the protocol is about, and the first is retired. Its siblings in the physical and dynamical inputs are retired too, so the physical and dynamical chapters and the model cite the one input. |
+| m12 | Minor | C1 | Answered without changing the term: "weapons-grade" is the owner's, from the brief, and the site's headline. At its first use the introduction says it names a position against the line, not a property of the material or a verdict on capability; D4 now says so too, and running text uses "inside the line". |
+| m13 | Minor | C3 | Fixed: O4's table, in the paper and the organisational chapter, carries both codings of South Africa, never found as its disclosure source has it and found in 1977 by a Soviet satellite as E5 codes it [@barletta1999sa], and the chapter's summary says which its numbers use. No number moves. |
+| A paragraph stating the contribution | Missing | none | Fixed: as M6; the introduction's "What the paper offers" gives each negative result with its evidence, how strong it is and what would overturn it, says why they matter beyond this programme, and names the two real-data tests that support parts of the design (E25, E22). |
+| The line with the pool apportioned, and the declared-path numbers under a stated reading | Missing | C1, C7, C8 | Fixed: as M1 and M2. |
+| E1's subset table and the joint confidence region | Missing | C2 | Fixed: as M3; the paper's experiments chapter gives the table, and the joint region on confident estimates runs from [2.8](numbers.md#e1-sample-confident-rate-joint-region-lo) to [58](numbers.md#e1-sample-confident-rate-joint-region-hi) a year. |
+| E4's sandbagging results in the paper | Missing | C4 | Fixed: as M4. |
+| An analysis of the pool's attrition against drift | Missing | C8 | Fixed: E28, as M5. |
+| Archived copies of live input files | Missing | C2, C4, C9, C10, C12 | Open: a live file pinned only by its hash cannot be fetched again once it changes, as the review says. Nothing has changed yet. The files under CC BY, CC0 or MIT (Epoch AI's data, OpenAlex's counts, modded-nanogpt's README) could be kept in the repository with attribution; METR's files, Ho et al.'s and Erdil et al.'s sheets, Bloom et al.'s replication files and most of E6's documents cannot be without permission. Recommended to the owner: keep what the licences allow, save the rest to a web archive and record each snapshot beside its hash, ask the others for permission or a versioned release, and pin to a commit what can be pinned. |
+| Proofs of the short results | Missing | C1 to C6, C8 to C12 | Fixed: as m9. |
+| A referee outside the model family | Missing | all | Open, with the owner: every level, both L6 reviews included, ran on Claude models of the family that wrote the work, so the record's agreement may be shared blind spots. A human referee, or one of another family, has not read the work. |
+
+Its eight disagreements with earlier levels are resolved in the rows and the claims' entries: E1
+and C2(a) as M3, accepted in part; C4's standing as M4; the illustrative T_r as M2; the line's
+verdict as M1; the pool as M5; C5's label under C5, accepted; and the form as M6, accepted in part.
+Of its smaller points, level 5's coverage counts were stale and are now given in words (m8); the
+three quotations level 5 left without a page it opened, finding Anthropic's and Heim and
+Koessler's exact in their texts and "Agreements have a clock" Gan's title; and this record's line
+that Propositions 1.7 and 1.8 are not proved under rising speed is corrected under C1.
 
 ## Open for the next levels
 
@@ -932,27 +1167,37 @@ al., and m13 in part, since the paper is shorter but not half its length.
   risks match E6's. Still open: E6's public solver was not checked independently, the equilibrium
   was found from one starting point and not shown unique, and the paper's published Online Appendix
   A could not be opened. O2 and Part II rest nothing on the proposition. At L5 the paper set this
-  evidence out and narrowed its claim to these parameters; whether to tell the authors is the
-  owner's.
-- **Proofs with a stated gap.** Propositions 1.7 and 1.8 are not proved for a run whose speed rises
-  with drift, and nothing yet bounds the number of attempts
-  ([formal file](05-formal.md#what-the-proofs-do-not-establish)). Proposition 1.11, added after L6,
-  shows why that matters: with progress kept, a party on the line wins within
-  [8 attempts](numbers.md#formal-attempts-progress-kept) if each halt takes one licence period, and
-  nothing verifies that progress is deleted. Bounded attempts are now a footing of
-  [Part II](06-protocol.md#what-must-hold-for-the-protocol-to-stand) (L5).
-- **Closure of the covert pool: tested by E27, failed at historical rates.** Whether registration
+  evidence out and narrowed its claim to these parameters, and after L6's second review (m6) O2
+  states it in its body with that caution; whether to tell the authors is the owner's.
+- **Proofs with a stated gap.** Proposition 1.10 and Corollary 1.10a cover an adaptive evader
+  whose speed rises with drift only where a re-check caps its speed; on a path nothing re-checks, an
+  evader that waits for drift succeeds, and a mix of the two kinds of path is not proved. Attempts
+  are bounded only by halts that delete the progress they act on, and nothing verifies a deletion
+  ([formal file](05-formal.md#what-the-proofs-do-not-establish)). Proposition 1.11 shows why that
+  matters: with progress kept, a party on the line succeeds once the chips it commits over the
+  regime's life reach [20](numbers.md#l6-attempts-holdings) times the line's holdings, if each halt
+  takes one licence period (m1 of L6's second review). Bounded attempts are a footing of
+  [Part II](06-protocol.md#what-must-hold-for-the-protocol-to-stand) (L5). The second L6 review
+  checked Propositions 1.10 and 1.11; no referee has read the proofs the paper added at its m9.
+- **Closure of the covert pool: tested by E27 and E28, closed by neither.** Whether registration
   at birth, a window with an amnesty, makers' records and contraband status can close it is the
   first footing of [Part II](06-protocol.md#what-must-hold-for-the-protocol-to-stand). E27, on
   [32 cases](numbers.md#e27-cases) of historical amnesties, registration windows, records and state
   declarations, finds that no rate the record shows closes it
   ([under C8](#c8-the-footprint-floor)): a window at the median share,
   [23%](numbers.md#e27-recovery-median), leaves the assumed pool
-  [959](numbers.md#e27-pool-after-over-floor-bound) times the bound floor. Still open: how far those
-  stocks stand in for chips is not measured, and the pool itself is not counted. Until it closes, no
-  party meets the line.
-- **What L6 says a reader still needs.** Graders of the pathway table from outside the model family
-  that wrote our grades, since the blind graders came from it (C12); a detection rate for an
+  [959](numbers.md#e27-pool-after-over-floor-bound) times the bound floor. E28, added after L6's
+  second review found attrition analysed nowhere (M5), finds the pool's multiple of the floor shrinks
+  by attrition only below [1.34](numbers.md#attr-breakeven-drift-max) a year of drift, at the
+  highest hazard any fleet record supports. Still open: how far E27's stocks stand in for chips,
+  hazards past E28's [5.7 years](numbers.md#e28-record-years), chips in storage and repair without
+  the vendor are not measured, and the pool itself is not counted. Until it closes, no party can be
+  shown outside the line.
+- **What L6 says a reader still needs.** From the second review: archived copies of the live
+  files the experiments read, or an archive's address for each, which wait on the owner; and a
+  referee outside the model family. Its M2, resolved, leaves the declared path's T_d resting on one
+  observation, read as a mean. From the first: graders of the pathway table from outside the model
+  family that wrote our grades, since the blind graders came from it (C12); a detection rate for an
   AI-specific channel measured against a resourced red team, without which every T_d is a transfer;
   and the hazard as a function of a breakout's footprint (M9), which decides the covert-path verdicts
   and the tie at the top of C12, and which E26 could not identify from the record. Theft of weights
@@ -972,39 +1217,47 @@ al., and m13 in part, since the paper is shorter but not half its length.
   by the integrity desk, and most library sources only against their abstracts.
 - **Attacks and findings still open**: C4.9 (C3.8 and C10.4 are now conceded in their statements,
   and C9.4 answered with its hole stated), besides those that wait on experiments (C2.8 on E15, C5.6 on E3, C11.5 on E4(e)); C4.9 and C2.8 also wait on the GPU (below).
-  Of the L6 findings [the Level 6 table](#level-6) marks open, none is in the research files; in the
-  rebuilt paper, Harack et al. is uncited (m9) and the paper is about three-fifths of its former
-  length, not half (m13).
+  Of the first L6 review's findings [its table](#level-6) marked open, none remains: the paper has
+  since cited Harack et al. (m9), and its length is the second review's M6. Of the second review's
+  [findings](#level-6-second-review), open in whole or part: archived input files and a referee
+  outside the model family, with the owner; whether to split the paper (M6) and to write to
+  Emery-Xu et al. (m6), the owner's; the count of URL-only sources in the ledger (m8); and the
+  frontier compute growth inputs that still differ in the physical and dynamical files (m11).
 
 ## What has not been done
 
 - **L5 has run once and is resolved, not re-reviewed**
   ([its record](verification/l5-paperwright.md#verdict)). Every one of the desks' 330 notes has a
-  decision, but no desk has read the revised paper; the grey literature, 129 of the 289 sources the
-  paper cited, could not be checked; and five decisions are the owner's
+  decision, but no desk has read the revised paper; the cited works with no DOI, arXiv ID or ISBN,
+  close to half of all the paper cites, could not be checked (the counts level 5 gave are stale,
+  L6's second review found, m8); and five decisions are the owner's
   ([what is left](verification/l5-paperwright.md#left-for-the-owner)).
-- **L6 has run once**, on the paper as it stood before its findings. The research files and the
-  rebuilt paper carry the fixes, but for Harack et al. in the paper (m9) and its length (m13), and no
-  second fresh reviewer has read the result, nor the paper as revised at L5.
+- **L6 has run twice**: first on the paper before L5, then on the paper as L5 left it. The
+  research files and the paper carry both reviews' fixes but for what the second review's table
+  marks open. No reviewer has read the paper as revised after the second review, nor the proofs it
+  added.
 - **The GPU is closed to this work.** The box's GPU compute device (/dev/kfd) belongs to root and the
   render group, and the account running the experiments is not in that group, so ROCm cannot run.
   E4(b), and with it C4.9, E10, E15 and the rest of the GPU phase wait on the owner; E3 has run only
   as a pilot on the CPU.
 - **Experiments not yet run**, by claim:
-  - C1: C2's remaining experiments for T_b's inputs; and a drilled measure of the licensors' decision time, which no experiment yet
-    plans; without it (c) stays cut.
+  - C1: C2's remaining experiments for T_b's inputs; a drilled measure of the licensors' decision
+    time, which no experiment yet plans, without which (c) stays cut; and a declared-path detection
+    time measured more than once (L6's second review, M2).
   - C2: E15 and E10 with its distillation uplift, which could reopen (b), and E4(b), all blocked on
     the GPU.
   - C3: E13, on the GPU and blocked; a footprint record rich enough to identify the slope E26 could
     not, and insider counts, which no experiment plans; nothing yet gives cloud or distillation a channel or measures an AI-specific channel against a
     resourced red team (L6).
-  - C4: E4(b), which decides whether C4 reopens or is cut; blocked on the GPU.
+  - C4: E4(b), which can cut C4 but cannot alone reopen its trigger, since that also needs
+    elicitation that survives patterned withholding, which no experiment plans; blocked on the GPU.
   - C5: E3 at full scale; only its CPU pilot has run, which cannot test C5, while the GPU is closed.
   - C6: E11 again, with the diagonal from E9, the compute edge from E10 and a cross-party edge, which
     E6 could not identify; the economic elasticity has no source.
   - C7: payoffs measured rather than illustrated, which no experiment yet plans.
   - C8: E14 and E13, on the GPU and blocked; a count of the pool, which no experiment yet plans;
-    and a measure of how far E27's historical stocks stand in for chips.
+    a measure of how far E27's historical stocks stand in for chips; and attrition past E28's
+    record, in storage and without the vendor's repair.
   - C9: the header check on a constrained secure element, a port of a check already run on a
     microcontroller [@vls2026signer], and withheld log leaves measured, not
     asserted; no hardware prototype exists.
@@ -1013,8 +1266,9 @@ al., and m13 in part, since the paper is shorter but not half its length.
   - C11: E4(d), E4(e), E16, E17 and E19.
   - C12: E15, E10's distillation arm, E19 and E7, all on the GPU and blocked; and grading of the
     pathway table by readers outside the model family that wrote our grades.
-  - The first footing: E27 has tested whether the pool can be closed, on historical cases, and it
-    fails at historical rates; how far those cases stand in for chips is not measured.
+  - The first footing: E27 has tested whether the pool can be closed by surrender or registration,
+    on historical cases, and E28 by attrition, on one fleet's lifetime record; neither closes it,
+    and how far those cases stand in for chips is not measured.
 - **Searches.** [The second level 1 search](verification/l1-searches-2.md#summary) ran every search
   this record listed as not run: Fréchet's 1935 paper (C3, prior work [@frechet1935bounds]),
   Bostrom's 2014 chapters on paths (C12, an application and a judgement [@grace2015srg27]), the two

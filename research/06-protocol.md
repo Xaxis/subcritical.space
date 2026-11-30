@@ -31,7 +31,8 @@ The short version:
 
 - **The line, per path and per attempt.** Every path must meet T_b(p) >= m * (T_d(p) + T_resp(p)), with
   T_b from tables agreed in advance, T_d from the regime's own channels and T_resp set by lapse (an
-  interval on the tables, C2(a), and T_resp computed from drills, C1(c), are cut); a stricter test where
+  interval on the tables, C2(a), is not shown on public data at the frontier, and T_resp computed from
+  drills, C1(c), is cut); a stricter test where
   a checkpoint can move between paths; and a bound on attempts.
 - **No loop-gain trigger yet.** Closed-loop AI research on frontier-scale systems needs logged human
   gates, since E4 found the proposed trigger on the loop gain K cannot tell subcritical from
@@ -48,8 +49,10 @@ The short version:
 - **Where it is weakest:** no operational trigger exists yet, since no procedure yields C* with a
   bounded error, and the line can be evaluated only on the declared path, with illustrative inputs.
   By two conventions, the whole untraced pool charged to every party and no detection given to cloud
-  compute and distillation, which no measured channel watches, every party fails it; nothing here
-  closes the pool. It is weak too on response, so lapse is the default and the price is hold-up,
+  compute and distillation, which no measured channel watches, no party can be shown outside it, a failure to certify rather
+  than a finding that every party is inside; nothing here
+  closes the pool, neither a window at E27's historical rates nor attrition while drift continues
+  (E28). It is weak too on response, so lapse is the default and the price is hold-up,
   which is not analysed; on attempts, bounded only if a halt's deletion of progress is verified; on
   algorithmic progress; and on the states that host the chokepoints.
 
@@ -70,9 +73,10 @@ per-path test and the scalar test, the fastest T_b against the slowest T_r (Prop
 assume constant speeds, unproved for a run whose speed rises. And beta
 bounds one attempt, so halts must remove what they act on and attempts must be bounded
 (Proposition 1.9; [C1.4](verification/l4-red-team.md#c1)). Nothing yet verifies that a halt deletes
-progress, and with progress kept a party on the line wins within
-[8 attempts](numbers.md#formal-attempts-progress-kept) if each halt takes one licence period
-(Proposition 1.11). Five requirements follow.
+progress, and with progress kept a party on the line wins
+once the chips it commits over the regime's life reach [20](numbers.md#l6-attempts-holdings) times the line's holdings, if each halt takes one
+licence period (Proposition 1.11(a): under lapse no attempt reuses halted chips, so the bound counts
+holdings, not attempts on the same holdings). Five requirements follow.
 
 1. **Keep every path and strategy of every party outside the line, attempt by attempt** (the limits).
 2. **Shorten T_d on each path, above all the one an evader would choose** (the channels).
@@ -128,10 +132,10 @@ T_b(p) is the shortest time, under a party's best effort on path p, from its hol
 effective compute C* the regime has agreed would reach D1 ([D3](01-anatomy.md#d3-breakout-time)). The
 protocol tabulates it as the IAEA tabulates conversion times: by holding class, under best-case
 assumptions for the proliferator, before anyone needs the answer [@iaea-glossary-2022]. No interval
-on T_b tabulated in advance would hold, since E1's fit of the drift rate is unstable and public data
-fix no interval for it in advance (choice 4), so
+on T_b tabulated in advance would hold near the line, since E1 bounds the drift rate only below the
+frontier, and the compute estimates that would bound it near the line are not public (choice 4), so
 [C2(a)](04-claims.md#c2-breakout-time-from-verified-holdings-and-the-cap-leak-as-its-fixed-compute-case)
-is cut: the tables are conventions. Five choices fix them.
+is not shown: the tables are conventions. Five choices fix them.
 
 1. **C* is a convention.** Nobody can measure the effective compute that reaches D1 before someone reaches
    it; the only published breakout budget, [2e+29 FLOP](numbers.md#def-hwp-breakout-budget), is an
@@ -157,10 +161,18 @@ is cut: the tables are conventions. Five choices fix them.
    [100](numbers.md#def-gundlach-low-compute-max)-fold accrues at small compute [@gundlach2025origin].
    E1's fit has drift falling with scale, about [28](numbers.md#e1-algo-annual-1e24)x a year at
    [1e+24 FLOP](numbers.md#org-miri-strict), MIRI's prohibited threshold, against
-   [5.8](numbers.md#e1-algo-annual-1e26)x at [1e+26 FLOP](numbers.md#phys-rahman-1e26-local), but the
-   fit is unstable at the frontier and public data cannot steady it ([A3](012-computational.md#a3-algorithmic-progress);
-   [C2.3](verification/l4-red-team.md#c2)). The tables use a rate at each holding's own scale, name its
-   population and take the fast end, as D3 asks. Gains a party does not declare are unsized: efficiency
+   [5.8](numbers.md#e1-algo-annual-1e26)x at [1e+26 FLOP](numbers.md#phys-rahman-1e26-local), but
+   near the frontier public data bound it only by orders of magnitude: at or above
+   [1e+24 FLOP](numbers.md#e1-scale-test-flop) E1's interval runs from
+   [52](numbers.md#e1-sample-ge24-rate-lo) to [65,000](numbers.md#e1-sample-ge24-rate-hi)x a year,
+   and the confident compute estimates there leave the compute slope indistinguishable from zero.
+   Below it, on confident estimates, Fieller's 95% interval runs from
+   [3.3](numbers.md#e1-sample-confident-rate-lo)x to [32](numbers.md#e1-sample-confident-rate-hi)x a
+   year ([A3](012-computational.md#a3-algorithmic-progress);
+   [C2.3](verification/l4-red-team.md#c2)). The tables use a rate at each holding's own scale, name
+   its population and take the fast end, as D3 asks. Near the line no measured interval has a fast
+   end, so there it is a convention: the Rosetta rate below, [6](numbers.md#comp-rosetta-algo)x a
+   year, which E1's interval below the frontier exceeds at its upper end. Gains a party does not declare are unsized: efficiency
    is declared, not verified, and no evidence measures private gains
    ([C2.7](verification/l4-red-team.md#c2)). So for a party that hides its algorithms a tabulated T_b is
    an upper bound, short by the hidden gain over the drift rate, and m does not cover it, since
@@ -191,8 +203,8 @@ Tables are recomputed at each declaration, for each party and path. A path must 
 declaration by the factor phi by which its T_b could fall before the next, which works only if supply
 limits how fast holdings grow ([Part III](05-formal.md#c1-the-line-per-path), Proposition 1.6), and
 only for a T_b that counts drift during the run. A T_b computed at launch speed must clear a line
-raised [3.2](numbers.md#formal-inrun-line-factor) times at the central drift rate and
-[10.6](numbers.md#formal-inrun-line-factor-high) at the high end, both upper bounds (Corollary 1.6a).
+raised [28.2](numbers.md#formal-inrun-line-factor) times at the central drift rate and
+[1105.0](numbers.md#formal-inrun-line-factor-high) at the high end, both upper bounds (Corollary 1.6a).
 
 ### Response time
 
@@ -225,43 +237,49 @@ a failed check or a withheld signature to a stop is set by design
 decide is not, and the price is hold-up ([lapse by default](#lapse-by-default-and-its-price)). Chips
 lapsed on a violation stay lapsed for that party, so a second attempt starts from fewer chips but not
 from less progress: weights are files, and nothing here verifies their deletion. With progress kept,
-a party on the line wins with certainty within [8 attempts](numbers.md#formal-attempts-progress-kept)
-if each halt takes one licence period ([Part III](05-formal.md#c1-the-line-per-path), Proposition
-1.11). Drills must test all of it.
+a party on the line is certain to win once the chips it commits over the regime's life reach [20](numbers.md#l6-attempts-holdings) times the line's holdings, if each
+halt takes one licence period ([Part III](05-formal.md#c1-the-line-per-path), Proposition 1.11(a)). Drills must test all of it.
 
-An illustration for the declared path, not a measurement: detection takes the one historical
-detection time on declared material, IAEA accountancy's on the DPRK [@iaea-gc37-1084], and response
-one licence period, flexHEG's example [@petrie2025flexheg2], for a violation the renewal rule checks
+An illustration for the declared path, not a measurement: detection reads the one historical
+detection time on declared material, IAEA accountancy's on the DPRK [@iaea-gc37-1084], as a draw
+from a constant detection hazard and takes it as the hazard's mean time, its maximum-likelihood
+estimate, so T_d at beta is ln(1/beta) times it; response is one licence period, flexHEG's example [@petrie2025flexheg2], for a violation the renewal rule checks
 mechanically. One that needs judgement adds unmeasured decision time; in E24 first sanctions came a
-median of [32 days](numbers.md#e24-sanctions-median-days) after a finding. The line matches by
-coincidence the [2 yr](numbers.md#def-hwp-horizon) horizon the hardwired-pause group chose by judgement
-[@fithian2026hardwired]. m does not cover phi, the fall in T_b before the next check: E22 bounds its
+median of [32 days](numbers.md#e24-sanctions-median-days) after a finding. The line is longer than the [2 yr](numbers.md#def-hwp-horizon) horizon the hardwired-pause group
+chose by judgement [@fithian2026hardwired]. m does not cover phi, the fall in T_b before the next check: E22 bounds its
 supply part for the fleet, drift between checks raises it, and a party that buys more than its share of
 new chips has a larger one.
 
 | The illustration | Value |
 |---|---|
-| Detection, T_d: IAEA accountancy on the DPRK's discrepancy | [9 months](numbers.md#org-dprk-months) |
+| Detection: the time IAEA accountancy took to find the DPRK's discrepancy, one observation | [9 months](numbers.md#org-dprk-months) |
+| T_d at beta: ln(1/beta) times that time, read as the mean of a constant hazard | [27 months](numbers.md#prot-td-declared-months) |
 | Response: one licence period | [3 months](numbers.md#prot-licence-months) |
-| T_r for a violation the renewal rule checks mechanically | [1.0 years](numbers.md#prot-tr-declared) |
-| The line at a margin of [2](numbers.md#prot-margin) | [2.0 years](numbers.md#prot-line-declared) |
-| The same for a T_b computed at launch speed (Corollary 1.6a) | [6.3 years](numbers.md#prot-line-declared-inrun) at the central drift; [21.3 years](numbers.md#prot-line-declared-inrun-high) at high drift |
+| T_r for a violation the renewal rule checks mechanically | [2.5 years](numbers.md#prot-tr-declared) |
+| The line at a margin of [2](numbers.md#prot-margin) | [5.0 years](numbers.md#prot-line-declared) |
+| The same for a T_b computed at launch speed (Corollary 1.6a) | [141 years](numbers.md#prot-line-declared-inrun) at the central drift; [5,518 years](numbers.md#prot-line-declared-inrun-high) at high drift |
 | phi, E22's bound on supply for the fleet | [1.65](numbers.md#e22-phi-member-quarter) a quarter; [2.5](numbers.md#e22-phi-member-year) a year |
 | phi with drift between checks at the central rate | [2.1](numbers.md#prot-phi-quarter) a quarter; [6.8](numbers.md#prot-phi-year) a year |
-| The line, checked at each renewal | [4.2 years](numbers.md#prot-line-declared-phi-quarter); [13.4 years](numbers.md#prot-line-declared-inrun-phi-quarter) at launch speed |
-| The line, checked yearly | [13.7 years](numbers.md#prot-line-declared-phi-year) |
+| The line, checked at each renewal | [10.6 years](numbers.md#prot-line-declared-phi-quarter); [298 years](numbers.md#prot-line-declared-inrun-phi-quarter) at launch speed |
+| The line, checked yearly | [34.2 years](numbers.md#prot-line-declared-phi-year) |
 
 This T_r is a placeholder from one case. Its T_d is not E5's design figure for declared sites,
 [39.0 days](numbers.md#e5-td-declared-days), and its response leaves out any licensor's decision time.
 Both requirements, the coalition share s*
 ([the coalition share](#the-coalition-share-derived-from-the-response-time)), the
-[12 months](numbers.md#prot-notice-months) of withdrawal notice and the attempts above scale with it;
-the verdicts on the pool, cloud and distillation do not.
+[30 months](numbers.md#prot-notice-months) of withdrawal notice and the attempts above scale with it;
+the verdicts on the pool, cloud and distillation do not. Reading the DPRK's detection time instead as
+the time by which detection reaches 1 - beta, as this work did until the second fresh review, shortens
+T_d by a factor of [3.0](numbers.md#l6-reading-factor), in the unsafe direction; it gives T_r of
+[1.0 years](numbers.md#l6-q95-tr-declared), a line of [2.0 years](numbers.md#l6-q95-line-declared) ([4.2 years](numbers.md#l6-q95-line-declared-phi-quarter) checked at each
+renewal), a notice of [12 months](numbers.md#l6-q95-notice-months), a bound on attempts of [8](numbers.md#l6-q95-attempts-holdings) times the line's
+holdings and a coalition share with drift and phi of
+[58%](numbers.md#l6-q95-coalition-share-inrun-phi).
 
-Detecting with miss chance [5%](numbers.md#def-prevent-beta) within the
-[9 months](numbers.md#org-dprk-months) needs a rate of [4.0/yr](numbers.md#prot-lambda-declared),
-[43](numbers.md#prot-lambda-over-history) times E5's fitted discovery rate of covert programmes,
-[0.094/yr](numbers.md#e5-hazard). That rate is a transfer from weapons programmes to AI, which nothing
+Read as the mean of a constant hazard, the [9 months](numbers.md#org-dprk-months) give the declared
+channels a rate of [1.3/yr](numbers.md#prot-lambda-declared), [14](numbers.md#prot-lambda-over-history) times E5's fitted discovery rate
+of covert programmes, [0.094/yr](numbers.md#e5-hazard), and a T_d at a miss chance of [5%](numbers.md#def-prevent-beta) of
+[27 months](numbers.md#prot-td-declared-months). E5's rate is a transfer from weapons programmes to AI, which nothing
 measures. On declared sites E5 puts T_d at [39.0 days](numbers.md#e5-td-declared-days), resting on chip
 sampling, whose rate comes from a design with [232 inspectors](numbers.md#phys-shavit-inspectors), not a
 measurement; metering's one-day result counts once, since a disguise that hides a run for a day may hide
@@ -292,8 +310,8 @@ Cloud chips are registered and their chip-time counted (L1, L2); the gap is attr
 renter, which rests on providers' identity checks and rules against splitting purchases
 [@egan2023kyc; @heim2024cloud], whose detection rate no one has measured and which providers outside
 the regime do not run. Distillation has no measured channel. By the convention that gives both no
-detection, every party able to rent compute or query a stronger model fails the line, as through the
-pool, and these paths are restricted at the source (L1, L2, L4), not lined; a measured rate for
+detection, no party able to rent compute or query a stronger model can be shown outside the line, as
+through the pool, and these paths are restricted at the source (L1, L2, L4), not lined; a measured rate for
 identity checks, at every provider, would let the cloud path be lined.
 
 ### The margin
@@ -314,8 +332,8 @@ that alone, on average rates, where the IAEA's implied margin never exceeds
 
 Beta, [5%](numbers.md#def-prevent-beta) here, is a design choice too, and no source fixes it
 ([D4](01-anatomy.md#d4-weapons-grade-the-line-tb-m-tr)). At [1%](numbers.md#frame-beta-strict) the
-illustrative declared line rises from [2.0 years](numbers.md#prot-line-declared) to
-[2.8 years](numbers.md#frame-line-declared-strict); over [10 attempts](numbers.md#frame-attempts), an
+illustrative declared line rises from [5.0 years](numbers.md#prot-line-declared) to
+[7.4 years](numbers.md#frame-line-declared-strict); over [10 attempts](numbers.md#frame-attempts), an
 illustrative count, independent attempts at that beta succeed at least once with chance
 [40%](numbers.md#frame-aggregate-attempts), and holding the total to beta lengthens T_d
 [1.8](numbers.md#frame-td-factor-budget) times (Proposition 1.9).
@@ -359,12 +377,13 @@ is downgraded to a measurement design.
 | False alarms on loops at the corrected median | [88%](numbers.md#e4-k-fa-n5) |
 | Misses at the 95th percentile | [10%](numbers.md#e4-k-late-cal); [30%](numbers.md#e4-k-late-hide25-cal) against an agent withholding a quarter of its gain |
 | Firing at the 95th percentile against the median | Almost as often |
-| Rounds needed where rounds are large and tightly measured | [20 rounds per budget](numbers.md#e4-k-fa-rounds-fav), still open to an agent that withholds in a pattern |
+| Rounds needed where rounds are large and tightly measured | [20 rounds per budget](numbers.md#e4-k-fa-rounds-fav); an agent withholding on average a quarter of each round's gain in a pattern still makes it miss [100%](numbers.md#e4-k-late-hide25-fav-kfa) at the 95th percentile |
 | The estimator's 90% interval | Covers [82%](numbers.md#e4-cov-n5), with its biases on the unsafe side |
 
 **So the rule is the ban.** AI-run changes to the training inputs of a frontier-scale system need
 logged human gates (L3), the prior-work rule, with no trigger to lift it until E4(b) measures real
-staged rounds and finds a rule that tells loops below K* from loops above 1. The lower-bound rule fails
+staged rounds that let a rule tell loops below K* from loops above 1, and elicitation catches an agent
+that withholds gain in a pattern, which silences the rule even on such rounds. The lower-bound rule fails
 too, missing [95%](numbers.md#e4-miss-lb-s0-cal) of loops at the 95th percentile, so a lower bound
 above 1 counts as evidence, not as a stage of a rule. The
 burden of evidence falls on the party that wants the loop: in the one independent assessment of AI R&D
@@ -384,7 +403,7 @@ of AI R&D work" [@anthropic2026pace].
 times the largest closure among ungated inputs
 ([C11](05-formal.md#c11-closure-by-input-the-combination-rule), Theorem 11.2), so L3 gates every
 highly closed input together, and closure by input changes no rule until E4(d) decides
-([C11.3](verification/l4-red-team.md#c11)). A trigger, if E4(b) finds one, would need the margin
+([C11.3](verification/l4-red-team.md#c11)). A trigger, if one returns, would need the margin
 K* = 1 - m * K_dot * T_r (Corollary 6.6; [P6](verification/l4-red-team.md#the-protocol)).
 
 ### Elicited capability, with the budget named in advance
@@ -432,7 +451,7 @@ table summarises; the sections below give the reasons.
 |---|---|---|---|---|---|
 | L1 Compute held | Chip-time held: training, post-training, RL rollouts, teacher generation, inference, updates | The line on each path; a declaration filter that falls at the algorithmic rate at its own scale | Registry, metering, sampling, re-execution; blind to algorithms and consumer hardware | Low: counted, not limited | P1, P3, A1 to A3; scaling (3) |
 | L2 Undeclared compute | AI chips outside the registry; registered chips without a logged licence | Zero above a technical definition that falls as consumer chips improve; no covert reserve able to reach C* | Accounting at birth, intelligence, insiders; blind to the old pool and small nodes | Low for makers; high for host states, which have reversed such rules within months | O3, O4, P4; undeclared compute (1) |
-| L3 Closed research loops | AI-run changes to a frontier system's training inputs without logged human gates | Any loop on a frontier-scale system, whatever its gain, until E4(b) finds a working trigger | Staged runs (a measurement design), declarations, metered research compute; blind to the labour, so among rivals it rests on self-report | Low to moderate; near nil today; it stops loops that are probably subcritical | Y1a, D2, D6, F3; self-improvement (1) |
+| L3 Closed research loops | AI-run changes to a frontier system's training inputs without logged human gates | Any loop on a frontier-scale system, whatever its gain, until a trigger works, which needs real staged rounds (E4(b)) and elicitation that survives patterned withholding | Staged runs (a measurement design), declarations, metered research compute; blind to the labour, so among rivals it rests on self-report | Low to moderate; near nil today; it stops loops that are probably subcritical | Y1a, D2, D6, F3; self-improvement (1) |
 | L4 Distillation | Bulk training data from a teacher above a threshold below the line | Keyed to the teacher's elicited capability | Provider logs, evaluations; blind to fraudulent accounts and open weights | Moderate | A2, Y3; distillation (5) |
 | L5 Self-replication | Deployment above a replication threshold; release above a release threshold | Elicited replication, stage by stage | Evaluations, gate audits; blind to open weights | Very low; real for open science | Y1e; self-replication (6) |
 | L6 Continual learning | Update compute after deployment | Counted in lineage compute; re-evaluation on steps or drift | Metering, weight hashes, re-evaluation; blind to context | Moderate | Y1d; continual learning (6) |
@@ -453,8 +472,8 @@ model evaluations [@heim2024thresholds]; the EU presumes high-impact capability
 above [1e+25 FLOP](numbers.md#def-eu-presumption-flop) [@eu-ai-act-2024]. The filter falls at the
 algorithmic rate measured at its own scale, from the rates
 [A3](012-computational.md#a3-algorithmic-progress) gives. For its leak time to exceed Part II's
-line of [2.0 years](numbers.md#prot-line-declared), a cap needs [1.1 OOM](numbers.md#e18-need-part1-lo) to
-[2.9 OOM](numbers.md#e18-need-part1-hi) of headroom, [4.6 OOM](numbers.md#e18-need-verifier-part1-hi)
+line of [5.0 years](numbers.md#prot-line-declared), a cap needs [1.6 OOM](numbers.md#e18-need-part1-lo) to
+[5.2 OOM](numbers.md#e18-need-part1-hi) of headroom, [6.9 OOM](numbers.md#e18-need-verifier-part1-hi)
 with a cheap verifier (E18, on average rates).
 
 **Channel, and what it cannot see.** The registry; delay-based location verification, at about
@@ -482,7 +501,8 @@ suppliers ([O3](015-organisational.md#o3-chokepoints)).
 have for processing performance and HBM [@bis2023advancedcomputing; @bis2024hbm]
 ([O3](015-organisational.md#o3-chokepoints) gives the values), falling as consumer chips gain capability.
 For the existing stock, a registration window checked against makers' unit records, then contraband
-status. Whatever is not registered is a covert path for every party, and nothing here closes it
+status. Whatever is not registered is a covert path for every party, and nothing here closes it,
+neither a window at E27's historical rates nor attrition while drift continues (E28)
 ([what the protocol does about the pool](#undeclared-compute-and-secret-programmes)).
 
 On a covert path the line has a blunt form. Detection there takes decades on E5's central estimates and no
@@ -540,7 +560,8 @@ training efficiency, as AlphaEvolve's did [@novikov2025alphaevolve], counts as p
 with compute verification: the AI share of research work, algorithmic efficiency at fixed compute, and
 research spend by input ([Y1a](013-dynamical.md#y1a-the-software-loop)).
 
-**Threshold.** None on K until E4(b) finds a working trigger. Gates are spaced by the work an agent can
+**Threshold.** None on K until a trigger works, which needs both real staged rounds tight enough
+(E4(b)) and elicitation that catches an agent withholding gain in a pattern. Gates are spaced by the work an agent can
 do unattended: closer, they bind useful work; further apart, an agent crosses between them alone. The
 80% time horizon ([long-horizon autonomy](02-pathways.md#rank-8-long-horizon-autonomy)) is measured in
 human time: the
@@ -1041,7 +1062,7 @@ algorithms G(x) = x, and s* = min(1, h_w / (m * T_r)).
 - **On declared, licensed compute,** at the illustrative T_r, s* is as in the table below. All of this
   rests on the one published breakout budget of
   [2e+29 FLOP](numbers.md#def-hwp-breakout-budget). h_w is proportional to
-  the budget B, so s*(B) = min(1, B / B_1), where B_1 is [0.26](numbers.md#prot-coalition-budget-unity)
+  the budget B, so s*(B) = min(1, B / B_1), where B_1 is [0.64](numbers.md#prot-coalition-budget-unity)
   of that budget at fixed algorithms, rising by the same factor with in-run drift
   ([C7.3](verification/l4-red-team.md#c7)).
 - **Where only the historical channels see it,** s* has no number. It needs a bounded T_r, which on
@@ -1053,10 +1074,10 @@ algorithms G(x) = x, and s* = min(1, h_w / (m * T_r)).
 | s* on declared, licensed compute, at the illustrative T_r | Value |
 |---|---|
 | At fixed algorithms: even the whole projected fleet sits outside the line | [100%](numbers.md#prot-coalition-share-declared) |
-| With in-run drift at the central rate: the cap binds, the whole-fleet horizon exceeding the in-run line [1.24](numbers.md#prot-coalition-inrun-headroom) times | [100%](numbers.md#prot-coalition-share-inrun) |
-| With in-run drift at the high end | [37%](numbers.md#prot-coalition-share-inrun-high) |
-| With growth between renewals at the fleet's phi | [58%](numbers.md#prot-coalition-share-inrun-phi) |
-| E6's, with its illustrative T_r, the paper's lower budget, a coalition buying all new chips and no margin | [69%](numbers.md#e6-staged-share) |
+| With in-run drift at the central rate: the whole-fleet horizon is [0.06](numbers.md#prot-coalition-inrun-headroom) of the in-run line | [6%](numbers.md#prot-coalition-share-inrun) |
+| With in-run drift at the high end | [0.1%](numbers.md#prot-coalition-share-inrun-high) |
+| With growth between renewals at the fleet's phi | [3%](numbers.md#prot-coalition-share-inrun-phi) |
+| E6's, with its illustrative T_r, the paper's lower budget, a coalition buying all new chips and no margin | [5%](numbers.md#e6-staged-share) |
 
 **When a coalition polices itself.** Part III shows that up to h_w / T_r = m * s* (h_w / G(T_r) with
 in-run drift), no joint breakout is
@@ -1072,11 +1093,12 @@ E6 tested the share on the hardwired-pause paper's inputs, with illustrative T_r
 
 | What E6 tested | Result |
 |---|---|
-| Where in the paper's own budget range the overt line binds (s* < 1) | [5%](numbers.md#e6-budget-binding-share) of the range at the illustrative T_r; [36%](numbers.md#e6-budget-binding-share-e24) at E24's median time to a halt |
-| s* at the range's low end | [84%](numbers.md#e6-share-bullish); [43%](numbers.md#e6-share-bullish-e24) at E24's median time to a halt |
+| Where in the paper's own budget range the overt line binds (s* < 1) | [54%](numbers.md#e6-budget-binding-share) of the range at the illustrative T_r; [85%](numbers.md#e6-budget-binding-share-e24) at E24's median time to a halt |
+| s* at the range's low end | [34%](numbers.md#e6-share-bullish); [24%](numbers.md#e6-share-bullish-e24) at E24's median time to a halt |
 | Sourced payoffs inside the penalty condition | [2](numbers.md#e6-sourced-payoffs-inside) of 2, as illustrations: Gan's prize over penalty of [0.47](numbers.md#e6-gan-prize-over-penalty), and an analogue of Fudenberg and Koh's [@fudenberg2026cooperating]; how many real parties sit inside is not identified |
 | Repeated play, in Bernheim's sense [@bernheim1987coalition] | The penalty condition survives; re-admitting caught members raises the reward a reporter needs toward the whole prize, weakening the reward condition (Part III's repeated-play paragraph after Theorem 7.2, [C7](05-formal.md#c7-the-coalition-share)) |
-| A coalition that passes the line and absorbs algorithmic drift during its run | Success of [0.076](numbers.md#e6-staged-pi-line-inrun) per attempt, above beta, which a line at launch speed misses (Corollary 1.6a); with that drift the share must fall to [69%](numbers.md#e6-staged-share) ([29%](numbers.md#e6-staged-share-high) at high drift) |
+| A coalition that passes the line and absorbs algorithmic drift during its run | Success of [0.204](numbers.md#e6-staged-pi-line-inrun) per attempt, above beta, which a line at launch speed misses (Corollary 1.6a); with that drift the share must fall to [5%](numbers.md#e6-staged-share), and at high drift no share of
+[0.01%](numbers.md#e6-staged-search-floor) or more is safe (recorded as [0%](numbers.md#e6-staged-share-high)) |
 
 Algorithms do not stay fixed, so h_w shrinks every year: "agreements have a clock" [@gan2026clock].
 Against a coalition that includes a major power T_resp may be unbounded, and the regime offers
@@ -1102,10 +1124,9 @@ Whether denial lengthens or shortens the chokepoint's erosion horizon is not set
 If every path is outside the line when a party leaves, the regime needs no notice. Notice matters for
 holdings whose breakout time shrank during membership: if response can begin at notice and assets are
 frozen during it, N >= m * T_r - T_b(exiting), with T_b counting in-run drift
-([Part III](05-formal.md#compliance-as-an-equilibrium-inspection-games-with-no-known-last-period)), at
-most (m - 1) * T_r, [12 months](numbers.md#prot-notice-months) at the illustrative values. MIRI's draft
-also sets [12 months](numbers.md#org-miri-withdrawal) [@scher2025agreement], a match only our
-illustrative inputs make.
+([Part III](05-formal.md#compliance-as-an-equilibrium-inspection-games-with-no-known-last-period)), at most (m - 1) * T_r, [30 months](numbers.md#prot-notice-months) at the illustrative values. MIRI's draft
+sets [12 months](numbers.md#org-miri-withdrawal) [@scher2025agreement], shorter than the line asks at these
+illustrative inputs.
 
 Notice alone did not hold: North Korea suspended its NPT withdrawal a day before it took effect and
 later revived it [@bunn2005npt]. It works only if assets are frozen during it
@@ -1127,18 +1148,39 @@ gain reached the holder:
 | The Rosetta rate | [3.9 years](numbers.md#prot-pool-years-rosetta) |
 
 The paper's own covert evasion budget is smaller than its overt one, so on its terms these times are
-upper bounds. E5's detection time on that path is in [the response-time table](#response-time).
+upper bounds. Attrition lengthens them: with every chip failing from now at the highest rate any
+record of accelerator fleets supports, [29%/yr](numbers.md#attr-hazard-max) (E28), they become
+[34.1 years](numbers.md#attr-pool-years-small), [8.6 years](numbers.md#attr-pool-years-ho) and
+[4.5 years](numbers.md#attr-pool-years-rosetta) at the three rates of growth, and at fixed
+algorithms the stock never reaches the budget. E5's detection time on that path is in [the response-time table](#response-time).
 
 So at any rate of algorithmic progress Part I measured, the smuggled stock is a covert path that fails
-the line. **For covert paths the line reduces to "hold no covert reserve".** The protocol stands or
-falls on closing the pool, and nothing in it closes the pool today
+the line. **With no response on unregistered chips bounded, any covert
+holding fails the line whatever its size, so on covert paths the line adds nothing to "hold no
+covert reserve".** The protocol stands or
+falls on closing the pool, and nothing in it closes the pool today: E27 finds no historical rate of
+surrender or registration that would, and E28 finds attrition slower than drift at every rate of
+growth in the table above
 ([P3](verification/l4-red-team.md#the-protocol)). Makers' records count chips made, not where the
 unregistered ones went; the stock that predates the regime registers only if its holders choose; and
 finding contraband needs the channels E5's central estimates put at decades. Until it closes, C1,
-by the convention that charges the whole pool to every party, places every party inside the line
-through it, and a regime that classifies compliant and
-non-compliant parties alike cannot reward compliance through the line
-([C1.2](verification/l4-red-team.md#c1); [P4](verification/l4-red-team.md#the-protocol)). The
+by the convention that charges the whole pool to every party, can show no party outside the line,
+and a regime that classifies compliant and non-compliant parties alike cannot reward compliance
+through the line ([C1.2](verification/l4-red-team.md#c1); [P4](verification/l4-red-team.md#the-protocol)).
+That is a failure to certify under a convention chosen to be safe, not a finding
+that every party is inside: the pool's source bounds the largest hidden cluster in the world, not
+any one party's holding [@koopmanschap2026gpu]. Apportioned instead, with the smuggled stock charged
+to the one country it entered and nothing to the others, that country is still inside on the
+covert path, whatever the stock's size, since no response on its unregistered chips is bounded.
+The others carry no covert holding. On the declared path, at fixed algorithms and before any fall
+between renewals, no holding is inside: even the whole projected fleet would take
+[1.6](numbers.md#l6-fleet-headroom-fixed) times the line to reach the breakout budget. Counting the drift a run absorbs, as an
+upper bound, and phi at the fleet's growth between renewals, a party holding more than
+[3%](numbers.md#prot-coalition-share-inrun-phi) of the projected fleet is inside, a share the largest holders exceed: the five US
+hyperscalers own more than [70%](numbers.md#org-hyperscaler-share) of the world's AI compute [@you2026chipowners]. So below that
+share the convention that gives cloud compute and distillation no detection, not evidence, keeps a
+party from being shown outside the line; above it, the in-run drift bound and the one assumed
+breakout budget place it inside. The
 protocol does five things.
 
 1. **Declare the line unmet.** No classification is a prevention guarantee until the pool closes. As
@@ -1155,7 +1197,11 @@ protocol does five things.
    leaves registration at birth's own residual, [87](numbers.md#e27-fleet-after-over-floor-bound) times
    the bound floor on 2024 and 2025 sales alone.
 3. **Slow the drift the pool can use.** The restriction on research that changes scaling at frontier
-   scale slows covert holders too; small-scale drift goes on, so this only buys time.
+   scale slows covert holders too; small-scale drift goes on, so this only buys time. Attrition
+   would close the pool only if the drift the pool can use stayed below
+   [1.34](numbers.md#attr-breakeven-drift-max) a year (E28), which is below the small-compute bound
+   of [1.52](numbers.md#comp-gundlach-small-annual-max), itself a cap on small-scale gains from
+   above; whether a restriction can hold the drift that low is unmeasured.
 4. **Weight the channels that worked:** intelligence shared among rival blocs, each wanting to expose
    the other, and insiders with rewards rather than protections alone
    ([O4](015-organisational.md#o4-covert-supply-how-secret-programmes-were-run-and-found)).
@@ -1178,6 +1224,30 @@ E27's record of closing stocks held off any register, whose transfer to chips is
 | The best reading of one case, the only one under the median floor and never under the bound | [99.89%](numbers.md#e27-recovery-best-hi) |
 | The smallest share records kept from the start left unaccounted for (US highly enriched uranium) | [0.37%](numbers.md#e27-records-residual-min) |
 | Chips sold in 2024 and 2025 left unaccounted for at that share, over the bound floor | [87](numbers.md#e27-fleet-after-over-floor-bound) times |
+
+Nor does the pool close by wearing out. Chips that fail leave it while drift lowers the chips a
+breakout needs, so its multiple of the floor for a fixed capability moves as the share surviving
+times the drift since, and falls only if the hazard of failure exceeds the logarithm of the yearly
+drift. E28 and the fleet counts in the model set the records of accelerator fleets against that:
+
+| Attrition against drift (E28) | Value |
+|---|---|
+| GPUs replaced a year on NCSA's Delta, A100 and H100 [@cui2025gpuresilience] | [0.4%/yr](numbers.md#attr-delta-a100-rate) and [0.8%/yr](numbers.md#attr-delta-h100-rate) |
+| Interruptions attributed to the GPU in Llama 3's pre-training, a GPU-year, read as losses: an upper reading [@grattafiori2024llama3] | [11%/yr](numbers.md#attr-llama3-rate) |
+| Titan's original GPUs from two years of age, failures only and every removal as a loss [@ostrouchov2020titandata] | [12.7%/yr](numbers.md#e28-orig-hazard-wear) and [28.9%/yr](numbers.md#e28-orig-hazard-wear-removed) |
+| Share of them still running at the end of the record, [5.7 years](numbers.md#e28-record-years), the same two readings | [61%](numbers.md#e28-orig-surv-end) and [38%](numbers.md#e28-orig-surv-end-removed) |
+| Share of the pool lost a year at the highest reading, [29%/yr](numbers.md#attr-hazard-max) | [25%](numbers.md#attr-loss-max) |
+| Share that must be lost a year for the pool's multiple not to grow: the small-compute bound, Ho et al.'s rate, the Rosetta rate | [34%](numbers.md#attr-breakeven-loss-small), [63%](numbers.md#attr-breakeven-loss-ho) and [83%](numbers.md#attr-breakeven-loss-rosetta) |
+| Drift below which the highest reading wins (Titan's failure rate alone) | [1.34](numbers.md#attr-breakeven-drift-max) a year ([1.14](numbers.md#attr-breakeven-drift-wear)) |
+| The pool over the bound floor after the record's span, aged as Titan's original GPUs, every removal a loss: no drift, the small-compute bound, Ho et al.'s rate | [471](numbers.md#attr-record-multiple-nodrift), [5,116](numbers.md#attr-record-multiple-small) and [130,000](numbers.md#attr-record-multiple-ho) times, from [1,200](numbers.md#e8-pool-shrink-1e26-pause) |
+| Years for attrition alone to bring the pool below the bound floor with no drift, each rate held constant past any measured span: the highest reading, Titan's failure rate, Llama 3's, Delta's H100 rate | [24 years](numbers.md#attr-years-nodrift-max), [56 years](numbers.md#attr-years-nodrift-wear), [64 years](numbers.md#attr-years-nodrift-llama3) and [866 years](numbers.md#attr-years-nodrift-delta) |
+
+So at every rate of growth in the smuggled stock's table, the pool's multiple of what a breakout
+needs grows despite attrition, and with drift stopped it falls below the floor only over decades of
+extrapolation. What would decide the rest is untested: hazards past the record's span, which would
+have to rise above the break-even and stay there; chips held unpowered, which a machine in
+continuous use does not show; repair and cannibalisation by a holder without the vendor; and the
+drift a pool can use under the restriction in step 3.
 
 ## What stays allowed and keeps improving
 
@@ -1222,8 +1292,8 @@ Hold-up, other false lapses, licence overhead and disclosure are not estimated.
    ceiling that rises only if C* is revised upward on evidence.
 2. **Today the line is evaluable only on the declared path, with illustrative inputs.** By the
    conventions that charge the whole pool to every party and give cloud compute and distillation no
-   detection, every party is inside it through them, and under Proposition 1.8 so is any holder of a
-   frontier checkpoint. Useful AI stays allowed only under the interim rule on declared
+   detection, no party can be shown outside it through them, and under Proposition 1.8 nor can any
+   holder of a frontier checkpoint. Useful AI stays allowed only under the interim rule on declared
    paths, which is not a prevention guarantee ([P4](verification/l4-red-team.md#the-protocol)).
 3. **Precaution compounds.** The fast-path tables, the margin, phi and the in-run factor each push
    declared holdings toward the line. If every relevant T_b interval spans it, frontier holdings fall
@@ -1257,18 +1327,18 @@ detect it and what remains.
 | Failure | Named in | What would detect it | What remains |
 |---|---|---|---|
 | Diversion at the edges of the supply chain | [O3](015-organisational.md#o3-chokepoints) | Registration at birth, location verification, interdiction, insiders, smuggling models | Diversion detected at an assumed [25%](numbers.md#org-diversion-detect); an untraced pool, of assumed size, [1,200](numbers.md#e8-pool-shrink-1e26-pause) times the 1e26 floor taken as a bound; the smuggled stock alone over the FP8 bound, [824](numbers.md#formal-pool-over-floor-bound), is one estimate among these; pre-regime stock registers only voluntarily |
-| The pool left open | [P3](verification/l4-red-team.md#the-protocol) | Registration with an amnesty, makers' records, contraband status | Nothing closes it; while it is open every party fails the line, by the convention that charges the whole pool to every party |
+| The pool left open | [P3](verification/l4-red-team.md#the-protocol) | Registration with an amnesty, makers' records, contraband status | Neither a window at E27's historical rates nor attrition while drift continues (E28) closes it; while it is open no party can be shown outside the line, by the convention that charges the whole pool to every party |
 | The chokepoint holder reversing itself | [O3](015-organisational.md#o3-chokepoints) | The sealed log shows exports at once | A sovereign can choose to sell; the protocol makes reversal visible, not impossible |
-| Algorithmic progress at fixed compute | [A3](012-computational.md#a3-algorithmic-progress) | Thresholds falling on a schedule; evaluations every [4](numbers.md#comp-rsp-cadence)x; mandatory declarations of efficiency at fixed compute | Algorithms are invisible and E1's fit of the frontier's rate is unstable, which public data cannot steady; a capped party closes an example headroom in [2.2 years](numbers.md#comp-leak-years-rosetta) to [9.3 years](numbers.md#comp-leak-years-small); the covert pool crosses the budget in years |
+| Algorithmic progress at fixed compute | [A3](012-computational.md#a3-algorithmic-progress) | Thresholds falling on a schedule; evaluations every [4](numbers.md#comp-rsp-cadence)x; mandatory declarations of efficiency at fixed compute | Algorithms are invisible and E1 bounds the drift rate only below the frontier, for want of frontier compute estimates; a capped party closes an example headroom in [2.2 years](numbers.md#comp-leak-years-rosetta) to [9.3 years](numbers.md#comp-leak-years-small); the covert pool crosses the budget in years |
 | Distributed training below every floor | [P4](011-physical.md#p4-the-footprint-and-its-floor) | Chip accounting and licences, which do not care where a chip is; E14 measures the distribution tax | A facility channel sees one node at a time; traffic and purchases are unmodelled; single sites drop below the satellite line by about [2029](numbers.md#e8-cross-sat-1e26-now); decentralised compute grows about [20](numbers.md#org-decentral-growth) times a year [@sevilla2025decentralized] |
 | Capability hidden beyond elicitation | [D5](01-anatomy.md#d5-elicited-capability-robust-to-hiding) | Named budgets with measured rates; placement by compute beyond the range | Evaluations can establish lower bounds on capability but not upper bounds [@barnett2024evaluations], and above expert level there are no demonstrations, so no guarantee where D1 begins; placement by compute adds E1's [2.8 OOM](numbers.md#e1-gpqa-overlap-oom) overlap, measured on one benchmark; rates hold only against hiding inside the sampled population. A model that games its own evaluation is adaptive hiding, which D5 excludes, so every gate keyed to elicited capability is open to it |
 | An evader moving progress between paths | [C1.1](verification/l4-red-team.md#c1) | Proposition 1.8's line where progress carries over | The line tightens wherever a fast path has a slow response |
-| Repeated attempts | [C1.4](verification/l4-red-team.md#c1) | Halts that remove holdings; a bound on attempts | In E24, [67%](numbers.md#e24-halt-share-reversed) of halts were later reversed or shown incomplete; nothing verifies that a halt deletes progress, and with progress kept a party on the line wins within [8 attempts](numbers.md#formal-attempts-progress-kept) (Proposition 1.11) |
+| Repeated attempts | [C1.4](verification/l4-red-team.md#c1) | Halts that remove holdings; a bound on attempts | In E24, [67%](numbers.md#e24-halt-share-reversed) of halts were later reversed or shown incomplete; nothing verifies that a halt deletes progress, and with progress kept a party on the line wins once the chips it commits over the regime's life reach [20](numbers.md#l6-attempts-holdings) times the line's holdings (Proposition 1.11) |
 | Covert fabrication | [O4](015-organisational.md#o4-covert-supply-how-secret-programmes-were-run-and-found) | EUV tool tracking, imagery of fabs, intelligence; the denial multiplier | A large state with its own chain at older nodes; deterrence only |
 | Distillation | [Pathways](02-pathways.md#rank-5-distillation-from-a-stronger-model) | Provider logs; a capability jump without matching compute | Fraudulent account networks; open weights make it moot |
 | Weight theft or exfiltration | [Pathways](02-pathways.md#rank-4-theft-of-weights) | Weights near the line secured against states [@nevo2024securing]; registered chips attest the models they load [@harack2025oxford]; insiders and intelligence | Part I has no evidence on how often weights are stolen or how well they are protected, and nothing measures the time to steal. A stolen frontier checkpoint moves the thief's T_b to its victim's, carried on the thief's compute; on unregistered chips no compute channel sees it, and an altered copy declared as the thief's own is caught only by an evaluation flag. A gap ([stolen weights](#stolen-weights-a-pathway-without-a-mechanism)) |
 | A major power outside | [O2](015-organisational.md#o2-race-dynamics) | Imagery, intelligence, the denial multiplier | With its own chain, the regime offers deterrence only, as Mutual Assured AI Malfunction proposes [@hendrycks2025superintelligence]; without penalties, coalitions stay small [@nordhaus2015climate] |
-| Disputed thresholds | [D3](01-anatomy.md#d3-breakout-time) | Tables agreed in advance, revised on schedule | C* cannot be measured, no procedure yields it with a bounded error, and no interval tabulated in advance holds (C2(a) is cut); by our conjecture in D4, a disputed line may behave like an uncertain one [@barrett2012climate]. A dispute freezes the old tables and lapses the renewals it touches, so a party that rejects the frozen C* may leave ([the assumption](#breakout-time-read-from-tables-agreed-in-advance)) |
+| Disputed thresholds | [D3](01-anatomy.md#d3-breakout-time) | Tables agreed in advance, revised on schedule | C* cannot be measured, no procedure yields it with a bounded error, and no interval tabulated in advance holds near the line (C2(a) is not shown); by our conjecture in D4, a disputed line may behave like an uncertain one [@barrett2012climate]. A dispute freezes the old tables and lapses the renewals it touches, so a party that rejects the frozen C* may leave ([the assumption](#breakout-time-read-from-tables-agreed-in-advance)) |
 | A broken hardware trust anchor | [C9.4](verification/l4-red-team.md#c9) | Makers' diversity, re-keying where a fix allows, and inspection, metering and re-execution, which do not rest on the anchor | Every on-chip channel fails together [@chuang2026teefail], and lapse with them, since a broken chip ignores its licence; a flaw in fixed hardware lasts until the chips are replaced [@buhren2019sev]. A holder that breaks its own chips quietly runs on forged renewals until inspection or metering finds it; then the response is judgement ([when a trusted party fails](#when-a-trusted-party-fails)) |
 | Licence hold-up | [Novelty](03-novelty.md#renewal-by-k-of-n-licensors-from-rival-blocs) | Published signing rules; periods set per holding; the log | Under lapse by default a blocking set outside a holder's bloc can stop its chips, and deadlock stops all; stale tables while any bloc objects; how often hold-up would stop useful AI, and the licensors' incentives, are not analysed ([lapse by default](#lapse-by-default-and-its-price)) |
 | Chips kept offline to bank licensed time | [C9](05-formal.md#c9-the-height-clocked-licence) | The powered-time counter caps compute per licence; a trusted real-time clock or fresh challenge would cap calendar time | Up to one budget of compute per chip, at least [1.099](numbers.md#e25-budget-least) times the nominal period plus a margin, spent whenever the holder chooses |
@@ -1304,10 +1374,10 @@ the world. Where an element is a candidate claim, the claim is named; it must pa
 | The organising idea: an IAEA-style line between permitted and regulated AI | Prior work | [@openai2023governance]; [@sastry2024compute] | none |
 | The pathway ranking that places the limits | Extends prior work, as an application of acquisition path analysis | [@clarke2022mtair]; [@barrett2016asipath]; [@fithian2026hardwired]; [@remler2026distillation] | C12, as a judgement |
 | The line per path, T_b(p) >= m * (T_d(p) + T_resp(p)), with a margin m | Prior work, applied: timely detection per path in physical protection ([EASI, 1977](verification/l1-prior-art-c1-c6.md#c1)), the arms-control verification standard, and breakout against response in AI | [@snell2007itc20]; [@hafemeister2008ctbt]; [@gan2026clock]; [@fithian2026hardwired] | C1, as an application: the margin lemma, (b), is the partial-factor format of structural design [@jrc2008eurocodes], and (c), T_r computed from drills, is cut |
-| Breakout tables by holding class, with loop gain and scale-dependent efficiency, as an accounting frame | Combination of prior work; C2(a), the interval tabulated in advance, is cut, E18 cuts against the backtest (c) and does not show the gain over one multiplier (b) | [@miotti2025narrowpath]; [@fithian2026hardwired]; [@iaea-glossary-2022] | None: C2 is downgraded to an accounting frame and claims nothing |
+| Breakout tables by holding class, with loop gain and scale-dependent efficiency, as an accounting frame | Combination of prior work; C2(a), the interval tabulated in advance, is not shown, E18 cuts against the backtest (c) and does not show the gain over one multiplier (b) | [@miotti2025narrowpath]; [@fithian2026hardwired]; [@iaea-glossary-2022] | None: C2 is downgraded to an accounting frame and claims nothing |
 | Prevention near the line, deterrence far from it | Prior work (the model); a design choice here | [@gan2026clock]; [@coe2020arms] | none |
 | The loop-gain trigger, on K rather than the per-round ratio | Prior work for the condition and its use as a trigger; the trigger failed in E4, and the round identity and staged design stand only as a measurement design | [@blumberg2020supercritical]; [@cunningham2026rsi]; [@srikanth2026aide2]; [@freckleton2006census]; [@ashenfelter1992twins] | C4, as a measurement design |
-| The two-stage rule (upper bound on K gates, lower bound escalates) | Withdrawn with the trigger; if E4(b) revives it, prior work: the Basle traffic light gates on one error and escalates on the other, and criticality safety accepts subcriticality only below an upper limit with a margin | [@bcbs1996backtesting]; [@nureg2001cr6698]; [@gdm-fsf-v3-1-2026] | none |
+| The two-stage rule (upper bound on K gates, lower bound escalates) | Withdrawn with the trigger; if the trigger returns, prior work: the Basle traffic light gates on one error and escalates on the other, and criticality safety accepts subcriticality only below an upper limit with a margin | [@bcbs1996backtesting]; [@nureg2001cr6698]; [@gdm-fsf-v3-1-2026] | none |
 | Elicited capability with measured miss and false-alarm rates | Extends prior work; the statistics are diagnostic-test practice | [@fda2007diagnostic]; [@greenblatt2024password]; [@abubaker2026fuzzing]; [@taylor2025auditinggames] | C5 |
 | Compute held, counted across the lineage | Prior work | [@sastry2024compute]; [@heim2024thresholds]; [@fpf-sb53-2025] | none |
 | Registered chips under expiring licences | Prior work | [@petrie2025flexheg1]; [@petrie2025flexheg2]; [@petrie2024offline] | none |
@@ -1360,13 +1430,13 @@ error. In the protocol's terms:
    headers; the rest is untested, needs an intact secure element, and needs drills. If it fails, the
    declared path has no usable T_resp either.
 3. **C* and the efficiency path do not leave every relevant T_b spanning the line** (C2, an accounting
-   frame). E1's fit of the frontier's rate is unstable and does not pin down the compute share, and in
+   frame). E1 bounds the drift rate only below the frontier and does not settle the compute share, and in
    E18 the leak came in jumps; E15 remains (C2.8). If they do span it, useful AI is not kept.
 4. **Attempts can be bounded** (C1, Proposition 1.11). The guarantee is per attempt, and attempts are
    bounded only by halts that delete the progress they act on and take the holdings out of use. Lapsed
    chips stay lapsed, but nothing verifies the deletion of weights, and with progress kept a party on
-   the line wins within [8 attempts](numbers.md#formal-attempts-progress-kept) if each halt takes one
-   licence period.
+   the line wins once the chips it commits over the regime's life reach [20](numbers.md#l6-attempts-holdings) times the line's holdings, if each
+   halt takes one licence period.
 5. **The states that host the chokepoints bind themselves.** No experiment tests this, and past
    compliance is weak evidence: treaties often ask little beyond what states would do anyway
    [@downs1996compliance]. It is the political footing everything else stands on.

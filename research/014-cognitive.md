@@ -454,9 +454,10 @@ closure (D6), where Part II puts it, not to the capability.
     [2 clusters](numbers.md#e21-clusters-tstar), and lies wholly inside the tested budgets for some
     model in [1 clusters](numbers.md#e21-clusters-tstar-two-sided), cyber. Details are in F4.
   - **MLE-bench's verdict depends on the rank named.** The best entry beats the median entrant in
-    [71.1%](numbers.md#e21-mle-median-best) of competitions (an upward-biased pick, the best by
-    medal share) and the gold-threshold entrant in [25.8%](numbers.md#e21-mle-gold-best); the verdict
-    flips on [45.3%](numbers.md#e21-mle-flip-best) of competitions when the comparison moves from the
+    [71.1%](numbers.md#e21-mle-median-best) (an upward-biased pick, the best by medal share) and the
+    gold-threshold entrant in [25.8%](numbers.md#e21-mle-gold-best) of its runs, each the share of its
+    seeded runs that win on a competition, averaged over competitions, not a count; on the same
+    average the verdict flips in [45.3%](numbers.md#e21-mle-flip-best) of runs when the comparison moves from the
     median to the gold threshold, just the difference of the two shares, since beating the gold
     threshold implies beating the median. Nothing is matched (entrants had weeks or months), so t\* is not
     identified there except as a lower bound. The share won rises with the entry's date (rank

@@ -48,7 +48,7 @@ it goes (Corollary 1.6a), and that re-admitting caught members raises the reward
 | C1 | Proved under stated assumptions; corrected three times (per path, then adaptive evaders and repeated attempts, then in-run drift) | Lemma 1.1, Props 1.2, 1.4 to 1.11, Cors 1.3, 1.6a, 1.10a, 1.10b | `c1_margin.py`, `c1_drift_attempts.py` | State the line per attempt, and bound the attempts only with halts that delete progress and consume holdings (A1.8); per path only where progress restarts and responses beat every breakout; where progress carries over, c_min x* >= ln(1/beta); count precursors the evader can see as findings; compute T_b with the drift a run absorbs while it runs, or raise a launch-speed line to G(m T_r); against an adaptive evader under drift, divide each path's line by the speed's rise between re-checks |
 | C2 | Formal part proved under monotone inputs; the rest empirical | Thm 2.1, Cors 2.2, 2.3 | `c2_monotone.py` | Assume, and test, that no input lowers breakout's left side; pair each path with its own T_r |
 | C3 | Proved under stated assumptions; Thm 3.2 restricted | Thms 3.1 to 3.3, Cor 3.4 | `c3_evader.py` | Merging is safe under any dependence; "between the larger rate and the sum" needs positive dependence; an anchor the evader can break is a path with rate zero; common cause needs a scalar or independent-component latent |
-| C4 | Identity proved (exact in a transformed form; the claim's form is first-order); coverage empirical; trigger corrected; the claim is now a measurement design | Lemmas 4.1, 4.2, Props 4.3 to 4.6, Cor 4.5a | `c4_identity.py` | Trigger on the gain K, not on the per-round ratio g_k against a fixed g* below 1; drop "bounded at 2.7 times"; do not rely on two held-out sets, a remedy E4 shows fails at calibrated noise; quote the false-alarm rate of the K rule, not of r; wait on E4(b) |
+| C4 | Identity proved (exact in a transformed form; the claim's form is first-order); coverage empirical; trigger corrected; the claim is now a measurement design | Lemmas 4.1, 4.2, Props 4.3 to 4.6, Cor 4.5a | `c4_identity.py` | Trigger on the gain K, not on the per-round ratio g_k against a fixed g* below 1; drop "bounded at 2.7 times"; do not rely on two held-out sets, a remedy E4 shows fails at calibrated noise; quote the false-alarm rate of the K rule, not of r; wait on E4(b) and on elicitation that survives patterned withholding |
 | C5 | Proved (textbook) | Thm 5.1, Props 5.2, 5.3 | `c5_binomial.py` | None; add the counts with misses and the sequential test |
 | C6 | Proved; the certificate holds for signed matrices through K+; runaway proved for nonnegative couplings, ruled out for any signs when rho(K+) < 1 | Lemma 6.1, Thm 6.2, Cors 6.3, 6.5, 6.6, Thm 6.4 | `c6_certificate.py`, `c6_runaway.py` | (b) needs exhaustive search, not greedy cuts; (c) restates C4 for a fully closed loop and is not a separate result; for signed couplings, certify rho(K+), not rho(K) |
 | C7 | (a) proved; (b) false as stated, corrected | Prop 7.1, Thm 7.2 | `c7_coalition.py` | No deviation is self-enforcing up to h_w / T_r = m s*, not s*, given R_i > beta V_i (two or more members) or beta V_i <= (1 - beta) P_i (anyone); "none can" without these conditions is false; under repeated play with re-admission the reward must exceed beta V_i / (1 - delta (1 - beta)); with in-run drift, s* uses G(m T_r) |
@@ -195,15 +195,15 @@ so T >= m T_r. At speed v0 g(tau) the work done is exactly v0 G(tau), and T = G^
 
 E6 measures the gap. A coalition that passes the protocol's line computed at launch speed, at the
 hardwired-pause paper's bullish budget, then grows until the next declaration, succeeds per attempt
-with at most [0.009](numbers.md#e6-staged-pi-line) if its algorithms are fixed at launch, but with
-[0.076](numbers.md#e6-staged-pi-line-inrun), above beta, if the run absorbs algorithmic drift as it
-goes, which is E6's upper bound on drift. The line admits [84%](numbers.md#e6-share-bullish) of the
+with at most [0.019](numbers.md#e6-staged-pi-line) if its algorithms are fixed at launch, but with
+[0.204](numbers.md#e6-staged-pi-line-inrun), above beta, if the run absorbs algorithmic drift as it
+goes, which is E6's upper bound on drift. The line admits [34%](numbers.md#e6-share-bullish) of the
 fleet; the largest share whose staged success stays at or below beta is
-[69%](numbers.md#e6-staged-share) at the ledger's central drift and
-[29%](numbers.md#e6-staged-share-high) at its high end, with no margin left. So the margin does not
+[5%](numbers.md#e6-staged-share) at the ledger's central drift, and at its high end no share of
+[0.01%](numbers.md#e6-staged-search-floor) or more is safe (recorded as [0%](numbers.md#e6-staged-share-high)), with no margin left. So the margin does not
 absorb in-run drift. At the protocol's margin and declared T_r, Corollary 1.6a raises the
-launch-speed line by a factor of [3.2](numbers.md#formal-inrun-line-factor) at the central drift rate
-and [10.6](numbers.md#formal-inrun-line-factor-high) at the high end; both are upper bounds, since
+launch-speed line by a factor of [28.2](numbers.md#formal-inrun-line-factor) at the central drift rate
+and [1105.0](numbers.md#formal-inrun-line-factor-high) at the high end; both are upper bounds, since
 they assume a run adopts every gain the moment it appears. `c1_margin.py` records a run on the line
 of Proposition 1.6 computed at launch speed that succeeds with more than beta, and checks
 Corollary 1.6a on random instances.
@@ -333,7 +333,9 @@ line; under re-checks every licence period, the same evader is held to Propositi
 
 **Corollary 1.10b (holding hazard).** If instead findings on a path come at a rate per unit of
 holding time, whether the evader runs or waits, as E5 measures covert programmes from their start,
-then with a continuous cumulative hazard Phi from launch a single-path run succeeds with probability
+and g bounds the speed available at each time tau after launch whether the party ran or waited (at a
+constant drift rate it does), then with a continuous cumulative hazard Phi from launch a single-path
+run succeeds with probability
 exp(-Phi(F - T_resp)) at finish time F, and the best plan is to run at once at full speed. Corollary
 1.6a with m = 1 is then exact: success is at most beta iff T_b0 >= G(T_d + T_resp). *Proof:* by any
 time tau the run has done at most G(tau) of its launch-speed work, with equality at full speed from
@@ -396,9 +398,10 @@ the holdings it acted on out of use, from a supply that is finite over the regim
 We name this (A1.8); without it no bound on attempts exists, by (a) and (c). Neither half comes with
 the response. A licence lapse stops chips: it removes holdings only if lapsed chips stay lapsed for
 that party, and it removes no progress, since weights and checkpoints are files and their deletion
-must be verified, which no channel in this work does. If progress survives and every halt takes one
-licence period, a party on the protocol's line succeeds with certainty within
-[8 attempts](numbers.md#formal-attempts-progress-kept). A penalty bounds attempts only through a
+must be verified, which no channel in this work does. If progress survives and every halt takes one licence period, a party on the protocol's line
+succeeds with certainty within [20 attempts](numbers.md#formal-attempts-progress-kept) on the same holdings; since lapsed chips
+stay lapsed, the bound under lapse is in holdings: success is certain once those it commits reach
+[20](numbers.md#l6-attempts-holdings) times the line's (Proposition 1.11(a)). A penalty bounds attempts only through a
 budget: if each caught attempt costs P from a budget B, at most floor(B / P) are caught, and with
 progress deleted the chance of success is at most (floor(B / P) + 1) beta (Proposition 1.9); with
 re-admission and no
@@ -488,7 +491,9 @@ largest jump that can arrive within m T_r, not the mean rate.
 **Fails when.** An input raises one term and lowers another. The live case is scale dependence: if
 the drift rate fell fast enough with scale, more chips could lengthen T_b and the two-corner
 interval would miss. The evidence points the other way, since the largest efficiency gains are larger
-at scale [@gundlach2025origin], but it is an assumption for E1 and E15 to test. With drift falling
+at scale [@gundlach2025origin], but E1 found drift falling with scale on its full sample,
+[-0.34 OOM a year per OOM](numbers.md#e1-drift-per-oom), a sign not robust across samples, so it
+stays an assumption until E15 runs. With drift falling
 with scale, `c2_monotone.py` found interior values outside the two-corner interval in 202 of 1,500
 random boxes, while the termwise bound held in all.
 
@@ -673,7 +678,8 @@ measurement error, the difference regression returns
 [0.57](numbers.md#e4-diff-bias-meas1) of the true r on one set and
 [8.11](numbers.md#e4-diff-bias-meas2) on two, and where the noise is real variation in a round's gain
 a second set measures it identically. So this file does not recommend two sets, and C4, now a
-measurement design, waits on E4(b).
+measurement design, waits on E4(b), and its trigger also on elicitation that survives an agent
+withholding gain in a pattern.
 
 **What is empirical.** Coverage of the interval within [5 rounds](numbers.md#claim-d2-rounds)
 (E4(c)); whether real runs put K on one side of 1 (E4(a), E4(b)); transfer from small runs to the
@@ -1288,8 +1294,8 @@ outside the model.
    attempts are bounded only under (A1.8): halts that delete the progress they act on, verified, and
    take holdings out of use from a lifetime supply that is finite (Proposition 1.11). Nothing in the
    protocol yet verifies a deletion, and with progress kept, a party on the line succeeds with
-   certainty within [8 attempts](numbers.md#formal-attempts-progress-kept) if every halt takes one
-   licence period.
+   certainty once the chips it commits over the regime's life reach [20](numbers.md#l6-attempts-holdings) times the line's holdings, if every
+   halt takes one licence period.
 3. **Bounded errors (C1, C2).** Proposition 1.2 needs one-sided errors with known bounds. C* is a
    convention whose distance from D1 nobody can measure, so its error has no bound: m covers error in
    applying the agreed tables, not in the tables' truth. No procedure yet yields C* with a bounded

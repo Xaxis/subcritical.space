@@ -146,6 +146,27 @@
    "entry": "tools/exp/e25_licence_log.py",
    "reach": ".venv/bin/python tools/exp/e25_licence_log.py (E25)",
    "area": "experiments"
+  },
+  {
+   "kind": "cli",
+   "label": "e26-footprint-hazard",
+   "entry": "tools/exp/e26_footprint_hazard.py",
+   "reach": ".venv/bin/python tools/exp/e26_footprint_hazard.py (E26)",
+   "area": "experiments"
+  },
+  {
+   "kind": "cli",
+   "label": "e27-pool-closure",
+   "entry": "tools/exp/e27_pool_closure.py",
+   "reach": ".venv/bin/python tools/exp/e27_pool_closure.py (E27)",
+   "area": "experiments"
+  },
+  {
+   "kind": "cli",
+   "label": "e28-pool-attrition",
+   "entry": "tools/exp/e28_pool_attrition.py",
+   "reach": ".venv/bin/python tools/exp/e28_pool_attrition.py (E28)",
+   "area": "experiments"
   }
  ],
  "tests": [

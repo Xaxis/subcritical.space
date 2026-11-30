@@ -4,17 +4,16 @@
 
 Use and serving at any scale, training below the line, agents, narrow systems, science and
 AI-assisted research stay free by the rules, as does today's everyday use, concentrated in software
-development and writing [@handa2025aei]; only closed loops on frontier training are gated. Every
-party is inside the line today, so this holds only under the interim rule, which gives no prevention
-guarantee, not under the line itself. The costs are estimated only where the ledger has a number:
+development and writing [@handa2025aei]; only closed loops on frontier training are gated. No party
+can be shown outside the line today, so this holds only under the interim rule, which gives no
+prevention guarantee, not under the line itself. The costs are estimated only where the ledger has a number:
 registering about [13.6 million H100e](../research/numbers.md#org-sold-2025) of AI compute sold a
 year, an evaluation about every [6 months](../research/numbers.md#prot-eval-interval-months) at
 frontier pace, leak times [1.8](../research/numbers.md#prot-fast-path-factor) times shorter on the
 fast-path tables, and the clock's false stops (a budget set on the past would have stopped
 [6.3%](../research/numbers.md#e25-oos-2021) of 2021's licences early, E25). Hold-up, other false
 lapses, licence overhead and disclosure are not estimated. The costs fall on chip holders,
-developers near the frontier, open science and confidentiality [@coe2020arms]. Prevention near the
-line is a design choice that Gan's model, at its illustrative payoffs, does not support (D4).
+developers near the frontier, open science and confidentiality [@coe2020arms].
 
 ## Where the promise is not kept
 
@@ -31,7 +30,8 @@ hostage. MIRI's cluster cap [@scher2025agreement] burdens small actors yet lets 
 At an assumed [1,000,000 chips](../research/numbers.md#phys-chips-unaccounted), the untraced pool
 is, as a point estimate, [1,200](../research/numbers.md#e8-pool-shrink-1e26-pause) times the floor
 of a [1e+26 FLOP](../research/numbers.md#phys-rahman-1e26-local) run over a pause, the floor taken
-as a bound; nothing closes it, and E27 finds no historical rate that would. Evaluations can
+as a bound; no route tested closes it: E27 finds no historical rate of surrender or registration
+that would, and E28 finds attrition slower than drift at every rate A3 gives. Evaluations can
 establish lower bounds on capability but not upper bounds [@barnett2024evaluations], and above
 expert level, where D1 begins, D5 has no demonstrations to elicit with, so nothing is guaranteed
 there; every gate keyed to elicited capability is open to a model that games its own evaluation.
@@ -52,8 +52,8 @@ AI Malfunction proposes [@hendrycks2025superintelligence].
 
 ## What must hold
 
-The pool must be closable, and no rate in E27's record closes it, though how far its historical
-stocks stand in for chips is unmeasured; lapse by default must work and be accepted, though only its
+The pool must be closable, and no rate in E27's record closes it, nor attrition at any rate E28
+measured, though how far E27's historical stocks stand in for chips is unmeasured; lapse by default must work and be accepted, though only its
 clock has been checked (E25) and why rival parties would accept it is not analysed; C\* and the
 efficiency path must not leave every relevant T_b spanning the line; and the chokepoint states must
 bind themselves, where treaties often ask little beyond what states would do anyway

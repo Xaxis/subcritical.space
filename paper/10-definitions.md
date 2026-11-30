@@ -60,9 +60,12 @@ times the agent budget give lambda, the return to input; K is their ratio times 
 E4 simulated the rule that restricts while K's upper bound exceeds a placeholder margin of
 [0.90](../research/numbers.md#e4-gstar), at the only noise calibrated on data (a human speedrun's
 record-to-record spread). At that noise the rule fires almost as often on a loop well below 1 as on
-one at the corrected 95th percentile (Part III). The trigger fails at that proxy and is
-untested at real round noise, so the prior-work ban on closed-loop training research at frontier
-scale decides [@miotti2025narrowpath].
+one at the corrected 95th percentile, so the trigger fails at that proxy. Rounds far tighter, which
+no real staged run has shown, would let it tell the two apart, but on them an agent that withholds
+gain in a pattern silences it, and more rounds only narrow the interval around the biased estimate
+(Part III). So the trigger is cut, and real rounds alone cannot restore it; that would also need
+elicitation that catches patterned withholding, which D5 does not bound. The prior-work ban on
+closed-loop training research at frontier scale decides [@miotti2025narrowpath].
 
 **Prior work.** The condition, its threshold and its use as a trigger
 [@cunningham2026rsi; @burtsev2026criticality; @yudkowsky2013iem; @anthropic2026rsp; @openai2025preparedness],
@@ -81,8 +84,8 @@ scale. Each path (own fleet, cloud, purchase, smuggling, distillation) is comput
 taken. C\* cannot be measured before someone reaches D1, so it is a convention, as IAEA conversion
 times are [@iaea-glossary-2022]. T_b inherits all of C\*'s uncertainty: one OOM of C\* moves T_b by
 [2.3 years](../research/numbers.md#comp-years-per-oom-ho) at Ho et al.'s central rate and fixed
-physical compute [@ho2024algorithmic], more than Part II's illustrative line of
-[2.0 years](../research/numbers.md#prot-line-declared). D3 also rests on two assumptions it cannot
+physical compute [@ho2024algorithmic], [47%](../research/numbers.md#l6-oom-over-line) of Part II's
+illustrative line of [5.0 years](../research/numbers.md#prot-line-declared). D3 also rests on two assumptions it cannot
 support. The first is that effective compute is one scalar across training, inference, post-training
 and distillation, so one C\* serves every path. Part I's exchange rates run against it: they differ
 by technique and hold over bounded spans, and distillation's worth depends on the teacher
@@ -92,10 +95,10 @@ E10, which would draw that frontier, has not run. The second, which nothing in P
 the parties agree on C\* and the tables; by the conjecture above, a disputed C\* may behave like an
 uncertain threshold, and E6's test of compliance with T_b drawn from an interval has not run.
 
-**Test.** The largest efficiency gains need scale [@gundlach2025origin], and E1 could not pin down the drift rate
-on public data, an unstable fit running from [2.6](../research/numbers.md#e1-algo-annual-subset-min) to
-[1,512](../research/numbers.md#e1-algo-annual-subset-max) a year across samples, so no interval can
-be tabulated. D3's stated backtest has [0 days](../research/numbers.md#e18-oc-evaluable-days) of
+**Test.** The largest efficiency gains need scale [@gundlach2025origin], and E1 bounds the drift
+rate only below the frontier: at or above [1e+24 FLOP](../research/numbers.md#e1-scale-test-flop)
+confident compute estimates give it no upper bound, and most of the most capable models have no
+public compute estimate (A3). So no interval can yet be tabulated for holdings near the line. D3's stated backtest has [0 days](../research/numbers.md#e18-oc-evaluable-days) of
 public data to run on; E18's substitute bears against a constant rate.
 
 **Prior work.** Breakout time is arms-control vocabulary [@sastry2024compute], defined for AI
@@ -115,22 +118,23 @@ in years. T_d(p) is the time by which the regime's channels on p detect a breako
 at least 1 - beta, beta being the tolerated chance that it succeeds; T_resp(p) runs from a confirmed
 finding to an effective halt, or is a high quantile of that time; the margin m, at least 1, covers
 estimation error. A holding outside the line on every path is useful AI and may keep improving
-through human-held gates (D6). The name marks a position in a race between two clocks, not a
-material property, as enrichment is, nor a verdict on capability; on today's inputs, under the
-conventions below, it labels every party.
+through human-held gates (D6). The name marks a position against the line, in a race between
+two clocks, not a material property, as enrichment is, nor a verdict on capability.
 
 Where progress can move between paths, as a checkpoint can, the safe test sets the shortest T_b
 against the longest T_r. The line can be evaluated today only on the declared path, with
-illustrative inputs. Every party is inside it under two conventions: the whole untraced chip pool is
-charged to every party, and cloud compute and distillation, which have no measured channel, are given
-no detection. If T_b and T_r err unsafely by factors e_b and e_r, a margin m >= e_b * e_r keeps the
-guarantee per attempt (Part III); no margin covers error in C\*.
+illustrative inputs. Under two conventions chosen to be safe, no party can be shown outside it: the
+whole untraced chip pool is charged to every party, and cloud compute and distillation, which have no measured channel,
+are given no detection. That is a failure to certify, not a finding that every party is inside
+(Part II shows the line with the pool apportioned). If T_b and T_r err unsafely by factors e_b and
+e_r, a margin m >= e_b * e_r keeps the guarantee per attempt (Part III); no margin covers error in
+C\*.
 
 Beta, [5%](../research/numbers.md#def-prevent-beta) here, is a design choice that no source fixes. At
 a fixed detection rate T_d scales with ln(1/beta): at [1%](../research/numbers.md#frame-beta-strict)
 it is [1.5](../research/numbers.md#frame-td-factor-strict) times as long, and Part II's illustrative
-declared line rises from [2.0 years](../research/numbers.md#prot-line-declared) to
-[2.8 years](../research/numbers.md#frame-line-declared-strict). Beta bounds one attempt. Over
+declared line rises from [5.0 years](../research/numbers.md#prot-line-declared) to
+[7.4 years](../research/numbers.md#frame-line-declared-strict). Beta bounds one attempt. Over
 [10 attempts](../research/numbers.md#frame-attempts) across parties and years, an illustrative count,
 independent attempts at [5%](../research/numbers.md#def-prevent-beta) succeed at least once with
 chance [40%](../research/numbers.md#frame-aggregate-attempts); holding the total to beta lengthens
@@ -140,19 +144,15 @@ only by halts that delete progress, which nothing yet verifies (Proposition 1.11
 **Measurement.** T_d comes from the channels, with the evader choosing the path that minimises
 detection [@baker2025verifying]. E5 puts it at
 [39.0 days](../research/numbers.md#e5-td-declared-days) on the declared path, a design figure. On
-undeclared paths its figures are central estimates under a transfer from covert weapons programmes,
-not bounds or measurements: for a path only the historical channels see,
-[32 years](../research/numbers.md#e5-td-hist-years) at a constant rate and
-[24 years](../research/numbers.md#e5-td-weibull-years) under the Weibull fit. They assume detection
-does not depend on a breakout's speed or intensity, though its footprint grows with its speed. A
-guarantee that a path is stopped holds as a one-sided bound where the hazard used is a lower bound,
-but a verdict that a path fails the line may not; the verdict on unregistered chips survives on the
+undeclared paths its figures, decades for a path only the historical channels see, are central
+estimates under a transfer from covert weapons programmes, not bounds or measurements (Part III).
+They assume detection does not depend on a breakout's speed or intensity, though its footprint grows
+with its speed. A guarantee that a path is stopped holds as a one-sided bound where the hazard used
+is a lower bound, but a verdict that a path fails the line may not; the verdict on unregistered chips survives on the
 response time alone (Part II), but the T_d figures for a fast covert run do not. In E24,
 [25%](../research/numbers.md#e24-halt-share-never) of in-treaty findings were not followed by a halt
-within what the sources cover, one of them only because their coverage ends (censored), so the 95th
-percentile is not reached within follow-up;
-the fastest halt took [64 days](../research/numbers.md#e24-halt-min-days), the fastest exit
-[31 days](../research/numbers.md#e24-exit-min-days). A halt waits on rival states' political
+within what the sources cover, so the 95th percentile is not reached within follow-up, and so few
+findings could not fix it on any record (Part III). A halt waits on rival states' political
 decision, which no drill times.
 
 **Evidence.** In Gan's model [@gan2026clock], prevention at a tolerance of
@@ -199,8 +199,8 @@ affordable budget brings both rates below stated targets on RL-locked organisms.
 [@anthropic2023rsp; @openai2025preparedness; @gpai-code-of-practice-2025], a fixed budget
 [@anthropic2023rsp] and the statistics of diagnostic tests [@fda2007diagnostic] are prior work, and
 the closest work already compares elicitation methods on password-locked and circuit-broken
-organisms [@hofstatter2025elicitationgame]. What extends it (C5) is both rates per named budget over
-a defined population, as a pass-fail rule among rivals.
+organisms [@hofstatter2025elicitationgame]. What is ours (C5) is only their application to elicitation:
+both rates per named budget over a defined population, as a pass-fail rule among rivals.
 
 ## D6. Closure
 

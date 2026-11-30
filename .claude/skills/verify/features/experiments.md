@@ -5,12 +5,13 @@ The experiments in `tools/exp/`, numbered in `research/04-claims.md`. Each fetch
 `data/results/<name>.json`; `make model` loads each result's `numbers` into the ledger with basis
 `experiment` (`model/ledger.py`, `_load_results`). The contract is `tools/exp/README.md`.
 
-<!-- covers: cli:e01-capability-compute, cli:e02-time-horizons, cli:e04-loop-gain, cli:e05-detection, cli:e06-games, cli:e08-footprint-floor, cli:e09-returns, cli:e11-coupled-loops, cli:e18-cap-leak, cli:e21-team-battery, cli:e22-supply-envelope, cli:e23-durability, cli:e24-response-latency, cli:e25-licence-log -->
+<!-- covers: cli:e01-capability-compute, cli:e02-time-horizons, cli:e04-loop-gain, cli:e05-detection, cli:e06-games, cli:e08-footprint-floor, cli:e09-returns, cli:e11-coupled-loops, cli:e18-cap-leak, cli:e21-team-battery, cli:e22-supply-envelope, cli:e23-durability, cli:e24-response-latency, cli:e25-licence-log, cli:e26-footprint-hazard, cli:e27-pool-closure, cli:e28-pool-attrition -->
 
 ## Sub-features
 
 - e01-capability-compute (E1): Epoch's model data joined to the capability index; the compute share
-  and algorithmic rate by sample (reported as not identified when samples disagree), drift per OOM,
+  and algorithmic rate by sample, each sample's two slopes with Fieller's interval for their ratio,
+  checks on confident estimates at scale and on curvature (their own seeded stream), drift per OOM,
   Ho et al.'s fit and bootstrap reproduced, out-of-sample forecasts, the GPQA expert verdicts.
 - e02-time-horizons (E2): refits METR's frontier time-horizon trend from its published YAML: the
   50% and 80% doubling times, an interval from resampling models within their published intervals,
@@ -49,6 +50,15 @@ The experiments in `tools/exp/`, numbered in `research/04-claims.md`. Each fetch
 - e25-licence-log (E25): a header-chain verifier over Bitcoin's real headers; licence spans, the
   powered-time budget, the rate floor's false stops, forging costs under rules G and W. About 10 s
   once the headers are cached.
+- e26-footprint-hazard (E26): whether covert programmes with larger footprints were found sooner,
+  over E5's case table; the slope of the discovery hazard on footprint and whether it is identified.
+- e27-pool-closure (E27): amnesty and registration windows for stocks held off any register (mostly
+  firearms), the share each recovered, and the untraced chip pool left at those rates against the
+  floor.
+- e28-pool-attrition (E28): the one public per-GPU lifetime record of a fleet (Titan's, from
+  ORNL), its survival fit, and the untraced pool's attrition against algorithmic drift; with model
+  part 103 and the Llama 3, Delta and depreciation inputs it gives the drift below which attrition
+  shrinks the pool's multiple of the floor.
 - A case table's sources not yet listed sit in `tools/exp/data/<name>.sources.toml`, merged by
   `tools/sources_from_notes.py --write`.
 
@@ -64,7 +74,7 @@ python3 model/subcritical.py --only e2-refit-over-metr
 For any experiment, the same rerun-and-compare, without the network for E5, E8 and E24:
 
 ```sh
-for e in e05_detection e08_footprint_floor e09_returns e11_coupled_loops e18_cap_leak e21_team_battery e22_supply_envelope e23_durability e24_response_latency e25_licence_log; do
+for e in e05_detection e08_footprint_floor e09_returns e11_coupled_loops e18_cap_leak e21_team_battery e22_supply_envelope e23_durability e24_response_latency e25_licence_log e26_footprint_hazard e27_pool_closure e28_pool_attrition; do
   cp data/results/$e.json /tmp/$e.json && .venv/bin/python tools/exp/$e.py && cmp data/results/$e.json /tmp/$e.json && echo "$e identical"
 done
 ```

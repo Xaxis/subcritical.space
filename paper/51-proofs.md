@@ -1,15 +1,18 @@
 # Appendix: proofs
 
-This appendix gives complete proofs of the formal results that the formal results section states
-without one: Propositions 1.8, 1.10 and 1.11, Corollaries 1.6a, 1.10a and 1.10b, Theorem 6.4,
-Proposition 7.1 and Theorem 7.2. Lemma 1.1 and Propositions 1.6 and 1.7, which those proofs use,
-are proved too. The numbering is the formal results section's. Each statement is given with its
-assumptions as the research record states it. Where the research record's proof leaves a step
+This appendix proves every formal result the paper states, in the formal results section's
+numbering. The longer arguments are given in full: Propositions 1.8, 1.10 and 1.11, Corollaries
+1.6a, 1.10a and 1.10b, Theorem 6.4, Proposition 7.1 and Theorem 7.2, with Lemma 1.1 and Propositions
+1.6 and 1.7, which they use. The short results are compressed from the research record's proofs but
+complete. Results that are textbook, or follow from a textbook result in a line, are marked so and
+credited; their proofs are given only so that the paper is complete. Each statement is given with
+its assumptions as the research record states it. Where the research record's proof leaves a step
 implicit, the step is supplied here and marked as such; where a remark rests on a seeded check and
 not on a proof, it says so. The seeded checks, named with each result and run together by
 `tools/formal/run_all.py`, search random and edge-case instances for counterexamples to the
-statements; they test the statements, not these proofs. A proof under assumptions is only as good as
-its assumptions, and none of the assumptions here has been tested against a real adversary.
+statements; they test the statements, not these proofs, and the methods appendix says which of them
+test more than arithmetic. A proof under assumptions is only as good as its assumptions, and none of
+the assumptions here has been tested against a real adversary.
 
 ## Notation
 
@@ -22,6 +25,11 @@ T_r(p) = T_d(p) + T_resp(p), m >= 1 is the margin, and S(p) is the chance that a
 succeeds. For a square matrix A, rho(A) is its spectral radius and A+ is A with its negative entries
 set to 0; inequalities between matrices or vectors hold entry by entry. The appendix of labels and
 symbols lists the rest.
+
+In the results on loops (C4, C6 and C11), b is the diminishing-returns exponent, lambda the return
+to input and chi the closure, as in Part I's common form. zeta is the error probability of a test or
+a confidence statement, an inspection's false-alarm probability included. Letters used in one
+section only are defined there.
 
 ## The prevention condition (C1)
 
@@ -45,6 +53,20 @@ infinite, if Phi_p never reaches ln(1/beta)). So S(p) <= beta iff T_b(p) - T_res
 
 At a constant rate this is T_b >= ln(1/beta) / mu + T_resp, the prevention condition of Gan's
 response-window model [@gan2026clock].
+
+**Proposition 1.2 (the margin covers error).** Assume (A1.1), (A1.2) and (A1.3): the regime's
+estimates err in the unsafe direction by at most known factors, T_b(p) >= T_b_hat(p) / e_b and
+T_r(p) <= e_r * T_r_hat(p), with e_b, e_r >= 1. If a path is admitted, T_b_hat(p) >= m * T_r_hat(p),
+and e_b * e_r <= m, then S(p) <= beta. If the errors are known separately, T_d <= e_d * T_d_hat and
+T_resp <= e_resp * T_resp_hat, then e_r = max(e_d, e_resp) will do.
+
+*Proof.* T_b >= T_b_hat / e_b >= m * T_r_hat / e_b >= (m / (e_b * e_r)) * T_r >= T_r, and Lemma 1.1
+applies. For the second part, T_d + T_resp <= e_d * T_d_hat + e_resp * T_resp_hat
+<= max(e_d, e_resp) * T_r_hat.
+
+This is the partial-factor format of structural design [@jrc2008eurocodes], for any continuous
+hazard. The guarantee is per attempt, and the margin covers error in T_b and T_r as estimated, not
+error in C\*, which nothing bounds. *Checked* by `tools/formal/c1_margin.py`.
 
 ## A run that absorbs drift (C1)
 
@@ -209,7 +231,8 @@ T_b0. `tools/formal/c1_drift_attempts.py` records such a run whose launch speed 
 line; under re-checks every licence period, the same evader is held to Proposition 1.10.
 
 **Corollary 1.10b (holding hazard).** If instead findings on a path come at a rate per unit of holding
-time, whether the evader runs or waits, as E5 measures covert programmes from their start, then with
+time, whether the evader runs or waits, as E5 measures covert programmes from their start, and g
+bounds the speed available at each time tau after launch whether the party ran or waited, then with
 a continuous cumulative hazard Phi from launch a single-path run succeeds with probability
 exp(-Phi(F - T_resp)) at finish time F, and the best plan is to run at once at full speed.
 Corollary 1.6a with m = 1 is then exact: success is at most beta iff T_b0 >= G(T_d + T_resp).
@@ -221,13 +244,12 @@ F >= G^-1(T_b0), and waiting or slower speeds only delay F. The best plan is the
 at full speed, finishing at G^-1(T_b0), and Lemma 1.1 applies with T_b = G^-1(T_b0): success is at
 most beta iff G^-1(T_b0) >= T_d + T_resp, that is, iff T_b0 >= G(T_d + T_resp).
 
-A step the research record leaves implicit: the proof needs g to bound the speed available tau after
+Why the statement assumes this of g: the proof needs g to bound the speed available tau after
 launch however the party has used the time, running or waiting, so that by time tau the run has done
 at most G(tau) of the work. Corollary 1.6a states g only for a run's own running time, from its
 launch. At a constant drift rate the speed available at time t is exp(a * t) times the speed at time
 0 whether or not a run is under way, and the two readings agree; that is the case the paper
-evaluates, and `tools/formal/c1_drift_attempts.py` uses the first reading throughout. For another g,
-the first reading is an assumption the corollary needs and does not state. So for a covert path that
+evaluates, and `tools/formal/c1_drift_attempts.py` uses the first reading throughout. For another g, the first reading is an assumption, and the corollary states it. So for a covert path that
 the regime cannot re-check, the drift line holds only if the path's hazard runs on holding time; for
 a declared path it holds through re-checks. An adaptive evader that combines a covert path whose
 hazard runs on holding time with a declared one whose hazard runs on working time is covered by
@@ -283,6 +305,269 @@ the holdings it acted on out of use, from a supply that is finite over the regim
 (A1.8). Without it no bound on attempts exists, by (a) and (c). *Checked* by
 `tools/formal/c1_drift_attempts.py` on attempt sequences for all three parts. That (b)'s step fails
 when mu * T_b(H_line) < 1 is shown by an instance the check records, not proved.
+
+## Breakout time and the cap leak (C2)
+
+For a path p, let L_p(t; theta) be the log10 of the effective compute a party could bring to bear on
+p by time t: log10 C_p(t) + J + S_v + A_p(t), its physical compute, the post-training jump J, the
+span S_v that inference adds and the drift A_p(t), under inputs theta (chip counts and their growth,
+utilisation, J, S_v, the drift rate and its dependence on scale and labour). Then
+T_b(p; theta) = inf{t >= 0 : L_p(t; theta) >= log10 C\*}, and T_b(H; theta) is the least of these
+over the party's paths. (A2.1) Each input either raises L_p(t; theta) at every t on every path (a
+raising input) or is C\*.
+
+**Theorem 2.1 (monotone inputs).** Under (A2.1), T_b(H) is nonincreasing in every raising input and
+nondecreasing in C\*. Over a box of inputs, T_b(H; theta_fast) <= T_b(H; theta) <= T_b(H; theta_slow),
+where theta_fast puts every raising input at its upper end and C\* at its lower end, and theta_slow
+the reverse. Both ends are attained, so the interval is exact.
+
+*Proof.* Let theta' be at least theta in every raising input and at most theta in C\*. Then
+L_p(t; theta) <= L_p(t; theta') at every t, and the level to reach is no higher under theta', so
+every time at which theta reaches its level is a time at which theta' reaches its own. The infimum of
+a larger set is no larger, so T_b(p; theta') <= T_b(p; theta), and a minimum over paths of
+nonincreasing functions is nonincreasing. theta_fast stands in this relation to every point of the
+box, and every point to theta_slow; both corners are points of the box. No continuity is needed.
+
+Elementary monotonicity. It fails when an input raises one term and lowers another, as a drift rate
+that fell with scale would; `tools/formal/c2_monotone.py` records interior points outside the
+two-corner interval in that case.
+
+**Corollary 2.3 (the cap leak).** With physical compute fixed at a cap C_cap, drift at a constant
+log10 gamma a year and headroom h = log10 C\* - log10 C_cap,
+T_b = max(0, (h - J - S_v) / log10 gamma).
+
+*Proof.* L(t) = log10 C_cap + J + S_v + t * log10 gamma reaches log10 C\* at
+t = (h - J - S_v) / log10 gamma, or at once if J + S_v >= h.
+
+The proof is arithmetic on a constant-rate model. E18 finds that the headroom closes in jumps, so a
+leak time from Corollary 2.3 is an average over jumps, not a bound on when the next one lands.
+
+## Detection as the evader sees it (C3)
+
+Let q_c(p) be channel c's chance of missing a breakout on path p over the path's window,
+T_b(p) - T_resp(p), with q_c(p) = 1 when c does not watch p, and C(p) the channels that watch p. A
+strategy sigma is a path with every evasion choice on it, breaking a trust anchor included, and
+q_c(sigma) is c's miss chance under it. (A3.1) Given the strategy, channels detect independently.
+
+**Theorem 3.1 (the evader's maximum).** Under (A3.1): (a) the chance that the evader's best strategy
+is missed is P_miss = max over sigma of prod_c q_c(sigma), and no randomised strategy does better.
+(b) If each channel c misses with the same chance q_c on every path it watches, the product of all
+the q_c is at most each path's miss chance, miss(p), the product over C(p), and so at most P_miss;
+(c) with every q_c > 0, it equals P_miss iff every channel with q_c < 1 watches every path.
+
+*Proof.* (a) Under sigma, independence makes the miss chance prod_c q_c(sigma); a randomised
+strategy's miss chance is an average of its pure strategies', at most the largest. (b) The product
+over all channels is miss(p) times a factor q_c <= 1 for each channel outside C(p). (c) Every
+miss(p) is at least the full product, so their maximum equals it iff every miss(p) does, which, with
+every q_c > 0, means that every channel outside any C(p) has q_c = 1.
+
+This is the non-detection game of inspection games [@avenhaus2002inspection], and with disjoint
+channel sets Baker et al.'s weakest link [@baker2025verifying].
+
+**Theorem 3.2 (common cause).** Let a latent Z (the state of a shared trust anchor, or the tips from
+one intelligence source) make the channels independent given Z, where Z is real-valued or a vector
+of independent components, and let each q_c(Z) be nondecreasing in Z (in each component). Then the
+joint miss chance E[prod_c q_c(Z)] is at least prod_c E[q_c(Z)]. For any Z,
+max over z of prod_c q_c(z) >= E[prod_c q_c(Z)].
+
+*Proof.* For real Z and nondecreasing f and g, (f(z) - f(z')) * (g(z) - g(z')) >= 0 for all z and
+z'; taking expectations over two independent copies of Z gives 2 * (E[fg] - E[f] * E[g]) >= 0
+(Chebyshev's inequality). For Z = (Z_1, ..., Z_k) with independent components, induct on k. Given
+Z_1, the other components keep their law and f and g are nondecreasing in them, so the case k - 1
+gives E[fg | Z_1] >= F(Z_1) * G(Z_1), with F(z_1) = E[f | Z_1 = z_1] and G likewise. F and G are
+nondecreasing in z_1, since f and g are and the other components' law does not depend on z_1, so
+the case k = 1 gives E[F * G] >= E[F] * E[G] = E[f] * E[g] (Harris's inequality). A product of
+nonnegative nondecreasing functions is nonnegative and nondecreasing, so applying the inequality to
+q_1 and the product of the rest, and again inside that product, extends it to any number of factors.
+A maximum is at least an average.
+
+The condition on Z is needed. With Z_1 equal to 0 or 1 with equal chances and Z_2 = 1 - Z_1, let
+q_1 = Z_1 and q_2 = Z_2: each is nondecreasing in each component, yet E[q_1 * q_2] = 0 is below
+E[q_1] * E[q_2] = 1/4 (the level 4 red team's instance, which `tools/formal/c3_evader.py` records).
+A shared anchor or one tip source is a scalar cause; an evader randomising over several dimensions
+is not, and Theorem 3.1's maximum covers it instead.
+
+**Theorem 3.3 (merging).** Let the channels on a path have detection times D_1, ..., D_n with any
+joint law, and D = min_i D_i, the merged channel's. Then Pr[D > t] <= min_i Pr[D_i > t]. If the D_i
+are positively upper-orthant dependent, Pr[every D_i > t] >= prod_i Pr[D_i > t], then also
+Pr[D > t] >= prod_i Pr[D_i > t]. So with constant marginal rates mu_i, the merged
+rate, -ln Pr[D > t] / t, is at least max_i mu_i under any dependence, and at most the sum of the
+mu_i under positive dependence.
+
+*Proof.* {D > t} is the event that every D_i exceeds t, which lies inside each {D_i > t}: Fréchet's
+bound on a union [@frechet1935bounds]. Under positive dependence the second inequality is the
+definition, since {D > t} is that same event. Taking -ln and dividing by t, with
+Pr[D_i > t] = exp(-mu_i * t), gives the rates.
+
+Textbook in substance, with the common-cause practice of risk assessment [@mosleh1998nureg5485].
+Merging the channels on one anchor or one tip source at the larger rate is therefore conservative
+under any dependence, given rates under the strategy the evader plays; an anchor the evader can break
+is a path with rate zero, which Theorem 3.1's maximum takes. *Checked* by
+`tools/formal/c3_evader.py` on random channel structures, scalar and vector latents, joint laws on
+grids and common-shock models.
+
+## The loop-gain estimator (C4)
+
+**Model (A4.1).** Rounds have a fixed length tau and budget. Within round k a loop's log stock u
+follows du/dt = theta * exp(-b * u) * E_k^lambda, with the input fixed for the round at
+E_k = c * exp(chi * u_k), u_k being u at the round's start and c a constant (chi = 0 for a fixed
+researcher, as in a staged run with a fixed agent). K = chi * lambda / b, Delta_k = u_(k+1) - u_k is
+round k's gain, and x_k = b * Delta_k.
+
+**Lemma 4.1 (the round identity).** Under (A4.1), exactly,
+ln[(exp(x_(k+1)) - 1) / (exp(x_k) - 1)] = b * (K - 1) * Delta_k. Its first-order form is
+ln(Delta_(k+1) / Delta_k) = b * (K - 1) * Delta_k - [f(x_(k+1)) - f(x_k)], with
+f(x) = ln((exp(x) - 1) / x) and |f(x_(k+1)) - f(x_k)| between b * |Delta_(k+1) - Delta_k| / 2 and
+b * |Delta_(k+1) - Delta_k|.
+
+*Proof.* With y = exp(b * u), the round's law becomes dy/dt = b * theta * E_k^lambda, constant within
+the round, and E_k^lambda = c^lambda * y_k^K. So y_(k+1) = y_k + Q * y_k^K, with
+Q = b * theta * tau * c^lambda, and exp(x_k) - 1 = y_(k+1) / y_k - 1 = Q * y_k^(K - 1). The ratio of
+consecutive rounds is (y_(k+1) / y_k)^(K - 1) = exp(b * (K - 1) * Delta_k). For the first-order
+form, ln(exp(x) - 1) = ln x + f(x), and ln(x_(k+1) / x_k) = ln(Delta_(k+1) / Delta_k). The derivative
+f'(x) = 1 / (1 - exp(-x)) - 1 / x tends to 1/2 as x falls to 0 and to 1 as x grows, and rises in
+between: f''(x) > 0 reduces to (1 - exp(-x))^2 > x^2 * exp(-x), that is, to 2 * sinh(x / 2) > x,
+true for x > 0. The mean value theorem then bounds the difference of f.
+
+With a fixed researcher the leading term is -b * Delta_k. Since b is fitted anyway, the exact form
+costs nothing.
+
+**Lemma 4.2 (lambda from budgets).** From a fixed start y_0, a round run with agent budget E gains
+Delta_0(E) with ln(exp(b * Delta_0(E)) - 1) = lambda * ln E plus a constant. *Proof:* as above,
+exp(b * Delta_0(E)) - 1 = b * theta * tau * E^lambda / y_0. So runs at one, two and four times a
+budget give lambda, and r = lambda / b.
+
+**Proposition 4.3 (the per-round ratio is not a stationary parameter).** Under (A4.1), with
+g_k = Delta_(k+1) / Delta_k: (a) Delta_(k+1) > Delta_k iff K > 1, so g_k > 1 iff K > 1; (b) if
+K < 1, then g_k < 1 in every round, Delta_k tends to 0, g_k tends to 1, and the level is unbounded,
+u_k >= ln(y_0 + k * Q * y_0^K) / b; (c) so a trigger that fires when g_k, or a bound on it, exceeds a
+fixed g\* < 1 fires on every subcritical loop that runs long enough, however precisely g_k is
+measured.
+
+*Proof.* (a) By Lemma 4.1, x_(k+1) > x_k iff K > 1, since exp(x) - 1 rises with x and Delta_k > 0.
+(b) Since y rises, y_(k+1) - y_k = Q * y_k^K >= Q * y_0^K, so y_k >= y_0 + k * Q * y_0^K, which grows
+without bound, and so does u_k = ln(y_k) / b. Then exp(x_k) - 1 = Q * y_k^(K - 1) tends to 0, so
+Delta_k does, and g_k = x_(k+1) / x_k = exp(b * (K - 1) * Delta_k) * exp(f(x_k) - f(x_(k+1))) tends
+to 1, since f is continuous at 0. (c) From some round on, g_k, and any bound at or above it, exceeds
+g\*.
+
+So the stationary quantity is K, equivalently the slope b * (K - 1) in the identity, and a trigger
+belongs on K. The geometric total Delta_0 / (1 - g) is not a bound in this model, since the level is
+unbounded.
+
+**Proposition 4.4 (which bound binds).** Let U_zeta satisfy Pr_K[U_zeta >= K] >= 1 - zeta for every
+K. The rule "restrict while U_zeta > K\*" leaves a loop with K > K\* unrestricted with probability at
+most zeta; the rule on a lower bound controls false alarms at K <= K\* and leaves misses
+uncontrolled.
+
+*Proof.* If K > K\*, the loop is left unrestricted only if U_zeta <= K\* < K, which has probability
+at most zeta. For a lower bound L_zeta with Pr_K[L_zeta <= K] >= 1 - zeta, a false alarm at K <= K\*
+needs L_zeta > K\* >= K, with probability at most zeta, while nothing bounds the chance that
+L_zeta <= K\* when K > K\*.
+
+Textbook: tests and confidence intervals are dual. Its price is false alarms below K\*, which fall
+only as rounds narrow the interval, and the interval's coverage is not proved.
+
+**Proposition 4.5 (combining factors).** If K = prod_i f_i with nonnegative factors and
+Pr[U_i >= f_i] >= 1 - zeta_i for each i, then Pr[prod_i U_i >= K] >= 1 - sum_i zeta_i. *Proof:* by the
+union bound every U_i >= f_i with probability at least 1 - sum_i zeta_i, and then the product of the
+U_i is at least that of the f_i, since a product of nonnegative factors rises in each.
+
+**Corollary 4.5a (which false-alarm rate).** The rule on K's product bound fires when
+U_chi * U_r > K\*, each factor bounded at its own error, zeta_chi + zeta_r <= zeta. If U_chi <= 1, it
+fires only where the rule on r alone at the error zeta_r fires, and that rule fires wherever the rule
+on r at zeta does; with U_chi = 1, a loop that may be fully closed, the K rule fires wherever the
+rule on r at zeta does. *Proof:* U_chi * U_r(zeta_r) <= U_r(zeta_r), and U_r(zeta_r) >= U_r(zeta),
+because a smaller error widens a bound.
+
+So a false-alarm rate measured for r alone is not the K rule's: at a closure bound of 1 the K rule
+fires at least as often. *Checked* by `tools/formal/c4_identity.py`, which integrates each round's
+law numerically rather than using the closed form, and runs subcritical loops on the exact recursion
+over long horizons.
+
+## Elicitation's miss and false-alarm rates (C5)
+
+(A5.1) The n organisms, models built to hide a capability, are an independent sample from a stated
+population (builders, methods, locks), built after the elicitation protocol is fixed, by builders
+blind to it. X, the number the protocol misses, is binomial with n trials and the population's miss
+rate p.
+
+**Theorem 5.1 (exact one-sided bound).** Let p_hi(x, n) be the p with Pr[Bin(n, p) <= x] = zeta,
+and p_hi(n, n) = 1. Then Pr_p[p_hi(X, n) >= p] >= 1 - zeta for every p. With no misses
+p_hi = 1 - zeta^(1/n), which is at most a target p_T iff n >= ln(zeta) / ln(1 - p_T):
+[22 organisms](../research/numbers.md#claim-d5-organisms) for a
+[10%](../research/numbers.md#claim-d5-miss-target) target at
+[90%](../research/numbers.md#claim-confidence) confidence.
+
+*Proof.* For x < n, F_p(x) = Pr_p[X <= x] is continuous and strictly decreasing in p, so
+p_hi(x, n) < p iff F_p(x) < zeta. F_p(x) rises with x, so the x with F_p(x) < zeta are those up to
+some x_p, and Pr_p[p_hi(X, n) < p] = F_p(x_p) < zeta (0 if there is no such x). For x = n,
+p_hi = 1 >= p. With no misses F_p(0) = (1 - p)^n, which equals zeta at p = 1 - zeta^(1/n); that is at
+most p_T iff ln(zeta) / n >= ln(1 - p_T), and dividing by the negative ln(1 - p_T) gives the count.
+
+Textbook: the exact bound of Clopper and Pearson [@clopper1934binomial]. The false-alarm rate on
+models that hide nothing has the same bound, and on independent samples the two hold together with
+probability at least (1 - zeta)^2.
+
+**Proposition 5.2 (a sequential test for absence).** Fix 0 <= p_1 < p_T, let Y_i be 1 if organism i
+is missed and 0 if not, and let M_n be the product over i <= n of
+(p_1 / p_T)^(Y_i) * ((1 - p_1) / (1 - p_T))^(1 - Y_i). Declaring "miss rate below p_T" once
+M_n >= 1 / zeta errs with probability at most zeta under every p >= p_T, for any stopping rule. With
+p_1 = 0 and no misses it stops at Theorem 5.1's count.
+
+*Proof.* Under p each factor has mean p * p_1 / p_T + (1 - p) * (1 - p_1) / (1 - p_T), which is
+linear in p, equal to 1 at p = p_T and decreasing, since p_1 / p_T < 1 < (1 - p_1) / (1 - p_T). So
+for p >= p_T the factors are independent, nonnegative and of mean at most 1, and M_n is a
+nonnegative supermartingale starting at 1. Ville's inequality gives
+Pr[M_n >= 1 / zeta for some n] <= zeta, and a wrong declaration needs that event, whatever the
+stopping rule. With p_1 = 0 and no misses, M_n = (1 - p_T)^(-n), which reaches 1 / zeta at
+Theorem 5.1's count.
+
+Textbook: Ville's inequality [@shafer2011testmartingales] and Wald's sequential test.
+
+**Proposition 5.3 (what the guarantee covers).** If a share epsilon of the organisms the regime will
+face is of a kind not in the sample, the miss rate it faces differs from the tested rate by at most
+epsilon. *Proof:* that rate is (1 - epsilon) * p_tested + epsilon * p_other, which differs from
+p_tested by epsilon * |p_other - p_tested| <= epsilon.
+
+That is the formal content of "the guarantee holds only for the population tested". *Checked*
+exactly, without simulation, by `tools/formal/c5_binomial.py`, over a grid of p, n and zeta, with
+Ville's test by dynamic programming.
+
+## The coupled-gain certificate (C6)
+
+For a real square matrix A, |A| is A with each entry replaced by its absolute value, and ||A|| is
+its largest absolute row sum.
+
+**Lemma 6.1.** For real square matrices: (a) 0 <= A <= B implies rho(A) <= rho(B); (b)
+rho(A) <= rho(|A|); (c) for B >= 0 and any vector w > 0,
+min_i (B * w)_i / w_i <= rho(B) <= max_i (B * w)_i / w_i, so with w all ones the smallest and largest
+row sums bracket rho(B); (d) for B >= 0, rho(B) is at least max_i B_ii and at least the geometric
+mean of the weights on any cycle.
+
+*Proof.* By Gelfand's formula rho(A) is the limit of ||A^k||^(1/k), and ||A|| rises with the
+entries' absolute values. (a) and (b): |A^k| <= |A|^k entrywise, and |A|^k <= B^k when |A| <= B.
+(c) rho(B) = rho(W^-1 * B * W) with W = diag(w), whose row sums are the (B * w)_i / w_i, and a
+spectral radius is at most this norm. For the lower bound, B * w >= c_0 * w, with c_0 the smallest
+ratio, gives B^k * w >= c_0^k * w, so ||B^k|| >= c_0^k * min_i w_i / max_i w_i, whose k-th root tends
+to c_0. (d) B is at least the matrix that keeps only one diagonal entry, or only a cycle's edges; for
+a cycle of length l that matrix's l-th power is diagonal on the cycle, with the product of the
+cycle's weights, so its spectral radius is their geometric mean, and (a) applies.
+
+Textbook: Perron and Frobenius, Collatz and Wielandt [@horn2012matrix].
+
+**Theorem 6.2 (the certificate).** If the bounds |K_ij| <= U_ij hold jointly with probability at
+least 1 - zeta, for instance each with error zeta_ij, the zeta_ij summing to at most zeta, then with
+that probability rho(K+) <= rho(U) and rho(K) <= rho(U), with rho(U) <= max_i (U * w)_i / w_i for
+every w > 0 and rho(U) at most U's largest row sum.
+
+*Proof.* The union bound gives the joint event. On it 0 <= K+ <= |K| <= U, so Lemma 6.1(a) gives
+rho(K+) <= rho(U), (b) and (a) give rho(K) <= rho(|K|) <= rho(U), and (c) gives the rest.
+
+For signed couplings the bound that matters is the one on K+: rho(K+) < 1 rules runaway out whatever
+the signs (Theorem 6.4(ii)), while rho(K) > 1 shows nothing. *Checked* by
+`tools/formal/c6_certificate.py` on random and edge-case matrices, with spectral radii from Gelfand's
+formula.
 
 ## Runaway in coupled loops (C6)
 
@@ -346,6 +631,18 @@ has no ceiling, so physical headroom stops a supercritical loop first. *Checked*
 numerically and records the signed two-stock example, far below part (i)'s level long after
 part (i)'s blow-up time.
 
+**Corollary 6.5 (time to a distance).** Under Theorem 6.4(ii), for couplings of any sign, u_i first
+reaches a level ell no earlier than (exp(a * b_i * ell / v_i) - 1) / (a * c). *Proof:* at that time
+b_i * ell / v_i = z_i / v_i <= N(t) <= ln(1 + a * c * t) / a; solve for t.
+
+So with rho(K+) < 1 a stock's time to grow by a distance is exponential in the distance. This gives
+the pathways' terms a formal sense, in the model and at the agreed C\*. A pathway is necessary within
+a horizon if cutting its loops leaves rho(K+) < 1 and this time, for the distance to C\*, exceeds the
+horizon. A set of loops with nonnegative couplings and rho(K) > 1 is sufficient within
+1 / (a_min * (rho - 1)), by part (i), where physical headroom allows. A supply route acts through the
+line rather than through loops, and is sufficient if on its own path T_b(p) < m * T_r(p), since going
+straight to it is a strategy. The corollary is checked by `tools/formal/c6_runaway.py`.
+
 ## The coalition share (C7)
 
 **Assumptions.** (A7.1) A coalition pools chips with share s of the accounted fleet. The fleet F(t),
@@ -408,14 +705,199 @@ against a small penalty and reward makes not reporting pay more than reporting.
 Proposition 7.1 against bisection on random fleets with and without growth and drift, and checks the
 theorem on random games.
 
+## The footprint floor (C8)
+
+**Theorem 8.1 (the floor).** Let a run of C useful operations finish within T on chips with peak
+rates r_j, at the precision the run uses, and achieved utilisations u_j(t). If every
+u_j(t) <= u_bar, the chip count in units of a reference peak r_bar, sum_j r_j / r_bar, is at least
+N_min = C / (r_bar * u_bar * T). If every chip spends at least e_min per useful operation, the run's
+energy is at least C * e_min.
+
+*Proof.* Chip j does C_j, the integral of r_j * u_j(t) over the run, at most r_j * u_bar * T;
+summing, C <= u_bar * T * sum_j r_j, which rearranges to the count. The energy is
+sum_j e_j * C_j >= e_min * sum_j C_j = e_min * C.
+
+Elementary; the framing is [@rahman2026; @koopmanschap2026gpu; @scher2025]. N_min is a bound only
+when u_bar bounds every utilisation an adversary can reach, r_bar is each chip's peak at the lowest
+precision at which it can train, e_min is the best energy per operation of any chip it can use, and
+T is the longest run it will accept, an assumption about the adversary. Conversely, a pool of at
+least N_min chip-equivalents running at u_bar can finish C within T, since
+N_min * r_bar * u_bar * T = C (Lemma 8.2). *Checked* by `tools/formal/c8_floor.py`, which also counts
+runs that undercut a floor computed at a typical utilisation or at a reference precision's peak, the
+reasons the floor is taken at full utilisation and the lowest precision.
+
+## The licence clock and log (C9)
+
+**Model.** A licence names the hash of block k and an expiry height H_e = k + L, is signed by its
+licensors, and carries a proof that it is a leaf of a log root anchored in a block at least d deep.
+The chip keeps a header chain, a height, and a counter t of its own powered time. (A9.1) The hash is
+collision resistant and acts as a random oracle for proof of work, and the chip accepts a header only
+if its hash meets a largest target the chip enforces. (A9.2) Observers who wait for d confirmations
+agree on the chain to that depth, the common-prefix property of a chain whose honest miners hold most
+of the hash power; a state commanding or coercing enough miners could break it, and this work does
+not defend the premise. (A9.3) The chip's secure element is intact: keys, counter and rule as
+specified, the counter's rate within a known factor of real powered time. (A9.4) Every leaf behind
+every anchored root is published.
+
+**Proposition 9.1 (the counter's budget).** Under (A9.3) alone, with the rule "stop once the height
+is at least H_e, or once it is below k + xi_min * (t - t_l) - s", with t_l the counter at acceptance,
+xi_min a floor on the block rate per unit of counter time and s a slack in blocks, the chip runs
+under the licence for at most (L + s) / xi_min of counter time, whatever headers it is fed and
+whatever chain its height follows, even one whose height falls.
+
+*Proof.* While the chip runs, neither stop condition holds, so
+k + xi_min * (t - t_l) - s <= height < k + L, and hence t - t_l < (L + s) / xi_min. The argument uses
+only the height in force at each moment.
+
+The bound is the powered-time counter's [@petrie2025flexheg2], which needs no chain: a licence for
+(L + s) / xi_min powered hours would give it. The height adds only a calendar expiry for chips that
+keep receiving honest headers. *Checked* by `tools/formal/c9_clock.py`, which runs a chip against
+minimal, random, burst, withholding and honest header delivery, and against heights that fall.
+
+**Proposition 9.4 (one log for every auditor).** Under (A9.1) and (A9.2), with log roots anchored in
+the chain and consecutive roots linked by consistency proofs, every auditor sees the same logged
+licences and declarations in the same order: no split view survives d confirmations. Under (A9.4)
+as well, the licences a chip can accept are exactly the logged ones, so an audit that finds no
+licence for a chip and period proves that none was issued.
+
+*Proof, by reduction.* A root binds its leaves, since two leaf sets with one root would give a
+collision of the hash, against (A9.1). A consistency proof binds each anchored root to the next as
+an extension of the same log [@laurie2013ct]. Under (A9.2) every auditor that waits d confirmations
+sees the same anchored roots, hence the same leaves in the same order. A chip accepts only a licence
+with an inclusion proof against an anchored root, so every licence it can accept is a leaf of an
+anchored root, and under (A9.4) every such leaf is published, so an audit of the published leaves
+sees all of them.
+
+The statement reduces to (A9.1) and (A9.2), which no check can test; anchoring in a chain follows
+[@tomescu2017catena]. (A9.4) makes whoever publishes the log a party trusted for availability:
+without it a log can anchor a root over a leaf it never publishes, which a chip will accept and no
+auditor can see.
+
+## The crossover budget (C10)
+
+**Proposition 10.1.** Let kappa(t) be the system's score over the organisation's at matched budget
+t. If ln kappa is continuous and strictly decreasing in ln t and crosses 0 within the tested range,
+the t\* with kappa(t\*) = 1 is unique, and interpolating ln kappa linearly in ln t between the
+bracketing budgets gives a value inside the bracket, exact when ln kappa is linear in ln t. Without
+monotonicity, t\* is defined as the largest tested crossing, sup{t : kappa(t) >= 1} over the tested
+budgets, the conservative choice for a prevention line. If kappa >= 1 at the largest budget tested,
+t\* is censored above and reported as a lower bound, never extrapolated.
+
+*Proof.* A continuous function that changes sign on an interval has a zero in it (the intermediate
+value theorem), and a strictly monotone one has only one. Between bracketing budgets t_1 < t_2, with
+ln kappa(t_1) >= 0 > ln kappa(t_2), the straight line in ln t through the two values crosses 0
+between ln t_1 and ln t_2, and where ln kappa is linear in ln t that line is ln kappa itself. The
+rest are definitions.
+
+A capped score breaks the premise: where both sides are capped, ln kappa flattens near 0 as the
+organisation nears the cap, and the crossing is decided by the cap and by noise, which is why t\*
+needs a battery the systems do not saturate (E21). *Checked* by `tools/formal/c10_crossover.py` on
+random ratio curves.
+
+## Closure by input (C11)
+
+**Theorem 11.2 (the loop gain).** Let the inputs be supplied by the stock X, E_i = c_i * X^(chi_i),
+and aggregated by CES, E = (sum_i a_i * E_i^q)^(1/q), with positive weights a_i summing to 1
+(Cobb-Douglas as q tends to 0). Then the loop's local gain is
+K = (lambda / b) * d ln E / d ln X = (lambda / b) * sum_i s_i(X) * chi_i, with
+s_i(X) = a_i * E_i^q / sum_k a_k * E_k^q, each input's share of the aggregate. It lies between
+(lambda / b) * min_i chi_i and (lambda / b) * max_i chi_i at every X. Under Cobb-Douglas the shares
+stay at a_i and K = (lambda / b) * sum_i a_i * chi_i. As X grows, K tends to
+(lambda / b) * max_i chi_i for substitutes (q > 0) and to (lambda / b) * min_i chi_i for complements
+(q < 0).
+
+*Proof.* In the common form a loop's gain is lambda / b times the elasticity of its input to the
+stock, which with one input is chi; with several, the aggregate's elasticity takes its place.
+Differentiating ln E = (1/q) * ln(sum_k a_k * c_k^q * X^(q * chi_k)) in ln X gives
+sum_k s_k(X) * chi_k, since E_k^q = c_k^q * X^(q * chi_k). The shares are positive and sum to 1, so
+this is a weighted mean of the closures. Under Cobb-Douglas,
+ln E = sum_i a_i * (ln c_i + chi_i * ln X), whose derivative is sum_i a_i * chi_i. As X grows, the
+shares concentrate on the inputs with the largest q * chi_k: the largest closure when q > 0, the
+smallest when q < 0.
+
+Under Cobb-Douglas, gating input i lowers K by (lambda / b) * a_i * chi_i: closures add, as in the
+task-based model of automation [@aghion2017ai], and do not multiply. Under complements, as some of
+the evidence suggests [@gundlach2025origin; @whitfill2025bottlenecks] (Whitfill and Wu's baseline
+model instead finds substitutes), the least-closed input comes to set the gain; under substitutes
+the most-closed does, the case for holding every input together [@scher2026research]. The theorem
+reads closure as an elasticity, while D6 defines it as a share of ungated increments; reading one as
+the other is for E4(d) to check. *Checked* by `tools/formal/c11_closure.py` against local gains
+computed by finite differences.
+
+## What evidence alone can order (C12)
+
+**Proposition 12.1.** Score pathways on several criteria. If A scores above B on one criterion and
+below it on another, then among linear rankings with positive weights some put A first and some put
+B first.
+
+*Proof.* Let A lead by d_1 > 0 on criterion 1 and trail by d_2 > 0 on criterion 2. With weight 1 on
+criterion 1 and epsilon > 0 on every other, A's score less B's is d_1 plus epsilon times a fixed sum,
+positive for a small enough epsilon; with weight 1 on criterion 2 and epsilon on every other, the
+difference is -d_2 plus epsilon times a fixed sum, negative for a small enough epsilon.
+
+Elementary. Without agreed weights, only pairs ordered on every criterion are fixed by the evidence;
+every other order is a judgement.
+
+## Compliance as an equilibrium
+
+Each period a member complies, worth w > 0, or attempts a breakout, which ends the game: it succeeds
+with probability pi, worth V, or is caught, costing P. dev = pi * V - (1 - pi) * P is the worth of
+an attempt, and delta weights each next period, time preference times the chance the regime
+continues. Payoffs are relative to the race that follows a regime's end.
+
+**Theorem E.1 (no known last period).** If the regime continues with probability delta each period
+and has no known last period, complying in every period is a subgame-perfect best response, against
+a regime that continues while the party complies, iff w / (1 - delta) >= dev.
+
+*Proof.* The problem is the same in every period. Complying forever is worth w / (1 - delta), and an
+attempt ends the game, so the only one-shot deviation is to attempt now, worth dev. By the one-shot
+deviation principle [@mailath2006repeated], which holds with discounting and bounded payoffs,
+complying forever is optimal iff that deviation does not pay.
+
+**Theorem E.2 (a known last period).** With a known last period T: if w < (1 - delta) * dev the
+party attempts at once; otherwise, if dev > w, it complies until T and attempts in period T;
+otherwise it complies throughout.
+
+*Proof.* Attempting in period t is worth w * (1 - delta^(t-1)) / (1 - delta) + delta^(t-1) * dev,
+and moving the attempt one period later changes this by delta^(t-1) * (w - (1 - delta) * dev), whose
+sign does not depend on t. So the best attempt is in period 1 if w < (1 - delta) * dev and in period
+T otherwise. Attempting in period T is worth delta^(T-1) * (dev - w) more than never attempting. If
+w < (1 - delta) * dev, then dev > 0 and dev > w, so attempting at once is best; otherwise the attempt
+in period T beats complying throughout iff dev > w.
+
+A known end invites an attempt at the end whenever dev > w: the end effect of recursive inspection
+games, in which the inspectee violates once inspections run out [@vonstengel2016recursive], and the
+argument for licences that renew with no known last period.
+
+**Proposition E.3 (the inspectee's best response).** In the general inspection game of Avenhaus, von
+Stengel and Zamir [@avenhaus2002inspection], with the violator's gain normalised to 1, penalty P in
+units of that gain, false-alarm cost h and false-alarm probability zeta, acting legally is a best
+response iff the non-detection probability is at most (P - h * zeta) / (1 + P).
+
+*Proof.* From their payoffs, legal behaviour earns -h * zeta, and violation earns 1 if undetected
+and -P if detected, that is, -P + (1 + P) times the non-detection probability. Legal behaviour is a
+best response iff the first is at least the second.
+
+**Proposition E.4 (prevention against deterrence).** Prevention, non-detection at most beta, implies
+Proposition E.3's condition whenever P >= (beta + h * zeta) / (1 - beta), and not in general.
+
+*Proof.* E.3's threshold rises with P, and it is at least beta iff P - h * zeta >= beta * (1 + P),
+that is, iff P >= (beta + h * zeta) / (1 - beta); then a non-detection probability of at most beta
+is within it. For smaller P the threshold is below beta, and a non-detection probability between the
+two meets prevention but not deterrence.
+
+All four are textbook in form; nothing in this section is claimed. *Checked* by
+`tools/formal/eq_inspection.py`, by enumerating the period of the attempt for E.1 and E.2, and on
+random games for E.3 and E.4.
+
 ## Textbook results
 
-The proofs above and the results the formal results section calls textbook use these results, whose
-proofs are not repeated. Theorem 5.1 is the exact one-sided Clopper-Pearson bound for a binomial
-proportion [@clopper1934binomial]. Proposition 5.2 rests on Ville's inequality: a nonnegative
-supermartingale that starts at 1 ever reaches c >= 1 with probability at most 1/c
-[@shafer2011testmartingales]. Lemma 6.1 and Theorems 6.2 and 6.4 use the Perron-Frobenius theory of
-nonnegative matrices and the continuity of a matrix's eigenvalues in its entries [@horn2012matrix].
-Theorem E.1 is an application of the one-shot deviation principle [@mailath2006repeated].
-Propositions 1.9, 1.11 and 4.5 and Theorem 6.2 use the union bound, the subadditivity of probability,
-and Theorem 6.4 uses Jensen's inequality [@durrett2019probability].
+The proofs rely on these textbook results, whose own proofs are not repeated: the union bound, the
+subadditivity of probability (Propositions 1.9, 1.11 and 4.5 and Theorem 6.2), and Jensen's
+inequality (Theorem 6.4) [@durrett2019probability]; Gelfand's formula, the Perron-Frobenius theory
+of nonnegative matrices and the continuity of a matrix's eigenvalues in its entries (Lemma 6.1 and
+Theorems 6.2 and 6.4) [@horn2012matrix]; Ville's inequality, that a nonnegative supermartingale
+starting at 1 ever reaches c >= 1 with probability at most 1/c (Proposition 5.2)
+[@shafer2011testmartingales]; and the one-shot deviation principle (Theorem E.1)
+[@mailath2006repeated]. Theorem 5.1 is the exact one-sided bound of Clopper and Pearson
+[@clopper1934binomial], proved above only for completeness.

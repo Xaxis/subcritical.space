@@ -94,6 +94,7 @@ Table: The paper's labels, each with its meaning and where it is defined {#tab:l
 | E25 | The licence clock and log, on Bitcoin's chain | Experiments |
 | E26 | Discovery hazard against footprint | Experiments |
 | E27 | Closing the untraced pool | Experiments |
+| E28 | Attrition of the untraced pool | Experiments |
 | L1, level | An independent prior-art search by a helper that did not propose the claim | The verification record |
 | L2, level | A proof, or the reason the claim is empirical | The verification record |
 | L3, level | Experiments on real data or models | The verification record |

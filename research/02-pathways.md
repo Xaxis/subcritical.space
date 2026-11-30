@@ -22,8 +22,9 @@ The short version:
   effect on the response side of the line against one on the breakout side, with no common scale.
 - **Scaling of declared compute falls to third as a risk and rises as the backbone.** It is the
   largest measured driver of capability and the pathway the regime sees best. Every reader, three
-  blind graders and us, grades its effect highest; it is placed third, by judgement, because it is
-  the most visible, and no reader's grades order it against any other pathway.
+  blind graders and us, grades its effect highest; the ranking's rule, effect first and then how hard a pathway is to
+  see, places it third, as the most visible of the three with the top effect grade, and no reader's
+  grades Pareto-order it against any other pathway.
 - **The rest.** Theft of weights is fourth: it moves a thief to its victim's holding at once and
   almost nothing sees it, but it cannot carry anyone past what the victim held. Distillation is
   fifth; self-replication and continual learning share sixth. Long-horizon autonomy is eighth,
@@ -33,8 +34,9 @@ The short version:
   [9](numbers.md#path-pareto-ours) pairs under our grades, which are judgements (undeclared compute
   over distillation, self-replication, continual learning and long-horizon autonomy; theft of
   weights over the last three; and self-improvement and distillation over long-horizon autonomy).
-  The ranks go further, as a judgement: below the tie at the top they read our grades by effect
-  first, then by visibility. Three graders blind to this order graded all eight pathways. Of the
+  The ranks go further, as a judgement, by one rule: our effect grade first, then visibility, with
+  equal grades sharing a rank. The rule sets every place but the top, where it would put undeclared
+  compute first alone; the tie there is a judgement. Three graders blind to this order graded all eight pathways. Of the
   [28](numbers.md#path-pairs) pairs, their grades Pareto-order [10](numbers.md#path-pareto-g1),
   [10](numbers.md#path-pareto-g2) and [5](numbers.md#path-pareto-g3); ours were revised where the
   graders and the evidence agreed. Only [3](numbers.md#path-pareto-consensus) pairs are ordered the same way by every grader, and our
@@ -487,9 +489,9 @@ threshold [@fithian2026hardwired]. Inference adds a one-off jump: about
 [3 OOM](numbers.md#comp-span-cheapver-train) with one [@villalobos2023tradeoff]. Post-training adds
 [0.7 OOM](numbers.md#comp-oneoff-lo-oom) to [1.3 OOM](numbers.md#comp-oneoff-hi-oom)
 [@davidson2023enhancements]. Against Part II's declared-path line m T_r of
-[2.0 years](numbers.md#prot-line-declared), a cap needs [1.1 OOM](numbers.md#e18-need-part1-lo) to
-[2.9 OOM](numbers.md#e18-need-part1-hi) of headroom on published rates, and up to
-[4.6 OOM](numbers.md#e18-need-verifier-part1-hi) where a cheap verifier exists (E18). Against the
+[5.0 years](numbers.md#prot-line-declared), a cap needs [1.6 OOM](numbers.md#e18-need-part1-lo) to
+[5.2 OOM](numbers.md#e18-need-part1-hi) of headroom on published rates, and up to
+[6.9 OOM](numbers.md#e18-need-verifier-part1-hi) where a cheap verifier exists (E18). Against the
 placeholder response time of [1 yr](numbers.md#comp-response-years) alone, with no margin and the
 high jump, the figures are [1.5 OOM](numbers.md#comp-headroom-needed-small) to
 [2.1 OOM](numbers.md#comp-headroom-needed-rosetta), and about
@@ -790,11 +792,11 @@ itself.
 
 ## The ranking
 
-The table keeps the memo's columns and adds four. "Rank now" orders the pathways by the two
-criteria stated at the start: where the grades Pareto-order a pair it follows that partial order,
-and everywhere else it is a judgement, reading the grades by effect first, then by visibility, below
-the tie at the top; "cost of a
-limit" sets the response in the next section; "the channel that sees it" names the channel the
+The table keeps the memo's columns and adds four. "Rank now" orders the pathways by one rule on our grades, which are judgements: effect first, then,
+among equal effect grades, how hard the pathway is to see, with equal grades on both sharing a rank.
+The rule keeps every Pareto-ordered pair in its order. The ranking departs from the rule once: the
+rule would put undeclared compute, graded harder to see, first alone, and the tie at the top is a
+judgement (below). "Cost of a limit" sets the response in the next section; "the channel that sees it" names the channel the
 protocol relies on first.
 
 | Pathway | Necessary? | Sufficient? | How measured | Cost of a limit to useful AI | Rank now | Memo's rank | What moved it | The channel that sees it |
@@ -894,8 +896,8 @@ at E5's rate, which the first grader counted under visibility. Distillation's ef
 graders disagree with each other, is held as its section says. And declared scaling: every reader
 grades its effect highest, [3](numbers.md#path-grade-effect-ds), and it is the only pathway all three
 graders grade so with high confidence, where self-improvement's top grade rests on its tail. On
-effect alone it would share first place or take it. It is placed third, by judgement, because the
-ranking also weighs how hard a pathway is to see, and every reader now grades it the most visible. The graders' own orders
+effect alone it would share first place or take it. It is placed third by the ranking's rule, which breaks equal effect grades by how hard a pathway
+is to see, and every reader now grades it the most visible. The graders' own orders
 agree: the one who orders by effect first places it third, as we do, and the two who sum the grades
 place it lower, level with continual learning and self-replication or with long-horizon autonomy.
 No reader's grades order it against any other pathway, so its place is a judgement for every

@@ -536,16 +536,6 @@ note = "abstract only (full text not retrieved)"
 # ---------------------------------------------------------------------------------------------
 # P1. Compute: trends, flows and holdings
 
-[phys-frontier-compute-growth]
-value = 5
-unit = ""
-basis = "measured"
-fmt = ",.0f"
-label = "yearly growth of training compute for frontier language models since 2020"
-source = "epoch2026trends"
-date = "2026-11"
-note = "90% CI 4x to 6x"
-
 [phys-algo-halving]
 value = 8.4
 unit = "months"

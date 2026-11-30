@@ -2,7 +2,8 @@
 
 A pathway is a route by which a party's holdings cross the line (D4), by shortening T_b or
 lengthening T_r. It is necessary if no route to D1 avoids it within a regime's planning horizons,
-and sufficient if it alone takes a holding across the line (Part III). Neither can be settled for
+and sufficient if it alone takes a holding across the line (the proofs appendix, after Corollary
+6.5). Neither can be settled for
 D1, since C\* is a convention (D3) and no system has reached D1, so every verdict below is a
 judgement on proxies.
 
@@ -15,11 +16,13 @@ loops fold into scaling, and distributed training into undeclared compute [@rahm
 criteria, fixed before the evidence, are how much a pathway moves the line and how hard it is to
 see; the cost of a limit to useful AI sets the response (Part II), not the rank. Without agreed
 weights, only pairs in which one pathway leads on both are ordered (Proposition 12.1): a partial
-order, listed below. The ranks in @tab:pathways-ranking go further, as a judgement: below the top
-they read our grades by effect first, then by visibility. The table also gives each pathway's
-necessity, sufficiency, channel and response.
+order, listed below. The ranks in @tab:pathways-ranking go further, as a judgement, by one rule: our effect grade
+first, then, among equal effect grades, how hard the pathway is to see, with equal grades on both
+sharing a rank. The table departs from the rule once: the rule would put undeclared compute, graded
+harder to see than self-improvement, first alone, and the tie at the top is a judgement (below). The
+table also gives each pathway's necessity, sufficiency, channel and response.
 
-Table: The eight pathways, ranked by judgement on their effect on the line, then on how hard they are to see {#tab:pathways-ranking}
+Table: The eight pathways, ranked by our graded judgement of their effect on the line, then of how hard they are to see, except the tie at the top {#tab:pathways-ranking}
 
 | Rank | Pathway | Necessary? | Sufficient? | Seen by | Response |
 |---|---|---|---|---|---|
@@ -63,8 +66,9 @@ is a judgement: if the two effects are read as equal, undeclared compute would r
 one blind grader has it; two keep the tie.
 
 **Declared scaling** is the largest measured driver: every reader, three blind graders and
-ourselves, grades its effect highest. It is placed third, by the judgement above, because it is the
-most visible; no reader's grades order it against any other pathway. **Theft of weights** copies the
+ourselves, grades its effect highest. It is placed third by the rule above: it shares the top effect
+grade and is the easiest of the three to see. No reader's grades Pareto-order it against any other
+pathway, so the rule, a judgement, sets its place. **Theft of weights** copies the
 trained model, so nothing has to be trained: a thief with compute like its victim's has its breakout
 time moved to the victim's at once. No compute channel sees it, and security against the most
 capable state attackers is not yet achievable [@nevo2024securing]. It is placed fourth because it
@@ -96,8 +100,6 @@ family that wrote our grades and read the same notes, so their agreement oversta
 graders would show. We moved a grade only where at least two graders differed from ours in the same
 direction and the evidence supported them; so long-horizon autonomy's effect grade rose from
 [0](../research/numbers.md#claim-c12-effect-lha) to [1](../research/numbers.md#path-grade-effect-lha).
-Loops each below 1 can be above 1 together [@davidson2026feedback; @burtsev2026criticality], so
-Part II gates the edges between pathways too.
 
 **Prior work.** The method is acquisition path analysis [@allen-2015-llnl]. Comparing paths to
 advanced AI by arrival time [@clarke2022mtair] and modelling pathways to superintelligence with

@@ -16,9 +16,11 @@ import math
 def build(L, here) -> None:
     # -----------------------------------------------------------------------------------------
     # beta. With detection a Poisson process at rate mu, T_d(beta) = ln(1 / beta) / mu, so at a
-    # fixed rate T_d scales with ln(1 / beta). The illustrative declared T_d (the DPRK's nine months)
-    # sets mu at the work's beta (prot-lambda-declared); at a stricter beta the same channels need
-    # ln(1 / beta') / mu, and the line m * (T_d + T_resp) rises with it.
+    # fixed rate T_d scales with ln(1 / beta). The illustrative declared rate mu is the
+    # maximum-likelihood rate from the one observed detection time, the DPRK's nine months, read as
+    # the mean of a constant hazard (prot-lambda-declared), not as the time to 1 - beta; at a
+    # stricter beta' the same channels need ln(1 / beta') / mu, and the line m * (T_d + T_resp)
+    # rises with it. The factor below is a ratio of two such times and holds under either reading.
 
     L.derive(
         "frame-td-factor-strict",

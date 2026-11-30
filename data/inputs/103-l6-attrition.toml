@@ -1,0 +1,181 @@
+# Inputs for the second fresh review's M5: attrition of the untraced chip pool against algorithmic
+# drift. Fleet counts of faults and replacements, a hyperscaler's stated server life, and the
+# confidence used for upper bounds. Every id starts with attr-. Titan's lifetime record, the one
+# wear-out reading, is experiment E28 (tools/exp/e28_pool_attrition.py). Derived numbers are in
+# model/parts/103_l6_attrition.py.
+
+# Llama 3 405B pre-training: interruptions over a 54-day snapshot, Table 5. An interruption is not a
+# lost GPU: most faults are cleared by a reset or a swap, so reading each one as a GPU retired is an
+# upper reading of loss.
+
+[attr-llama3-gpus]
+value = 16384
+unit = "GPUs"
+basis = "measured"
+fmt = ",.0f"
+label = "H100 GPUs in Llama 3 405B's pre-training run at its largest configurations"
+source = "grattafiori2024llama3"
+date = "2024-07-31"
+note = "Table 4, the two 16,384-GPU rows; the text calls the run 16K GPUs and does not say which configuration the 54-day snapshot covers, so the per-GPU rate below takes the larger count, which lowers it"
+
+[attr-llama3-days]
+value = 54
+unit = "days"
+basis = "measured"
+fmt = ",.0f"
+label = "length of the pre-training snapshot whose interruptions Llama 3's report classifies"
+source = "grattafiori2024llama3"
+date = "2024-07-31"
+note = "sec. 3.3.4: 'During a 54-day snapshot period of pre-training, we experienced a total of 466 job interruptions'"
+
+[attr-llama3-gpu-faulty]
+value = 148
+unit = "interruptions"
+basis = "measured"
+fmt = ",.0f"
+label = "unexpected interruptions with root cause 'Faulty GPU'"
+source = "grattafiori2024llama3"
+date = "2024-07-31"
+note = "Table 5, category GPU"
+
+[attr-llama3-gpu-hbm]
+value = 72
+unit = "interruptions"
+basis = "measured"
+fmt = ",.0f"
+label = "unexpected interruptions with root cause 'GPU HBM3 Memory'"
+source = "grattafiori2024llama3"
+date = "2024-07-31"
+note = "Table 5, category GPU"
+
+[attr-llama3-gpu-sram]
+value = 19
+unit = "interruptions"
+basis = "measured"
+fmt = ",.0f"
+label = "unexpected interruptions with root cause 'GPU SRAM Memory'"
+source = "grattafiori2024llama3"
+date = "2024-07-31"
+note = "Table 5, category GPU"
+
+[attr-llama3-gpu-gsp]
+value = 17
+unit = "interruptions"
+basis = "measured"
+fmt = ",.0f"
+label = "unexpected interruptions with root cause 'GPU System Processor'"
+source = "grattafiori2024llama3"
+date = "2024-07-31"
+note = "Table 5, category GPU"
+
+[attr-llama3-gpu-sdc]
+value = 6
+unit = "interruptions"
+basis = "measured"
+fmt = ",.0f"
+label = "unexpected interruptions with root cause 'Silent Data Corruption'"
+source = "grattafiori2024llama3"
+date = "2024-07-31"
+note = "Table 5, category GPU"
+
+[attr-llama3-gpu-thermal]
+value = 6
+unit = "interruptions"
+basis = "measured"
+fmt = ",.0f"
+label = "unexpected interruptions with root cause 'GPU Thermal Interface + Sensor'"
+source = "grattafiori2024llama3"
+date = "2024-07-31"
+note = "Table 5, category GPU; with the five rows above, every row the table places in its GPU category"
+
+# NCSA's Delta: GPUs physically replaced over the study's measurement periods (sec. 4.1, "GPU Failure
+# and Replacement"; sec. 2.1 for the counts; sec. 3.1 for the periods).
+
+[attr-delta-a100-gpus]
+value = 448
+unit = "GPUs"
+basis = "measured"
+fmt = ",.0f"
+label = "A100 GPUs in Delta"
+source = "cui2025gpuresilience"
+date = "2025-12-10"
+note = "sec. 2.1: '106 4- and 8-way A100 40 GB GPU nodes with 448 A100 GPUs'"
+
+[attr-delta-a100-days]
+value = 895
+unit = "days"
+basis = "measured"
+fmt = ",.0f"
+label = "Delta's measurement period for its A100 GPUs, October 2022 to March 2025"
+source = "cui2025gpuresilience"
+date = "2025-12-10"
+note = "sec. 3.1"
+
+[attr-delta-a100-replaced]
+value = 4
+unit = "GPUs"
+basis = "measured"
+fmt = ",.0f"
+label = "A100 GPUs replaced in that period, for failing to boot"
+source = "cui2025gpuresilience"
+date = "2025-12-10"
+note = "sec. 4.1: 'four A100 GPUs were replaced due to GPU's failure to boot-up'"
+
+[attr-delta-h100-gpus]
+value = 608
+unit = "GPUs"
+basis = "measured"
+fmt = ",.0f"
+label = "H100 GPUs (of GH200 superchips) in Delta"
+source = "cui2025gpuresilience"
+date = "2025-12-10"
+note = "sec. 2.1: '152 4-way GH200 nodes with 608 H100 96 GB GPUs'"
+
+[attr-delta-h100-days]
+value = 146
+unit = "days"
+basis = "measured"
+fmt = ",.0f"
+label = "Delta's measurement period for its H100 GPUs, October 2024 to March 2025"
+source = "cui2025gpuresilience"
+date = "2025-12-10"
+note = "sec. 3.1"
+
+[attr-delta-h100-replaced]
+value = 2
+unit = "GPUs"
+basis = "measured"
+fmt = ",.0f"
+label = "H100 GPUs replaced in that period, for uncorrectable memory errors and row-remapping failures"
+source = "cui2025gpuresilience"
+date = "2025-12-10"
+note = "sec. 4.1"
+
+# A hyperscaler's server life: an accounting estimate of economic life, not a physical life.
+
+[attr-amzn-life-before]
+value = 6
+unit = "years"
+basis = "vendor"
+fmt = ",.0f"
+label = "Amazon's depreciation life for its servers before 2025"
+source = "amazon2025form10k"
+date = "2025-02-07"
+note = "Form 10-K for 2024, critical accounting judgements: a subset of servers and networking equipment moves 'from six years to five years', effective 1 January 2025"
+
+[attr-amzn-life-after]
+value = 5
+unit = "years"
+basis = "vendor"
+fmt = ",.0f"
+label = "Amazon's depreciation life for a subset of its servers from 2025, shortened for the pace of AI"
+source = "amazon2025form10k"
+date = "2025-02-07"
+note = "the same passage gives the reason: 'an increased pace of technology development, particularly in the area of artificial intelligence and machine learning'"
+
+[attr-conf]
+value = 0.95
+basis = "design"
+fmt = "%"
+label = "confidence of the one-sided upper bound on a fleet's replacement rate from its count"
+note = "an exact Poisson bound: the rate at which a count this small or smaller has this chance's complement"

@@ -814,6 +814,11 @@ def barrett(tab) -> dict:
 # ---------------------------------------------------------------------------------------------
 # C7: the share over the budget, the uncertain line, staged accumulation.
 
+def staged_share_text(s: float) -> str:
+    """A staged share in prose: c7_share records 0 when no share of its search floor (1e-4) or more is safe."""
+    return f"{s:.0%}" if s > 0 else "below 1e-4 (no share of 1e-4 or more is safe)"
+
+
 def c7_share(tab, res, L) -> dict:
     """Prop 7.1's share s* = min(1, h_w / (m T_r)) over the breakout budget, with h_w proportional to the
     budget (the ledger's whole-fleet horizon is at the ledger's budget). C1's Lemma 1.1 gives a breakout
@@ -822,12 +827,16 @@ def c7_share(tab, res, L) -> dict:
     beta, m = L["def-prevent-beta"], L["prot-margin"]
     hw0, b0 = L["claim-whole-fleet-horizon"], L["def-hwp-breakout-budget"]
     tr = L["prot-tr-declared"]
-    td, tresp = L["org-dprk-months"] / 12, L["prot-licence-months"] / 12
+    # T_d at beta from the one observed declared detection time, read as the mean of a constant
+    # hazard: rate 1 / observation, T_d = ln(1 / beta) times the observation.
+    td, tresp = math.log(1 / beta) * L["org-dprk-months"] / 12, L["prot-licence-months"] / 12
     if abs(td + tresp - tr) > 1e-9:
         raise AssertionError("T_r is not T_d plus one licence period")
     lam = L["prot-lambda-declared"]
     if abs(lam * td - math.log(1 / beta)) > 1e-9:
         raise AssertionError("the declared rate is not ln(1 / beta) / T_d")
+    if abs(lam * L["org-dprk-months"] / 12 - 1) > 1e-9:
+        raise AssertionError("the declared rate is not one over the observed detection time")
     b_lo = v(tab, "fithian", "budget_bullish")
     responses = {"illustrative": tresp, "e24_median": L["e24-halt-km-median-years"]}
 
@@ -880,6 +889,8 @@ def c7_share(tab, res, L) -> dict:
     s_line = min(1.0, h / (m * tr))
     ts = np.linspace(0, dlt, 201)
     stage = {}
+    floor = 1e-4  # the search's smallest share
+    below_floor = []  # cases where even a share of `floor` exceeds beta: no share of floor or more is safe
     for name, rate in (("central", L["phys-algo-growth"]), ("low (ledger interval)", L["phys-algo-growth-low"]),
                        ("high (ledger interval)", L["phys-algo-growth-high"])):
         a = math.log(rate)
@@ -893,7 +904,13 @@ def c7_share(tab, res, L) -> dict:
             def pimax(s0, run=run):
                 return max(S(run(s0 + sales * t, t), tresp) for t in ts)
 
-            s_st = 1.0 if pimax(1.0) <= beta else optimize.brentq(lambda q: pimax(q) - beta, 1e-4, 1.0, xtol=1e-9)
+            if pimax(1.0) <= beta:
+                s_st = 1.0
+            elif pimax(floor) > beta:  # recorded as 0: no share of `floor` or more is safe, not a share of zero
+                s_st = 0.0
+                below_floor.append(f"{name}, {mode}")
+            else:
+                s_st = optimize.brentq(lambda q: pimax(q) - beta, floor, 1.0, xtol=1e-9)
             phi = rate**dlt  # algorithms over one interval; holdings enter as + sales * dlt
             s16 = s_line / phi - sales * dlt  # Prop 1.6's line: clear s* by the growth before the next check
             per[mode] = {"pi_at_declaration_on_ledger_line": S(run(s_line, 0.0), tresp),
@@ -905,7 +922,7 @@ def c7_share(tab, res, L) -> dict:
     ill = line["illustrative"]
     e24 = line["e24_median"]
     res.number("e6-share-bullish", ill["share_bullish_with_margin"], fmt="%",
-               label="largest coalition share (Prop 7.1, margin 2) at the hardwired-pause paper's more bullish budget, 4.3e28 FLOP, fixed algorithms, protocol's illustrative T_r of one year (an illustration: T_r is not bounded)")
+               label="largest coalition share (Prop 7.1, margin 2) at the hardwired-pause paper's more bullish budget, 4.3e28 FLOP, fixed algorithms, the protocol's illustrative declared T_r, prot-tr-declared (an illustration: T_r is not bounded)")
     res.number("e6-share-bullish-e24", e24["share_bullish_with_margin"], fmt="%",
                label="the same share with the response time set to E24's median time from a treaty finding to a halt (an illustration; a quarter of findings were never followed by a halt)")
     res.number("e6-budget-binding-share", ill["share_of_range_binding_uniform"], fmt="%",
@@ -918,12 +935,15 @@ def c7_share(tab, res, L) -> dict:
     res.number("e6-staged-pi-line-inrun", cen["pi_max_on_ledger_line"], fmt=".3f",
                label="the same success if the run also absorbs algorithmic progress while it runs (an upper bound on drift)")
     res.number("e6-staged-share", cen["largest_share_staged_no_margin"], fmt="%",
-               label="largest share whose staged success stays at or below beta at every launch time between declarations, with in-run drift (bullish budget, central drift, no margin, illustrative T_r)")
+               label="largest share whose staged success stays at or below beta at every launch time between declarations, with in-run drift (bullish budget, central drift, no margin, illustrative T_r); 0 means no share of 1e-4 or more, the search's floor, is safe")
     res.number("e6-staged-share-high", stage["high (ledger interval)"]["in_run_drift"]["largest_share_staged_no_margin"], fmt="%",
-               label="the same share at the high end of the ledger's algorithmic drift interval")
+               label="the same share at the high end of the ledger's algorithmic drift interval; 0 means no share of 1e-4 or more, the search's floor, is safe")
+    res.number("e6-staged-search-floor", floor, fmt=".2%",
+               label="smallest share the staged search tries; a staged share recorded as 0 means no share of this or more is safe, not a share of zero")
     return {"budget_range": [b_lo, b0], "T_d_years": td, "lambda_declared_per_year": lam, "margin": m,
             "over_budget": over, "line": line, "staged": stage, "sales_share_of_fleet_per_year": sales,
             "declaration_interval_years": dlt,
+            "staged_search_floor": floor, "staged_below_search_floor": below_floor,
             "caveat": "Every share here uses an illustrative T_r: the protocol's (DPRK detection plus one licence period, "
                       "no decision time) or E24's median time to a halt. C1 has no bounded T_r on E24's record, so these "
                       "show how the line moves with the budget and with staging; they are not shares a regime could adopt."}
@@ -1064,8 +1084,8 @@ def main() -> int:
                f"{hi['frozen_at_launch']['pi_max_on_ledger_line']:.3f} at high drift); if the run absorbs drift as it goes it "
                f"reaches {cen['in_run_drift']['pi_max_on_ledger_line']:.3f} (central) and "
                f"{hi['in_run_drift']['pi_max_on_ledger_line']:.3f} (high), so the line must fall to "
-               f"{cen['in_run_drift']['largest_share_staged_no_margin']:.0%} or "
-               f"{hi['in_run_drift']['largest_share_staged_no_margin']:.0%}. Prop 1.6's line does not cover in-run drift."),
+               f"{staged_share_text(cen['in_run_drift']['largest_share_staged_no_margin'])} or "
+               f"{staged_share_text(hi['in_run_drift']['largest_share_staged_no_margin'])}. Prop 1.6's line does not cover in-run drift."),
         "C1": ("Lemma 1.1 is used as stated; repeated attempts compound to beta / (1 - delta (1 - beta)) when caught "
                "members are re-admitted. The response time is the protocol's illustration or E24's median, not a bound."),
         "C6": "The transfer edge is defined (s_i + e_ij s_j against s*) and no e_ij is measured: not identified.",

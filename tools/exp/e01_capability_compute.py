@@ -15,12 +15,23 @@ Errors are reported in ECI points, in compute-equivalent OOM, and per benchmark 
 benchmark difficulty and slope), against Owen's 6 pp and 18 pp. The share of models above the
 fit's one-sided 95% upper prediction bound is the share that would cross a threshold unforecast.
 The date term gives a compute-equivalent rate of progress at fixed compute, and with the ledger's
-frontier compute growth, the share of capability growth that compute explains. Neither is
-identified: Epoch publishes no compute estimate for most frontier models (23 of the 25 with the
-highest ECI), so the joined sample is mostly open weights, and the same fit on six samples (all,
-not open weights, confident estimates, two compute floors, 2024 on) moves the rate by orders of
-magnitude. All six are reported. An interaction of compute and date is fitted too; it says how the
-rate at fixed compute changes with scale (C2's a(C)), and is reported at 1e24 and 1e26 FLOP.
+frontier compute growth, the share of capability growth that compute explains. Epoch publishes no
+compute estimate for most frontier models (23 of the 25 with the highest ECI), so the joined sample
+is mostly open weights, and the same fit on six samples (all, not open weights, confident
+estimates, two compute floors, 2024 on) moves the rate by orders of magnitude. All six are
+reported. The rate is a ratio, ECI points a year (the numerator) over ECI points per OOM (the
+denominator), so for each sample both slopes are reported with 95% intervals, and the rate with
+Fieller's 95% interval: every ratio r for which a t-test does not reject c - r b = 0, with the two
+slopes' covariance taken from the same seeded resamples that give the percentile intervals. It is
+an interval only where the denominator is distinguishable from zero. Two checks are kept: Fieller's
+interval with the classical least-squares covariance, and the projection of the joint 95% region
+for both slopes (the same formula at twice the F quantile with two degrees of freedom), which bounds
+the rate over every pair of slopes the region holds. Whether noise in compute estimates flattens the
+denominator on the largest models is tested on the confident estimates at or above 1e24 FLOP alone,
+and a curvature term on compute is fitted on all models and on confident estimates; these checks
+resample with a generator of their own, so the draws of every other result are unchanged. An
+interaction of compute and date is fitted too; it says how the rate at fixed compute changes with
+scale (C2's a(C)), and is reported at 1e24 and 1e26 FLOP.
 
 (b) Algorithmic progress by scale. Ho et al.'s fit is rerun from their released code and data: the
 preferred model (their model 7, L1 penalty 0.0025, SLSQP from zeros, top three results per paper),
@@ -63,15 +74,22 @@ import csv
 import io
 import json
 import math
+import os
 import re
 import sys
 import zipfile
 from datetime import date
 from pathlib import Path
 
-import numpy as np
-from scipy import stats
-from scipy.optimize import minimize, minimize_scalar
+# Part (b)'s least-squares fits sum in a different order on each BLAS thread count, which moved 14
+# of E1's numbers by up to 0.8% between a one-thread and a many-thread run. One thread makes the
+# result the same on any machine with the same libraries; it must be set before numpy loads.
+for _var in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ[_var] = "1"
+
+import numpy as np  # noqa: E402
+from scipy import stats  # noqa: E402
+from scipy.optimize import minimize, minimize_scalar  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lib import ROOT, Results, fetch  # noqa: E402
@@ -99,6 +117,18 @@ MIN_FIT = 8  # fewest models a fit may rest on
 MIN_CLUSTER = 10  # fewest compute-known models for a cluster's slope
 SPLIT_DATE = date(2025, 7, 1)  # time-split check: fit before, forecast after
 T95 = 0.95
+# The six samples of (a), with the short names their ledger ids use (e1-sample-<name>-...).
+SAMPLE_IDS = {
+    "all joined models": "all",
+    "not open weights": "closed",
+    "confident compute estimates only": "confident",
+    "at or above 1e24 FLOP": "ge24",
+    "at or above 1e24.5 FLOP": "ge245",
+    "released 2024 on": "since2024",
+}
+SAMPLE_FLOORS = (24.0, 24.5)  # log10 FLOP: the two compute floors among the six samples
+SCALE_TEST = 24.0  # log10 FLOP: confident estimates at or above it test whether noise flattens the slope
+CHECK_STREAM = 1  # the ratio checks resample with default_rng((SEED, CHECK_STREAM)), apart from the rest
 
 # Benchmarks in the ECI mapped to clusters by name and, where known, by their published scope.
 # The six decisive clusters of D1 are AI research, cyber, weapons-relevant science, strategy,
@@ -191,6 +221,60 @@ def best_threshold_accuracy(score: np.ndarray, won: np.ndarray) -> float:
 
 def r4(x: float) -> float:
     return float(round(x, 4))
+
+
+def fieller(b: float, c: float, cov: np.ndarray, k: float) -> dict:
+    """Fieller's confidence set for c / b at critical value k: every r with
+    (c - r b)^2 <= k (var c - 2 r cov(b, c) + r^2 var b), cov ordered (b, c). With k a t quantile
+    squared it is the interval for one ratio; with k twice the F quantile on two degrees of freedom it
+    is the range of c / b over the joint confidence region for (b, c). It is an interval only when b
+    is distinguishable from zero at that level; otherwise it is the outside of an interval (a ratio
+    of either sign, or unbounded) or every value. The ends are in OOM a year."""
+    A = b * b - k * cov[0, 0]
+    B = b * c - k * cov[0, 1]
+    C = c * c - k * cov[1, 1]
+    disc = B * B - A * C
+    if A > 0:  # c / b itself is in the set, so the roots are real
+        root = math.sqrt(disc)
+        return {"kind": "bounded", "lo": (B - root) / A, "hi": (B + root) / A}
+    if A < 0 and disc > 0:
+        lo, hi = sorted(((B - math.sqrt(disc)) / A, (B + math.sqrt(disc)) / A))
+        return {"kind": "outside", "lo": lo, "hi": hi}  # (-inf, lo] and [hi, inf)
+    return {"kind": "every value", "lo": None, "hi": None}
+
+
+def ratio_test(b: float, c: float, cov_ols: np.ndarray, draws_b: list, draws_c: list, dof: int) -> dict:
+    """Both slopes of a sample with their 95% intervals, and the rate c / b with Fieller's interval.
+    The headline covariance is the resampled one (robust to unequal error variance); the classical
+    least-squares covariance and the joint region's projection are checks."""
+    cov_rs = np.cov(np.vstack([draws_b, draws_c]))
+    tq = float(stats.t.ppf(0.975, dof))
+    k_joint = 2 * float(stats.f.ppf(T95, 2, dof))
+
+    def as_rate(f):
+        out = {"kind": f["kind"]}
+        for end in ("lo", "hi"):
+            out[f"oom_a_year_{end}"] = None if f[end] is None else r4(f[end])
+            big = f[end] is None or f[end] > 300  # beyond a float; the OOM end says it
+            out[f"multiplier_{end}"] = None if big else float(f"{10 ** f[end]:.4g}")
+        return out
+
+    def slope(v, var, var_ols, ds):
+        sd = math.sqrt(var)
+        return {"estimate": r4(v), "lo": r4(v - tq * sd), "hi": r4(v + tq * sd),
+                "p2_5": r4(pct(ds, 2.5)), "p97_5": r4(pct(ds, 97.5)),
+                "ols_lo": r4(v - tq * math.sqrt(var_ols)), "ols_hi": r4(v + tq * math.sqrt(var_ols))}
+
+    return {
+        "eci_per_year": slope(c, cov_rs[1, 1], cov_ols[1, 1], draws_c),
+        "eci_per_oom": slope(b, cov_rs[0, 0], cov_ols[0, 0], draws_b),
+        "corr_slopes": r4(cov_rs[0, 1] / math.sqrt(cov_rs[0, 0] * cov_rs[1, 1])),
+        "rate_oom_a_year": r4(c / b),
+        "fieller": as_rate(fieller(b, c, cov_rs, tq * tq)),
+        "fieller_ols": as_rate(fieller(b, c, cov_ols, tq * tq)),
+        "joint_region": as_rate(fieller(b, c, cov_rs, k_joint)),
+        "dof": dof, "t_975": r4(tq), "joint_k": r4(k_joint),
+    }
 
 
 # ---------------------------------------------------------------------------------------------
@@ -307,21 +391,22 @@ def part_a(res: Results, rows: list[dict], bench: dict, ledger: dict, gen) -> di
     # The same fits on other samples. Epoch publishes no compute estimate for most frontier
     # models, so the joined sample is mostly open weights; these subsets show how far the rate
     # and the compute share move with the choice of models.
+    conf_m = np.array([r["confidence"] == "Confident" for r in rows])
     subsets = {
         "all joined models": np.ones(n, bool),
         "not open weights": np.array([r["access"] != "Open weights" for r in rows]),
-        "confident compute estimates only": np.array([r["confidence"] == "Confident" for r in rows]),
-        "at or above 1e24 FLOP": L >= 24,
-        "at or above 1e24.5 FLOP": L >= 24.5,
+        "confident compute estimates only": conf_m,
+        "at or above 1e24 FLOP": L >= SAMPLE_FLOORS[0],
+        "at or above 1e24.5 FLOP": L >= SAMPLE_FLOORS[1],
         "released 2024 on": t >= 0,
     }
     sub_table = {}
     for label, m in subsets.items():
         Ls, ts, ys = L[m], t[m], y[m]
         Xs = design(Ls, ts)
-        bs_, *_ = ols(Xs, ys)
+        bs_, cov_s, _, dof_s = ols(Xs, ys)
         bis, *_ = ols(np.column_stack([Xs, (Ls - L_REF) * ts]), ys)
-        draws = {"algo": [], "share": [], "inter": []}
+        draws = {"algo": [], "share": [], "inter": [], "b": [], "c": []}
         for _ in range(ECI_DRAWS):
             pick = gen.integers(0, int(m.sum()), int(m.sum()))
             if np.linalg.matrix_rank(Xs[pick]) < 3:
@@ -331,6 +416,9 @@ def part_a(res: Results, rows: list[dict], bench: dict, ledger: dict, gen) -> di
             draws["algo"].append(10 ** (bb[2] / bb[1]))
             draws["share"].append(bb[1] * gfront / (bb[1] * gfront + bb[2]))
             draws["inter"].append(bi[3])
+            draws["b"].append(bb[1])
+            draws["c"].append(bb[2])
+        ratio = ratio_test(float(bs_[1]), float(bs_[2]), cov_s[1:, 1:], draws["b"], draws["c"], dof_s)
         sub_table[label] = {
             "models": int(m.sum()),
             "eci_per_oom": r4(bs_[1]), "eci_per_year": r4(bs_[2]),
@@ -340,7 +428,65 @@ def part_a(res: Results, rows: list[dict], bench: dict, ledger: dict, gen) -> di
             "compute_share_p2_5": r4(pct(draws["share"], 2.5)), "compute_share_p97_5": r4(pct(draws["share"], 97.5)),
             "interaction": r4(bis[3]),
             "interaction_p2_5": r4(pct(draws["inter"], 2.5)), "interaction_p97_5": r4(pct(draws["inter"], 97.5)),
+            "ratio": ratio,
+            "log10_flop_range": [r4(Ls.min()), r4(Ls.max())],
+            "confident_estimates": int(np.sum(m & conf_m)),
         }
+
+    # Is the spread sampling error? Each sample's Fieller interval, pair by pair: samples that share
+    # models yet give intervals that do not overlap estimate different rates, not one rate noisily.
+    labels = list(subsets)
+    bounded = [k for k in labels if sub_table[k]["ratio"]["fieller"]["kind"] == "bounded"]
+    disjoint = []
+    for i, k1 in enumerate(labels):
+        for k2 in labels[i + 1:]:
+            f1, f2 = sub_table[k1]["ratio"]["fieller"], sub_table[k2]["ratio"]["fieller"]
+            if k1 in bounded and k2 in bounded and (f1["oom_a_year_hi"] < f2["oom_a_year_lo"]
+                                                    or f2["oom_a_year_hi"] < f1["oom_a_year_lo"]):
+                disjoint.append([k1, k2])
+
+    # The red team's and the referee's mechanism: noise in compute estimates flattens the compute
+    # slope, most where the sample is truncated to a narrow range of compute. If it did all the
+    # flattening, confident estimates at or above SCALE_TEST would keep the full confident slope.
+    # A curvature term asks the other way: whether ECI per OOM falls with compute.
+    gchk = np.random.default_rng((SEED, CHECK_STREAM))
+
+    def check_fit(mask, extra=None):
+        Xm = design(L[mask], t[mask])
+        if extra is not None:
+            Xm = np.column_stack([Xm, extra(L[mask])])
+        bm, cm, _, dm = ols(Xm, y[mask])
+        ds = []
+        for _ in range(ECI_DRAWS):
+            pick = gchk.integers(0, int(mask.sum()), int(mask.sum()))
+            if np.linalg.matrix_rank(Xm[pick]) < Xm.shape[1]:
+                continue
+            bd, *_ = ols(Xm[pick], y[mask][pick])
+            ds.append(bd)
+        return bm, cm, dm, np.array(ds)
+
+    scale_m = conf_m & (L >= SCALE_TEST)
+    bm, cm, dm, ds = check_fit(scale_m)
+    scale_test = {
+        "sample": f"confident compute estimates at or above 1e{SCALE_TEST:g} FLOP",
+        "models": int(scale_m.sum()), "log10_flop_range": [r4(L[scale_m].min()), r4(L[scale_m].max())],
+        **ratio_test(float(bm[1]), float(bm[2]), cm[1:, 1:], ds[:, 1].tolist(), ds[:, 2].tolist(), dm),
+    }
+    curvature = {}
+    for name, mask in (("all joined models", np.ones(n, bool)), ("confident compute estimates only", conf_m)):
+        bm, cm, dm, ds = check_fit(mask, extra=lambda Lm: (Lm - L_REF) ** 2)
+        tq = float(stats.t.ppf(0.975, dm))
+        sd = float(np.std(2 * ds[:, 3], ddof=1))
+        curvature[name] = {
+            "slope_change_per_oom": r4(2 * bm[3]), "lo": r4(2 * bm[3] - tq * sd), "hi": r4(2 * bm[3] + tq * sd),
+            "ols_se": r4(2 * math.sqrt(cm[3, 3])),
+            "eci_per_oom_at": {f"1e{e}": r4(bm[1] + 2 * bm[3] * (e - L_REF)) for e in (23, 24, 25, 26)},
+        }
+    conf_by_decade = {
+        f"1e{lo} to 1e{lo + 1}": {"models": int(np.sum((L >= lo) & (L < lo + 1))),
+                                  "confident": int(np.sum(conf_m & (L >= lo) & (L < lo + 1)))}
+        for lo in range(21, 28) if np.any((L >= lo) & (L < lo + 1))
+    }
     ranked = sorted(bench["eci_scores.csv"], key=lambda r: -float(r["eci"]))[:25]
     joined = {r["model"] for r in rows}
     top_dropped = sum(1 for r in ranked if r["Model"] not in joined)
@@ -456,9 +602,11 @@ def part_a(res: Results, rows: list[dict], bench: dict, ledger: dict, gen) -> di
                label="ECI points gained per year at fixed training compute")
     res.number("e1-algo-annual", algo, fmt=".0f",
                label="compute-equivalent gain a year at fixed compute implied by the ECI fit on all joined models (multiplier)",
-               note="not identified: the joined sample is mostly open weights and lacks most frontier models, and the "
-                    "rate moves from e1-algo-annual-subset-min to e1-algo-annual-subset-max across samples; it also "
-                    "includes post-training, distillation and inference settings, not only pretraining algorithms")
+               note="the joined sample is mostly open weights and lacks most frontier models; across samples the rate "
+                    "moves from e1-algo-annual-subset-min to e1-algo-annual-subset-max, further than the samples' "
+                    "Fieller intervals allow (e1-fieller-disjoint-pairs), as the compute slope falls on the largest "
+                    "models; it also includes post-training, distillation and inference settings, not only "
+                    "pretraining algorithms")
     res.number("e1-algo-annual-lo", pct(boots["algo"], 2.5), fmt=".0f",
                label="compute-equivalent gain a year from the ECI fit, 2.5th percentile of resampling models")
     res.number("e1-algo-annual-hi", pct(boots["algo"], 97.5), fmt=".0f",
@@ -511,6 +659,69 @@ def part_a(res: Results, rows: list[dict], bench: dict, ledger: dict, gen) -> di
                label=f"lowest compute share of ECI growth across the six samples ({min(sub_table, key=lambda k: sub_table[k]['compute_share'])})")
     res.number("e1-compute-share-subset-max", max(sub_share), fmt=".0%",
                label=f"highest compute share of ECI growth across the six samples ({max(sub_table, key=lambda k: sub_table[k]['compute_share'])})")
+
+    # The rate as a ratio, sample by sample: numerator, denominator, and Fieller's interval.
+    for label, sid in SAMPLE_IDS.items():
+        v, q = sub_table[label], sub_table[label]["ratio"]
+        pre, what = f"e1-sample-{sid}", f"the sample '{label}'"
+        res.number(f"{pre}-models", v["models"], unit="models", fmt=",.0f", label=f"models in {what}")
+        for key, unit_label in (("eci_per_year", "ECI points gained a year at fixed compute"),
+                                ("eci_per_oom", "ECI points gained per OOM of compute at fixed date")):
+            short = key.replace("eci_", "").replace("_", "-")
+            # No unit, so a table of the six samples reads as numbers under a header that names it.
+            res.number(f"{pre}-{short}", q[key]["estimate"], fmt=".1f", label=f"{unit_label}, {what}")
+            res.number(f"{pre}-{short}-lo", q[key]["lo"], fmt=".1f",
+                       label=f"{unit_label}, {what}, lower end of its 95% interval (resampled standard error)")
+            res.number(f"{pre}-{short}-hi", q[key]["hi"], fmt=".1f",
+                       label=f"{unit_label}, {what}, upper end of its 95% interval (resampled standard error)")
+        res.number(f"{pre}-rate", v["algo_annual"], fmt="sig2",
+                   label=f"compute-equivalent gain a year at fixed compute, {what} (multiplier: 10 to the ECI a year over the ECI per OOM)")
+        if q["fieller"]["kind"] == "bounded":
+            for end, word in (("lo", "lower"), ("hi", "upper")):
+                res.number(f"{pre}-rate-{end}", q["fieller"][f"multiplier_{end}"], fmt="sig2",
+                           label=f"compute-equivalent gain a year, {what}, {word} end of Fieller's 95% interval "
+                                 "(slopes' covariance from the same seeded resamples)")
+    qc = sub_table["confident compute estimates only"]["ratio"]
+    for key, word in (("fieller_ols", "Fieller's 95% interval with the classical least-squares covariance"),
+                      ("joint_region", "the range over the joint 95% confidence region for both slopes")):
+        if qc[key]["kind"] == "bounded":
+            for end, side in (("lo", "lower"), ("hi", "upper")):
+                res.number(f"e1-sample-confident-rate-{key.replace('_', '-')}-{end}", qc[key][f"multiplier_{end}"],
+                           fmt="sig2", label=f"compute-equivalent gain a year on confident compute estimates, {side} end of {word}")
+    res.number("e1-fieller-bounded", len(bounded), unit="samples", fmt=",.0f",
+               label="of the six samples, those whose Fieller interval for the rate is bounded (compute slope distinguishable from zero)")
+    res.number("e1-fieller-disjoint-pairs", len(disjoint), unit="pairs", fmt=",.0f",
+               label="pairs of the six samples whose Fieller intervals for the rate do not overlap, though the samples share models")
+    res.number("e1-fieller-pairs", len(labels) * (len(labels) - 1) // 2, unit="pairs", fmt=",.0f",
+               label="pairs of the six samples")
+    for sid, floor in zip(("ge24", "ge245"), SAMPLE_FLOORS):
+        res.number(f"e1-sample-{sid}-floor-flop", 10 ** floor, unit="FLOP", fmt=".1e" if floor % 1 else ".0e",
+                   label=f"training compute at or above which a model enters the sample 'at or above 1e{floor:g} FLOP'")
+    res.number("e1-scale-test-flop", 10 ** SCALE_TEST, unit="FLOP", fmt=".0e",
+               label="training compute at or above which E1 tests confident compute estimates alone, and below which it counts them")
+    res.number("e1-ge-1e25-flop", 1e25, unit="FLOP", fmt=".0e",
+               label="training compute at or above which E1 counts the models it joined, and those with confident estimates")
+    res.number("e1-confident-below-1e24", int(np.sum(conf_m & (L < SCALE_TEST))), unit="models", fmt=",.0f",
+               label="models with confident compute estimates below 1e24 FLOP")
+    res.number("e1-confident-ge-1e25", int(np.sum(conf_m & (L >= 25))), unit="models", fmt=",.0f",
+               label="models with confident compute estimates at or above 1e25 FLOP")
+    res.number("e1-joined-ge-1e25", int(np.sum(L >= 25)), unit="models", fmt=",.0f",
+               label="joined models at or above 1e25 FLOP, whatever the confidence of their estimate")
+    res.number("e1-conf24-models", scale_test["models"], unit="models", fmt=",.0f",
+               label="models with confident compute estimates at or above 1e24 FLOP (the test of noise in compute estimates)")
+    for end, word in (("estimate", ""), ("lo", ", lower end of its 95% interval"), ("hi", ", upper end of its 95% interval")):
+        res.number("e1-conf24-per-oom" + ("" if end == "estimate" else f"-{end}"), scale_test["eci_per_oom"][end],
+                   unit="ECI points", fmt=".1f",
+                   label=f"ECI points per OOM of compute on confident estimates at or above 1e24 FLOP{word}")
+    res.number("e1-conf24-rate-bounded", int(scale_test["fieller"]["kind"] == "bounded"), fmt=",.0f",
+               label="whether Fieller's 95% interval for the rate on confident estimates at or above 1e24 FLOP is bounded (1) or not (0)")
+    for name, key in (("all joined models", "all"), ("confident compute estimates only", "confident")):
+        cv = curvature[name]
+        for end, word in (("slope_change_per_oom", ""), ("lo", ", lower end of its 95% interval"),
+                          ("hi", ", upper end of its 95% interval")):
+            res.number(f"e1-curvature-{key}" + ("" if end == "slope_change_per_oom" else f"-{end}"), cv[end],
+                       unit="ECI points per OOM", fmt=".1f",
+                       label=f"change in ECI points per OOM for each further OOM of compute, from a curvature term, {name}{word}")
     res.number("e1-eci-slope-change-lo", pct(boots["inter"], 2.5), unit="ECI points", fmt=".1f",
                label="change a year in ECI points per OOM, 2.5th percentile of resampling models")
     res.number("e1-eci-slope-change-hi", pct(boots["inter"], 97.5), unit="ECI points", fmt=".1f",
@@ -552,8 +763,25 @@ def part_a(res: Results, rows: list[dict], bench: dict, ledger: dict, gen) -> di
                                 "years_after_which_more_compute_is_later": r4(-1 / imp["drift"]) if imp["drift"] < 0 else None},
         "draws": ECI_DRAWS, "kept": len(boots["b"]),
     })
-    res.detail("eci_subsets", {"note": "the rate is not identified: it moves across samples by far more than any "
-                                       "one sample's resampling interval", "table": sub_table})
+    res.detail("eci_subsets", {
+        "note": "the rate is ECI per year over ECI per OOM; every sample's Fieller interval is reported under "
+                "'ratio', and the samples disagree by more than those intervals (ratio_checks)",
+        "ratio_method": "Fieller's 95% interval for c / b with the slopes' covariance from the same seeded resamples "
+                        "that give the percentile intervals, and a t quantile on the sample's degrees of freedom; "
+                        "fieller_ols uses the classical least-squares covariance; joint_region is the range of c / b "
+                        "over the joint 95% region for (b, c), the same formula at twice the F quantile on 2 degrees "
+                        "of freedom; slopes' lo and hi are the estimate plus or minus the t quantile times the "
+                        "resampled standard error, p2_5 and p97_5 the resampled percentiles",
+        "table": sub_table,
+    })
+    res.detail("ratio_checks", {
+        "fieller_bounded": bounded,
+        "fieller_disjoint_pairs": disjoint,
+        "scale_test": scale_test,
+        "curvature": curvature,
+        "confident_by_compute_decade": conf_by_decade,
+        "check_stream": f"numpy default_rng(({SEED}, {CHECK_STREAM})), {ECI_DRAWS} resamples per check",
+    })
     res.detail("eci_out_of_sample", {
         "schedule": per_cut, "forecasts": preds,
         "offset_schedule": per_cut_off,

@@ -1342,7 +1342,8 @@
       }
     },
     "eci_subsets": {
-      "note": "the rate is not identified: it moves across samples by far more than any one sample's resampling interval",
+      "note": "the rate is ECI per year over ECI per OOM; every sample's Fieller interval is reported under 'ratio', and the samples disagree by more than those intervals (ratio_checks)",
+      "ratio_method": "Fieller's 95% interval for c / b with the slopes' covariance from the same seeded resamples that give the percentile intervals, and a t quantile on the sample's degrees of freedom; fieller_ols uses the classical least-squares covariance; joint_region is the range of c / b over the joint 95% region for (b, c), the same formula at twice the F quantile on 2 degrees of freedom; slopes' lo and hi are the estimate plus or minus the t quantile times the resampled standard error, p2_5 and p97_5 the resampled percentiles",
       "table": {
         "all joined models": {
           "algo_annual": 17.0296,
@@ -1351,12 +1352,63 @@
           "compute_share": 0.3621,
           "compute_share_p2_5": 0.2843,
           "compute_share_p97_5": 0.4449,
+          "confident_estimates": 59,
           "eci_per_oom": 12.3361,
           "eci_per_year": 15.1883,
           "interaction": -3.9259,
           "interaction_p2_5": -6.2824,
           "interaction_p97_5": -2.2139,
-          "models": 105
+          "log10_flop_range": [
+            21.0682,
+            26.9731
+          ],
+          "models": 105,
+          "ratio": {
+            "corr_slopes": -0.6696,
+            "dof": 102,
+            "eci_per_oom": {
+              "estimate": 12.3361,
+              "hi": 15.5094,
+              "lo": 9.1627,
+              "ols_hi": 14.566,
+              "ols_lo": 10.1061,
+              "p2_5": 9.4856,
+              "p97_5": 15.8053
+            },
+            "eci_per_year": {
+              "estimate": 15.1883,
+              "hi": 17.2654,
+              "lo": 13.1111,
+              "ols_hi": 17.3295,
+              "ols_lo": 13.047,
+              "p2_5": 13.2495,
+              "p97_5": 17.3884
+            },
+            "fieller": {
+              "kind": "bounded",
+              "multiplier_hi": 67.18,
+              "multiplier_lo": 7.443,
+              "oom_a_year_hi": 1.8273,
+              "oom_a_year_lo": 0.8718
+            },
+            "fieller_ols": {
+              "kind": "bounded",
+              "multiplier_hi": 45.78,
+              "multiplier_lo": 8.412,
+              "oom_a_year_hi": 1.6607,
+              "oom_a_year_lo": 0.9249
+            },
+            "joint_k": 6.1709,
+            "joint_region": {
+              "kind": "bounded",
+              "multiplier_hi": 111.5,
+              "multiplier_lo": 6.339,
+              "oom_a_year_hi": 2.0471,
+              "oom_a_year_lo": 0.802
+            },
+            "rate_oom_a_year": 1.2312,
+            "t_975": 1.9835
+          }
         },
         "at or above 1e24 FLOP": {
           "algo_annual": 392.5568,
@@ -1365,12 +1417,63 @@
           "compute_share": 0.2123,
           "compute_share_p2_5": 0.1361,
           "compute_share_p97_5": 0.2944,
+          "confident_estimates": 21,
           "eci_per_oom": 5.1084,
           "eci_per_year": 13.2507,
           "interaction": -1.0313,
           "interaction_p2_5": -6.6281,
           "interaction_p97_5": 1.5097,
-          "models": 60
+          "log10_flop_range": [
+            24.0086,
+            26.9731
+          ],
+          "models": 60,
+          "ratio": {
+            "corr_slopes": -0.1929,
+            "dof": 57,
+            "eci_per_oom": {
+              "estimate": 5.1084,
+              "hi": 7.379,
+              "lo": 2.8378,
+              "ols_hi": 6.871,
+              "ols_lo": 3.3458,
+              "p2_5": 3.1437,
+              "p97_5": 7.5974
+            },
+            "eci_per_year": {
+              "estimate": 13.2507,
+              "hi": 14.8283,
+              "lo": 11.6732,
+              "ols_hi": 14.469,
+              "ols_lo": 12.0325,
+              "p2_5": 11.8737,
+              "p97_5": 14.8848
+            },
+            "fieller": {
+              "kind": "bounded",
+              "multiplier_hi": 65160.0,
+              "multiplier_lo": 52.13,
+              "oom_a_year_hi": 4.814,
+              "oom_a_year_lo": 1.7171
+            },
+            "fieller_ols": {
+              "kind": "bounded",
+              "multiplier_hi": 10680.0,
+              "multiplier_lo": 75.81,
+              "oom_a_year_hi": 4.0288,
+              "oom_a_year_lo": 1.8798
+            },
+            "joint_k": 6.3177,
+            "joint_region": {
+              "kind": "bounded",
+              "multiplier_hi": 1212000.0,
+              "multiplier_lo": 37.15,
+              "oom_a_year_hi": 6.0836,
+              "oom_a_year_lo": 1.57
+            },
+            "rate_oom_a_year": 2.5939,
+            "t_975": 2.0025
+          }
         },
         "at or above 1e24.5 FLOP": {
           "algo_annual": 1512.4678,
@@ -1379,12 +1482,63 @@
           "compute_share": 0.1802,
           "compute_share_p2_5": 0.0787,
           "compute_share_p97_5": 0.2643,
+          "confident_estimates": 17,
           "eci_per_oom": 3.968,
           "eci_per_year": 12.6169,
           "interaction": 0.9828,
           "interaction_p2_5": -5.579,
           "interaction_p97_5": 3.6874,
-          "models": 48
+          "log10_flop_range": [
+            24.5047,
+            26.9731
+          ],
+          "models": 48,
+          "ratio": {
+            "corr_slopes": 0.1081,
+            "dof": 45,
+            "eci_per_oom": {
+              "estimate": 3.968,
+              "hi": 6.4589,
+              "lo": 1.477,
+              "ols_hi": 5.8844,
+              "ols_lo": 2.0515,
+              "p2_5": 1.4957,
+              "p97_5": 6.3342
+            },
+            "eci_per_year": {
+              "estimate": 12.6169,
+              "hi": 14.3927,
+              "lo": 10.8411,
+              "ols_hi": 13.8822,
+              "ols_lo": 11.3515,
+              "p2_5": 11.0796,
+              "p97_5": 14.6042
+            },
+            "fieller": {
+              "kind": "bounded",
+              "multiplier_hi": 290200000.0,
+              "multiplier_lo": 85.65,
+              "oom_a_year_hi": 8.4628,
+              "oom_a_year_lo": 1.9327
+            },
+            "fieller_ols": {
+              "kind": "bounded",
+              "multiplier_hi": 1530000.0,
+              "multiplier_lo": 129.0,
+              "oom_a_year_hi": 6.1848,
+              "oom_a_year_lo": 2.1107
+            },
+            "joint_k": 6.4086,
+            "joint_region": {
+              "kind": "bounded",
+              "multiplier_hi": 705200000000000.0,
+              "multiplier_lo": 55.94,
+              "oom_a_year_hi": 14.8483,
+              "oom_a_year_lo": 1.7477
+            },
+            "rate_oom_a_year": 3.1797,
+            "t_975": 2.0141
+          }
         },
         "confident compute estimates only": {
           "algo_annual": 7.568,
@@ -1393,12 +1547,63 @@
           "compute_share": 0.443,
           "compute_share_p2_5": 0.3321,
           "compute_share_p97_5": 0.5786,
+          "confident_estimates": 59,
           "eci_per_oom": 15.8768,
           "eci_per_year": 13.9554,
           "interaction": -1.0279,
           "interaction_p2_5": -5.6873,
           "interaction_p97_5": 3.6516,
-          "models": 59
+          "log10_flop_range": [
+            21.0682,
+            25.5798
+          ],
+          "models": 59,
+          "ratio": {
+            "corr_slopes": -0.7442,
+            "dof": 56,
+            "eci_per_oom": {
+              "estimate": 15.8768,
+              "hi": 20.4858,
+              "lo": 11.2678,
+              "ols_hi": 19.5151,
+              "ols_lo": 12.2385,
+              "p2_5": 12.1694,
+              "p97_5": 21.1544
+            },
+            "eci_per_year": {
+              "estimate": 13.9554,
+              "hi": 17.6594,
+              "lo": 10.2514,
+              "ols_hi": 17.689,
+              "ols_lo": 10.2219,
+              "p2_5": 10.2297,
+              "p97_5": 17.6515
+            },
+            "fieller": {
+              "kind": "bounded",
+              "multiplier_hi": 32.41,
+              "multiplier_lo": 3.305,
+              "oom_a_year_hi": 1.5107,
+              "oom_a_year_lo": 0.5192
+            },
+            "fieller_ols": {
+              "kind": "bounded",
+              "multiplier_hi": 24.18,
+              "multiplier_lo": 3.525,
+              "oom_a_year_hi": 1.3835,
+              "oom_a_year_lo": 0.5472
+            },
+            "joint_k": 6.3237,
+            "joint_region": {
+              "kind": "bounded",
+              "multiplier_hi": 57.6,
+              "multiplier_lo": 2.818,
+              "oom_a_year_hi": 1.7604,
+              "oom_a_year_lo": 0.4499
+            },
+            "rate_oom_a_year": 0.879,
+            "t_975": 2.0032
+          }
         },
         "not open weights": {
           "algo_annual": 2.6092,
@@ -1407,12 +1612,63 @@
           "compute_share": 0.6266,
           "compute_share_p2_5": 0.3028,
           "compute_share_p97_5": 0.8491,
+          "confident_estimates": 4,
           "eci_per_oom": 16.3804,
           "eci_per_year": 6.8227,
           "interaction": -2.5949,
           "interaction_p2_5": -10.402,
           "interaction_p97_5": 2.9167,
-          "models": 16
+          "log10_flop_range": [
+            22.6128,
+            26.9731
+          ],
+          "models": 16,
+          "ratio": {
+            "corr_slopes": -0.5874,
+            "dof": 13,
+            "eci_per_oom": {
+              "estimate": 16.3804,
+              "hi": 22.934,
+              "lo": 9.8268,
+              "ols_hi": 21.2423,
+              "ols_lo": 11.5186,
+              "p2_5": 7.8469,
+              "p97_5": 20.3859
+            },
+            "eci_per_year": {
+              "estimate": 6.8227,
+              "hi": 13.3379,
+              "lo": 0.3074,
+              "ols_hi": 13.1262,
+              "ols_lo": 0.5191,
+              "p2_5": 2.2736,
+              "p97_5": 14.5078
+            },
+            "fieller": {
+              "kind": "bounded",
+              "multiplier_hi": 15.82,
+              "multiplier_lo": 1.036,
+              "oom_a_year_hi": 1.1992,
+              "oom_a_year_lo": 0.0152
+            },
+            "fieller_ols": {
+              "kind": "bounded",
+              "multiplier_hi": 10.98,
+              "multiplier_lo": 1.064,
+              "oom_a_year_hi": 1.0406,
+              "oom_a_year_lo": 0.0268
+            },
+            "joint_k": 7.6111,
+            "joint_region": {
+              "kind": "bounded",
+              "multiplier_hi": 40.82,
+              "multiplier_lo": 0.8492,
+              "oom_a_year_hi": 1.6108,
+              "oom_a_year_lo": -0.071
+            },
+            "rate_oom_a_year": 0.4165,
+            "t_975": 2.1604
+          }
         },
         "released 2024 on": {
           "algo_annual": 45.6454,
@@ -1421,12 +1677,63 @@
           "compute_share": 0.2964,
           "compute_share_p2_5": 0.2154,
           "compute_share_p97_5": 0.3955,
+          "confident_estimates": 36,
           "eci_per_oom": 10.0354,
           "eci_per_year": 16.6527,
           "interaction": -6.0608,
           "interaction_p2_5": -11.9294,
           "interaction_p97_5": -2.7397,
-          "models": 76
+          "log10_flop_range": [
+            22.6543,
+            26.9731
+          ],
+          "models": 76,
+          "ratio": {
+            "corr_slopes": -0.2561,
+            "dof": 73,
+            "eci_per_oom": {
+              "estimate": 10.0354,
+              "hi": 13.8408,
+              "lo": 6.23,
+              "ols_hi": 12.5509,
+              "ols_lo": 7.5199,
+              "p2_5": 6.6944,
+              "p97_5": 14.223
+            },
+            "eci_per_year": {
+              "estimate": 16.6527,
+              "hi": 18.8805,
+              "lo": 14.4248,
+              "ols_hi": 19.3425,
+              "ols_lo": 13.9628,
+              "p2_5": 14.4469,
+              "p97_5": 18.8251
+            },
+            "fieller": {
+              "kind": "bounded",
+              "multiplier_hi": 627.3,
+              "multiplier_lo": 13.46,
+              "oom_a_year_hi": 2.7974,
+              "oom_a_year_lo": 1.1291
+            },
+            "fieller_ols": {
+              "kind": "bounded",
+              "multiplier_hi": 272.9,
+              "multiplier_lo": 14.95,
+              "oom_a_year_hi": 2.4359,
+              "oom_a_year_lo": 1.1747
+            },
+            "joint_k": 6.2442,
+            "joint_region": {
+              "kind": "bounded",
+              "multiplier_hi": 2191.0,
+              "multiplier_lo": 10.84,
+              "oom_a_year_hi": 3.3406,
+              "oom_a_year_lo": 1.0351
+            },
+            "rate_oom_a_year": 1.6594,
+            "t_975": 1.993
+          }
         }
       }
     },
@@ -1442,7 +1749,7 @@
         ],
         "annual_multiplier_p50": [
           2.0657,
-          1.9767
+          1.976
         ],
         "annual_multiplier_p97_5": [
           4.3381,
@@ -1462,8 +1769,8 @@
           16.393
         ],
         "halving_months": [
-          14.7726,
-          14.9662
+          14.7727,
+          14.9661
         ],
         "models_per_bin": [
           115,
@@ -1481,7 +1788,7 @@
           {
             "alpha_param": 0.0756,
             "alpha_year": -0.0747,
-            "annual_multiplier": 17.4702,
+            "annual_multiplier": 17.4701,
             "beta_data": 0.0326,
             "beta_year": 0.1256
           }
@@ -1500,17 +1807,17 @@
         ],
         "annual_multiplier_p2_5": [
           1.3633,
-          1.0217,
-          0.9983
+          0.989,
+          1.0062
         ],
         "annual_multiplier_p50": [
-          2.6286,
-          2.3273,
-          2.6628
+          2.631,
+          2.3372,
+          2.6639
         ],
         "annual_multiplier_p97_5": [
-          8.5492,
-          11.3637,
+          8.496,
+          11.5907,
           22.4678
         ],
         "bin_log10_flop_range": [
@@ -1546,16 +1853,16 @@
           {
             "alpha_param": 0.0416,
             "alpha_year": 0.0095,
-            "annual_multiplier": 1.486431327618792e+27,
+            "annual_multiplier": 1.911069974804764e+27,
             "beta_data": 0.0008,
             "beta_year": 0.0493
           },
           {
-            "alpha_param": 0.1175,
-            "alpha_year": -0.0928,
-            "annual_multiplier": 3.4647,
-            "beta_data": 0.0487,
-            "beta_year": 0.0989
+            "alpha_param": 0.1177,
+            "alpha_year": -0.0927,
+            "annual_multiplier": 3.479,
+            "beta_data": 0.0484,
+            "beta_year": 0.0985
           },
           {
             "alpha_param": 0.0759,
@@ -1566,10 +1873,10 @@
           }
         ],
         "separate_fits_note": "model 7 fitted on each bin alone; the scaling exponents are poorly identified on a narrow compute range",
-        "share_draws_top_faster": 0.523,
+        "share_draws_top_faster": 0.521,
         "top_minus_bottom_oom_per_year": 0.1352,
-        "top_minus_bottom_p2_5": -0.4612,
-        "top_minus_bottom_p97_5": 0.7369
+        "top_minus_bottom_p2_5": -0.4621,
+        "top_minus_bottom_p97_5": 0.7371
       }
     },
     "ho_rerun": {
@@ -1604,9 +1911,9 @@
       "rows_dropped_before_head": 50,
       "their_bootstrap_rerun": {
         "draws": 100,
-        "p2_5": 4.5377,
+        "p2_5": 4.4475,
         "p50": 8.4712,
-        "p97_5": 14.0503
+        "p97_5": 13.9944
       }
     },
     "joined_models": [
@@ -2775,6 +3082,143 @@
       "comp-ho-halving-hi": 14.3,
       "comp-ho-halving-lo": 4.5,
       "comp-task-mae-1oom": 18.0
+    },
+    "ratio_checks": {
+      "check_stream": "numpy default_rng((20261127, 1)), 2000 resamples per check",
+      "confident_by_compute_decade": {
+        "1e21 to 1e22": {
+          "confident": 1,
+          "models": 1
+        },
+        "1e22 to 1e23": {
+          "confident": 14,
+          "models": 15
+        },
+        "1e23 to 1e24": {
+          "confident": 23,
+          "models": 29
+        },
+        "1e24 to 1e25": {
+          "confident": 19,
+          "models": 43
+        },
+        "1e25 to 1e26": {
+          "confident": 2,
+          "models": 13
+        },
+        "1e26 to 1e27": {
+          "confident": 0,
+          "models": 4
+        }
+      },
+      "curvature": {
+        "all joined models": {
+          "eci_per_oom_at": {
+            "1e23": 18.6476,
+            "1e24": 13.7488,
+            "1e25": 8.8501,
+            "1e26": 3.9513
+          },
+          "hi": -0.1026,
+          "lo": -9.695,
+          "ols_se": 1.0496,
+          "slope_change_per_oom": -4.8988
+        },
+        "confident compute estimates only": {
+          "eci_per_oom_at": {
+            "1e23": 16.5654,
+            "1e24": 15.1954,
+            "1e25": 13.8253,
+            "1e26": 12.4553
+          },
+          "hi": 11.2398,
+          "lo": -13.9799,
+          "ols_se": 2.4399,
+          "slope_change_per_oom": -1.37
+        }
+      },
+      "fieller_bounded": [
+        "all joined models",
+        "not open weights",
+        "confident compute estimates only",
+        "at or above 1e24 FLOP",
+        "at or above 1e24.5 FLOP",
+        "released 2024 on"
+      ],
+      "fieller_disjoint_pairs": [
+        [
+          "all joined models",
+          "at or above 1e24.5 FLOP"
+        ],
+        [
+          "not open weights",
+          "at or above 1e24 FLOP"
+        ],
+        [
+          "not open weights",
+          "at or above 1e24.5 FLOP"
+        ],
+        [
+          "confident compute estimates only",
+          "at or above 1e24 FLOP"
+        ],
+        [
+          "confident compute estimates only",
+          "at or above 1e24.5 FLOP"
+        ]
+      ],
+      "scale_test": {
+        "corr_slopes": 0.1762,
+        "dof": 18,
+        "eci_per_oom": {
+          "estimate": 2.8331,
+          "hi": 8.4641,
+          "lo": -2.7979,
+          "ols_hi": 7.7847,
+          "ols_lo": -2.1184,
+          "p2_5": -3.9942,
+          "p97_5": 6.8535
+        },
+        "eci_per_year": {
+          "estimate": 15.1027,
+          "hi": 17.4222,
+          "lo": 12.7831,
+          "ols_hi": 17.181,
+          "ols_lo": 13.0243,
+          "p2_5": 13.3978,
+          "p97_5": 17.5912
+        },
+        "fieller": {
+          "kind": "outside",
+          "multiplier_hi": 63.3,
+          "multiplier_lo": 6.016e-06,
+          "oom_a_year_hi": 1.8014,
+          "oom_a_year_lo": -5.2207
+        },
+        "fieller_ols": {
+          "kind": "outside",
+          "multiplier_hi": 76.03,
+          "multiplier_lo": 6.111e-08,
+          "oom_a_year_hi": 1.881,
+          "oom_a_year_lo": -7.2139
+        },
+        "joint_k": 7.1091,
+        "joint_region": {
+          "kind": "outside",
+          "multiplier_hi": 33.54,
+          "multiplier_lo": 0.0004555,
+          "oom_a_year_hi": 1.5256,
+          "oom_a_year_lo": -3.3415
+        },
+        "log10_flop_range": [
+          24.2483,
+          25.5798
+        ],
+        "models": 21,
+        "rate_oom_a_year": 5.3307,
+        "sample": "confident compute estimates at or above 1e24 FLOP",
+        "t_975": 2.1009
+      }
     }
   },
   "experiment": "E1",
@@ -2783,7 +3227,7 @@
     "e1-algo-annual": {
       "fmt": ".0f",
       "label": "compute-equivalent gain a year at fixed compute implied by the ECI fit on all joined models (multiplier)",
-      "note": "not identified: the joined sample is mostly open weights and lacks most frontier models, and the rate moves from e1-algo-annual-subset-min to e1-algo-annual-subset-max across samples; it also includes post-training, distillation and inference settings, not only pretraining algorithms",
+      "note": "the joined sample is mostly open weights and lacks most frontier models; across samples the rate moves from e1-algo-annual-subset-min to e1-algo-annual-subset-max, further than the samples' Fieller intervals allow (e1-fieller-disjoint-pairs), as the compute slope falls on the largest models; it also includes post-training, distillation and inference settings, not only pretraining algorithms",
       "unit": "",
       "value": 17.02964044209155
     },
@@ -2948,6 +3392,97 @@
       "unit": "",
       "value": 0.1802
     },
+    "e1-conf24-models": {
+      "fmt": ",.0f",
+      "label": "models with confident compute estimates at or above 1e24 FLOP (the test of noise in compute estimates)",
+      "note": "",
+      "unit": "models",
+      "value": 21.0
+    },
+    "e1-conf24-per-oom": {
+      "fmt": ".1f",
+      "label": "ECI points per OOM of compute on confident estimates at or above 1e24 FLOP",
+      "note": "",
+      "unit": "ECI points",
+      "value": 2.8331
+    },
+    "e1-conf24-per-oom-hi": {
+      "fmt": ".1f",
+      "label": "ECI points per OOM of compute on confident estimates at or above 1e24 FLOP, upper end of its 95% interval",
+      "note": "",
+      "unit": "ECI points",
+      "value": 8.4641
+    },
+    "e1-conf24-per-oom-lo": {
+      "fmt": ".1f",
+      "label": "ECI points per OOM of compute on confident estimates at or above 1e24 FLOP, lower end of its 95% interval",
+      "note": "",
+      "unit": "ECI points",
+      "value": -2.7979
+    },
+    "e1-conf24-rate-bounded": {
+      "fmt": ",.0f",
+      "label": "whether Fieller's 95% interval for the rate on confident estimates at or above 1e24 FLOP is bounded (1) or not (0)",
+      "note": "",
+      "unit": "",
+      "value": 0.0
+    },
+    "e1-confident-below-1e24": {
+      "fmt": ",.0f",
+      "label": "models with confident compute estimates below 1e24 FLOP",
+      "note": "",
+      "unit": "models",
+      "value": 38.0
+    },
+    "e1-confident-ge-1e25": {
+      "fmt": ",.0f",
+      "label": "models with confident compute estimates at or above 1e25 FLOP",
+      "note": "",
+      "unit": "models",
+      "value": 2.0
+    },
+    "e1-curvature-all": {
+      "fmt": ".1f",
+      "label": "change in ECI points per OOM for each further OOM of compute, from a curvature term, all joined models",
+      "note": "",
+      "unit": "ECI points per OOM",
+      "value": -4.8988
+    },
+    "e1-curvature-all-hi": {
+      "fmt": ".1f",
+      "label": "change in ECI points per OOM for each further OOM of compute, from a curvature term, all joined models, upper end of its 95% interval",
+      "note": "",
+      "unit": "ECI points per OOM",
+      "value": -0.1026
+    },
+    "e1-curvature-all-lo": {
+      "fmt": ".1f",
+      "label": "change in ECI points per OOM for each further OOM of compute, from a curvature term, all joined models, lower end of its 95% interval",
+      "note": "",
+      "unit": "ECI points per OOM",
+      "value": -9.695
+    },
+    "e1-curvature-confident": {
+      "fmt": ".1f",
+      "label": "change in ECI points per OOM for each further OOM of compute, from a curvature term, confident compute estimates only",
+      "note": "",
+      "unit": "ECI points per OOM",
+      "value": -1.37
+    },
+    "e1-curvature-confident-hi": {
+      "fmt": ".1f",
+      "label": "change in ECI points per OOM for each further OOM of compute, from a curvature term, confident compute estimates only, upper end of its 95% interval",
+      "note": "",
+      "unit": "ECI points per OOM",
+      "value": 11.2398
+    },
+    "e1-curvature-confident-lo": {
+      "fmt": ".1f",
+      "label": "change in ECI points per OOM for each further OOM of compute, from a curvature term, confident compute estimates only, lower end of its 95% interval",
+      "note": "",
+      "unit": "ECI points per OOM",
+      "value": -13.9799
+    },
     "e1-drift-per-oom": {
       "fmt": ".2f",
       "label": "change in the compute-equivalent gain a year per OOM of compute (negative: drift falls with scale, against A3)",
@@ -3025,6 +3560,34 @@
       "unit": "ECI points",
       "value": -6.41620393206372
     },
+    "e1-fieller-bounded": {
+      "fmt": ",.0f",
+      "label": "of the six samples, those whose Fieller interval for the rate is bounded (compute slope distinguishable from zero)",
+      "note": "",
+      "unit": "samples",
+      "value": 6.0
+    },
+    "e1-fieller-disjoint-pairs": {
+      "fmt": ",.0f",
+      "label": "pairs of the six samples whose Fieller intervals for the rate do not overlap, though the samples share models",
+      "note": "",
+      "unit": "pairs",
+      "value": 5.0
+    },
+    "e1-fieller-pairs": {
+      "fmt": ",.0f",
+      "label": "pairs of the six samples",
+      "note": "",
+      "unit": "pairs",
+      "value": 15.0
+    },
+    "e1-ge-1e25-flop": {
+      "fmt": ".0e",
+      "label": "training compute at or above which E1 counts the models it joined, and those with confident estimates",
+      "note": "",
+      "unit": "FLOP",
+      "value": 1e+25
+    },
     "e1-gpqa-acc-compute": {
       "fmt": ".0%",
       "label": "share of GPQA verdicts against PhD experts the best single training-compute threshold gets right",
@@ -3079,49 +3642,49 @@
       "label": "yearly effective-compute gain in the highest compute tercile of Ho et al.'s data (multiplier)",
       "note": "",
       "unit": "",
-      "value": 2.4282714691942053
+      "value": 2.428271397433409
     },
     "e1-ho-annual-high-hi": {
       "fmt": ".2f",
       "label": "yearly gain, highest compute tercile, 97.5th percentile of resampling",
       "note": "",
       "unit": "",
-      "value": 22.46776964699987
+      "value": 22.467823191763447
     },
     "e1-ho-annual-high-lo": {
       "fmt": ".2f",
       "label": "yearly gain, highest compute tercile, 2.5th percentile of resampling",
       "note": "",
       "unit": "",
-      "value": 0.9982674053874299
+      "value": 1.0061849191332792
     },
     "e1-ho-annual-low": {
       "fmt": ".2f",
       "label": "yearly effective-compute gain in the lowest compute tercile of Ho et al.'s data (multiplier)",
       "note": "",
       "unit": "",
-      "value": 1.778835274448094
+      "value": 1.7788353481428978
     },
     "e1-ho-annual-low-hi": {
       "fmt": ".2f",
       "label": "yearly gain, lowest compute tercile, 97.5th percentile of resampling",
       "note": "",
       "unit": "",
-      "value": 8.549172948850714
+      "value": 8.496012396425169
     },
     "e1-ho-annual-low-lo": {
       "fmt": ".2f",
       "label": "yearly gain, lowest compute tercile, 2.5th percentile of resampling",
       "note": "",
       "unit": "",
-      "value": 1.3633004566583207
+      "value": 1.3632936709756793
     },
     "e1-ho-annual-mid": {
       "fmt": ".2f",
       "label": "yearly effective-compute gain in the middle compute tercile (multiplier)",
       "note": "",
       "unit": "",
-      "value": 2.7118142735501354
+      "value": 2.7118140795363592
     },
     "e1-ho-bin-edge-hi": {
       "fmt": ".1e",
@@ -3142,42 +3705,42 @@
       "label": "halving time of compute for fixed perplexity, median of our resampling (their headline is a median)",
       "note": "",
       "unit": "months",
-      "value": 8.702551922819879
+      "value": 8.702549184325886
     },
     "e1-ho-halving-fit": {
       "fmt": ".1f",
       "label": "halving time of compute for fixed perplexity, our rerun of Ho et al.'s model 7, point fit",
       "note": "",
       "unit": "months",
-      "value": 8.684812825268818
+      "value": 8.684812776077926
     },
     "e1-ho-halving-hi": {
       "fmt": ".1f",
       "label": "halving time, 97.5th percentile of our resampling",
       "note": "",
       "unit": "months",
-      "value": 16.351027188570274
+      "value": 16.3638659501669
     },
     "e1-ho-halving-lo": {
       "fmt": ".1f",
       "label": "halving time, 2.5th percentile of our resampling",
       "note": "",
       "unit": "months",
-      "value": 4.295237676124568
+      "value": 4.294839656194663
     },
     "e1-ho-orig-median": {
       "fmt": ".2f",
       "label": "halving time, median of their own bootstrap rerun as their notebook seeds it",
       "note": "",
       "unit": "months",
-      "value": 8.471175553839515
+      "value": 8.471175340720887
     },
     "e1-ho-refit-over-published": {
       "fmt": ".3f",
       "label": "their bootstrap rerun over their published halving time (1 means it reproduces)",
       "note": "",
       "unit": "",
-      "value": 1.00847328021899
+      "value": 1.0084732548477247
     },
     "e1-ho-rows": {
       "fmt": ",.0f",
@@ -3191,7 +3754,14 @@
       "label": "share of resamples in which the highest compute tercile progresses faster than the lowest",
       "note": "",
       "unit": "",
-      "value": 0.523
+      "value": 0.521
+    },
+    "e1-joined-ge-1e25": {
+      "fmt": ",.0f",
+      "label": "joined models at or above 1e25 FLOP, whatever the confidence of their estimate",
+      "note": "",
+      "unit": "models",
+      "value": 17.0
     },
     "e1-models": {
       "fmt": ",.0f",
@@ -3283,6 +3853,475 @@
       "note": "",
       "unit": "",
       "value": 0.8476190476190476
+    },
+    "e1-sample-all-models": {
+      "fmt": ",.0f",
+      "label": "models in the sample 'all joined models'",
+      "note": "",
+      "unit": "models",
+      "value": 105.0
+    },
+    "e1-sample-all-per-oom": {
+      "fmt": ".1f",
+      "label": "ECI points gained per OOM of compute at fixed date, the sample 'all joined models'",
+      "note": "",
+      "unit": "",
+      "value": 12.3361
+    },
+    "e1-sample-all-per-oom-hi": {
+      "fmt": ".1f",
+      "label": "ECI points gained per OOM of compute at fixed date, the sample 'all joined models', upper end of its 95% interval (resampled standard error)",
+      "note": "",
+      "unit": "",
+      "value": 15.5094
+    },
+    "e1-sample-all-per-oom-lo": {
+      "fmt": ".1f",
+      "label": "ECI points gained per OOM of compute at fixed date, the sample 'all joined models', lower end of its 95% interval (resampled standard error)",
+      "note": "",
+      "unit": "",
+      "value": 9.1627
+    },
+    "e1-sample-all-per-year": {
+      "fmt": ".1f",
+      "label": "ECI points gained a year at fixed compute, the sample 'all joined models'",
+      "note": "",
+      "unit": "",
+      "value": 15.1883
+    },
+    "e1-sample-all-per-year-hi": {
+      "fmt": ".1f",
+      "label": "ECI points gained a year at fixed compute, the sample 'all joined models', upper end of its 95% interval (resampled standard error)",
+      "note": "",
+      "unit": "",
+      "value": 17.2654
+    },
+    "e1-sample-all-per-year-lo": {
+      "fmt": ".1f",
+      "label": "ECI points gained a year at fixed compute, the sample 'all joined models', lower end of its 95% interval (resampled standard error)",
+      "note": "",
+      "unit": "",
+      "value": 13.1111
+    },
+    "e1-sample-all-rate": {
+      "fmt": "sig2",
+      "label": "compute-equivalent gain a year at fixed compute, the sample 'all joined models' (multiplier: 10 to the ECI a year over the ECI per OOM)",
+      "note": "",
+      "unit": "",
+      "value": 17.0296
+    },
+    "e1-sample-all-rate-hi": {
+      "fmt": "sig2",
+      "label": "compute-equivalent gain a year, the sample 'all joined models', upper end of Fieller's 95% interval (slopes' covariance from the same seeded resamples)",
+      "note": "",
+      "unit": "",
+      "value": 67.18
+    },
+    "e1-sample-all-rate-lo": {
+      "fmt": "sig2",
+      "label": "compute-equivalent gain a year, the sample 'all joined models', lower end of Fieller's 95% interval (slopes' covariance from the same seeded resamples)",
+      "note": "",
+      "unit": "",
+      "value": 7.443
+    },
+    "e1-sample-closed-models": {
+      "fmt": ",.0f",
+      "label": "models in the sample 'not open weights'",
+      "note": "",
+      "unit": "models",
+      "value": 16.0
+    },
+    "e1-sample-closed-per-oom": {
+      "fmt": ".1f",
+      "label": "ECI points gained per OOM of compute at fixed date, the sample 'not open weights'",
+      "note": "",
+      "unit": "",
+      "value": 16.3804
+    },
+    "e1-sample-closed-per-oom-hi": {
+      "fmt": ".1f",
+      "label": "ECI points gained per OOM of compute at fixed date, the sample 'not open weights', upper end of its 95% interval (resampled standard error)",
+      "note": "",
+      "unit": "",
+      "value": 22.934
+    },
+    "e1-sample-closed-per-oom-lo": {
+      "fmt": ".1f",
+      "label": "ECI points gained per OOM of compute at fixed date, the sample 'not open weights', lower end of its 95% interval (resampled standard error)",
+      "note": "",
+      "unit": "",
+      "value": 9.8268
+    },
+    "e1-sample-closed-per-year": {
+      "fmt": ".1f",
+      "label": "ECI points gained a year at fixed compute, the sample 'not open weights'",
+      "note": "",
+      "unit": "",
+      "value": 6.8227
+    },
+    "e1-sample-closed-per-year-hi": {
+      "fmt": ".1f",
+      "label": "ECI points gained a year at fixed compute, the sample 'not open weights', upper end of its 95% interval (resampled standard error)",
+      "note": "",
+      "unit": "",
+      "value": 13.3379
+    },
+    "e1-sample-closed-per-year-lo": {
+      "fmt": ".1f",
+      "label": "ECI points gained a year at fixed compute, the sample 'not open weights', lower end of its 95% interval (resampled standard error)",
+      "note": "",
+      "unit": "",
+      "value": 0.3074
+    },
+    "e1-sample-closed-rate": {
+      "fmt": "sig2",
+      "label": "compute-equivalent gain a year at fixed compute, the sample 'not open weights' (multiplier: 10 to the ECI a year over the ECI per OOM)",
+      "note": "",
+      "unit": "",
+      "value": 2.6092
+    },
+    "e1-sample-closed-rate-hi": {
+      "fmt": "sig2",
+      "label": "compute-equivalent gain a year, the sample 'not open weights', upper end of Fieller's 95% interval (slopes' covariance from the same seeded resamples)",
+      "note": "",
+      "unit": "",
+      "value": 15.82
+    },
+    "e1-sample-closed-rate-lo": {
+      "fmt": "sig2",
+      "label": "compute-equivalent gain a year, the sample 'not open weights', lower end of Fieller's 95% interval (slopes' covariance from the same seeded resamples)",
+      "note": "",
+      "unit": "",
+      "value": 1.036
+    },
+    "e1-sample-confident-models": {
+      "fmt": ",.0f",
+      "label": "models in the sample 'confident compute estimates only'",
+      "note": "",
+      "unit": "models",
+      "value": 59.0
+    },
+    "e1-sample-confident-per-oom": {
+      "fmt": ".1f",
+      "label": "ECI points gained per OOM of compute at fixed date, the sample 'confident compute estimates only'",
+      "note": "",
+      "unit": "",
+      "value": 15.8768
+    },
+    "e1-sample-confident-per-oom-hi": {
+      "fmt": ".1f",
+      "label": "ECI points gained per OOM of compute at fixed date, the sample 'confident compute estimates only', upper end of its 95% interval (resampled standard error)",
+      "note": "",
+      "unit": "",
+      "value": 20.4858
+    },
+    "e1-sample-confident-per-oom-lo": {
+      "fmt": ".1f",
+      "label": "ECI points gained per OOM of compute at fixed date, the sample 'confident compute estimates only', lower end of its 95% interval (resampled standard error)",
+      "note": "",
+      "unit": "",
+      "value": 11.2678
+    },
+    "e1-sample-confident-per-year": {
+      "fmt": ".1f",
+      "label": "ECI points gained a year at fixed compute, the sample 'confident compute estimates only'",
+      "note": "",
+      "unit": "",
+      "value": 13.9554
+    },
+    "e1-sample-confident-per-year-hi": {
+      "fmt": ".1f",
+      "label": "ECI points gained a year at fixed compute, the sample 'confident compute estimates only', upper end of its 95% interval (resampled standard error)",
+      "note": "",
+      "unit": "",
+      "value": 17.6594
+    },
+    "e1-sample-confident-per-year-lo": {
+      "fmt": ".1f",
+      "label": "ECI points gained a year at fixed compute, the sample 'confident compute estimates only', lower end of its 95% interval (resampled standard error)",
+      "note": "",
+      "unit": "",
+      "value": 10.2514
+    },
+    "e1-sample-confident-rate": {
+      "fmt": "sig2",
+      "label": "compute-equivalent gain a year at fixed compute, the sample 'confident compute estimates only' (multiplier: 10 to the ECI a year over the ECI per OOM)",
+      "note": "",
+      "unit": "",
+      "value": 7.568
+    },
+    "e1-sample-confident-rate-fieller-ols-hi": {
+      "fmt": "sig2",
+      "label": "compute-equivalent gain a year on confident compute estimates, upper end of Fieller's 95% interval with the classical least-squares covariance",
+      "note": "",
+      "unit": "",
+      "value": 24.18
+    },
+    "e1-sample-confident-rate-fieller-ols-lo": {
+      "fmt": "sig2",
+      "label": "compute-equivalent gain a year on confident compute estimates, lower end of Fieller's 95% interval with the classical least-squares covariance",
+      "note": "",
+      "unit": "",
+      "value": 3.525
+    },
+    "e1-sample-confident-rate-hi": {
+      "fmt": "sig2",
+      "label": "compute-equivalent gain a year, the sample 'confident compute estimates only', upper end of Fieller's 95% interval (slopes' covariance from the same seeded resamples)",
+      "note": "",
+      "unit": "",
+      "value": 32.41
+    },
+    "e1-sample-confident-rate-joint-region-hi": {
+      "fmt": "sig2",
+      "label": "compute-equivalent gain a year on confident compute estimates, upper end of the range over the joint 95% confidence region for both slopes",
+      "note": "",
+      "unit": "",
+      "value": 57.6
+    },
+    "e1-sample-confident-rate-joint-region-lo": {
+      "fmt": "sig2",
+      "label": "compute-equivalent gain a year on confident compute estimates, lower end of the range over the joint 95% confidence region for both slopes",
+      "note": "",
+      "unit": "",
+      "value": 2.818
+    },
+    "e1-sample-confident-rate-lo": {
+      "fmt": "sig2",
+      "label": "compute-equivalent gain a year, the sample 'confident compute estimates only', lower end of Fieller's 95% interval (slopes' covariance from the same seeded resamples)",
+      "note": "",
+      "unit": "",
+      "value": 3.305
+    },
+    "e1-sample-ge24-floor-flop": {
+      "fmt": ".0e",
+      "label": "training compute at or above which a model enters the sample 'at or above 1e24 FLOP'",
+      "note": "",
+      "unit": "FLOP",
+      "value": 1e+24
+    },
+    "e1-sample-ge24-models": {
+      "fmt": ",.0f",
+      "label": "models in the sample 'at or above 1e24 FLOP'",
+      "note": "",
+      "unit": "models",
+      "value": 60.0
+    },
+    "e1-sample-ge24-per-oom": {
+      "fmt": ".1f",
+      "label": "ECI points gained per OOM of compute at fixed date, the sample 'at or above 1e24 FLOP'",
+      "note": "",
+      "unit": "",
+      "value": 5.1084
+    },
+    "e1-sample-ge24-per-oom-hi": {
+      "fmt": ".1f",
+      "label": "ECI points gained per OOM of compute at fixed date, the sample 'at or above 1e24 FLOP', upper end of its 95% interval (resampled standard error)",
+      "note": "",
+      "unit": "",
+      "value": 7.379
+    },
+    "e1-sample-ge24-per-oom-lo": {
+      "fmt": ".1f",
+      "label": "ECI points gained per OOM of compute at fixed date, the sample 'at or above 1e24 FLOP', lower end of its 95% interval (resampled standard error)",
+      "note": "",
+      "unit": "",
+      "value": 2.8378
+    },
+    "e1-sample-ge24-per-year": {
+      "fmt": ".1f",
+      "label": "ECI points gained a year at fixed compute, the sample 'at or above 1e24 FLOP'",
+      "note": "",
+      "unit": "",
+      "value": 13.2507
+    },
+    "e1-sample-ge24-per-year-hi": {
+      "fmt": ".1f",
+      "label": "ECI points gained a year at fixed compute, the sample 'at or above 1e24 FLOP', upper end of its 95% interval (resampled standard error)",
+      "note": "",
+      "unit": "",
+      "value": 14.8283
+    },
+    "e1-sample-ge24-per-year-lo": {
+      "fmt": ".1f",
+      "label": "ECI points gained a year at fixed compute, the sample 'at or above 1e24 FLOP', lower end of its 95% interval (resampled standard error)",
+      "note": "",
+      "unit": "",
+      "value": 11.6732
+    },
+    "e1-sample-ge24-rate": {
+      "fmt": "sig2",
+      "label": "compute-equivalent gain a year at fixed compute, the sample 'at or above 1e24 FLOP' (multiplier: 10 to the ECI a year over the ECI per OOM)",
+      "note": "",
+      "unit": "",
+      "value": 392.5568
+    },
+    "e1-sample-ge24-rate-hi": {
+      "fmt": "sig2",
+      "label": "compute-equivalent gain a year, the sample 'at or above 1e24 FLOP', upper end of Fieller's 95% interval (slopes' covariance from the same seeded resamples)",
+      "note": "",
+      "unit": "",
+      "value": 65160.0
+    },
+    "e1-sample-ge24-rate-lo": {
+      "fmt": "sig2",
+      "label": "compute-equivalent gain a year, the sample 'at or above 1e24 FLOP', lower end of Fieller's 95% interval (slopes' covariance from the same seeded resamples)",
+      "note": "",
+      "unit": "",
+      "value": 52.13
+    },
+    "e1-sample-ge245-floor-flop": {
+      "fmt": ".1e",
+      "label": "training compute at or above which a model enters the sample 'at or above 1e24.5 FLOP'",
+      "note": "",
+      "unit": "FLOP",
+      "value": 3.1622776601683796e+24
+    },
+    "e1-sample-ge245-models": {
+      "fmt": ",.0f",
+      "label": "models in the sample 'at or above 1e24.5 FLOP'",
+      "note": "",
+      "unit": "models",
+      "value": 48.0
+    },
+    "e1-sample-ge245-per-oom": {
+      "fmt": ".1f",
+      "label": "ECI points gained per OOM of compute at fixed date, the sample 'at or above 1e24.5 FLOP'",
+      "note": "",
+      "unit": "",
+      "value": 3.968
+    },
+    "e1-sample-ge245-per-oom-hi": {
+      "fmt": ".1f",
+      "label": "ECI points gained per OOM of compute at fixed date, the sample 'at or above 1e24.5 FLOP', upper end of its 95% interval (resampled standard error)",
+      "note": "",
+      "unit": "",
+      "value": 6.4589
+    },
+    "e1-sample-ge245-per-oom-lo": {
+      "fmt": ".1f",
+      "label": "ECI points gained per OOM of compute at fixed date, the sample 'at or above 1e24.5 FLOP', lower end of its 95% interval (resampled standard error)",
+      "note": "",
+      "unit": "",
+      "value": 1.477
+    },
+    "e1-sample-ge245-per-year": {
+      "fmt": ".1f",
+      "label": "ECI points gained a year at fixed compute, the sample 'at or above 1e24.5 FLOP'",
+      "note": "",
+      "unit": "",
+      "value": 12.6169
+    },
+    "e1-sample-ge245-per-year-hi": {
+      "fmt": ".1f",
+      "label": "ECI points gained a year at fixed compute, the sample 'at or above 1e24.5 FLOP', upper end of its 95% interval (resampled standard error)",
+      "note": "",
+      "unit": "",
+      "value": 14.3927
+    },
+    "e1-sample-ge245-per-year-lo": {
+      "fmt": ".1f",
+      "label": "ECI points gained a year at fixed compute, the sample 'at or above 1e24.5 FLOP', lower end of its 95% interval (resampled standard error)",
+      "note": "",
+      "unit": "",
+      "value": 10.8411
+    },
+    "e1-sample-ge245-rate": {
+      "fmt": "sig2",
+      "label": "compute-equivalent gain a year at fixed compute, the sample 'at or above 1e24.5 FLOP' (multiplier: 10 to the ECI a year over the ECI per OOM)",
+      "note": "",
+      "unit": "",
+      "value": 1512.4678
+    },
+    "e1-sample-ge245-rate-hi": {
+      "fmt": "sig2",
+      "label": "compute-equivalent gain a year, the sample 'at or above 1e24.5 FLOP', upper end of Fieller's 95% interval (slopes' covariance from the same seeded resamples)",
+      "note": "",
+      "unit": "",
+      "value": 290200000.0
+    },
+    "e1-sample-ge245-rate-lo": {
+      "fmt": "sig2",
+      "label": "compute-equivalent gain a year, the sample 'at or above 1e24.5 FLOP', lower end of Fieller's 95% interval (slopes' covariance from the same seeded resamples)",
+      "note": "",
+      "unit": "",
+      "value": 85.65
+    },
+    "e1-sample-since2024-models": {
+      "fmt": ",.0f",
+      "label": "models in the sample 'released 2024 on'",
+      "note": "",
+      "unit": "models",
+      "value": 76.0
+    },
+    "e1-sample-since2024-per-oom": {
+      "fmt": ".1f",
+      "label": "ECI points gained per OOM of compute at fixed date, the sample 'released 2024 on'",
+      "note": "",
+      "unit": "",
+      "value": 10.0354
+    },
+    "e1-sample-since2024-per-oom-hi": {
+      "fmt": ".1f",
+      "label": "ECI points gained per OOM of compute at fixed date, the sample 'released 2024 on', upper end of its 95% interval (resampled standard error)",
+      "note": "",
+      "unit": "",
+      "value": 13.8408
+    },
+    "e1-sample-since2024-per-oom-lo": {
+      "fmt": ".1f",
+      "label": "ECI points gained per OOM of compute at fixed date, the sample 'released 2024 on', lower end of its 95% interval (resampled standard error)",
+      "note": "",
+      "unit": "",
+      "value": 6.23
+    },
+    "e1-sample-since2024-per-year": {
+      "fmt": ".1f",
+      "label": "ECI points gained a year at fixed compute, the sample 'released 2024 on'",
+      "note": "",
+      "unit": "",
+      "value": 16.6527
+    },
+    "e1-sample-since2024-per-year-hi": {
+      "fmt": ".1f",
+      "label": "ECI points gained a year at fixed compute, the sample 'released 2024 on', upper end of its 95% interval (resampled standard error)",
+      "note": "",
+      "unit": "",
+      "value": 18.8805
+    },
+    "e1-sample-since2024-per-year-lo": {
+      "fmt": ".1f",
+      "label": "ECI points gained a year at fixed compute, the sample 'released 2024 on', lower end of its 95% interval (resampled standard error)",
+      "note": "",
+      "unit": "",
+      "value": 14.4248
+    },
+    "e1-sample-since2024-rate": {
+      "fmt": "sig2",
+      "label": "compute-equivalent gain a year at fixed compute, the sample 'released 2024 on' (multiplier: 10 to the ECI a year over the ECI per OOM)",
+      "note": "",
+      "unit": "",
+      "value": 45.6454
+    },
+    "e1-sample-since2024-rate-hi": {
+      "fmt": "sig2",
+      "label": "compute-equivalent gain a year, the sample 'released 2024 on', upper end of Fieller's 95% interval (slopes' covariance from the same seeded resamples)",
+      "note": "",
+      "unit": "",
+      "value": 627.3
+    },
+    "e1-sample-since2024-rate-lo": {
+      "fmt": "sig2",
+      "label": "compute-equivalent gain a year, the sample 'released 2024 on', lower end of Fieller's 95% interval (slopes' covariance from the same seeded resamples)",
+      "note": "",
+      "unit": "",
+      "value": 13.46
+    },
+    "e1-scale-test-flop": {
+      "fmt": ".0e",
+      "label": "training compute at or above which E1 tests confident compute estimates alone, and below which it counts them",
+      "note": "",
+      "unit": "FLOP",
+      "value": 1e+24
     },
     "e1-spread-mean": {
       "fmt": ".1f",

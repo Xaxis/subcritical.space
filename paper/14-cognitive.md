@@ -96,18 +96,10 @@ while baselines last.
 An observed score is a lower bound [@barnett2024evaluations]. Hidden capability is often recoverable
 [@benton2024sabotage], less reliably without good demonstrations [@greenblatt2024password] and far
 less from tamper-resistant locks [@finke2026robustorganisms]; the detectors tested failed against
-adaptively retrained small models [@soopal2026adaptive], and models tell tests from use
-[@needham2025evalaware]. D5's rule is untested (E3 has run only as a pilot too small to test it). It
-covers only non-adaptive hiding on the regime's own organisms; at any capability level, a frontier
-model's hiding is not drawn from them.
+adaptively retrained small models [@soopal2026adaptive], and models tell tests from use [@needham2025evalaware].
 
-D1, as the evidence leaves it, holds if S's elicited score beats a named organisation O_k, with the
-same time t_k and money psi_k and its tools frozen, in at least a fraction alpha of the N_d decisive
-clusters of a regime-held, refreshed battery [@genewein2026agiasi; @ngo2023tagi; @anthropic2026rsp].
 No battery compares a system with an organisation, so D1 is a definition only, its pass condition
-untested. On MLE-bench the verdict depends on the rank named: the best entry beats the median
-entrant in [71.1%](../research/numbers.md#e21-mle-median-best) of competitions and the gold
-threshold in [25.8%](../research/numbers.md#e21-mle-gold-best) [@openai2026mlebenchruns]. D1 holds
+untested, and on MLE-bench its verdict depends on the rank named (Part III). D1 holds
 only once a system is ahead, so it cannot warn; the line on breakout time (D4) must act first.
 
 ## What this perspective gives the line

@@ -1,11 +1,11 @@
 # Formal results
 
 Below is what is proved and under what assumptions. Results that are textbook, or follow from
-textbook results in a line, are marked so and credited. The proofs appendix gives complete proofs of
-the longer arguments: Propositions 1.8, 1.10 and 1.11, Corollaries 1.6a, 1.10a and 1.10b, Theorem
-6.4, Proposition 7.1 and Theorem 7.2. The other short proofs are in the project's formal record.
+textbook results in a line, are marked so and credited. The proofs appendix proves every result
+stated here, the longer arguments in full and the short ones compressed from the research record.
 Fourteen seeded public checks search random and edge-case instances for counterexamples to the
-numerical statements; all pass, though they test statements, not proofs.
+numerical statements, and all pass. They test statements, not proofs, and only some compute what a
+result bounds by a route its proof does not take; the methods appendix says which.
 
 ## The line, breakout time and detection (C1 to C3)
 
@@ -35,21 +35,24 @@ declarations between which T_b0(p) can fall by at most a factor phi0, it must re
 T_b0(p) >= phi0 * G(m * T_r(p)), with G the integral of the largest factor by which a run's speed can
 rise as it absorbs drift: that keeps T_b(p) >= m * T_r(p) throughout and cannot be weakened
 (Corollary 1.6a). At the protocol's margin and declared T_r, G(m * T_r) is
-[3.2](../research/numbers.md#formal-inrun-line-factor) times m * T_r at the central drift rate and
-[10.6](../research/numbers.md#formal-inrun-line-factor-high) times at the high end, both upper bounds.
+[28.2](../research/numbers.md#formal-inrun-line-factor) times m * T_r at the central drift rate and
+[1105.0](../research/numbers.md#formal-inrun-line-factor-high) times at the high end, both upper bounds.
 
 The arguments extend to speeds varying below a cap 1 / T_hat(p), T_hat replacing T_b, while the
 finding rate rises no faster than speed, since slow work then meets no fewer findings (Proposition
 1.10); re-checks holding each path's launch-speed time at L(p) or more, with speed rising at most Gamma
 between them, give T_hat = L / Gamma (Corollary 1.10a). Without re-checks, and if findings occur
 only while it works, an evader can wait for drift and win with certainty; with findings on holding
-time, as in E5, Corollary 1.6a at m = 1 is exact for a single path (Corollary 1.10b); a mix of the two kinds of path
-is unproved. Attempts are bounded only if halts delete the progress and retire the holdings they act
+time, as in E5, and with g bounding the speed available at each time after launch whether the party
+ran or waited, as it does at a constant drift rate, Corollary 1.6a at m = 1 is exact for a single
+path (Corollary 1.10b); a mix of the two kinds of path is unproved. Attempts are bounded only if halts delete the progress and retire the holdings they act
 on, from a finite lifetime supply (A1.8); then, at a constant rate and beta <= 1/e, the union bound
 caps all attempts' success at beta times lifetime holdings over the line's largest (Proposition
 1.11). With progress kept, a party on the protocol's line is certain to win within
-[8 attempts](../research/numbers.md#formal-attempts-progress-kept) if each halt takes one licence
-period. These are short stopping and union-bound arguments, which may well be known.
+[20 attempts](../research/numbers.md#formal-attempts-progress-kept) on the same holdings if each
+halt takes one licence period; under lapse, which retires the chips a halt acts on, the bound is in
+holdings: once those it commits reach [20](../research/numbers.md#l6-attempts-holdings) times the
+line's. These are short stopping and union-bound arguments, which may well be known.
 
 If every input but C\* raises log effective compute throughout, two corners of an input box bound
 T_b(H) exactly (Theorem 2.1, elementary monotonicity). The leak under a cap (Corollary 2.3) assumes a

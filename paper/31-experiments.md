@@ -2,7 +2,7 @@
 
 Each experiment is a public script, deterministic given a recorded seed. It fetches public data or
 models from a named source, or reads a case table sourced row by row; its results enter the paper
-only through the model's ledger. Seventeen have run, E3 as a CPU pilot, E4 and E21 in part; E8 and E11 only compute from
+only through the model's ledger. Eighteen have run, E3 as a CPU pilot, E4 and E21 in part; E8 and E11 only compute from
 ledger inputs. None has faced a real adversary. They are grouped by theme, run and not run, in
 @tab:experiments, and the methods appendix gives each one's question, data and their snapshot,
 sample, method, and whether its test was planned or exploratory.
@@ -14,7 +14,7 @@ Table: The experiments by theme, and whether each has run {#tab:experiments}
 | Compute and capability | E1, E2, E3 (CPU pilot), E18, E21 (public part) | E3 (full run), E10, E12, E15, E20, E21 (live part) |
 | Loops and closure | E4 (c, a), E9, E11 | E4 (b, d, e), E7, E16, E17, E19 |
 | Detection and response | E5, E24, E26 | E13 |
-| Supply and the footprint | E8, E22, E23, E27 | E14 |
+| Supply and the footprint | E8, E22, E23, E27, E28 | E14 |
 | Games and the licence clock | E6, E25 | none |
 
 ## What has run
@@ -27,9 +27,42 @@ against published rates of [2.7](../research/numbers.md#comp-ho-annual) to
 [6](../research/numbers.md#comp-rosetta-algo) (A3). Across six samples of the same models its point
 estimate runs from [2.6](../research/numbers.md#e1-algo-annual-subset-min) to
 [1,512](../research/numbers.md#e1-algo-annual-subset-max); the highest comes from the largest models
-alone, where the compute slope flattens, and marks an unstable fit, not a rate. So public data fix
-no interval for that drift in advance (C2(a)); a joint confidence region for compute and date, which
-would show non-identification directly, has not been computed.
+alone, where the compute slope flattens. The rate is a ratio of two slopes, ECI points a year over
+ECI points per OOM; @tab:experiments-e1-samples gives both, and the rate with Fieller's 95% interval,
+which takes the slopes' covariance from the same resamples. The first slope holds across samples
+except the [16 models](../research/numbers.md#e1-sample-closed-models) without open weights; the
+second falls as a sample is cut to the largest models. Every sample bounds the rate, but
+[5 pairs](../research/numbers.md#e1-fieller-disjoint-pairs) of the
+[15 pairs](../research/numbers.md#e1-fieller-pairs) of samples give intervals that do not overlap,
+though the samples share models, so the spread is not sampling error. On confident compute estimates
+the interval runs from [3.3](../research/numbers.md#e1-sample-confident-rate-lo) to
+[32](../research/numbers.md#e1-sample-confident-rate-hi) a year (from
+[2.8](../research/numbers.md#e1-sample-confident-rate-joint-region-lo) to
+[58](../research/numbers.md#e1-sample-confident-rate-joint-region-hi) over the joint 95% region for
+both slopes), but [38 models](../research/numbers.md#e1-confident-below-1e24) of those
+[59 models](../research/numbers.md#e1-sample-confident-models) lie below
+[1e+24 FLOP](../research/numbers.md#e1-scale-test-flop), and only
+[2 models](../research/numbers.md#e1-confident-ge-1e25) at or above
+[1e+25 FLOP](../research/numbers.md#e1-ge-1e25-flop). At or above
+[1e+24 FLOP](../research/numbers.md#e1-scale-test-flop) even the
+[21 models](../research/numbers.md#e1-conf24-models) with confident estimates give a compute slope
+of [2.8 ECI points](../research/numbers.md#e1-conf24-per-oom) per OOM
+([-2.8 ECI points](../research/numbers.md#e1-conf24-per-oom-lo) to
+[8.5 ECI points](../research/numbers.md#e1-conf24-per-oom-hi)), indistinguishable from zero, so E1 cannot tell noise in compute estimates from a real
+flattening, and on them the rate has no upper bound. Public data bound the drift below the frontier,
+widely, and not at it, so no interval for it can be tabulated in advance for holdings near the line
+(C2(a), not shown).
+
+Table: E1's six samples: both slopes with their 95% intervals, and the rate at fixed compute, their ratio as a multiplier a year, with Fieller's 95% interval {#tab:experiments-e1-samples}
+
+| Sample | ECI points a year | ECI points per OOM | Rate a year (95%) |
+|---|---|---|---|
+| All joined models ([105 models](../research/numbers.md#e1-sample-all-models)) | [15.2](../research/numbers.md#e1-sample-all-per-year) ([13.1](../research/numbers.md#e1-sample-all-per-year-lo) to [17.3](../research/numbers.md#e1-sample-all-per-year-hi)) | [12.3](../research/numbers.md#e1-sample-all-per-oom) ([9.2](../research/numbers.md#e1-sample-all-per-oom-lo) to [15.5](../research/numbers.md#e1-sample-all-per-oom-hi)) | [17](../research/numbers.md#e1-sample-all-rate) ([7.4](../research/numbers.md#e1-sample-all-rate-lo) to [67](../research/numbers.md#e1-sample-all-rate-hi)) |
+| Not open weights ([16 models](../research/numbers.md#e1-sample-closed-models)) | [6.8](../research/numbers.md#e1-sample-closed-per-year) ([0.3](../research/numbers.md#e1-sample-closed-per-year-lo) to [13.3](../research/numbers.md#e1-sample-closed-per-year-hi)) | [16.4](../research/numbers.md#e1-sample-closed-per-oom) ([9.8](../research/numbers.md#e1-sample-closed-per-oom-lo) to [22.9](../research/numbers.md#e1-sample-closed-per-oom-hi)) | [2.6](../research/numbers.md#e1-sample-closed-rate) ([1.0](../research/numbers.md#e1-sample-closed-rate-lo) to [16](../research/numbers.md#e1-sample-closed-rate-hi)) |
+| Confident compute estimates ([59 models](../research/numbers.md#e1-sample-confident-models)) | [14.0](../research/numbers.md#e1-sample-confident-per-year) ([10.3](../research/numbers.md#e1-sample-confident-per-year-lo) to [17.7](../research/numbers.md#e1-sample-confident-per-year-hi)) | [15.9](../research/numbers.md#e1-sample-confident-per-oom) ([11.3](../research/numbers.md#e1-sample-confident-per-oom-lo) to [20.5](../research/numbers.md#e1-sample-confident-per-oom-hi)) | [7.6](../research/numbers.md#e1-sample-confident-rate) ([3.3](../research/numbers.md#e1-sample-confident-rate-lo) to [32](../research/numbers.md#e1-sample-confident-rate-hi)) |
+| At or above [1e+24 FLOP](../research/numbers.md#e1-sample-ge24-floor-flop) ([60 models](../research/numbers.md#e1-sample-ge24-models)) | [13.3](../research/numbers.md#e1-sample-ge24-per-year) ([11.7](../research/numbers.md#e1-sample-ge24-per-year-lo) to [14.8](../research/numbers.md#e1-sample-ge24-per-year-hi)) | [5.1](../research/numbers.md#e1-sample-ge24-per-oom) ([2.8](../research/numbers.md#e1-sample-ge24-per-oom-lo) to [7.4](../research/numbers.md#e1-sample-ge24-per-oom-hi)) | [390](../research/numbers.md#e1-sample-ge24-rate) ([52](../research/numbers.md#e1-sample-ge24-rate-lo) to [65,000](../research/numbers.md#e1-sample-ge24-rate-hi)) |
+| At or above [3.2e+24 FLOP](../research/numbers.md#e1-sample-ge245-floor-flop) ([48 models](../research/numbers.md#e1-sample-ge245-models)) | [12.6](../research/numbers.md#e1-sample-ge245-per-year) ([10.8](../research/numbers.md#e1-sample-ge245-per-year-lo) to [14.4](../research/numbers.md#e1-sample-ge245-per-year-hi)) | [4.0](../research/numbers.md#e1-sample-ge245-per-oom) ([1.5](../research/numbers.md#e1-sample-ge245-per-oom-lo) to [6.5](../research/numbers.md#e1-sample-ge245-per-oom-hi)) | [1,500](../research/numbers.md#e1-sample-ge245-rate) ([86](../research/numbers.md#e1-sample-ge245-rate-lo) to [290,000,000](../research/numbers.md#e1-sample-ge245-rate-hi)) |
+| Released 2024 on ([76 models](../research/numbers.md#e1-sample-since2024-models)) | [16.7](../research/numbers.md#e1-sample-since2024-per-year) ([14.4](../research/numbers.md#e1-sample-since2024-per-year-lo) to [18.9](../research/numbers.md#e1-sample-since2024-per-year-hi)) | [10.0](../research/numbers.md#e1-sample-since2024-per-oom) ([6.2](../research/numbers.md#e1-sample-since2024-per-oom-lo) to [13.8](../research/numbers.md#e1-sample-since2024-per-oom-hi)) | [46](../research/numbers.md#e1-sample-since2024-rate) ([13](../research/numbers.md#e1-sample-since2024-rate-lo) to [630](../research/numbers.md#e1-sample-since2024-rate-hi)) |
 
 **E18** tests a capped party's leak time against Epoch's open and closed models
 [@edwards2026openclosed]. Its target, the open-closed lag, cannot be tested on public data (C2(c)):
@@ -47,10 +80,11 @@ tasks, it informs only C12's grade for long-horizon autonomy.
 [@zhang2024cybench] and MLE-bench [@chan2024mlebench]. No battery compares a system with an
 organisation, so C10(b) is untested. On MLE-bench the verdict depends on the rank named: the best of
 the [27 entries](../research/numbers.md#e21-mle-entries) whose runs the benchmark's repository
-publishes, AIBuildAI, picked by medal share and so biased up, beats the median entrant in
-[71.1%](../research/numbers.md#e21-mle-median-best) of
-[75 competitions](../research/numbers.md#cog-mlebench-competitions) and the gold threshold in
-[25.8%](../research/numbers.md#e21-mle-gold-best). The crossover budget t\* rises with release date
+publishes [@openai2026mlebenchruns], AIBuildAI, picked by medal share and so biased up, beats the median entrant in
+[71.1%](../research/numbers.md#e21-mle-median-best) and the gold threshold in
+[25.8%](../research/numbers.md#e21-mle-gold-best) of its runs: on each of the
+[75 competitions](../research/numbers.md#cog-mlebench-competitions), the share of its seeded runs
+that win, averaged over competitions, not a count of competitions won. The crossover budget t\* rises with release date
 but stops at each battery's ceiling.
 
 **E3** is a CPU pilot of C5's rule: a small open model locked by fine-tuning to hide its arithmetic
@@ -71,7 +105,18 @@ only calibrated proxy, the NanoGPT speedrun's record-to-record spread, the 90% i
 [5 rounds](../research/numbers.md#claim-d2-rounds) per budget, and the trigger on K fires in
 [88%](../research/numbers.md#e4-k-fa-n5) of runs below the margin and only
 [2%](../research/numbers.md#e4-k-fire-gap-n5) more often at r's 95th percentile. The trigger fails
-at that proxy and is untested at real round noise. The speedrun's own returns are not identified
+at that proxy. With large, tightly measured rounds, which no real staged run has shown, an honest
+agent's rule tells the two apart after [20 rounds per budget](../research/numbers.md#e4-k-fa-rounds-fav), but an
+agent that withholds gain in a pattern still silences it. After
+[5 rounds](../research/numbers.md#claim-d2-rounds) per budget, withholding
+[16%](../research/numbers.md#e4-k-hide-silence-fav) of its achievable gain kept the rule silent in half the
+runs on a loop at r's 95th percentile, and an agent withholding on average a quarter of each round's
+gain made it miss [90%](../research/numbers.md#e4-k-late-hide25-fav) of such loops. After
+[20 rounds per budget](../research/numbers.md#e4-k-fa-rounds-fav) the least share that silenced it half the time
+was [15%](../research/numbers.md#e4-k-hide-silence-fav-kfa), and the same agent made it miss
+[100%](../research/numbers.md#e4-k-late-hide25-fav-kfa): more rounds narrow the interval around the biased
+estimate. So a staged run on real rounds, E4(b), cannot alone reopen the trigger; it would also need
+elicitation that survives patterned withholding. The speedrun's own returns are not identified
 [@moddednanogpt; @epoch2026speedrundata; @shetty2026metrnanogpt].
 
 **E9** refits returns to research [@ho2025experiments; @besiroglu2024returns; @bloom2020ideas],
@@ -125,7 +170,10 @@ states that controlled insiders as those programmes did.
 [@iaea-gc37-1084; @bunn2005npt]. Of [8 findings](../research/numbers.md#e24-halt-findings) made
 inside a treaty, [25%](../research/numbers.md#e24-halt-share-never) were not followed by a halt
 within what the sources cover, one of them censored, so the 95th percentile of D4's response time is
-not reached within follow-up. The fastest halt took
+not reached within follow-up; so few findings could not fix it on any record, since without an
+assumed shape for the tail the slowest of them is more likely than not to fall below it. Of the halts
+that came, [67%](../research/numbers.md#e24-halt-share-reversed) were later reversed or shown
+incomplete in the same sources. The fastest halt took
 [64 days](../research/numbers.md#e24-halt-min-days); the fastest exit,
 [31 days](../research/numbers.md#e24-exit-min-days).
 
@@ -160,6 +208,25 @@ sales alone, and no state whose stock is now known declared more than
 [93.5%](../research/numbers.md#e27-state-share-max) of it. How far these stocks stand in for chips
 is not measured.
 
+**E28** reads attrition from the one public lifetime record of a GPU fleet, every GPU of Oak Ridge's
+Titan by serial number [@ostrouchov2020titandata]. The
+[18,837 GPUs](../research/numbers.md#e28-gpus-orig) of its original installation failed at
+[0.45%/yr](../research/numbers.md#e28-orig-hazard-early) before two years of age and
+[12.7%/yr](../research/numbers.md#e28-orig-hazard-wear) after, as a resistor on their boards
+corroded [@ornl2020titangpu], or [28.9%/yr](../research/numbers.md#e28-orig-hazard-wear-removed)
+counting every removal as a loss; [61%](../research/numbers.md#e28-orig-surv-end) still ran when the
+machine was turned off at [5.7 years](../research/numbers.md#e28-record-years). Fleets without that
+defect lose far fewer: NCSA's Delta replaced [0.4%/yr](../research/numbers.md#attr-delta-a100-rate)
+of its A100 GPUs [@cui2025gpuresilience]. In the model, a pool that cannot be replenished keeps its
+multiple of a fixed capability's floor from growing only if its hazard exceeds the logarithm of the
+yearly drift: at the highest reading, [29%/yr](../research/numbers.md#attr-hazard-max), drift must
+stay below [1.34](../research/numbers.md#attr-breakeven-drift-max) a year. Aged as Titan's original
+GPUs were, every removal a loss, the pool's multiple of the bound floor goes from
+[1,200](../research/numbers.md#e8-pool-shrink-1e26-pause) to
+[471](../research/numbers.md#attr-record-multiple-nodrift) over the record's span with no drift, but
+to [5,116](../research/numbers.md#attr-record-multiple-small) at the low-compute ceiling on drift.
+One fleet, with a defect, in continuous use: hazards past its span, storage and repair are untested.
+
 **E23** asks whether a ranking of chokepoints from data public at the end of 2022 ordered the
 erosion to November 2026 (O3). On [9 stages](../research/numbers.md#e23-stages), r_s is
 [0.28](../research/numbers.md#e23-rho), one-sided p [0.23](../research/numbers.md#e23-p); a decisive
@@ -170,9 +237,9 @@ test would need [85 stages](../research/numbers.md#e23-n-needed), so the ranking
 @barrett2012climate] and adds detection, response and C7's coalition game, on illustrative payoffs.
 They reproduce (for Barrett and Dannenberg, the analytical framework behind their experiment rather
 than its experimental results), except Emery-Xu, Park and Trager's Proposition 2, which is not a best
-response at any finite decisiveness tested, as an independent check confirms (the next section). A
-coalition that absorbs drift during its run succeeds per attempt with probability
-[0.076](../research/numbers.md#e6-staged-pi-line-inrun), above the tolerance beta of
+response at any finite decisiveness tested (O2), as an independent check confirms (the verification
+record, an appendix). A coalition that absorbs drift during its run succeeds per attempt with probability
+[0.204](../research/numbers.md#e6-staged-pi-line-inrun), above the tolerance beta of
 [5%](../research/numbers.md#def-prevent-beta), this work's choice, so C7's share must count in-run
 drift.
 

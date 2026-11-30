@@ -4,20 +4,24 @@ The protocol is a design. Nothing in it has been deployed or tested against a re
 team was a helper reading the work, not an opponent with resources and a motive. No AI-specific
 channel has a detection rate measured against such an adversary, so every T_d is a transfer, and the
 covert ones, from weapons programmes, are central estimates, not bounds. Today the line is evaluable
-only on the declared path, with illustrative inputs. Every party is inside it under two conventions:
-the whole untraced pool, which no historical rate of amnesty or registration would close (E27, by an
-unmeasured transfer to chips), is charged to every party, and cloud compute and distillation, which
-have no measured channel, are given no detection. Charged only with the one published smuggled
-stock, the country it entered still fails, since no halt is bounded; for the others the verdict
-follows from the conventions. Useful AI stays allowed only under an interim
-rule that gives no prevention guarantee.
+only on the declared path, with illustrative inputs, and no party can be shown outside it under two
+conventions chosen to be safe: the whole untraced pool is charged to every party, and cloud compute
+and distillation, which have no measured channel, are given no detection. That is a failure to
+certify, not a finding that every party is inside. Nothing tested closes the pool: neither a historical
+rate of amnesty or registration (E27, by an unmeasured transfer to chips), nor attrition at any
+measured rate while drift runs at any rate A3 gives (E28). Charged only with the one published
+smuggled stock, the country it entered still fails, since no halt on unregistered chips is bounded;
+for the others the verdict follows from the convention on cloud compute and distillation and, for
+the largest declared holders, from the in-run drift bound (Part II). Useful AI stays allowed only
+under an interim rule that gives no prevention guarantee.
 
 ## Not identified, or assumed
 
-Public data pin down no drift rate of algorithmic efficiency, which runs from
-[2.6](../research/numbers.md#e1-algo-annual-subset-min) to
-[1,512](../research/numbers.md#e1-algo-annual-subset-max) a year across E1's samples in an unstable
-fit, and identify neither compute's share of research input, nor a response time, which E24 does not bound and no drill has timed, nor
+Public data bound the drift of algorithmic efficiency only below the frontier, from
+[3.3](../research/numbers.md#e1-sample-confident-rate-lo) to
+[32](../research/numbers.md#e1-sample-confident-rate-hi) a year on E1's confident compute estimates,
+and not at it, where compute estimates are missing or too uncertain. They identify neither compute's
+share of research input, nor a response time, which E24 does not bound and no drill has timed, nor
 C\*, a convention whose error has no bound and whose dependence on D1's free parameters is unmeasured
 (D3). So no operational trigger exists yet.
 
@@ -33,6 +37,13 @@ inference, post-training and distillation, and that the parties agree on C\* and
 matters because uncertainty about where a dangerous threshold lies can turn a coordination game back
 into a prisoners' dilemma [@barrett2012climate]; that disagreement acts the same way is our
 conjecture.
+
+The pool's attrition is measured only to [5.7 years](../research/numbers.md#e28-record-years) of
+age, on one fleet in continuous use whose GPUs carried a defect (E28). Hazards past that age, chips
+held in storage, repair or cannibalisation by a holder without the vendor, and the drift a pool can
+use under a restriction on frontier research are unmeasured; attrition would close the pool only if
+that drift stayed below [1.34](../research/numbers.md#attr-breakeven-drift-max) a year, and then
+over decades.
 
 ## Threats limited, not closed
 
@@ -57,7 +68,7 @@ Five footings carry the protocol: a computable response time, breakout times tha
 the line, a pool that can be closed, attempts that can be bounded, and host states of the chokepoints
 that bind themselves, though treaties often ask little beyond what states would do anyway
 [@downs1996compliance]. Nothing verifies the deletion of progress that would bound attempts, and
-with progress kept a party on the line wins within
-[8 attempts](../research/numbers.md#formal-attempts-progress-kept) (Proposition 1.11). The results so
-far bear against the first four, E27 most directly against the third, and against a major power with
+with progress kept a party on the line wins once the chips it commits reach
+[20](../research/numbers.md#l6-attempts-holdings) times the line's holdings (Proposition 1.11). The results so
+far bear against the first four, E27 and E28 most directly against the third, and against a major power with
 its own chip chain the protocol offers only deterrence (Part II).

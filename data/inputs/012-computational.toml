@@ -254,7 +254,7 @@ fmt = ",.0f"
 label = "growth a year of training compute for frontier language models since 2020 (multiplier)"
 source = "epoch2026trends"
 date = "2026-11"
-note = "90% CI 4x to 6x"
+note = "90% CI 4x to 6x; Epoch's Trends page, updated 5 November 2026, a live page. The one input for frontier compute growth: Sevilla and Roldan's 5.3x a year (2010 to May 2024, all frontier models; sevilla2024computegrowth) was retired for it, being older and blending the faster growth before 2018 that the same report says slowed; that report's own rate for frontier language models since mid-2020, 5.0x, agrees (second fresh review, m11)"
 
 [comp-frontier-compute-growth-lo]
 value = 4

@@ -36,13 +36,23 @@ model with a full verification regime; closest are a bilateral pause game with c
 and secret advances [@gan2026clock] and a game-theoretic case that comprehensive hardware-enabled
 agreements could remain stable [@aarne2025flexheg3].
 
-**Measurement.** Decisiveness and enmity are assumed; only the pace is seen: training compute grows
-[5.3](../research/numbers.md#org-frontier-compute-growth) times a year [@sevilla2024computegrowth].
+**Measurement.** Decisiveness and enmity are assumed; only the pace is seen: the training compute of frontier language models has grown
+[5](../research/numbers.md#comp-frontier-compute-growth) times a year since 2020 [@epoch2026trends].
 
 **Evidence for and against.** Information raises risk in one model [@armstrong2016racing]; in
 another public information is safer than private information except under high decisiveness
-[@emeryxu2024uncertainty], though that comparison rests on its Proposition 2, which fails at finite
-decisiveness (Part III); restricting resources "may backfire" [@buenodemesquita2026agirace]. In E6,
+[@emeryxu2024uncertainty], though that comparison rests on its Proposition 2. In E6, a numerical reconstruction of Emery-Xu et al.'s
+model on discretised types, the proposition's strategy is not a best response at the paper's own Figure 2
+parameters: at every finite decisiveness tested some type gains by deviating, by up to
+[0.017](../research/numbers.md#e6-ex-prop2-br-gain-max) where winning safely is worth 1, and in the
+equilibrium E6 solves instead, public information is riskier than private at every decisiveness
+tested, by at least [0.003](../research/numbers.md#e6-ex-public-minus-private-min). An independent
+solver agrees (the verification record). This is a numerical finding, not a proof: the published proof appendix
+could not be opened, the equilibrium E6 solves is not shown unique, and the proposition holds as decisiveness
+grows without bound. The finding may be right, and it is for the authors to answer; O2 and Part II
+rest nothing on it.
+
+Restricting resources "may backfire" [@buenodemesquita2026agirace]. In E6,
 declaring only that each party is inside the line raised risk above the no-information case in
 [100%](../research/numbers.md#e6-o2-compliance-over-none) of the
 [72 cells](../research/numbers.md#e6-o2-cells) of an illustrative grid of our own around Emery-Xu
@@ -116,20 +126,15 @@ Table: Undeclared weapons programmes {#tab:organisational-covert-programmes}
 | Iran, Fordow | [3 years](../research/numbers.md#org-fordow-years-low) to [7 years](../research/numbers.md#org-fordow-years-high) | intelligence [@whitehouse-2009-qom; @iaea-gov-2009-74] |
 | Syria | about [6 years](../research/numbers.md#org-syria-years) | intelligence [@iaea-gov-2011-30] |
 | Biopreparat | [16 years](../research/numbers.md#org-biopreparat-years) | a defector [@fas-biopreparat; @hoffman-2009] |
-| South Africa | [15 years](../research/numbers.md#org-sa-years), never found | disclosure [@vonbaeckmann-1995] |
+| South Africa | [15 years](../research/numbers.md#org-sa-years) and never found, as coded here; E5 codes it found in 1977, when a Soviet satellite saw its test site | disclosure [@vonbaeckmann-1995]; in E5, that satellite [@barletta1999sa] |
 
 E5 fits a survival model to [16 cases](../research/numbers.md#e5-cases), the table's among them:
 [14 discoveries](../research/numbers.md#e5-events) from outside, the rest disclosed by the party and
-censored. E5 counts South Africa as found, by a Soviet satellite in 1977 [@barletta1999sa], and runs
-the table's coding as a variant. Its rate, [0.094/yr](../research/numbers.md#e5-hazard) from a programme's start,
+censored; it counts South Africa as found and runs the table's coding as a variant. Its rate, [0.094/yr](../research/numbers.md#e5-hazard) from a programme's start,
 overstates a careful evader's within the record, since programmes never found are missing from it;
-its use for AI is an unmeasured transfer. A path only these channels see takes [32 years](../research/numbers.md#e5-td-hist-years) to
-detect at a constant rate, or [24 years](../research/numbers.md#e5-td-weibull-years) under the
-Weibull fit: central estimates, not bounds, which assume detection does not grow with a breakout's
-speed and so do not hold for a fast covert run. C3 takes the miss chance as a maximum over the
-evader's paths, merging channels with a shared source at the larger rate, after physical-protection
-path analysis [@snell2007itc20], network interdiction [@washburn1995interdiction] and common-cause
-practice in risk assessment [@mosleh1998nureg5485]. Cloud and distillation have no measured channel.
+its use for AI is an unmeasured transfer. On that transfer a path only these channels see takes decades
+to detect: a central estimate, not a bound, which assumes detection does not grow with a breakout's
+speed and so does not hold for a fast covert run. Cloud and distillation have no measured channel.
 
 **Open questions.** No channel is measured against an AI evader; withdrawal after detection is
 untested.

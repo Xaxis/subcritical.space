@@ -219,6 +219,30 @@
       "tests": []
     },
     {
+      "id": "cli:e26-footprint-hazard",
+      "kind": "cli",
+      "entry": "tools/exp/e26_footprint_hazard.py",
+      "reach": ".venv/bin/python tools/exp/e26_footprint_hazard.py (E26)",
+      "area": "experiments",
+      "tests": []
+    },
+    {
+      "id": "cli:e27-pool-closure",
+      "kind": "cli",
+      "entry": "tools/exp/e27_pool_closure.py",
+      "reach": ".venv/bin/python tools/exp/e27_pool_closure.py (E27)",
+      "area": "experiments",
+      "tests": []
+    },
+    {
+      "id": "cli:e28-pool-attrition",
+      "kind": "cli",
+      "entry": "tools/exp/e28_pool_attrition.py",
+      "reach": ".venv/bin/python tools/exp/e28_pool_attrition.py (E28)",
+      "area": "experiments",
+      "tests": []
+    },
+    {
       "id": "cli:formal-checks",
       "kind": "cli",
       "entry": "tools/formal/run_all.py",
