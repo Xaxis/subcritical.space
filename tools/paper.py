@@ -74,6 +74,33 @@ def bibtex(key: str, s: dict) -> str:
     return f"@{kind}{{{key},\n{body}\n}}\n"
 
 
+# A line that opens a block of its own rather than continuing the paragraph or item above it.
+BLOCK = re.compile(r"^\s*(?:[-*+]\s|\d+[.)]\s|#|\||Table:|>|```|:::|!\[)")
+
+
+def flatten(text: str) -> str:
+    """Each paragraph and list item on one line, then every ledger link as its text.
+
+    One line each, because Paperwright's normaliser ends a list item at an indented continuation
+    line, and a value flattened at the start of a wrapped line ("1. Loops") would read as a new list.
+    A paragraph that opens with a value like that is escaped ("1\\. Loops") for the same reason."""
+    out: list[str] = []
+    joinable = False
+    for line in text.splitlines():
+        if not line.strip():
+            out.append("")
+            joinable = False
+        elif joinable and not BLOCK.match(line):
+            out[-1] += " " + line.strip()
+        else:
+            out.append(line)
+            joinable = not line.lstrip().startswith(("|", "#", "Table:", "```", ":::", "!["))
+    flat = [LINK.sub(lambda m: m.group(1), line) for line in out]
+    flat = [re.sub(r"^(\s*\d+)([.)])(?=\s|$)", r"\1\\\2", f) if o.lstrip().startswith("[") else f
+            for o, f in zip(out, flat)]
+    return "\n".join(flat) + "\n"
+
+
 TABLE_CAPTION = re.compile(r"^Table: (.*?)\s*\{#tab:([a-z0-9][a-z0-9_-]{0,47})\}\s*$")
 
 
@@ -138,7 +165,7 @@ def main(argv: list[str]) -> int:
     rename = {}
     if "--keys" in argv:
         rename = json.loads(Path(argv[argv.index("--keys") + 1]).read_text())
-    flat = LINK.sub(lambda m: m.group(1), text)
+    flat = flatten(text)
     if rename:
         flat = CITE_KEY.sub(lambda m: "@" + rename.get(m.group(1), m.group(1)), flat)
     out = ROOT / "build"
