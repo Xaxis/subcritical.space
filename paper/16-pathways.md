@@ -3,7 +3,7 @@
 A pathway is a route by which a party's holdings cross the line (D4), by shortening T_b or
 lengthening T_r. It is necessary if no route to D1 avoids it within a regime's planning horizons,
 and sufficient if it alone takes a holding across the line (Part III). Neither can be settled for
-D1, since C* is a convention (D3), so every verdict below is a judgement on proxies.
+D1, since C\* is a convention (D3), so every verdict below is a judgement on proxies.
 
 ## Eight pathways and two criteria
 
@@ -20,7 +20,7 @@ Table: The eight pathways, ranked by their effect on the line and how hard they 
 |---|---|---|---|---|---|
 | 1 (tied) | Recursive self-improvement | No, on indirect evidence | If its gain at fixed compute exceeds 1 | Declarations, staged evaluations | Restrict, narrowly |
 | 1 (tied) | Undeclared compute | Only for a covert breakout | Not for D1; yes against any cap at or below [1e+26 FLOP](../research/numbers.md#phys-rahman-1e26-local) | Chip accounting, intelligence | Restrict at source |
-| 3 | Declared scaling | Nearly, in practice | Assumed at the agreed C* | Chip accounting, power | Meter |
+| 3 | Declared scaling | Nearly, in practice | Assumed at the agreed C\* | Chip accounting, power | Meter |
 | 4 | Theft of weights | No | Only if the weights are near D1 | Victim's monitoring, intelligence | Secure the weights |
 | 5 | Distillation | No | Unknown for D1; yes for a follower near the line | Provider logs, evaluations | Restrict, keyed to the teacher |
 | 6 (tied) | Self-replication and resource acquisition | No | Not while identity gates hold | Evaluations, identity checks | Restrict |

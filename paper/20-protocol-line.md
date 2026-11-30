@@ -12,16 +12,16 @@ gates (D6).
 
 ## Measuring the line
 
-T_b(p), from a party's holdings to C*, the effective compute agreed to reach D1 (D3), is tabulated
+T_b(p), from a party's holdings to C\*, the effective compute agreed to reach D1 (D3), is tabulated
 in advance by holding class under best-case assumptions, as the IAEA tabulates conversion times
 [@iaea-glossary-2022]. The tables take the fast end of an efficiency drift E1 cannot identify, and
 against hidden algorithms they overstate T_b.
 
-Every table is conditional on C*, a convention the parties must agree, and Part II assumes they do:
+Every table is conditional on C\*, a convention the parties must agree, and Part II assumes they do:
 a disputed threshold acts like an uncertain one (D4) [@barrett2012climate]. While blocs disagree the
 old tables stand, and a licensor that reads them differently withholds its signature, so the holding
 lapses: hold-up, and tables that fall behind algorithms. Without a first agreement there is no line,
-and one C* for every path assumes effective compute is one scalar (D3).
+and one C\* for every path assumes effective compute is one scalar (D3).
 
 Detection is computed: T_d(p, beta) = ln(1/beta) / mu at detection rate mu. Response is not, and on
 E24's record no response holds a prevention line (D4). So lapse is the default, after flexHEG
@@ -49,7 +49,7 @@ response alone: they hold no licence to lapse.
 ## The margin, and prevention near the line
 
 The margin m, set by negotiation, budgets error in estimating T_b and T_r as the partial-factor
-format of structural design does [@jrc2008eurocodes]. It does not cover C*, deliberate misreporting,
+format of structural design does [@jrc2008eurocodes]. It does not cover C\*, deliberate misreporting,
 phi, or the transfer of weapons-programme rates to AI.
 
 Prevention near the line is a design choice the only calibrated model does not support (D4)

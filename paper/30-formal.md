@@ -16,8 +16,8 @@ intensity, though faster breakouts leave larger footprints; if the hazard does n
 footprint, a rate measured on slow programmes is a lower bound, so guarantees that a path is stopped
 hold one-sidedly, but a verdict that a path fails the line may not. E26 cannot tell the direction.
 
-If the evader can move progress between paths, the line becomes c_min * x* >= ln(1/beta), with c_min
-the smallest mu_p * T_b(p) and x* = 1 - max_p T_resp(p) / min_p T_b(p) (Proposition 1.8), by a
+If the evader can move progress between paths, the line becomes c_min * x\* >= ln(1/beta), with c_min
+the smallest mu_p * T_b(p) and x\* = 1 - max_p T_resp(p) / min_p T_b(p) (Proposition 1.8), by a
 stopping argument: before a first finding, the evader's randomised plan is fixed. Checked at
 declarations between which T_b can fall by phi, a launch-speed line must meet phi * G(m * T_r), G
 integrating a run's largest rise in speed (Corollary 1.6a):
@@ -38,7 +38,7 @@ progress kept, a party on the protocol's line is certain to win within
 period.
 [Full proof](https://subcritical.space/research/formal#c1-the-line-per-path).
 
-If every input but C* raises log effective compute throughout, two corners of an input box bound
+If every input but C\* raises log effective compute throughout, two corners of an input box bound
 T_b(H) exactly (Theorem 2.1). The leak under a cap (Corollary 2.3) assumes a constant rate; E18
 finds jumps, so a cap's line needs the largest jump possible within m * T_r.
 [Full proof](https://subcritical.space/research/formal#c2-breakout-time-is-monotone-in-its-inputs).
@@ -56,7 +56,7 @@ practice [@mosleh1998nureg5485].
 With b the returns exponent and each round's input fixed, the round gains Delta_k obey an exact
 identity whose first-order form is ln(Delta_(k+1) / Delta_k) = b * (K - 1) * Delta_k (Lemma 4.1). A
 fixed threshold below 1 on their ratio fires on long subcritical loops, where it tends to 1
-(Proposition 4.3); a rule on K's upper bound misses a loop above K* with chance at most zeta, tests
+(Proposition 4.3); a rule on K's upper bound misses a loop above K\* with chance at most zeta, tests
 and intervals being dual (Proposition 4.4); the interval's coverage is unproved. The growth law and
 threshold are prior work
 [@bloom2020ideas; @besiroglu2024returns; @cunningham2026rsi; @burtsev2026criticality].
@@ -75,7 +75,7 @@ finite time [@davidson2026feedback]; any with rho(K+) < 1 grow only logarithmica
 rho(K) > 1 shows nothing (Theorem 6.4).
 [Full proof](https://subcritical.space/research/formal#c6-the-coupled-gain-certificate-and-the-runaway-condition).
 
-The largest admissible coalition share is s* = min(1, h_w / G(m * T_r)), with h_w the whole fleet's
+The largest admissible coalition share is s\* = min(1, h_w / G(m * T_r)), with h_w the whole fleet's
 time to the breakout budget (Proposition 7.1) [@fithian2026hardwired]. While breakout time exceeds
 T_r, no deviation is self-enforcing if each member is paid R_i > beta * V_i for reporting, V_i its
 value of success, and none profits a party with beta * V_i <= (1 - beta) * P_i, P_i its penalty if
@@ -97,9 +97,9 @@ whatever headers it is fed (Proposition 9.1): the powered-time counter's bound
 [@petrie2025flexheg2], which needs no chain, the height adding only expiry for chips online.
 [Full proof](https://subcritical.space/research/formal#c9-the-height-clocked-licence).
 
-The crossover budget t* is well defined, censored when the system wins at every budget (Proposition
+The crossover budget t\* is well defined, censored when the system wins at every budget (Proposition
 10.1); on RE-Bench no ratio can pass [1.006](../research/numbers.md#e21-rebench-ceiling-32h) at 32
-hours, so t* needs an unsaturated battery. The loop gain is (lambda / b) * sum_i s_i * e_i, a
+hours, so t\* needs an unsaturated battery. The loop gain is (lambda / b) * sum_i s_i * e_i, a
 share-weighted mean of input closures, so closures add (Theorem 11.2); the least sets the gain under
 complements, as the evidence suggests [@gundlach2025origin; @whitfill2025bottlenecks], the greatest
 under substitutes [@scher2026research]. Positive weights can rank either of two pathways first when
@@ -121,6 +121,6 @@ E.4) [@avenhaus2002inspection]. All of this is textbook.
 
 The gap between theorem and claim is the assumptions: no AI channel's detection rate against a real
 evader, nor any regime's response time, coupling or payoff, is measured; nothing verifies the
-deletion that bounds attempts; and the margin does not cover error in C*. Outside every model are
+deletion that bounds attempts; and the margin does not cover error in C\*. Outside every model are
 unlisted paths, a party that leaves and races, sabotage, and errors in the proofs.
 [Full list](https://subcritical.space/research/formal#what-the-proofs-do-not-establish).

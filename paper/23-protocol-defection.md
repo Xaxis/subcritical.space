@@ -12,13 +12,13 @@ holder can sell: the controlling state rescinded its diffusion rule four months 
 At fixed algorithms a coalition holding a share s of the accounted fleet breaks out in h_w / s, where
 h_w, the whole fleet's time to the breakout budget, is
 [7.8 years](../research/numbers.md#claim-whole-fleet-horizon) on the hardwired-pause paper's inputs.
-Solving that paper's threshold for the share [@fithian2026hardwired] gives s* = min(1, h_w / (m * T_r))
+Solving that paper's threshold for the share [@fithian2026hardwired] gives s\* = min(1, h_w / (m * T_r))
 (Proposition 7.1): [100%](../research/numbers.md#prot-coalition-share-declared) on declared, licensed
 compute at the illustrative T_r, and [58%](../research/numbers.md#prot-coalition-share-inrun-phi) once
 runs absorb drift (Corollary 1.6a) and the fleet grows between renewals. The share rests on one assumed
 budget, [2e+29 FLOP](../research/numbers.md#def-hwp-breakout-budget), and the overt line binds over
 only [5%](../research/numbers.md#e6-budget-binding-share) of that paper's range. On paths only
-historical channels see, s* is 0 until a bounded T_r is measured.
+historical channels see, s\* is 0 until a bounded T_r is measured.
 
 Up to h_w / T_r, self-policing needs each member's reward for reporting to exceed beta times a
 breakout's worth to it (Theorem 7.2), cartel leniency's condition [@aubert2006leniency]; no fund pays a

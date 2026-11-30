@@ -35,11 +35,11 @@ comes in jumps.
 [129 days](../research/numbers.md#e2-doubling-p50). Timing one person on single tasks, it informs
 only C12's grade for long-horizon autonomy.
 
-**E21** estimates C10's crossover budget t* on RE-Bench [@wijk2024rebench], Cybench
+**E21** estimates C10's crossover budget t\* on RE-Bench [@wijk2024rebench], Cybench
 [@zhang2024cybench] and MLE-bench [@chan2024mlebench]. No battery compares with an organisation, so
 C10(b) is untested; on MLE-bench the verdict depends on the rank named, the median entrant beaten in
 [71.1%](../research/numbers.md#e21-mle-median-best) of competitions and the gold threshold in
-[25.8%](../research/numbers.md#e21-mle-gold-best). t* rises with release date but stops at each
+[25.8%](../research/numbers.md#e21-mle-gold-best). t\* rises with release date but stops at each
 battery's ceiling.
 
 **E4** asks whether a staged estimator can tell if a research loop's gain exceeds 1 (D2, C4). At the

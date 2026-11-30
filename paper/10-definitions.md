@@ -28,20 +28,20 @@ beats that of a named organisation O_k for cluster k, both given wall-clock time
 budget psi_k, on a refreshed battery the regime holds and S's developer has not seen, with O_k's
 tools frozen at a declared vintage [@genewein2026agiasi]. Verdicts flip with these parameters, as
 RE-Bench's lead passes from agents to experts as the time budget grows [@wijk2024rebench]. The
-crossover budget t*, the largest tested budget at which S matches O_k, is censored where S wins at
+crossover budget t\*, the largest tested budget at which S matches O_k, is censored where S wins at
 every budget tested, and never extrapolated.
 
 **Test.** D1 passes if its verdict survives a change of organisation within its class and the
 fraction won rises smoothly with effective compute. Public data cannot test that: E21 met no
 institution in the [3 clusters](../research/numbers.md#e21-clusters) with a public comparison. On
-MLE-bench the verdict depends on the rank named (Part III), and t* rises only while a battery's
+MLE-bench the verdict depends on the rank named (Part III), and t\* rises only while a battery's
 baselines last.
 
 **Prior work.** Comparison with organisations at matched time and cost
 [@genewein2026agiasi; @ngo2023tagi; @anthropic2026rsp; @openai2025preparedness] and a human-AI
 crossover [@wijk2024rebench; @robinson2026horizons] are prior work. Not found, so D1 extends it
 narrowly: time and money matched together against a named organisation, on a regime-held battery
-across clusters, with alpha and a censored t* (C10). D1 cannot warn, holding only once a system
+across clusters, with alpha and a censored t\* (C10). D1 cannot warn, holding only once a system
 beats an institution.
 
 ## D2. Loop gain
@@ -72,21 +72,21 @@ calibrated noise.
 ## D3. Breakout time
 
 **Definition.** For a party with holdings H (chips, weights, data, human and AI research labour),
-T_b(p) is the shortest time on path p to accumulate the effective compute C* agreed to reach D1:
+T_b(p) is the shortest time on path p to accumulate the effective compute C\* agreed to reach D1:
 physical compute times algorithmic efficiency, which grows with research labour (D2) and depends on
 scale. Each path (own fleet, cloud, purchase, smuggling, distillation) is computed and the minimum
-taken. C* cannot be measured before someone reaches D1, so it is a convention, as IAEA conversion
-times are [@iaea-glossary-2022]. T_b inherits all its uncertainty: one OOM of C* moves T_b by
+taken. C\* cannot be measured before someone reaches D1, so it is a convention, as IAEA conversion
+times are [@iaea-glossary-2022]. T_b inherits all its uncertainty: one OOM of C\* moves T_b by
 [2.3 years](../research/numbers.md#comp-years-per-oom-ho) at Ho et al.'s central rate
 [@ho2024algorithmic], more than Part II's illustrative line of
 [2.0 years](../research/numbers.md#prot-line-declared). D3 also rests on two assumptions it cannot
 support. The first is that effective compute is one scalar across training, inference, post-training
-and distillation, so one C* serves every path. Part I's exchange rates run against it: they differ
+and distillation, so one C\* serves every path. Part I's exchange rates run against it: they differ
 by technique and hold over bounded spans, and distillation's worth depends on the teacher
-[@snell2024testtime; @deepseek2025r1]. If it fails, C* becomes a convention per path, or a vector
+[@snell2024testtime; @deepseek2025r1]. If it fails, C\* becomes a convention per path, or a vector
 with D1 reached on a frontier of combinations; either multiplies what the parties must agree, and
 E10, which would draw that frontier, has not run. The second, which nothing in Part I shows, is that
-the parties agree on C* and the tables; a disputed C* behaves like the uncertain threshold above,
+the parties agree on C\* and the tables; a disputed C\* behaves like the uncertain threshold above,
 and E6's test of compliance with T_b drawn from an interval has not run.
 
 **Test.** The largest efficiency gains need scale [@gundlach2025origin], and E1 found the drift rate
@@ -122,7 +122,7 @@ evaluated today only on the declared path, with illustrative inputs: the untrace
 every party inside it, and every party able to rent compute or query a stronger model is inside it
 through cloud and distillation, which have no measured channel. If T_b and T_r err unsafely by
 factors e_b and e_r, a margin m >= e_b * e_r keeps the guarantee per attempt (Part III); no margin
-covers error in C*.
+covers error in C\*.
 
 **Measurement.** T_d comes from the channels, with the evader choosing the path that minimises
 detection [@baker2025verifying]. E5 puts it at

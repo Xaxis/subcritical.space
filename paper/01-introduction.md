@@ -18,18 +18,18 @@ the party could take, with a stated margin m; D4 names such holdings weapons-gra
 against the line, not a property of the material or a verdict on capability. Everything outside the
 line is useful AI, free to keep improving through gates that humans hold.
 
-The line is computed from holdings and from the regime's own channels, but only conditional on C*,
+The line is computed from holdings and from the regime's own channels, but only conditional on C\*,
 the effective compute the parties agree is enough to reach the endpoint. The time axis does not
-remove the capability threshold; it moves it into C*, which cannot be measured before someone
-reaches the endpoint and whose error has no bound. One OOM of C* moves T_b by
+remove the capability threshold; it moves it into C\*, which cannot be measured before someone
+reaches the endpoint and whose error has no bound. One OOM of C\* moves T_b by
 [2.3 years](../research/numbers.md#comp-years-per-oom-ho), more than the illustrative line of
 [2.0 years](../research/numbers.md#prot-line-declared). What the axis buys is a quantity the parties can
-compute and audit from holdings once they agree C*, and a regime's response time that enters the
+compute and audit from holdings once they agree C\*, and a regime's response time that enters the
 test instead of being assumed.
 
 The idea is old: timely detection in nuclear physical protection [@snell2007itc20] and Nitze's 1988
 standard for effective verification [@hafemeister2008ctbt], stated for AI in words and as a formula
-[@barnett2025governance; @gan2026clock]. Its difficulty lies in what it needs: an agreed C*, a
+[@barnett2025governance; @gan2026clock]. Its difficulty lies in what it needs: an agreed C\*, a
 detection rate on every path an evader could take, and a response time that no regime has measured.
 Carried over from covert weapons programmes, detection on covert paths takes decades, and the
 arms-control record gives no bounded response time (D4). On today's inputs the line can be evaluated

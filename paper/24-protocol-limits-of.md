@@ -9,7 +9,7 @@ near the line is a design choice the only calibrated model does not support (D4)
 
 ## Where the promise is not kept
 
-C* is fixed in effective compute while algorithms improve, so "keeps improving" holds only below a
+C\* is fixed in effective compute while algorithms improve, so "keeps improving" holds only below a
 ceiling raised only on evidence. Today the line is evaluable only on the declared path, with
 illustrative inputs, and every party able to rent compute or query a stronger model fails it through
 cloud and distillation, as through the untraced pool; useful AI is kept only under an interim rule, no
@@ -43,7 +43,7 @@ a major power it offers deterrence only, as Mutual Assured AI Malfunction propos
 
 The pool must be closable, and no rate in E27's record closes it, though how far its historical stocks
 stand in for chips is unmeasured; lapse by default must work, though only its clock has
-been checked (E25); C* and the efficiency path must not leave every relevant T_b spanning the line; and
+been checked (E25); C\* and the efficiency path must not leave every relevant T_b spanning the line; and
 the chokepoint states must bind themselves, where treaties often ask little beyond what states would do
 anyway [@downs1996compliance]. The protocol is a design, deployed nowhere and tested against no real
 adversary.

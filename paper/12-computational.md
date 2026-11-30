@@ -69,7 +69,7 @@ structure. Our search found no measure of transfer to threshold.
 
 ## The combined leak of a training cap
 
-A capped party has headroom h, in OOM, to the agreed level C*. Post-training jumps J of
+A capped party has headroom h, in OOM, to the agreed level C\*. Post-training jumps J of
 [0.7 OOM](../research/numbers.md#comp-oneoff-lo-oom) to
 [1.3 OOM](../research/numbers.md#comp-oneoff-hi-oom) [@davidson2023enhancements]; inference adds a
 span S_v; algorithms drift at a yearly gain gamma; distillation enters at the teacher's level plus
@@ -83,8 +83,8 @@ against it: test-time and pretraining compute are "not 1-to-1 exchangeable" [@sn
 post-training is worth a multiple of its FLOP [@davidson2023enhancements] and distillation the
 teacher's level [@deepseek2025r1]. If the routes differ, J and S_v no longer subtract from one
 headroom: cap and line go per route, or as a region each route crosses at its own rate, which E10
-would measure. The leak time also inherits all the uncertainty of C*, a convention with no error
-bound: one OOM of C* moves it by [2.3 years](../research/numbers.md#comp-years-per-oom-ho), more than
+would measure. The leak time also inherits all the uncertainty of C\*, a convention with no error
+bound: one OOM of C\* moves it by [2.3 years](../research/numbers.md#comp-years-per-oom-ho), more than
 the illustrative line of [2.0 years](../research/numbers.md#prot-line-declared).
 
 At [3 OOM](../research/numbers.md#comp-example-headroom-oom) of headroom without a cheap verifier, E18

@@ -15,7 +15,7 @@ Public data identify neither the drift rate of algorithmic efficiency, from
 [2.6](../research/numbers.md#e1-algo-annual-subset-min) to
 [1,512](../research/numbers.md#e1-algo-annual-subset-max) a year across E1's samples, nor compute's
 share of research input, nor a response time, which E24 does not bound and no drill has timed, nor
-C*, a convention whose error has no bound (D3).
+C\*, a convention whose error has no bound (D3).
 
 Detection is assumed independent of breakout intensity, and E26 cannot tell which way a fast run's
 discovery moves (its T_d is [0.14](../research/numbers.md#e26-td-fast-over-slow-min) to
@@ -23,8 +23,8 @@ discovery moves (its T_d is [0.14](../research/numbers.md#e26-td-fast-over-slow-
 fails the line may not hold, though a guarantee that it is stopped does where the hazard is a lower
 bound. The undeclared rates hold, if at all, only for states that control
 insiders as the record's programmes did. The work also assumes that effective compute is one scalar
-across training, inference, post-training and distillation, so one C* serves every path, and that the
-parties agree on C* and the tables [@barrett2012climate].
+across training, inference, post-training and distillation, so one C\* serves every path, and that the
+parties agree on C\* and the tables [@barrett2012climate].
 
 ## Threats limited, not closed
 
