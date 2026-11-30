@@ -4416,8 +4416,8 @@ found_in = "research/011-physical.md"
 
 [source.ostrouchov2020titandata]
 type = "dataset"
-title = "TitanGPULife: data and code for the SC20 paper 'GPU Lifetimes on Titan Supercomputer: Survival Analysis and Reliability'"
-authors = "George Ostrouchov, Don Maxwell, Rizwan A. Ashraf, Christian Engelmann, Mallikarjun Shankar, James H. Rogers (Oak Ridge National Laboratory)"
+title = "GPU Lifetimes on Titan Supercomputer: Survival Analysis and Reliability (dataset)"
+authors = "Mallikarjun Shankar, George Ostrouchov, Don Maxwell, James Rogers, Rizwan Ashraf, Christian Engelmann (Oak Ridge National Laboratory)"
 year = 2020
 doi = "10.13139/ORNLNCCS/1657202"
 url = "https://github.com/olcf/TitanGPULife"

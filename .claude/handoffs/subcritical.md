@@ -137,23 +137,37 @@ file, which git ignores.
 
 - Pass 3 (2026-11-30), level 5. The paper went into Paperwright (draft built by `python3
   tools/paper.py --draft --keys tools/paperwright-keys.json`, which renames our citation keys to
-  the ones Paperwright gave the same works; the paper's id is in the private handoff). Its integrity, reviewer and editor desks left 330
-  notes; every one is resolved in the repo (175 accepted as written, 145 fixed another way, 7
+  the ones Paperwright gave the same works; the paper's id is in the private handoff). Its
+  integrity, reviewer and editor desks left 330 notes; every one is resolved in the repo (175 accepted as written, 145 fixed another way, 7
   dismissed with a reason, 3 paper-wide answered), recorded in
   `research/verification/l5-paperwright.md` and per claim in 07 and 04. No standing moved; several
   statements narrowed (E1's fit unstable, not unidentified; Emery-Xu fails as stated at their
   parameters and holds in the limit; the pathway order partial, 9 fixed pairs; attempts bounded only
   by halts that delete progress, the fifth footing; no verdict on E5's covert rate holds either way;
   closure written chi). The paper gained an abstract and three appendices (methods with each key
-  input's status, proofs, labels and symbols), from model parts 091 to 097. Main text about 21,400
-  words, up from 17,000 (the resolutions added text; the cap of 17,500 no longer holds), plus about
-  12,900 in appendices.
-  Paperwright's copy matches the repo except sections 3, 7, 8, 13 and the methods appendix: it
-  accepts a key outside its library only in a section that already cited it, and those sections
-  cite reports and datasets with no DOI, arXiv ID or ISBN, so they keep the pre-resolution text and
-  37 open notes. Its checks list 118 such keys, no authors, and no funding or competing-interests
+  input's status, proofs, labels and symbols), from model parts 091 to 097. The resolutions added
+  text; the cap of 17,500 words no longer holds (see the second review below).
+  After the second review's resolutions, Paperwright's copy matches the repo in 14 of 22 sections
+  and all 12 tables; it refuses the physical (3), organisational (7), pathways (8), defection (12),
+  limits-of (13) and experiments (15) sections and the methods and proofs appendices: it accepts a
+  key outside its library only in a section that already cited it, and those sections cite reports,
+  datasets and pages with no DOI, arXiv ID or ISBN. They keep older text and 37 open notes. Its checks list 118 such keys, no authors, and no funding or competing-interests
   statement. `tools/paper.py` puts each paragraph and list item on one line, since Paperwright's
   normaliser ends a list item at an indented continuation line (its bug, reported to the owner).
+- Pass 3, level 6 again. A second fresh referee read the paper after level 5
+  (`research/verification/l6-fresh-review-2.md`: major revision, nothing fatal; 6 major, 13 minor).
+  Two findings no level had raised: the illustrative T_d read one observed detection time (the
+  DPRK's 9 months) as the 95% time, and the pool's attrition was never analysed. Resolved (record in
+  07's "Level 6, second review", 04 and `paper/53-verification.md`): T_d is now ln(1/beta) times the
+  observation read as a mean, so the line is 5.0 years, attempts 20 and the coalition share with
+  drift 3% (the old reading kept as `l6-q95-*`); the headline is a failure to certify (no party can
+  be shown outside the line); E1 reports each sample's slopes and Fieller's interval (bounded below
+  the frontier, widely; not at it), so C2(a) is "not shown"; E4's sandbagger at twenty rounds cuts
+  C4's trigger, and E4(b) alone cannot reopen it; C5 is an application; E28 (Titan's per-GPU
+  lifetimes, ORNL) shows attrition shrinks the pool only below a drift no published rate is under.
+  The paper gained a contribution statement and table of negative results, proofs of every stated
+  result, and the record as an appendix. Main text about 22,800 words. E1 pins BLAS to one thread
+  (its fits moved by up to 0.8% with the thread count; every other experiment is thread-independent).
 - Pass 3, E3. The CPU pilot ran in full (2026-11-28 to 29, script sha256 81efd6d6...): too few
   organisms to test C5 (none missed at the largest fine-tune; 22 are needed for the 10% target).
   Routed into the documents and the ledger. Its `--check` (policies, locked-1, benign-1 rerun and
@@ -230,8 +244,8 @@ file, which git ignores.
 6. **The protocol** (`research/06-protocol.md`, written), derived from Part I.
 7. **Verification** (`research/07-verification.md`, current through level 5 and the first level 6):
    levels 1, 4 and 6 by fresh helpers given the claim, not our case for it; 2 and 3 by us; 5 through
-   Paperwright's desks (Pass 3, above). Every level ran on Claude models. Next: a second fresh
-   reviewer on the revised paper (see Pass 3 for where it stands), the one open attack (C4.9), E6's
+   Paperwright's desks (Pass 3, above); level 6 twice. Every level ran on Claude models. Next: a
+   referee outside our model family (a person, or another family's model), the one open attack (C4.9), E6's
    public solver and its uniqueness, blind grading of the pathways by readers outside our model
    family, and the experiments still unrun (phase 2 on the GPU: E3 at scale, E12 and on; E4(b),
    E4(d), E4(e), E10, E15). A claim that fails a level is cut or downgraded.
@@ -259,5 +273,11 @@ file, which git ignores.
   independent check).
 - Paperwright: its normaliser ends a list item at an indented continuation line, and it refuses a
   section citing a key outside the library unless that section already cited it.
+- A referee outside our model family: every level, both fresh reviews included, ran on Claude
+  models, so their agreement may be shared blind spots.
+- Whether to keep copies of the live input files the experiments read, so a rerun after a file
+  changes still reproduces: Epoch's data, OpenAlex and the speedrun README (CC BY, CC0, MIT, about
+  10 MB) could be kept with attribution; METR's files, Ho's, Erdil's and Bloom's data and most of
+  E6's papers could not. Today each result pins its inputs by hash only.
 - Give this user the GPU: `/dev/kfd` refuses the session, so every GPU experiment (E3 at scale, E7,
   E10, E12 and on, E15, E19, E4(b)) is blocked. `sudo usermod -aG render $USER`, then a new login.
