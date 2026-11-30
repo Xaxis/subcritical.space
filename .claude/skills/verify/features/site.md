@@ -56,7 +56,10 @@ rendered at build time from `research/` and `data/`, deployed by `tools/site/dep
   Part III, 4x the conclusion, 5x the appendices), each file's title an h2
   anchored by its file name, its own headings shifted down a level with ids prefixed by it
   (`Markdown shift idPrefix`, so sections that share a heading never share an id), with the
-  draft's status stated in the lead. In the sitemap once `paper/` has a file. Tables are numbered
+  draft's status stated in the lead: Paperwright's desks (the `l5-` report) and every fresh review
+  (each `l6-` report in `research/verification/`, ordered by its `-N` suffix, the first having
+  none), each linked. Check: the lead links every `l6-` report, numbered in that order. In the
+  sitemap once `paper/` has a file. Tables are numbered
   across the whole paper (`tableNumbers`): each caption opens "Table N.", and a Pandoc reference
   `@tab:label` in the text reads "Table N" and links to `#tab-label`; an unknown label stays as
   written (`site/test/tables.test.ts`). Check: every `figure.table-figure` caption on `/paper` is

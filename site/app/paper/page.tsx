@@ -26,7 +26,12 @@ export default function Paper() {
   const tables = tableNumbers(sections.map((s) => s.body));
   const words = sections.reduce((n, s) => n + s.words, 0);
   const reports = verificationReports();
-  const review = reports.find((d) => /\/l6-[^/]*\.md$/.test(d.file));
+  // l6-fresh-review.md is the first review, l6-fresh-review-2.md the second: order by that suffix,
+  // since "-2.md" sorts before ".md" by name.
+  const round = (file: string) => Number(/-(\d+)\.md$/.exec(file)?.[1] ?? 1);
+  const reviews = reports
+    .filter((d) => /\/l6-[^/]*\.md$/.test(d.file))
+    .sort((a, b) => round(a.file) - round(b.file));
   const desks = reports.find((d) => /\/l5-[^/]*\.md$/.test(d.file));
   return (
     <Page
@@ -51,11 +56,23 @@ export default function Paper() {
             ) : (
               "It has not yet been through Paperwright's integrity, reviewer and editor desks."
             )}{" "}
-            {review ? (
+            {reviews.length > 1 ? (
+              <>
+                {["Two", "Three", "Four"][reviews.length - 2] ?? reviews.length} fresh reviewers
+                each read an earlier draft (
+                {reviews.map((r, i) => (
+                  <span key={r.slug}>
+                    {i > 0 ? ", " : ""}
+                    <a href={`/verification/${r.slug}`}>report {i + 1}</a>
+                  </span>
+                ))}
+                ), and this version resolves their findings; none has read the revision.
+              </>
+            ) : reviews[0] ? (
               <>
                 A fresh reviewer read an earlier draft (
-                <a href={`/verification/${review.slug}`}>their report</a>); no second fresh reviewer
-                has read it yet.
+                <a href={`/verification/${reviews[0].slug}`}>their report</a>); no second fresh
+                reviewer has read it yet.
               </>
             ) : (
               "No fresh reviewer has read it yet."
