@@ -9,7 +9,8 @@ import { readRepoFile, repoFileExists } from "./repo";
 import { capital, docHref, slugify } from "./text";
 
 export interface Term {
-  /** What kind of code it is, for the preview: "Definition", "Claim", "Experiment", "Level". */
+  /** What kind of code it is, for the preview: "Definition", "Claim", "Experiment", or for L1 to
+   *  L6, which name both a limit and a verification level, "Limit or verification level". */
   kind: string;
   name: string;
   href: string;
@@ -50,14 +51,25 @@ export function glossary(): Map<string, Term> {
           name: capital(e.title.replace(/,\s*parts?\s.*$/i, "")),
           href: `/experiments#${e.code.toLowerCase()}`,
         });
+  // L1 to L6 name both Part II's six limits and the record's six verification levels, and a code
+  // alone cannot say which, so its preview gives both and links to the paper's table of labels.
+  const limits = new Map<string, string>();
+  const protocol = "research/06-protocol.md";
+  if (repoFileExists(protocol))
+    for (const m of readRepoFile(protocol).matchAll(/^#+ (L[1-6])\. (.+)$/gm))
+      limits.set(m[1] as string, (m[2] as string).trim());
   for (const level of record?.levels ?? []) {
     const m = /^(L[1-6])\s+(.+)$/.exec(level);
-    if (m)
-      terms.set(m[1] as string, {
-        kind: "Verification level",
-        name: capital(m[2] as string),
-        href: "/research/verification#how-to-read-the-record",
-      });
+    if (!m) continue;
+    const code = m[1] as string;
+    const limit = limits.get(code);
+    terms.set(code, {
+      kind: limit ? "Limit or verification level" : "Verification level",
+      name: limit
+        ? `The limit on ${limit.charAt(0).toLowerCase()}${limit.slice(1)} (Part II), or verification level ${code.slice(1)}: ${m[2] as string}`
+        : capital(m[2] as string),
+      href: limit ? "/paper#tab-labels" : "/research/verification#how-to-read-the-record",
+    });
   }
   cache = terms;
   return terms;

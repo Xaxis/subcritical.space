@@ -186,6 +186,7 @@ export function Markdown({
   shift = 0,
   idPrefix = "",
   terms = true,
+  tables,
 }: {
   md: string;
   inline?: boolean;
@@ -196,6 +197,8 @@ export function Markdown({
   shift?: number;
   /** Put before every heading's id, where several files share one page. */
   idPrefix?: string;
+  /** Each table's number in the whole document, so "@tab:label" reads "Table N" and links to it. */
+  tables?: Map<string, number>;
 }) {
   const byKey = sourceIndex();
   const withCites = linkCitations(
@@ -205,7 +208,7 @@ export function Markdown({
   );
   return (
     <ReactMarkdown
-      remarkPlugins={[remarkGfm, [remarkSet, { terms: terms ? glossary() : undefined }]]}
+      remarkPlugins={[remarkGfm, [remarkSet, { terms: terms ? glossary() : undefined, tables }]]}
       components={components(inline, asWritten, shift, idPrefix)}
     >
       {withCites}

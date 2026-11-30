@@ -20,6 +20,7 @@ const GREEK: Record<string, string> = {
   sigma: "σ",
   tau: "τ",
   phi: "φ",
+  chi: "χ",
   psi: "ψ",
   omega: "ω",
 };

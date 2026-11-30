@@ -45,10 +45,15 @@ rendered at build time from `research/` and `data/`, deployed by `tools/site/dep
   also gives each file its reader's lede; the file's own opening follows under it). Print hides
   the chrome and prints a citation's address.
 - `/paper`: every `paper/*.md` in order on one page (`paperSections` in `site/lib/docs.ts`; the part
-  comes from the file's number: 1x Part I, 2x Part II, 3x Part III), each file's title an h2
+  comes from the file's number: 00 the abstract, 0x the introduction, 1x Part I, 2x Part II, 3x
+  Part III, 4x the conclusion, 5x the appendices), each file's title an h2
   anchored by its file name, its own headings shifted down a level with ids prefixed by it
   (`Markdown shift idPrefix`, so sections that share a heading never share an id), with the
-  draft's status stated in the lead. In the sitemap once `paper/` has a file.
+  draft's status stated in the lead. In the sitemap once `paper/` has a file. Tables are numbered
+  across the whole paper (`tableNumbers`): each caption opens "Table N.", and a Pandoc reference
+  `@tab:label` in the text reads "Table N" and links to `#tab-label`; an unknown label stays as
+  written (`site/test/tables.test.ts`). Check: every `figure.table-figure` caption on `/paper` is
+  numbered in order, every `#tab-` link reads "Table N" and lands on one, and no "@tab:" is left.
 - 3D: `site/components/three/` (from corerope.space): `Stage.tsx` loads three.js only near the
   screen, releases it far away, pauses off screen, offers a pause button, holds a still frame under
   reduced motion and says in words what it shows without WebGL; `kit.ts` the renderer and bloom;

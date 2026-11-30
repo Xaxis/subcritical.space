@@ -49,7 +49,13 @@ export interface CodedTerm extends TermEntry {
   code: string;
 }
 
-const KIND_ORDER = ["Definition", "Claim", "Experiment", "Verification level"];
+const KIND_ORDER = [
+  "Definition",
+  "Claim",
+  "Experiment",
+  "Limit or verification level",
+  "Verification level",
+];
 const plain = (s: string) =>
   s
     .toLowerCase()

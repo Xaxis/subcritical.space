@@ -3,6 +3,7 @@ import { Markdown } from "@/components/Markdown";
 import { Page } from "@/components/Page";
 import { SetText } from "@/components/SetText";
 import { paperSections, verificationReports } from "@/lib/docs";
+import { tableNumbers } from "@/lib/remark-set";
 import { repoLink, SITE } from "@/lib/site";
 
 // The commit this page was built from, as the layout reads it; "dev" in a local build.
@@ -22,8 +23,11 @@ const reading = (m: number) =>
 
 export default function Paper() {
   const sections = paperSections();
+  const tables = tableNumbers(sections.map((s) => s.body));
   const words = sections.reduce((n, s) => n + s.words, 0);
-  const review = verificationReports().find((d) => /\/l6-[^/]*\.md$/.test(d.file));
+  const reports = verificationReports();
+  const review = reports.find((d) => /\/l6-[^/]*\.md$/.test(d.file));
+  const desks = reports.find((d) => /\/l5-[^/]*\.md$/.test(d.file));
   return (
     <Page
       current="/paper"
@@ -37,16 +41,24 @@ export default function Paper() {
             sources, as everywhere on the site.
           </p>
           <p className="callout">
-            A draft. It has not yet been through Paperwright&apos;s integrity, reviewer and editor
-            desks
+            A draft.{" "}
+            {desks ? (
+              <>
+                Paperwright&apos;s integrity, reviewer and editor desks read it, and this version
+                resolves <a href={`/verification/${desks.slug}`}>their notes</a>; no reviewer has
+                read the revision.
+              </>
+            ) : (
+              "It has not yet been through Paperwright's integrity, reviewer and editor desks."
+            )}{" "}
             {review ? (
               <>
-                . A fresh reviewer read the previous draft, and this one is revised for{" "}
-                <a href={`/verification/${review.slug}`}>their report</a>; no second fresh reviewer
+                A fresh reviewer read an earlier draft (
+                <a href={`/verification/${review.slug}`}>their report</a>); no second fresh reviewer
                 has read it yet.
               </>
             ) : (
-              " or a fresh reviewer."
+              "No fresh reviewer has read it yet."
             )}{" "}
             The protocol it describes has never been deployed or tested against a real adversary.
           </p>
@@ -63,7 +75,7 @@ export default function Paper() {
             <h2 id={s.id}>
               <SetText text={s.title} />
             </h2>
-            <Markdown md={s.body} shift={1} idPrefix={`${s.id}-`} />
+            <Markdown md={s.body} shift={1} idPrefix={`${s.id}-`} tables={tables} />
           </section>
         ))}
       </article>

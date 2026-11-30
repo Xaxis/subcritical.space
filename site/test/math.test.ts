@@ -16,6 +16,10 @@ test("subscripts, Greek names and operators are set", () => {
   assert.equal(flat("psi_k over N_d clusters"), "[ψ_k] over [N_d] clusters");
   assert.equal(flat("xi_min and C*_p"), "[ξ_min] and [C*_p]");
   assert.equal(flat("beta is the miss tolerance"), "β is the miss tolerance");
+  assert.equal(
+    flat("K = chi * r, with chips and chi-squared"),
+    "K = χ × r, with chips and chi-squared",
+  );
   assert.equal(flat("m -> infinity"), "m → infinity");
 });
 

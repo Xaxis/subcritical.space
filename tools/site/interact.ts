@@ -272,6 +272,27 @@ try {
       kept.every((t) => t === want),
     `a source type chip reads as a choice and shows only its type (${kept.length} ${want})`,
   );
+
+  // The paper numbers its tables across sections, and each reference links to its table.
+  await page.goto(`${base}/paper`, { waitUntil: "networkidle" });
+  const caps = await page
+    .locator("figure.table-figure > figcaption")
+    .evaluateAll((els) => els.map((el) => el.textContent ?? ""));
+  const refs = await page.locator('main a[href^="#tab-"]').evaluateAll((els) =>
+    els.map((el) => ({
+      text: el.textContent ?? "",
+      to: document.getElementById(el.getAttribute("href")?.slice(1) ?? "")?.tagName ?? "",
+    })),
+  );
+  const raw = ((await page.locator("main").textContent()) ?? "").includes("@tab:");
+  expect(
+    caps.length >= 7 &&
+      caps.every((c, i) => c.startsWith(`Table ${i + 1}.`)) &&
+      refs.length >= caps.length &&
+      refs.every((r) => /^Table \d+$/.test(r.text) && r.to === "FIGURE") &&
+      !raw,
+    `the paper's tables are numbered and every reference links to one (${caps.length} tables, ${refs.length} references)`,
+  );
   await context.close();
 
   // On a phone: the header steps aside on the way down, and a long page's contents open as a sheet.

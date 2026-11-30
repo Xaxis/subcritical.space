@@ -1,15 +1,72 @@
 // A remark plugin that sets the research's plain-text notation for reading (lib/math.ts), and turns
 // Pandoc's table captions, "Table: ... {#tab:id}" beside a table, into a captioned figure. Code,
-// links and their text are left exactly as written.
-import { setMath } from "./math";
-import { splitTerms, type TermEntry } from "./terms";
-import { slugify } from "./text";
+// links and their text are left exactly as written. Its imports name their files, so the tests run it.
+import { setMath } from "./math.ts";
+import { splitTerms, type TermEntry } from "./terms.ts";
+import { slugify } from "./text.ts";
 
 interface Node {
   type: string;
   value?: string;
+  url?: string;
   children?: Node[];
   data?: { hName?: string; hProperties?: Record<string, string> };
+}
+
+const TABLE_REF = /@tab:([a-z0-9][\w-]*)/g;
+
+/** Pandoc's "@tab:label" as "Table N", a link to its table; N counts the tables of the whole
+ *  document, which the caller numbers, since a paper renders one section at a time. */
+function linkTables(node: Node, tables: Map<string, number>) {
+  if (!node.children || SKIP.has(node.type)) return;
+  const next: Node[] = [];
+  for (const child of node.children) {
+    if (child.type !== "text") {
+      linkTables(child, tables);
+      next.push(child);
+      continue;
+    }
+    const value = child.value ?? "";
+    let at = 0;
+    for (const m of value.matchAll(TABLE_REF)) {
+      const label = m[1] as string;
+      const n = tables.get(label);
+      if (n === undefined) continue;
+      if (m.index > at) next.push({ type: "text", value: value.slice(at, m.index) });
+      next.push({
+        type: "link",
+        url: `#tab-${label}`,
+        children: [{ type: "text", value: `Table ${n}` }],
+      });
+      at = m.index + m[0].length;
+    }
+    if (at === 0) next.push(child);
+    else if (at < value.length) next.push({ type: "text", value: value.slice(at) });
+  }
+  node.children = next;
+}
+
+/** "Table N." before each caption whose table the document numbers. */
+function numberCaptions(root: Node, tables: Map<string, number>) {
+  for (const node of root.children ?? []) {
+    if (node.type !== "tableFigure") continue;
+    const n = tables.get((node.data?.hProperties?.id ?? "").replace(/^tab-/, ""));
+    const cap = node.children?.[0];
+    if (n === undefined || !cap?.children) continue;
+    cap.children.unshift(
+      { type: "strong", children: [{ type: "text", value: `Table ${n}.` }] },
+      { type: "text", value: " " },
+    );
+  }
+}
+
+/** Each table's number, in the order the documents' captions ("{#tab:label}") come. */
+export function tableNumbers(docs: string[]): Map<string, number> {
+  const out = new Map<string, number>();
+  for (const doc of docs)
+    for (const m of doc.matchAll(/\{#tab:([a-z0-9][\w-]*)\}/g))
+      out.set(m[1] as string, out.size + 1);
+  return out;
 }
 
 const SKIP = new Set(["code", "inlineCode", "link", "linkReference", "html", "definition", "term"]);
@@ -139,10 +196,16 @@ function labelCells(node: Node) {
   for (const child of node.children ?? []) labelCells(child);
 }
 
-export function remarkSet(options: { terms?: Map<string, TermEntry> } = {}) {
+export function remarkSet(
+  options: { terms?: Map<string, TermEntry>; tables?: Map<string, number> } = {},
+) {
   return (tree: Node) => {
     captions(tree);
     labelCells(tree);
+    if (options.tables) {
+      numberCaptions(tree, options.tables);
+      linkTables(tree, options.tables);
+    }
     if (options.terms) linkTerms(tree, options.terms);
     walk(tree);
   };

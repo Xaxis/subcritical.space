@@ -140,15 +140,19 @@ export interface PaperSection {
 /** The paper's files in paper/, in order. Part I is 1x, Part II 2x, Part III 3x. */
 export function paperSections(): PaperSection[] {
   const part = (n: number) =>
-    n < 10
-      ? "Introduction"
-      : n < 20
-        ? "Part I: what superintelligence is and how it forms"
-        : n < 30
-          ? "Part II: the protocol"
-          : n < 40
-            ? "Part III: what holds"
-            : "Conclusion";
+    n < 1
+      ? "Abstract"
+      : n < 10
+        ? "Introduction"
+        : n < 20
+          ? "Part I: what superintelligence is and how it forms"
+          : n < 30
+            ? "Part II: the protocol"
+            : n < 40
+              ? "Part III: what holds"
+              : n < 50
+                ? "Conclusion"
+                : "Appendices";
   return markdownIn("paper").map((file) => {
     const text = readRepoFile(file)
       .replace(/\r\n/g, "\n")
