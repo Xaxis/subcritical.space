@@ -850,6 +850,7 @@ title = "Five ways the superintelligence revolution might happen"
 authors = "Nick Bostrom"
 year = 2014
 url = "https://theconversation.com/five-ways-the-superintelligence-revolution-might-happen-32124"
+doi = "10.64628/ab.ckmgyhqc9"
 opened = "2026-11-28"
 found_in = "research/verification/l1-searches-2.md"
 
@@ -1148,6 +1149,7 @@ title = "TEE.fail: Breaking Trusted Execution Environments via DDR5 Memory Bus I
 authors = "Jalen Chuang, Alex Seto, Nicolas Berrios, Stephan van Schaik, Christina Garman, Daniel Genkin"
 year = 2026
 url = "https://tee.fail/"
+doi = "10.1109/sp63933.2026.00101"
 opened = "2026-11-27"
 found_in = "research/notes/07-compute-governance.md"
 
@@ -2122,6 +2124,7 @@ title = "Cooperating Against Catastrophe"
 authors = "Drew Fudenberg and Andrew Koh"
 year = 2026
 url = "https://economics.mit.edu/sites/default/files/inline-files/Pacing.pdf"
+arxiv = "2609.28291"
 opened = "2026-11-27"
 found_in = "research/notes/06-economics.md"
 
