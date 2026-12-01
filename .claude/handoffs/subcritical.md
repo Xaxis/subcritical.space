@@ -177,7 +177,10 @@ file, which git ignores.
   both the limit and the level; the abstract and appendices are parts of /paper. Visits are counted
   by Overlook (overlook.technology, the owner's analytics; slug `subcritical`, public key in
   `site/lib/site.ts`, seeded in Overlook's repo); its uptime probe looks for the home page's h2
-  "Useful AI or weapons-grade, decided by time".
+  "Useful AI or weapons-grade, decided by time". Live at f9c76e8 (2026-11-30, 23 checks); the paper
+  page names both fresh reviews. Overlook's install check reads "installed", and a real headless
+  visit was recorded as a page view and then removed (Overlook's site check; commands in the private
+  handoff).
 
 ## The paper's shape (the owner's third addition makes Part I about half)
 
